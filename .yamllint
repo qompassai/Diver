@@ -1,10 +1,13 @@
 # Estate yamllint ruleset (theodolite next-ten W-5, ruled
 # 2026-11-29). Sibling governance file: .markdownlint.yaml.
+# Twin: the user-level config in the Dotfiles repo
+# (.config/yamllint/config, deployed to ~/.config/yamllint/config).
+# Shared values (line-length max, document-start) are kept
+# identical across the twins by Owner ruling 2026-11-29.
 extends: default
 
 rules:
-  document-start:
-    present: false
+  document-start: disable
   line-length:
     max: 120
   indentation:
