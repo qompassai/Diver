@@ -1,0 +1,11 @@
+# Estate yamllint ruleset (theodolite next-ten W-5, ruled
+# 2026-11-29). Sibling governance file: .markdownlint.yaml.
+extends: default
+
+rules:
+  document-start:
+    present: false
+  line-length:
+    max: 120
+  indentation:
+    indent-sequences: consistent
