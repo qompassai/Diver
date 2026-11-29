@@ -20,6 +20,7 @@ return ---@type vim.lsp.Config
             logLevel = 'warning',
             maxNumberOfProblems = 200,
             shellcheck = {
+                arguments = { '--enable=require-variable-braces' },
                 enable = true,
                 executablePath = 'shellcheck',
                 severity = {
