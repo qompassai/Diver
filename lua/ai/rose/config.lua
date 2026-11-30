@@ -204,8 +204,12 @@ local function mcp_defaults(workspace)
             },
         },
         -- Lumen 2.0.0 (~/.local/bin/lumen; built from lumen main
-        -- bd190450 + D-1041): conversion factory + the generation lane
-        -- folded in (D-143) and renamed to lumen terminology (D-1041).
+        -- bd190450): conversion factory + the generation lane
+        -- folded in (D-143). The generation tools carried atelier_*
+        -- names until the rename to lumen_* landed in lumen source
+        -- on 2026-11-29 (Owner ruling, 2026-11-29); this comment
+        -- previously attributed that rename to D-1041 (2026-11-05),
+        -- which was false — the allowlist below dangled meanwhile.
         -- Read-only status tools plus the two generation tools
         -- (lumen_txt2img, lumen_img2img) gated here per D-1057
         -- (2026-11-06); the standalone atelier registration was
