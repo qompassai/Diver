@@ -17,6 +17,7 @@
 ---   :VulkanLayers     instance layer list
 ---   :VulkanLsp        glsl_analyzer + clangd status
 ---   :VulkanCompile    compile the current shader buffer now
+---   :ShaderPreview    render a still of the current shader, show its frame hash
 ---   :VulkanRoseReview ask Rose to review the current shader buffer
 ---   :VulkanRoseExplain ask Rose to explain a validation-layer error
 ---   :VulkanRosePipeline ask Rose to debug a pipeline setup
@@ -29,6 +30,7 @@ local M = {}
 
 M.compile = require('dev.vulkan.compile')
 M.lsp = require('dev.vulkan.lsp')
+M.preview = require('dev.vulkan.preview')
 M.prompts = require('dev.vulkan.prompts')
 M.sdk = require('dev.vulkan.sdk')
 M.toolchain = require('dev.vulkan.toolchain')
@@ -145,6 +147,7 @@ end
 
 ---@class VulkanSetupOptions
 ---@field compile? VulkanCompileOptions options forwarded to dev.vulkan.compile.setup
+---@field preview? VulkanPreviewOptions options forwarded to dev.vulkan.preview.setup
 
 ---@param opts? VulkanSetupOptions
 function M.setup(opts)
@@ -157,6 +160,15 @@ function M.setup(opts)
     setup_done = true
 
     M.compile.setup(opts.compile)
+    M.preview.setup(opts.preview)
+
+    add_command('ShaderPreview', function()
+        local ok, preview_err = M.preview.preview_buffer(api.nvim_get_current_buf())
+
+        if not ok then
+            notify(preview_err or 'shader preview failed', levels.ERROR)
+        end
+    end, 'Render a still of the current shader and show its frame hash')
 
     add_command('VulkanCompile', function()
         local ok, compile_err = M.compile.compile_buffer(api.nvim_get_current_buf())
