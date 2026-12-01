@@ -130,6 +130,7 @@ local definitions = {
         soql = 'soql',
         sparql = 'sparql',
         spec = 'dosini',
+        spv = 'spv',
         sq = 'sparql',
         sugarss = 'sugarss',
         svh = 'systemverilog',

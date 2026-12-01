@@ -18,6 +18,8 @@
 ---   :VulkanLsp        glsl_analyzer + clangd status
 ---   :VulkanCompile    compile the current shader buffer now
 ---   :ShaderPreview    render a still of the current shader, show its frame hash
+---   :SpvDis         disassemble the current buffer's SPIR-V artefact
+---   :SpvReflect     show the current buffer's SPIR-V reflection JSON
 ---   :VulkanRoseReview ask Rose to review the current shader buffer
 ---   :VulkanRoseExplain ask Rose to explain a validation-layer error
 ---   :VulkanRosePipeline ask Rose to debug a pipeline setup
@@ -33,6 +35,7 @@ M.lsp = require('dev.vulkan.lsp')
 M.preview = require('dev.vulkan.preview')
 M.prompts = require('dev.vulkan.prompts')
 M.sdk = require('dev.vulkan.sdk')
+M.spirv = require('dev.vulkan.spirv')
 M.toolchain = require('dev.vulkan.toolchain')
 
 local setup_done = false
@@ -169,6 +172,22 @@ function M.setup(opts)
             notify(preview_err or 'shader preview failed', levels.ERROR)
         end
     end, 'Render a still of the current shader and show its frame hash')
+
+    add_command('SpvDis', function()
+        local ok, spirv_err = M.spirv.disassemble_buffer(api.nvim_get_current_buf())
+
+        if not ok then
+            notify(spirv_err or 'SPIR-V disassembly failed', levels.ERROR)
+        end
+    end, 'Disassemble the SPIR-V artefact for the current buffer')
+
+    add_command('SpvReflect', function()
+        local ok, spirv_err = M.spirv.reflect_buffer(api.nvim_get_current_buf())
+
+        if not ok then
+            notify(spirv_err or 'SPIR-V reflection failed', levels.ERROR)
+        end
+    end, 'Show the SPIR-V reflection JSON for the current buffer')
 
     add_command('VulkanCompile', function()
         local ok, compile_err = M.compile.compile_buffer(api.nvim_get_current_buf())
