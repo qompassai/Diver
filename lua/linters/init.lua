@@ -401,9 +401,9 @@ M.linters_by_ft = {
     gleam = {
         'glinter',
     },
-    glsl = {
-        'glslc',
-    },
+    -- glsl: no linter assigned — glsld owns GLSL diagnostics
+    -- (one-owner rule; the glslc linter definition stays in
+    -- lua/linters/glslc.lua for explicit use). 2026-12-01.
     go = {
         'fieldalignment',
         'golangcilint',

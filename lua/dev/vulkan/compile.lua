@@ -4,16 +4,17 @@
 --- Compile-on-save for shaders, in plain language.
 ---
 --- When you save a shader file, this module compiles it to SPIR-V
---- (the binary format Vulkan drivers actually consume) and shows any
---- compiler errors right in the buffer via vim.diagnostic — the same
---- diagnostic system the native linters (see lua/linters/dxc.lua) use.
---- It is deliberately separate from the linter framework: linters
---- check code, this module produces the artifact your renderer loads.
+--- (the binary format Vulkan drivers actually consume). Artifact
+--- production is its only job: under the estate's one-owner rule it
+--- publishes NO diagnostics — glsld owns shader diagnostics in the
+--- editor (lsp/glsld_ls.lua), so an error is reported exactly once,
+--- by its owner. Compiler findings are still parsed, but only to
+--- word the compile-outcome notification.
 ---
 --- Default tool per extension: .hlsl -> dxc, .slang -> slangc,
---- everything else -> glslangValidator. Diagnostics from an async
+--- everything else -> glslangValidator. Results from an async
 --- compile are dropped if the buffer was closed or edited since, so
---- stale errors never stick around.
+--- a stale outcome never reports.
 ---@module 'dev.vulkan.compile'
 
 local api = vim.api
@@ -27,7 +28,6 @@ local toolchain = require('dev.vulkan.toolchain')
 local M = {}
 
 local AUGROUP = 'diver-vulkan-compile'
-local NAMESPACE = api.nvim_create_namespace('diver_vulkan')
 local SOURCE = 'vulkan-compile'
 
 -- Bounds: one compile per save, 30s cap; compiler output is small
@@ -260,9 +260,6 @@ function M.compile_buffer(bufnr, opts)
             local text = (type(result.stdout) == 'string' and result.stdout or '')
                 .. (type(result.stderr) == 'string' and result.stderr or '')
             local findings = M.parse_findings(text)
-            local diagnostics = M.to_diagnostics(findings, bufnr, file)
-
-            diagnostic.set(NAMESPACE, bufnr, diagnostics)
 
             if result.code == 0 then
                 local errors = 0
@@ -276,16 +273,13 @@ function M.compile_buffer(bufnr, opts)
                 if errors == 0 then
                     notify(('compiled %s -> %s'):format(fn.fnamemodify(file, ':t'), output))
                 else
-                    notify(('compiled with %d error(s); see diagnostics'):format(errors), levels.WARN)
+                    notify(('compiled with %d error(s)'):format(errors), levels.WARN)
                 end
             else
-                if #diagnostics == 0 then
+                if #findings == 0 then
                     notify(('compile failed (exit %d) with no parseable diagnostics'):format(result.code), levels.ERROR)
                 else
-                    notify(
-                        ('compile failed (exit %d): %d diagnostic(s)'):format(result.code, #diagnostics),
-                        levels.ERROR
-                    )
+                    notify(('compile failed (exit %d): %d diagnostic(s)'):format(result.code, #findings), levels.ERROR)
                 end
             end
         end)
@@ -349,7 +343,7 @@ function M.setup(opts)
                 notify(compile_err or 'compile failed', levels.WARN)
             end
         end,
-        desc = 'Compile shader to SPIR-V on save and surface diagnostics',
+        desc = 'Compile shader to SPIR-V on save (artifact only; glsld owns diagnostics)',
         group = group,
         pattern = SHADER_PATTERNS,
     })

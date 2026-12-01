@@ -116,6 +116,7 @@ local servers = {
     'gleam_ls',
     -- 'glint_ls', ---:TODO validate
     'glslana_ls',
+    'glsld_ls',
     'gn_ls', ---:TODO validate
     -- os(https://github.com/google/gn-language-server) vs msft(https://github.com/microsoft/gnls)
     'golangcilint_ls', ---:TODO validate
