@@ -37,6 +37,20 @@ function M.setup_commands()
         end, {
             desc = action.label,
         })
+        -- Legacy alias: before the snake_to_pascal caret fix
+        -- (command audit 2026-12-01) these commands registered with a
+        -- lowercase first letter (:AndroidbuildRelease). Keep the old
+        -- spelling working; it is an alias, not a second command.
+        local legacy_name = 'Android' .. (action.id:gsub('_(%l)', function(c)
+            return c:upper()
+        end))
+        if legacy_name ~= command_name then
+            api.nvim_create_user_command(legacy_name, function()
+                actions.run_action(action)
+            end, {
+                desc = action.label .. ' (legacy alias of :' .. command_name .. ')',
+            })
+        end
     end
 end
 

@@ -641,7 +641,12 @@ function M.show_menu()
 end
 
 function M.snake_to_pascal(str)
-    return (str:gsub('(^%l)', string.upper):gsub('_(%l)', function(c)
+    -- '^%l' anchors at the pattern start; the old '(^%l)' form put the
+    -- caret inside a capture, where Lua treats it as a literal '^' that
+    -- never matches, so the first letter was never uppercased and the
+    -- generated commands came out as :AndroidbuildRelease instead of
+    -- :AndroidBuildRelease (command audit 2026-12-01).
+    return (str:gsub('^%l', string.upper):gsub('_(%l)', function(c)
         return c:upper()
     end))
 end
