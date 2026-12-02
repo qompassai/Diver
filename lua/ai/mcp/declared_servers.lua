@@ -91,6 +91,22 @@ return {
         enabled = true,
     },
     {
+        -- Meister (Matt's own project-spine MCP, Rust, estate-built):
+        -- the spine server of the skill-card build-out's Chain 4.
+        -- Its agent card of record is valid (35 tools), and that
+        -- 35-count assumes the full surface profile, so the profile
+        -- is pinned here deliberately (the D-954 pattern, as on
+        -- fathom and seahawk above): a selector-less launch serves
+        -- the smaller core profile instead. No credentials required.
+        name = 'meister',
+        command = '/home/phaedrus/.local/bin/meister',
+        args = {},
+        env = {
+            MEISTER_PROFILE = 'full',
+        },
+        enabled = true,
+    },
+    {
         -- NVIDIA CUDA docs (first-party CUDA documentation and code
         -- examples), hosted by NVIDIA as a streamable-HTTP MCP server.
         -- This config's MCP client is stdio-only, so the declaration
