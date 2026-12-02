@@ -259,10 +259,15 @@ local function tool_version(spec)
         return nil
     end
 
-    local ok, result = pcall(vim.system, { spec.bin, spec.version_arg }, {
+    local ok, handle = pcall(vim.system, { spec.bin, spec.version_arg }, {
         text = true,
         timeout = SYSTEM_TIMEOUT_MS,
     }, nil)
+
+    -- The vim.system handle carries no result until wait() collects
+    -- it; reading code/stdout off the handle always yields nil, which
+    -- used to make every installed tool report "version unknown".
+    local result = ok and handle:wait() or nil
 
     if not ok or type(result) ~= 'table' or result.code ~= 0 then
         return nil

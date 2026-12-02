@@ -1400,7 +1400,13 @@ end
 ---Disable the workspace diagnostics handler.
 ---@return nil
 function M.disable_workspace_diagnostics_handler()
-    vim.diagnostic.handlers.qf = nil
+    -- Neovim 0.13 validates values assigned to NEW keys of
+    -- vim.diagnostic.handlers (its __newindex rejects nil), so assigning
+    -- nil while no handler is registered raises. Only clear a handler
+    -- that is actually there; clearing a present key is a plain set.
+    if vim.diagnostic.handlers.qf ~= nil then
+        vim.diagnostic.handlers.qf = nil
+    end
     notify('Disabled native workspace diagnostics quickfix handler', levels.INFO)
 end
 
@@ -1595,6 +1601,15 @@ function M.toggle_loclist()
             return
         end
     end
+    for _, win in ipairs(wins) do
+        if win.winid == current and win.quickfix == 1 then
+            -- The quickfix window owns no location list; :lopen issued
+            -- from it raises E776. Toggle the list of the window that
+            -- owns the quickfix window's context instead.
+            vim.cmd('wincmd p')
+            break
+        end
+    end
     vim.cmd('lopen')
 end
 
@@ -1634,7 +1649,6 @@ function M.workspace_symbols()
     end)
 end
 
-M.run = M.selfcheck
 api.nvim_create_user_command('ConfigSelfCheck', M.selfcheck, {
     desc = 'Syntax-check all Lua config files and run safe runtime probes',
 })

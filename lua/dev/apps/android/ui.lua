@@ -277,8 +277,9 @@ function M.select_root_menu(actions, run_action)
     local function highlight_search_area(separator, section_highlights)
         api.nvim_buf_clear_namespace(buf, config.search_ns, 0, -1)
 
+        local search_line = api.nvim_buf_get_lines(buf, 0, 1, false)[1] or ''
         api.nvim_buf_set_extmark(buf, config.search_ns, 0, 0, {
-            end_col = -1,
+            end_col = #search_line,
             hl_group = 'Visual',
         })
 
@@ -289,8 +290,15 @@ function M.select_root_menu(actions, run_action)
 
         for i = 1, #section_highlights do
             local hl = section_highlights[i]
+            local end_col = hl[4]
+            if end_col < 0 then
+                -- build_display marks whole-line highlights with -1;
+                -- nvim_buf_set_extmark wants a concrete column.
+                local hl_line = api.nvim_buf_get_lines(buf, hl[1] - 1, hl[1], false)[1] or ''
+                end_col = #hl_line
+            end
             api.nvim_buf_set_extmark(buf, config.search_ns, hl[1] - 1, hl[3], {
-                end_col = hl[4],
+                end_col = end_col,
                 hl_group = hl[2],
             })
         end

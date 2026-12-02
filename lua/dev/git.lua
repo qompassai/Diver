@@ -369,6 +369,381 @@ function M.parse_signs(diff_text)
     return signs
 end
 
+---Shared context for the buffer-bound git commands: the buffer's file,
+---its repo root, and the path relative to the root. Any missing piece is
+---a human error string, never an exception.
+---@param bufnr? integer
+---@return string|nil root
+---@return string|nil rel
+---@return string|nil err
+local function buffer_repo_context(bufnr)
+    local path = api.nvim_buf_get_name(bufnr or api.nvim_get_current_buf())
+    if path == '' then
+        return nil, nil, 'buffer has no file'
+    end
+    local root, root_err = M.repo_root(vim.fs.dirname(path))
+    if root_err ~= nil then
+        return nil, nil, root_err
+    end
+    local rel = vim.fs.relpath(root, path)
+    if rel == nil then
+        return nil, nil, 'file is outside the work tree'
+    end
+    return root, rel, nil
+end
+
+---Jump to the next merge-conflict marker (`<<<<<<<`, `=======`,
+---`>>>>>>>`) in the current buffer, wrapping at the end of the file.
+---@return boolean found True when the cursor landed on a marker.
+function M.conflict_next()
+    local lines = api.nvim_buf_get_lines(api.nvim_get_current_buf(), 0, -1, false)
+    local cursor = api.nvim_win_get_cursor(0)[1]
+    local function is_marker(line)
+        return line:match('^<<<<<<<') ~= nil or line:match('^=======$') ~= nil or line:match('^>>>>>>>') ~= nil
+    end
+    for pass = 1, 2 do
+        local first = pass == 1 and (cursor + 1) or 1
+        local last = pass == 1 and #lines or cursor
+        for lnum = first, last do
+            if is_marker(lines[lnum]) then
+                api.nvim_win_set_cursor(0, { lnum, 0 })
+                return true
+            end
+        end
+    end
+    vim.notify('GitConflictNext: no conflict markers in this buffer', vim.log.levels.WARN)
+    return false
+end
+
+---Resolve the current file's merge conflicts by taking one side
+---wholesale (`git checkout --ours/--theirs`), stage the result, and
+---reload the buffer from disk: the checkout replaces the file, and the
+---reload makes the buffer match it, unsaved edits included.
+---@param side 'ours'|'theirs'
+---@return boolean ok
+function M.conflict_resolve(side)
+    if side ~= 'ours' and side ~= 'theirs' then
+        vim.notify('GitConflictResolve: side must be "ours" or "theirs"', vim.log.levels.ERROR)
+        return false
+    end
+    local root, rel, ctx_err = buffer_repo_context()
+    if ctx_err ~= nil then
+        vim.notify('GitConflictResolve: ' .. ctx_err, vim.log.levels.ERROR)
+        return false
+    end
+    local bufnr = api.nvim_get_current_buf()
+    local result, exec_err = run_git({ 'checkout', '--' .. side, '--', rel }, { cwd = root })
+    if exec_err ~= nil then
+        notify_failed('GitConflictResolve', exec_err)
+        return false
+    end
+    assert(result ~= nil, 'safe_exec returned no error but no result')
+    if result.code ~= 0 then
+        notify_failed('GitConflictResolve', vim.trim(result.stderr or ''))
+        return false
+    end
+    result, exec_err = run_git({ 'add', '--', rel }, { cwd = root })
+    if exec_err ~= nil then
+        notify_failed('GitConflictResolve', exec_err)
+        return false
+    end
+    assert(result ~= nil, 'safe_exec returned no error but no result')
+    if result.code ~= 0 then
+        notify_failed('GitConflictResolve', vim.trim(result.stderr or ''))
+        return false
+    end
+    vim.cmd('edit!')
+    refresh_signs(bufnr)
+    vim.notify('GitConflictResolve: took --' .. side .. ' for ' .. rel, vim.log.levels.INFO)
+    return true
+end
+
+---Parse `git diff` hunk headers into hunk start lines on the new side.
+---Pure, like M.parse_signs; a deletion hunk anchors at the line the
+---block was cut from (or line 1 at the top of the file).
+---@param diff_text string
+---@return integer[] starts Ascending 1-based line numbers.
+local function hunk_starts(diff_text)
+    local starts = {}
+    if type(diff_text) ~= 'string' then
+        return starts
+    end
+    for _, line in ipairs(vim.split(diff_text, '\n', { plain = true })) do
+        local new_start_s, new_count_s = line:match('^@@ %-%d+,?%d* %+(%d+),?(%d*) @@')
+        if new_start_s ~= nil then
+            local new_start = tonumber(new_start_s) or 1
+            local new_count = tonumber(new_count_s) or 1
+            if new_count == 0 then
+                new_start = new_start == 0 and 1 or new_start
+            end
+            starts[#starts + 1] = new_start
+        end
+    end
+    return starts
+end
+
+---Jump to the next (direction 1) or previous (direction -1) change hunk
+---in the current file, wrapping at the file's ends. Hunks come from
+---`git diff -U0` against the index, the same source as the gutter signs.
+---@param direction 1|-1
+---@return boolean moved
+function M.hunk_nav(direction)
+    local root, rel, ctx_err = buffer_repo_context()
+    if ctx_err ~= nil then
+        vim.notify('GitHunkNav: ' .. ctx_err, vim.log.levels.ERROR)
+        return false
+    end
+    local result, exec_err = run_git({ 'diff', '--no-ext-diff', '--no-color', '-U0', '--', rel }, { cwd = root })
+    if exec_err ~= nil then
+        notify_failed('GitHunkNav', exec_err)
+        return false
+    end
+    assert(result ~= nil, 'safe_exec returned no error but no result')
+    if result.code ~= 0 then
+        notify_failed('GitHunkNav', vim.trim(result.stderr or ''))
+        return false
+    end
+    local starts = hunk_starts(result.stdout or '')
+    if #starts == 0 then
+        vim.notify('GitHunkNav: no changes in this file', vim.log.levels.WARN)
+        return false
+    end
+    local cursor = api.nvim_win_get_cursor(0)[1]
+    local target = nil
+    if direction >= 0 then
+        for _, start in ipairs(starts) do
+            if start > cursor then
+                target = start
+                break
+            end
+        end
+        target = target or starts[1]
+    else
+        for i = #starts, 1, -1 do
+            if starts[i] < cursor then
+                target = starts[i]
+                break
+            end
+        end
+        target = target or starts[#starts]
+    end
+    api.nvim_win_set_cursor(0, { target, 0 })
+    return true
+end
+
+---Split a unified diff into its header lines and per-hunk line groups.
+---@param diff_text string
+---@return string[] header Lines before the first hunk header.
+---@return table[] hunks Each { start, count, lines } on the new side.
+local function split_hunks(diff_text)
+    local header = {}
+    local hunks = {}
+    local current = nil
+    for _, line in ipairs(vim.split(diff_text, '\n', { plain = true })) do
+        local new_start_s, new_count_s = line:match('^@@ %-%d+,?%d* %+(%d+),?(%d*) @@')
+        if new_start_s ~= nil then
+            local new_start = tonumber(new_start_s) or 1
+            local new_count = tonumber(new_count_s) or 1
+            if new_count == 0 then
+                new_start = new_start == 0 and 1 or new_start
+            end
+            current = { start = new_start, count = new_count, lines = { line } }
+            hunks[#hunks + 1] = current
+        elseif current ~= nil then
+            current.lines[#current.lines + 1] = line
+        else
+            header[#header + 1] = line
+        end
+    end
+    return header, hunks
+end
+
+---The single-hunk patch (diff header + hunk) whose new-side range
+---covers `lnum` in the work-tree diff of one file; deletion hunks match
+---their anchor line. A nil patch with a nil error means no hunk covers
+---the line.
+---@param root string
+---@param rel string
+---@param lnum integer
+---@return string[]|nil patch
+---@return string|nil err
+local function hunk_patch_at(root, rel, lnum)
+    local result, exec_err = run_git({ 'diff', '--no-ext-diff', '--no-color', '-U3', '--', rel }, { cwd = root })
+    if exec_err ~= nil then
+        return nil, exec_err
+    end
+    assert(result ~= nil, 'safe_exec returned no error but no result')
+    if result.code ~= 0 then
+        return nil, vim.trim(result.stderr or '')
+    end
+    local header, hunks = split_hunks(result.stdout or '')
+    for _, hunk in ipairs(hunks) do
+        local last = hunk.count == 0 and hunk.start or (hunk.start + hunk.count - 1)
+        if lnum >= hunk.start and lnum <= last then
+            local patch = {}
+            for _, line in ipairs(header) do
+                patch[#patch + 1] = line
+            end
+            for _, line in ipairs(hunk.lines) do
+                patch[#patch + 1] = line
+            end
+            return patch, nil
+        end
+    end
+    return nil, nil
+end
+
+---Apply a single-hunk patch through a scratch file (safe_exec has no
+---stdin channel). `apply_args` selects the target: { '--cached' }
+---stages the hunk, { '-R' } reverses it in the work tree.
+---@param root string
+---@param patch string[]
+---@param apply_args string[]
+---@return boolean ok
+---@return string|nil err
+local function apply_patch(root, patch, apply_args)
+    local lines = {}
+    for _, line in ipairs(patch) do
+        lines[#lines + 1] = line
+    end
+    while #lines > 0 and lines[#lines] == '' do
+        lines[#lines] = nil
+    end
+    local scratch = vim.fn.tempname()
+    if vim.fn.writefile(lines, scratch) ~= 0 then
+        return false, 'could not write the scratch patch file'
+    end
+    local argv = { 'apply' }
+    for _, arg in ipairs(apply_args) do
+        argv[#argv + 1] = arg
+    end
+    argv[#argv + 1] = scratch
+    local result, exec_err = run_git(argv, { cwd = root })
+    vim.fn.delete(scratch)
+    if exec_err ~= nil then
+        return false, exec_err
+    end
+    assert(result ~= nil, 'safe_exec returned no error but no result')
+    if result.code ~= 0 then
+        return false, vim.trim(result.stderr or '')
+    end
+    return true, nil
+end
+
+---Stage the hunk under the cursor (`git apply --cached` on just that
+---hunk of the work-tree diff).
+---@return boolean ok
+function M.hunk_stage()
+    local root, rel, ctx_err = buffer_repo_context()
+    if ctx_err ~= nil then
+        vim.notify('GitHunkStage: ' .. ctx_err, vim.log.levels.ERROR)
+        return false
+    end
+    local cursor = api.nvim_win_get_cursor(0)[1]
+    local patch, patch_err = hunk_patch_at(root, rel, cursor)
+    if patch_err ~= nil then
+        notify_failed('GitHunkStage', patch_err)
+        return false
+    end
+    if patch == nil then
+        vim.notify('GitHunkStage: no hunk under the cursor', vim.log.levels.WARN)
+        return false
+    end
+    local ok, apply_err = apply_patch(root, patch, { '--cached' })
+    if not ok then
+        notify_failed('GitHunkStage', apply_err)
+        return false
+    end
+    refresh_signs(api.nvim_get_current_buf())
+    vim.notify('GitHunkStage: staged the hunk at line ' .. cursor, vim.log.levels.INFO)
+    return true
+end
+
+---Discard the hunk under the cursor (`git apply -R` on just that hunk
+---of the work-tree diff) and reload the buffer from disk.
+---@return boolean ok
+function M.hunk_reset()
+    local root, rel, ctx_err = buffer_repo_context()
+    if ctx_err ~= nil then
+        vim.notify('GitHunkReset: ' .. ctx_err, vim.log.levels.ERROR)
+        return false
+    end
+    local bufnr = api.nvim_get_current_buf()
+    local cursor = api.nvim_win_get_cursor(0)[1]
+    local patch, patch_err = hunk_patch_at(root, rel, cursor)
+    if patch_err ~= nil then
+        notify_failed('GitHunkReset', patch_err)
+        return false
+    end
+    if patch == nil then
+        vim.notify('GitHunkReset: no hunk under the cursor', vim.log.levels.WARN)
+        return false
+    end
+    local ok, apply_err = apply_patch(root, patch, { '-R' })
+    if not ok then
+        notify_failed('GitHunkReset', apply_err)
+        return false
+    end
+    vim.cmd('edit!')
+    refresh_signs(bufnr)
+    vim.notify('GitHunkReset: discarded the hunk at line ' .. cursor, vim.log.levels.INFO)
+    return true
+end
+
+---Copy a github.com permalink for the cursor line (or the command's
+---range) at HEAD: <remote>/blob/<sha>/<path>#L<line>. The URL also
+---lands in the unnamed register, so it survives on machines without a
+---clipboard provider.
+---@param opts? table Command options ({ line1, line2 } for a range).
+---@return boolean ok
+function M.permalink_copy(opts)
+    local root, rel, ctx_err = buffer_repo_context()
+    if ctx_err ~= nil then
+        vim.notify('GitPermalink: ' .. ctx_err, vim.log.levels.ERROR)
+        return false
+    end
+    local remote_result, exec_err = run_git({ 'remote', 'get-url', 'origin' }, { cwd = root })
+    if exec_err ~= nil then
+        notify_failed('GitPermalink', exec_err)
+        return false
+    end
+    assert(remote_result ~= nil, 'safe_exec returned no error but no result')
+    if remote_result.code ~= 0 then
+        notify_failed('GitPermalink', vim.trim(remote_result.stderr or ''))
+        return false
+    end
+    local remote = vim.trim(remote_result.stdout or '')
+    local repo_path = remote:match('^git@github%.com:(.+)$')
+        or remote:match('^ssh://git@github%.com/(.+)$')
+        or remote:match('^https://github%.com/(.+)$')
+    if repo_path == nil then
+        vim.notify('GitPermalink: origin is not a github.com remote: ' .. remote, vim.log.levels.ERROR)
+        return false
+    end
+    local base = 'https://github.com/' .. repo_path:gsub('%.git$', '')
+    local sha_result, sha_err = run_git({ 'rev-parse', 'HEAD' }, { cwd = root })
+    if sha_err ~= nil then
+        notify_failed('GitPermalink', sha_err)
+        return false
+    end
+    assert(sha_result ~= nil, 'safe_exec returned no error but no result')
+    if sha_result.code ~= 0 then
+        notify_failed('GitPermalink', vim.trim(sha_result.stderr or ''))
+        return false
+    end
+    local sha = vim.trim(sha_result.stdout or '')
+    local line1 = (opts and opts.line1) or api.nvim_win_get_cursor(0)[1]
+    local line2 = (opts and opts.line2) or line1
+    local url = ('%s/blob/%s/%s#L%d'):format(base, sha, rel, line1)
+    if line2 > line1 then
+        url = url .. '-L' .. line2
+    end
+    vim.fn.setreg('"', url)
+    pcall(vim.fn.setreg, '+', url)
+    vim.notify('GitPermalink: ' .. url, vim.log.levels.INFO)
+    return true
+end
+
 ---Pull, mirroring his gitpull dance: with no argument a plain `git pull`;
 ---with a branch name, check it out, pull, check back, then merge it into
 ---the original branch (`git pull . <branch>`). Refuses outside a repo.

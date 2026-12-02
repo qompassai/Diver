@@ -122,6 +122,17 @@ end
 ---@param title string
 ---@param lines string[]
 local function show_scratch(title, lines)
+    -- Callers compose some items with embedded newlines (the toolchain
+    -- report's indented path line); nvim_buf_set_lines rejects items
+    -- containing newlines, so split every item into physical lines.
+    local flat = {}
+    for _, line in ipairs(lines) do
+        for _, part in ipairs(vim.split(line, '\n', { plain = true })) do
+            flat[#flat + 1] = part
+        end
+    end
+    lines = flat
+
     local bufnr = api.nvim_create_buf(false, true)
 
     api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)

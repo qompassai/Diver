@@ -59,14 +59,20 @@ end
 local function system_text(argv)
     assert(type(argv) == 'table' and #argv > 0, 'argv must be a non-empty table')
 
-    local ok, result = pcall(vim.system, argv, {
+    local ok, handle = pcall(vim.system, argv, {
         text = true,
         timeout = SYSTEM_TIMEOUT_MS,
     }, nil)
 
     if not ok then
-        return nil, 'failed to run ' .. argv[1] .. ': ' .. tostring(result)
+        return nil, 'failed to run ' .. argv[1] .. ': ' .. tostring(handle)
     end
+
+    -- vim.system is asynchronous: the handle it returns carries no
+    -- result (code/stdout stay nil) until wait() collects it. wait()
+    -- can itself return nil under event-loop load, which the table
+    -- check below already treats as "no result".
+    local result = handle:wait()
 
     if type(result) ~= 'table' then
         return nil, argv[1] .. ' returned no result'

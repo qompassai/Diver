@@ -74,9 +74,31 @@ local function get_sign_name(bp)
     end
 end
 
+-- The Dap* signs are defined at load by lua/dap/dap.lua, but that module
+-- is only required once a debug session is configured; the breakpoint
+-- commands can run before it ever loads, and sign_place then fails with
+-- E155 (unknown sign). Define any missing sign here, with the same
+-- definitions dap.lua uses; sign_getdefined keeps this idempotent.
+local sign_definitions = {
+    DapBreakpoint = { text = 'B', texthl = 'SignColumn', linehl = '', numhl = '' },
+    DapBreakpointCondition = { text = 'C', texthl = 'SignColumn', linehl = '', numhl = '' },
+    DapBreakpointRejected = { text = 'R', texthl = 'SignColumn', linehl = '', numhl = '' },
+    DapLogPoint = { text = 'L', texthl = 'SignColumn', linehl = '', numhl = '' },
+    DapStopped = { text = '→', texthl = 'SignColumn', linehl = 'debugPC', numhl = '' },
+}
+
+local function ensure_signs()
+    for name, definition in pairs(sign_definitions) do
+        if vim.tbl_isempty(vim.fn.sign_getdefined(name)) then
+            vim.fn.sign_define(name, definition)
+        end
+    end
+end
+
 ---@param breakpoint dap.Breakpoint
 function M.update(breakpoint)
     assert(breakpoint.id, 'To update a breakpoint it must have an id property')
+    ensure_signs()
     for _, bp_by_sign in pairs(bp_by_sign_by_buf) do
         for sign_id, bp in pairs(bp_by_sign) do
             if bp.state and bp.state.id == breakpoint.id then
@@ -101,6 +123,7 @@ end
 ---@param bufnr integer
 ---@param state dap.Breakpoint
 function M.set_state(bufnr, state)
+    ensure_signs()
     local lnum = as_integer(state.line)
     if not lnum or lnum < 1 then
         return
@@ -141,7 +164,7 @@ end
 
 function M.remove(bufnr, lnum)
     local placements = vim.fn.sign_getplaced(bufnr, { group = ns, lnum = lnum })
-    local signs = placements[1].signs
+    local signs = (placements[1] or {}).signs
     if signs and #signs > 0 then
         for _, sign in pairs(signs) do
             vim.fn.sign_unplace(ns, { buffer = bufnr, id = sign.id })
@@ -172,8 +195,14 @@ end
 
 function M.toggle(opts, bufnr, lnum)
     opts = opts or {}
+    ensure_signs()
     bufnr = bufnr or api.nvim_get_current_buf()
     lnum = lnum or api.nvim_win_get_cursor(0)[1]
+    if lnum < 1 then
+        -- A UI-less session can report the cursor on line 0; the only
+        -- sane reading is the first line.
+        lnum = 1
+    end
     if M.remove(bufnr, lnum) and not opts.replace then
         return
     end

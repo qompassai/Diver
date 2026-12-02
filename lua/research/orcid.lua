@@ -336,6 +336,17 @@ local function show_scratch(title, lines)
     assert(type(lines) == 'table', 'lines must be a table')
     assert(#lines <= DISPLAY_LINES_MAX, 'too many display lines')
 
+    -- Display fields are free text (a biography above all) and can
+    -- carry newlines; nvim_buf_set_lines rejects items containing
+    -- them, so split every item into physical lines first.
+    local flat = {}
+    for _, line in ipairs(lines) do
+        for _, part in ipairs(vim.split(line, '\n', { plain = true })) do
+            flat[#flat + 1] = part
+        end
+    end
+    lines = flat
+
     local bufnr = api.nvim_create_buf(false, true)
     api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
     api.nvim_set_option_value('modifiable', false, { buf = bufnr })
