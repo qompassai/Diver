@@ -185,7 +185,7 @@ local servers = {
     'mlir_ls',
     'mlirpdll_ls',
     'mm0_ls',
-    'mojo_ls', ---:TODO validate
+    'mojo_ls',
     'motoko_ls', ---:TODO validate ---@source  https://github.com/dfinity/vscode-motoko
     'msbuildptoo_ls',
     'muon_ls',
