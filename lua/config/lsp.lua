@@ -325,6 +325,7 @@ local servers = {
     --'vectorcode_ls',---:TODO
     -- 'verible_ls', ---TODO: install/validate ---@source  https://github.com/chipsalliance/verible
     'veridian_ls',
+    'verse_ls', ---:TODO validate (estate server in-build) ---@source https://github.com/qompassai/verse-ls
     'veryl_ls',
     'visualforce_ls', ---@source https://github.com/forcedotcom/salesforcedx-vscode
     'vim_ls', ---TODO: validate ---@source https://github.com/iamcco/vim-language-server
