@@ -31,7 +31,7 @@ Install in the order listed — each rock only depends on rocks above it.
 | 6 | `research` (`diver-research`) | Research workflow: `research.*` journals, ORCID, OpenAlex, Web of Science, Zenodo, deadlines, watchlist, templates, Zotero | 25 | 13,573 | diver-utils |
 | 7 | `security` (`diver-security`) | Security toolkit: `security.*` RCE/MiTM/zombie/supply-chain guards, red/blue suites, pass, Ghidra bridge, PQC | 39 | 12,350 | diver-utils, diver-config |
 | 8 | `comms` (`diver-comms`) | Mail tooling: `comms.*` aerc/neomutt clients, mail + MIME helpers | 6 | 2,652 | diver-utils |
-| 9 | `ai` (`diver-ai`) | AI suite: `ai.*` harness, MCP, ACP, A2A, herd, rose integration, media, recon; `salesforce.mcp` | 152 | 41,407 | diver-utils, diver-security, diver-dap |
+| 9 | `ai` (`diver-ai`) | AI suite: `ai.*` harness, MCP, ACP, A2A, herd, rose integration, media, recon; `dev.sf.mcp` | 152 | 41,407 | diver-utils, diver-security, diver-dap |
 | 10 | `dev` (`diver-dev`) | Developer tooling: `dev.*` BSP servers, SCIP indexers, browser (BiDi), apps, Salesforce suite, git/jj/cargo | 98 | 29,055 | diver-utils, diver-ai |
 
 Three modules live in `diver-utils` rather than their namesake rock because
