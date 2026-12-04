@@ -19,12 +19,12 @@ url = 'https://raw.githubusercontent.com/' + nerd_font_src + '/glyphnames.json'
 response = requests.get(url)
 data = response.json()
 
-indent = '    '
+indent = '\t'
 for i in data:
     if i != 'METADATA':
         code = str(data[i]['code'])
         char = str(data[i]['char'])
         target.write(f"{indent}{{ name = '{lua_quote(i)}', code = '{lua_quote(code)}', char = '{lua_quote(char)}' }},\n")
 
-target.write("}")
+target.write("}\n")
 target.close()

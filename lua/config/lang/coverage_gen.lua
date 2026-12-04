@@ -86,7 +86,7 @@ local function render_field(name, items, indent)
     ---@type string[]
     local lines = { indent .. name .. ' = {' }
     for _, q in ipairs(quoted) do
-        lines[#lines + 1] = indent .. '    ' .. q .. ','
+        lines[#lines + 1] = indent .. '\t' .. q .. ','
     end
     lines[#lines + 1] = indent .. '},'
     return table.concat(lines, '\n')
@@ -206,13 +206,13 @@ end
 ---@return string rendered manifest entry
 local function render_entry(ft, entry)
     ---@type string[]
-    local lines = { '    [' .. qstr(ft) .. '] = {' }
+    local lines = { '\t[' .. qstr(ft) .. '] = {' }
     for _, field in ipairs({ 'formatters', 'linters', 'lsp', 'dap' }) do
-        lines[#lines + 1] = render_field(field, entry[field], '        ')
+        lines[#lines + 1] = render_field(field, entry[field], '\t\t')
     end
-    lines[#lines + 1] = '        bsp = ' .. tostring(entry.bsp) .. ','
-    lines[#lines + 1] = '        browser = ' .. tostring(entry.browser) .. ','
-    lines[#lines + 1] = '    },'
+    lines[#lines + 1] = '\t\tbsp = ' .. tostring(entry.bsp) .. ','
+    lines[#lines + 1] = '\t\tbrowser = ' .. tostring(entry.browser) .. ','
+    lines[#lines + 1] = '\t},'
     return table.concat(lines, '\n')
 end
 
