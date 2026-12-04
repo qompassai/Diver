@@ -2,7 +2,7 @@
 -- Qompass AI Diver Clipboard Integration for Wayland/X11
 ---@module 'research.clipboard'
 local M = {}
---- @param debug boolean?
+---@param debug boolean?
 function M.setup(debug)
 	local function log(msg, level)
 		if debug then

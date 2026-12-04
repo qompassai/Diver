@@ -85,11 +85,11 @@ function ProcStream.spawn(argv, env, io_extra, on_exit)
 	for i = 2, #argv do
 		args[#args + 1] = argv[i]
 	end
-	--- @diagnostic disable-next-line: missing-fields
+	---@diagnostic disable-next-line: missing-fields
 	self._proc, self._pid = uv.spawn(prog, {
 		stdio = { self._child_stdin, self._child_stdout, self._child_stderr, io_extra },
 		args = args,
-		--- @diagnostic disable-next-line: assign-type-mismatch
+		---@diagnostic disable-next-line: assign-type-mismatch
 		env = env,
 	}, function(status, signal)
 		self.signal = signal
@@ -276,7 +276,7 @@ function Session:_run(request_cb, notification_cb, timeout)
 	end
 	self._rpc_stream:read_start(request_cb, notification_cb, function()
 		uv.stop()
-		--- @diagnostic disable-next-line: invisible
+		---@diagnostic disable-next-line: invisible
 		local stderr = self._rpc_stream._stream.stderr --[[@as string?]]
 		stderr = '' ~= ((stderr or ''):match('^%s*(.*%S)') or '') and ' stderr:\n' .. stderr or ''
 		self.eof_err = {

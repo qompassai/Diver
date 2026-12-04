@@ -38,11 +38,11 @@ local last_run = nil
 ---@type dap.log.Log?
 local _log = nil
 local lazy = setmetatable({
-	async = nil, --- @module "dap.async"
-	utils = nil, --- @module "dap.utils"
-	progress = nil, --- @module "dap.progress"
-	ui = nil, --- @module "dap.ui"
-	breakpoints = nil, --- @module "dap.breakpoints"
+	async = nil, ---@module "dap.async"
+	utils = nil, ---@module "dap.utils"
+	progress = nil, ---@module "dap.progress"
+	ui = nil, ---@module "dap.ui"
+	breakpoints = nil, ---@module "dap.breakpoints"
 }, {
 	__index = function(_, key)
 		return require('dap.' .. key)
@@ -73,7 +73,7 @@ M.status = function()
 	return lazy.progress.status()
 end
 
---- @module "dap.repl"
+---@module "dap.repl"
 M.repl = setmetatable({}, {
 	__index = function(_, key)
 		return require('dap.repl')[key]

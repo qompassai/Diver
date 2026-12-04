@@ -5,8 +5,8 @@ local add = vim.pack.add
 local api = vim.api
 local update = vim.pack.update
 
---- @param x string
---- @return string
+---@param x string
+---@return string
 local gh = function(x)
 	return 'https://github.com/' .. x
 end
@@ -165,7 +165,7 @@ function M.setup_sources()
 	return sources
 end
 
---- @return table[]
+---@return table[]
 function M.specs()
 	return plugins
 end
@@ -173,14 +173,14 @@ end
 --- Validate every spec in `plugins` and `lazy_plugins` against the real
 --- vim.pack.Spec contract: src (required https URL), name (required string, S-14),
 --- version (optional string or vim.VersionRange), data (anything).
---- @return boolean ok
---- @return string[] errors
+---@return boolean ok
+---@return string[] errors
 function M.validate_specs()
 	local errors = {}
 
-	--- @param spec table
-	--- @param i integer
-	--- @param label string
+	---@param spec table
+	---@param i integer
+	---@param label string
 	local function check(spec, i, label)
 		if type(spec) ~= 'table' then
 			errors[#errors + 1] = ('%s[%d] is not a table'):format(label, i)

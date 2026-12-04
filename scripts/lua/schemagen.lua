@@ -125,7 +125,7 @@ end
 ---@field package_url? string
 ---@field settings_file? boolean
 
---- @type table<string, LspSchemaOverrides>
+---@type table<string, LspSchemaOverrides>
 local overrides = {
 	lua_ls = {
 		translate = true,
