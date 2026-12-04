@@ -34,6 +34,7 @@ local servers = {
     'bash_ls',
     --'bazelrc_ls',
     'beancount_ls',
+    'beckett_ls',
     'bicep_ls',
     'biome_ls',
     'bitbake_ls',
@@ -104,8 +105,8 @@ local servers = {
     'fstar_ls',
     --'futhark_ls',         ---:TODO install/compile and validate
     --'gauge_ls', ---:TODO validate ---@source https://github.com/getgauge/gauge/
-    'gdls_ls',
-    --'gdscript_ls', ---fallback of record: Godot editor TCP LSP (:6005); gdls_ls is the server of record (Owner ruling 2026-12-04)
+    --'gdls_ls', ---fallback of record: gdls 3.1.1 stdio server; beckett_ls is the server of record (Owner ruling 2026-12-04)
+    --'gdscript_ls', ---second fallback of record: Godot editor TCP LSP (:6005); beckett_ls is the server of record (Owner ruling 2026-12-04)
     'gdshader_ls',
     --'ghactions_ls',
     'ghcide_ls',
