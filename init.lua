@@ -2,6 +2,8 @@
 ---@version >5.1
 -- /qompassai/Diver/init.lua
 -- Qompass AI Diver Init
+-- Require order in this file is load order, not alphabetical (S-11 exception):
+-- the sequence is semantic composition order; do not sort it.
 --[[
 Copyright (C) 2026 Qompass AI
 
