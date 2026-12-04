@@ -5516,7 +5516,7 @@ cargo install pico8-ls
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/platuml_ls.lua">platuml_ls</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lsp/plantuml_ls.lua">plantuml_ls</a>
       </li>
     </ul>
      <p>
@@ -8340,7 +8340,7 @@ git clone https://github.com/kristoff-it/ziggy.git && cd ziggy && zig build -Dop
 ```
 
 </div>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/ziggyschema_ls.lua">ziggyschema_ls</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lsp/ziggy_schema_ls.lua">ziggy_schema_ls</a>
        <p>
       <a href="https://ziggy-lang.io/documentation/ziggy-lsp/">Ziggy LSP Reference</a>
     </p>

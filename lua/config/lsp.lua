@@ -325,7 +325,7 @@ local servers = {
     --'vectorcode_ls',---:TODO
     -- 'verible_ls', ---TODO: install/validate ---@source  https://github.com/chipsalliance/verible
     'veridian_ls',
-    'verse_ls', ---:TODO validate (estate server in-build) ---@source https://github.com/qompassai/verse-ls
+    -- 'verse_ls', ---:TODO validate (estate server in-build; no lsp/ config file yet — planned registration, carried in scripts/registry_exceptions.lua) ---@source https://github.com/qompassai/verse-ls
     'veryl_ls',
     'visualforce_ls', ---@source https://github.com/forcedotcom/salesforcedx-vscode
     'vim_ls', ---TODO: validate ---@source https://github.com/iamcco/vim-language-server
@@ -344,6 +344,10 @@ local servers = {
     'ziggy_ls',
     --  'zuban_ls', ---:TODO validate ---@source https://docs.zubanls.com/en/latest/usage.html#configuration
 }
+
+---The enable list of record (exported for scripts/check_registries.lua).
+---@type string[]
+M.servers = servers
 
 ---Enable all LSP servers, one by one (a broken config won't block others).
 ---@return nil
