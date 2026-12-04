@@ -501,6 +501,14 @@ local TOKEN_CACHE_PATH = vim.fn.expand('~/.cache/nvim/orcid_token.json')
 ---@type OrcidOAuthState|nil
 local oauth_state = nil
 
+---Whether ensure_credentials() has already run its resolution pass.
+local credentials_resolved = false
+
+---Opts captured by the most recent setup() call, consumed lazily by
+---ensure_credentials() on first OAuth use.
+---@type OrcidSetupOpts
+local setup_opts = {}
+
 ---Clear the cached token from disk and memory.
 local function clear_cached_token()
     pcall(vim.fn.delete, TOKEN_CACHE_PATH)
@@ -605,11 +613,53 @@ local function url_encode(s)
     end))
 end
 
+---Resolve OAuth credentials on first use, exactly once. Deferred out
+---of setup() (2026-12 consolidation, Phase 1): resolution shells out
+---to pass(1) and the research-secret accessor synchronously, and
+---startup must not pay that cost -- or trigger a gpg prompt -- for a
+---feature the session may never touch. The resolution order itself is
+---unchanged: explicit setup() opts, then environment, then the
+---research-secret tier, then pass(1).
+local function ensure_credentials()
+    if credentials_resolved then
+        return
+    end
+    credentials_resolved = true
+    local opts = setup_opts
+    local client_id = opts.client_id
+        or os.getenv('ORCID_CLIENT_ID')
+        or get_research_secret('orcid_client_id')
+        or get_pass_secret('orcid/clientid')
+    local client_secret = opts.client_secret
+        or os.getenv('ORCID_CLIENT_SECRET')
+        or get_research_secret('orcid_client_secret')
+        or get_pass_secret('orcid/clientsec')
+    if client_id and client_secret then
+        oauth_state = {
+            access_token = nil,
+            client_id = client_id,
+            client_secret = client_secret,
+            redirect_uri = opts.redirect_uri or 'https://orcid.org/signin',
+            sandbox = opts.sandbox == true,
+            token_type = nil,
+            validated_orcid = nil,
+        }
+        -- Restore cached token if present.
+        local cached = load_cached_token()
+        if cached and cached.orcid then
+            oauth_state.access_token = cached.access_token
+            oauth_state.validated_orcid = cached.orcid
+            oauth_state.token_type = cached.token_type
+        end
+    end
+end
+
 ---Exchange an authorization code for an access token.
 ---@param code string Authorization code from the OAuth redirect.
 ---@return table|nil token Token response (includes orcid, name).
 ---@return string|nil err
 function M.exchange_code(code)
+    ensure_credentials()
     if not oauth_state then
         return nil, 'ORCID OAuth not configured: call setup() with client_id'
     end
@@ -673,6 +723,7 @@ end
 ---@return string|nil url
 ---@return string|nil err
 function M.get_auth_url()
+    ensure_credentials()
     if not oauth_state then
         return nil, 'ORCID OAuth not configured: call setup() with client_id'
     end
@@ -688,6 +739,7 @@ end
 ---Get the validated ORCID iD from the OAuth flow (nil if not authenticated).
 ---@return string|nil
 function M.get_validated_id()
+    ensure_credentials()
     if oauth_state then
         return oauth_state.validated_orcid
     end
@@ -697,6 +749,7 @@ end
 ---Check if OAuth is configured and we have a validated token.
 ---@return boolean
 function M.is_authenticated()
+    ensure_credentials()
     return oauth_state ~= nil and oauth_state.validated_orcid ~= nil
 end
 
@@ -734,33 +787,13 @@ end
 function M.setup(opts)
     opts = opts or {}
 
-    -- OAuth configuration: explicit opts win, then pass(1), then environment.
-    local client_id = opts.client_id
-        or os.getenv('ORCID_CLIENT_ID')
-        or get_research_secret('orcid_client_id')
-        or get_pass_secret('orcid/clientid')
-    local client_secret = opts.client_secret
-        or os.getenv('ORCID_CLIENT_SECRET')
-        or get_research_secret('orcid_client_secret')
-        or get_pass_secret('orcid/clientsec')
-    if client_id and client_secret then
-        oauth_state = {
-            access_token = nil,
-            client_id = client_id,
-            client_secret = client_secret,
-            redirect_uri = opts.redirect_uri or 'https://orcid.org/signin',
-            sandbox = opts.sandbox == true,
-            token_type = nil,
-            validated_orcid = nil,
-        }
-        -- Restore cached token if present.
-        local cached = load_cached_token()
-        if cached and cached.orcid then
-            oauth_state.access_token = cached.access_token
-            oauth_state.validated_orcid = cached.orcid
-            oauth_state.token_type = cached.token_type
-        end
-    end
+    -- OAuth configuration is captured, not resolved: credential
+    -- resolution is deferred to first OAuth use (ensure_credentials),
+    -- so startup never shells out to pass(1) or the research-secret
+    -- accessor. A re-setup re-arms resolution against the new opts.
+    setup_opts = opts
+    credentials_resolved = false
+    oauth_state = nil
     -- OAuth: sign in with ORCID.
     api.nvim_create_user_command('OrcidAuth', function()
         M.start_auth()
