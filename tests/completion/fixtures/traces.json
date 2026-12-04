@@ -1,0 +1,677 @@
+{
+ "lua_ls": {
+  "anchor": "nvim_get_current_line",
+  "corpus_count": 101,
+  "corpus_is_incomplete": true,
+  "target_rank_in_server_order": 50,
+  "per_key": [
+   {
+    "k": 1,
+    "matches": 101,
+    "incr_matches": 101,
+    "target_rank": 76,
+    "top3": [
+     "nvim__buf_stats(buf)",
+     "nvim_parse_cmd(str, opts)",
+     "nvim_parse_expression(expr, flags, hl)"
+    ],
+    "baseline_counts": [
+     101,
+     101,
+     101
+    ],
+    "baseline_ranks": [
+     50,
+     50,
+     50
+    ]
+   },
+   {
+    "k": 2,
+    "matches": 101,
+    "incr_matches": 101,
+    "target_rank": 76,
+    "top3": [
+     "nvim__buf_stats(buf)",
+     "nvim_parse_cmd(str, opts)",
+     "nvim_parse_expression(expr, flags, hl)"
+    ],
+    "baseline_counts": [
+     101,
+     101,
+     101
+    ],
+    "baseline_ranks": [
+     50,
+     50,
+     50
+    ]
+   },
+   {
+    "k": 3,
+    "matches": 101,
+    "incr_matches": 101,
+    "target_rank": 76,
+    "top3": [
+     "nvim__buf_stats(buf)",
+     "nvim_parse_cmd(str, opts)",
+     "nvim_parse_expression(expr, flags, hl)"
+    ],
+    "baseline_counts": [
+     101,
+     101,
+     101
+    ],
+    "baseline_ranks": [
+     50,
+     50,
+     50
+    ]
+   },
+   {
+    "k": 4,
+    "matches": 101,
+    "incr_matches": 101,
+    "target_rank": 76,
+    "top3": [
+     "nvim__buf_stats(buf)",
+     "nvim_parse_cmd(str, opts)",
+     "nvim_parse_expression(expr, flags, hl)"
+    ],
+    "baseline_counts": [
+     101,
+     101,
+     101
+    ],
+    "baseline_ranks": [
+     50,
+     50,
+     50
+    ]
+   },
+   {
+    "k": 5,
+    "matches": 101,
+    "incr_matches": 101,
+    "target_rank": 76,
+    "top3": [
+     "nvim__buf_stats(buf)",
+     "nvim_parse_cmd(str, opts)",
+     "nvim_parse_expression(expr, flags, hl)"
+    ],
+    "baseline_counts": [
+     101,
+     101,
+     101
+    ],
+    "baseline_ranks": [
+     50,
+     50,
+     50
+    ]
+   },
+   {
+    "k": 6,
+    "matches": 47,
+    "incr_matches": 47,
+    "target_rank": 7,
+    "top3": [
+     "nvim_get_option(name)",
+     "nvim_get_mode()",
+     "nvim_get_option_info2(name, opts)"
+    ],
+    "baseline_counts": [
+     77,
+     77,
+     77
+    ],
+    "baseline_ranks": [
+     33,
+     33,
+     33
+    ]
+   },
+   {
+    "k": 7,
+    "matches": 38,
+    "incr_matches": 38,
+    "target_rank": 12,
+    "top3": [
+     "nvim_get_current_win()",
+     "nvim_get_mode()",
+     "nvim_get_option(name)"
+    ],
+    "baseline_counts": [
+     75,
+     75,
+     75
+    ],
+    "baseline_ranks": [
+     31,
+     31,
+     31
+    ]
+   },
+   {
+    "k": 8,
+    "matches": 37,
+    "incr_matches": 37,
+    "target_rank": 12,
+    "top3": [
+     "nvim_get_current_win()",
+     "nvim_get_mode()",
+     "nvim_get_option(name)"
+    ],
+    "baseline_counts": [
+     73,
+     73,
+     73
+    ],
+    "baseline_ranks": [
+     29,
+     29,
+     29
+    ]
+   },
+   {
+    "k": 9,
+    "matches": 33,
+    "incr_matches": 33,
+    "target_rank": 8,
+    "top3": [
+     "nvim_get_current_win()",
+     "nvim_get_all_options_info()",
+     "nvim_get_mode()"
+    ],
+    "baseline_counts": [
+     73,
+     73,
+     73
+    ],
+    "baseline_ranks": [
+     29,
+     29,
+     29
+    ]
+   },
+   {
+    "k": 10,
+    "matches": 11,
+    "incr_matches": 11,
+    "target_rank": 3,
+    "top3": [
+     "nvim_get_current_buf()",
+     "nvim_get_color_map()",
+     "nvim_get_current_line()"
+    ],
+    "baseline_counts": [
+     22,
+     22,
+     22
+    ],
+    "baseline_ranks": [
+     13,
+     13,
+     13
+    ]
+   },
+   {
+    "k": 11,
+    "matches": 5,
+    "incr_matches": 5,
+    "target_rank": 1,
+    "top3": [
+     "nvim_get_current_line()",
+     "nvim_get_current_buf()",
+     "nvim_get_current_win()"
+    ],
+    "baseline_counts": [
+     11,
+     11,
+     11
+    ],
+    "baseline_ranks": [
+     7,
+     7,
+     7
+    ]
+   },
+   {
+    "k": 12,
+    "matches": 4,
+    "incr_matches": 4,
+    "target_rank": 3,
+    "top3": [
+     "nvim_get_current_buf()",
+     "nvim_get_current_win()",
+     "nvim_get_current_line()"
+    ],
+    "baseline_counts": [
+     8,
+     8,
+     8
+    ],
+    "baseline_ranks": [
+     4,
+     4,
+     4
+    ]
+   }
+  ]
+ },
+ "rust": {
+  "anchor": "unwrap_or",
+  "corpus_count": 139,
+  "corpus_is_incomplete": true,
+  "target_rank_in_server_order": 9,
+  "per_key": [
+   {
+    "k": 1,
+    "matches": 20,
+    "incr_matches": 20,
+    "target_rank": 6,
+    "top3": [
+     "unwrap",
+     "unsafe",
+     "unwrap_unchecked"
+    ],
+    "baseline_counts": [
+     135,
+     135
+    ],
+    "baseline_ranks": [
+     5,
+     5
+    ]
+   },
+   {
+    "k": 2,
+    "matches": 9,
+    "incr_matches": 9,
+    "target_rank": 6,
+    "top3": [
+     "unwrap",
+     "unsafe",
+     "iter().unzip"
+    ],
+    "baseline_counts": [
+     135,
+     135
+    ],
+    "baseline_ranks": [
+     5,
+     5
+    ]
+   },
+   {
+    "k": 3,
+    "matches": 5,
+    "incr_matches": 5,
+    "target_rank": 4,
+    "top3": [
+     "unwrap",
+     "unwrap_or_default",
+     "unwrap_or_else"
+    ],
+    "baseline_counts": [
+     135,
+     135
+    ],
+    "baseline_ranks": [
+     5,
+     5
+    ]
+   },
+   {
+    "k": 4,
+    "matches": 5,
+    "incr_matches": 5,
+    "target_rank": 4,
+    "top3": [
+     "unwrap",
+     "unwrap_or_default",
+     "unwrap_or_else"
+    ],
+    "baseline_counts": [
+     135,
+     135
+    ],
+    "baseline_ranks": [
+     5,
+     5
+    ]
+   },
+   {
+    "k": 5,
+    "matches": 5,
+    "incr_matches": 5,
+    "target_rank": 4,
+    "top3": [
+     "unwrap",
+     "unwrap_or_default",
+     "unwrap_or_else"
+    ],
+    "baseline_counts": [
+     135,
+     135
+    ],
+    "baseline_ranks": [
+     5,
+     5
+    ]
+   },
+   {
+    "k": 6,
+    "matches": 5,
+    "incr_matches": 5,
+    "target_rank": 4,
+    "top3": [
+     "unwrap",
+     "unwrap_or_default",
+     "unwrap_or_else"
+    ],
+    "baseline_counts": [
+     135,
+     135
+    ],
+    "baseline_ranks": [
+     5,
+     5
+    ]
+   },
+   {
+    "k": 7,
+    "matches": 4,
+    "incr_matches": 4,
+    "target_rank": 1,
+    "top3": [
+     "unwrap_or",
+     "unwrap_or_default",
+     "unwrap_or_else"
+    ],
+    "baseline_counts": [
+     135,
+     135
+    ],
+    "baseline_ranks": [
+     5,
+     5
+    ]
+   },
+   {
+    "k": 8,
+    "matches": 3,
+    "incr_matches": 3,
+    "target_rank": 1,
+    "top3": [
+     "unwrap_or",
+     "unwrap_or_else",
+     "unwrap_or_default"
+    ],
+    "baseline_counts": [
+     135,
+     135
+    ],
+    "baseline_ranks": [
+     5,
+     5
+    ]
+   },
+   {
+    "k": 9,
+    "matches": 3,
+    "incr_matches": 3,
+    "target_rank": 1,
+    "top3": [
+     "unwrap_or",
+     "unwrap_or_else",
+     "unwrap_or_default"
+    ],
+    "baseline_counts": [
+     135,
+     135
+    ],
+    "baseline_ranks": [
+     5,
+     5
+    ]
+   }
+  ]
+ },
+ "wgsl": {
+  "anchor": "bottom_color",
+  "corpus_count": 6,
+  "corpus_is_incomplete": true,
+  "target_rank_in_server_order": 2,
+  "per_key": [
+   {
+    "k": 1,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 2,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 3,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 4,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 5,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 6,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 7,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 8,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 9,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 10,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 11,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "k": 12,
+    "matches": 1,
+    "incr_matches": 1,
+    "target_rank": 1,
+    "top3": [
+     "bottom_color"
+    ],
+    "baseline_counts": [
+     6,
+     6,
+     6
+    ],
+    "baseline_ranks": [
+     2,
+     2,
+     2
+    ]
+   }
+  ]
+ }
+}
