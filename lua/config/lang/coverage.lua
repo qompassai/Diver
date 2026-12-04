@@ -11,12 +11,12 @@
 --   formatters: require('formatters').formatters_by_ft
 --   linters:    require('linters').linters_by_ft
 --   lsp:        loadable lsp/*_ls.lua files with a filetypes table
---               (357 files, 351 loaded, 6 skipped)
+--               (361 files, 355 loaded, 6 skipped)
 --   dap:        filetype catalog (MODULES) in lua/dap/init.lua
 --               (24 entries)
 --   bsp:        require('dev.bsp.servers').filetypes()
 --   browser:    lua/dev/browser (bidi+cdp) asserted JS/TS set
--- Union filetypes: 450
+-- Union filetypes: 449
 
 ---@module 'config.lang.coverage'
 --- Language tooling coverage: what Diver can do for each filetype.
@@ -304,7 +304,7 @@ local M = {
         browser = false,
     },
     ['bash'] = {
-        formatters = { 'shfmt' },
+        formatters = { 'shellcheck_braces', 'shfmt' },
         linters = { 'bash', 'shellcheck' },
         lsp = { 'astgrep_ls', 'bash_ls' },
         dap = { 'bash' },
@@ -588,7 +588,7 @@ local M = {
     ['comp'] = {
         formatters = {},
         linters = {},
-        lsp = { 'glslana_ls' },
+        lsp = { 'glslana_ls', 'glsld_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -1117,7 +1117,7 @@ local M = {
     ['frag'] = {
         formatters = {},
         linters = {},
-        lsp = { 'glslana_ls' },
+        lsp = { 'glslana_ls', 'glsld_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -1173,7 +1173,7 @@ local M = {
     ['gdscript'] = {
         formatters = { 'gdformat' },
         linters = { 'gdlint', 'gdscript_linter' },
-        lsp = { 'gdscript_ls' },
+        lsp = { 'gdls_ls', 'gdscript_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -1205,7 +1205,7 @@ local M = {
     ['geom'] = {
         formatters = {},
         linters = {},
-        lsp = { 'glslana_ls' },
+        lsp = { 'glslana_ls', 'glsld_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -1236,8 +1236,8 @@ local M = {
     },
     ['glsl'] = {
         formatters = { 'clang_format' },
-        linters = { 'glslc' },
-        lsp = { 'glslana_ls' },
+        linters = {},
+        lsp = { 'glslana_ls', 'glsld_ls' },
         dap = { 'renderdoc' },
         bsp = false,
         browser = false,
@@ -1253,15 +1253,7 @@ local M = {
     ['go'] = {
         formatters = { 'gofmt', 'gofumpt', 'goimports' },
         linters = { 'fieldalignment', 'golangcilint', 'staticcheck' },
-        lsp = {
-            'astgrep_ls',
-            'codebook_ls',
-            'gitlabduo_ls',
-            'golangcilint_ls',
-            'gop_ls',
-            'harper_ls',
-            'snyk_ls',
-        },
+        lsp = { 'astgrep_ls', 'codebook_ls', 'gitlabduo_ls', 'golangcilint_ls', 'gop_ls', 'harper_ls' },
         dap = { 'go' },
         bsp = true,
         browser = false,
@@ -1285,7 +1277,7 @@ local M = {
     ['gomod'] = {
         formatters = {},
         linters = {},
-        lsp = { 'golangcilint_ls', 'gop_ls', 'snyk_ls' },
+        lsp = { 'golangcilint_ls', 'gop_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -1421,7 +1413,7 @@ local M = {
     ['helm'] = {
         formatters = {},
         linters = {},
-        lsp = { 'helm_ls', 'snyk_ls' },
+        lsp = { 'helm_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -1669,7 +1661,6 @@ local M = {
             'lwc_ls',
             'oxlint_ls',
             'quicklintjs_ls',
-            'snyk_ls',
             'symfony_ls',
             'tailwindcss_ls',
             'ts_ls',
@@ -1771,7 +1762,6 @@ local M = {
             'gitlabduo_ls',
             'json_ls',
             'nx_ls',
-            'snyk_ls',
             'symfony_ls',
         },
         dap = {},
@@ -2240,7 +2230,7 @@ local M = {
     ['nix'] = {
         formatters = { 'alejandra', 'nixfmt', 'nixpkgs_fmt' },
         linters = { 'deadnix', 'statix' },
-        lsp = { 'astgrep_ls', 'harper_ls', 'nil_ls', 'nixd_ls', 'rnix_ls', 'ttags_ls' },
+        lsp = { 'astgrep_ls', 'harper_ls', 'nil_ls', 'nixd_ls', 'rnix_ls', 'statix_ls', 'ttags_ls' },
         dap = { 'nix' },
         bsp = false,
         browser = false,
@@ -2707,7 +2697,6 @@ local M = {
             'jedi_ls',
             'pyrefly_ls',
             'ruff_ls',
-            'snyk_ls',
             'tvmffinav_ls',
             'ty_ls',
             'zuban_ls',
@@ -2800,14 +2789,6 @@ local M = {
         formatters = { 'opa_fmt' },
         linters = { 'opa_checks', 'regal' },
         lsp = { 'regal_ls', 'rego_ls' },
-        dap = {},
-        bsp = false,
-        browser = false,
-    },
-    ['requirements'] = {
-        formatters = {},
-        linters = {},
-        lsp = { 'snyk_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -2942,7 +2923,7 @@ local M = {
         browser = false,
     },
     ['rust'] = {
-        formatters = { 'leptosfmt', 'rustfmt' },
+        formatters = { 'rustfmt' },
         linters = { 'clippy' },
         lsp = {
             'astgrep_ls',
@@ -3024,7 +3005,7 @@ local M = {
         browser = false,
     },
     ['sh'] = {
-        formatters = { 'shfmt' },
+        formatters = { 'shellcheck_braces', 'shfmt' },
         linters = { 'checkbashisms', 'dash', 'ksh', 'shellcheck' },
         lsp = { 'bash_ls', 'diagnosticls_ls', 'harper_ls' },
         dap = { 'bash' },
@@ -3339,7 +3320,7 @@ local M = {
     ['terraform'] = {
         formatters = { 'terraform_fmt', 'tofu_fmt' },
         linters = { 'kics', 'tflint' },
-        lsp = { 'snyk_ls', 'terraform_ls', 'tofu_ls' },
+        lsp = { 'terraform_ls', 'tflint_ls', 'tofu_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -3347,7 +3328,7 @@ local M = {
     ['terraform-vars'] = {
         formatters = { 'terraform_fmt', 'tofu_fmt' },
         linters = { 'tflint' },
-        lsp = { 'snyk_ls', 'terraform_ls' },
+        lsp = { 'terraform_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -3355,7 +3336,7 @@ local M = {
     ['tesc'] = {
         formatters = {},
         linters = {},
-        lsp = { 'glslana_ls' },
+        lsp = { 'glslana_ls', 'glsld_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -3363,7 +3344,7 @@ local M = {
     ['tese'] = {
         formatters = {},
         linters = {},
-        lsp = { 'glslana_ls' },
+        lsp = { 'glslana_ls', 'glsld_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -3454,7 +3435,6 @@ local M = {
             'lwc_ls',
             'oxlint_ls',
             'quicklintjs_ls',
-            'snyk_ls',
             'symfony_ls',
             'tailwindcss_ls',
             'ts_ls',
@@ -3604,7 +3584,7 @@ local M = {
     ['vert'] = {
         formatters = {},
         linters = {},
-        lsp = { 'glslana_ls' },
+        lsp = { 'glslana_ls', 'glsld_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -3783,7 +3763,6 @@ local M = {
             'homeassist_ls',
             'hydra_ls',
             'nobl9_ls',
-            'snyk_ls',
             'symfony_ls',
             'yaml_ls',
             'zizmor_ls',
