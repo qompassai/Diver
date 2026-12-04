@@ -69,7 +69,6 @@ function M.config(opts)
             notify(fmt('[Diver] config.mappings.setup failed: %s', err), levels.ERROR)
         end
     end
-    safe_require('config.lazy', verbose)
     if opts.core ~= false then
         local ok, err = pcall(load_core)
         if not ok then
