@@ -14,36 +14,36 @@ local M = {}
 ---CLI's own store; this entry carries no credentials, and org/toolset
 ---selection is an enable-time choice. Verified 2026-10-09.
 M.mcp_servers = {
-    {
-        args = { '-y', '@salesforce/mcp' },
-        command = 'npx',
-        enabled = false,
-        name = 'salesforce_dx',
-    },
+	{
+		args = { '-y', '@salesforce/mcp' },
+		command = 'npx',
+		enabled = false,
+		name = 'salesforce_dx',
+	},
 }
 
 vim.api.nvim_create_autocmd('FileType', {
-    pattern = {
-        'apex',
-    },
-    callback = function()
-        -- foldmethod/foldexpr are window-local: vim.bo[buf] raises E5108
-        -- ("'buf' cannot be passed for window-local option") at runtime.
-        vim.wo.foldmethod = 'expr'
-        vim.wo.foldexpr = 'v:lua.apex_foldexpr()'
-    end,
+	pattern = {
+		'apex',
+	},
+	callback = function()
+		-- foldmethod/foldexpr are window-local: vim.bo[buf] raises E5108
+		-- ("'buf' cannot be passed for window-local option") at runtime.
+		vim.wo.foldmethod = 'expr'
+		vim.wo.foldexpr = 'v:lua.apex_foldexpr()'
+	end,
 })
 
 -- selene: allow(global_usage)
 _G.apex_foldexpr = function(lnum)
-    local line = vim.fn.getline(lnum)
-    if line:match('^%s*//%s*#region%b') or line:match('^%s*%(%*%s*#region.*%*%)') then
-        return 'a1'
-    elseif line:match('^%s*//%s*#endregion%b') or line:match('^%s*%(%*%s*#endregion%s*%*%)') then
-        return 's1'
-    else
-        return '='
-    end
+	local line = vim.fn.getline(lnum)
+	if line:match('^%s*//%s*#region%b') or line:match('^%s*%(%*%s*#region.*%*%)') then
+		return 'a1'
+	elseif line:match('^%s*//%s*#endregion%b') or line:match('^%s*%(%*%s*#endregion%s*%*%)') then
+		return 's1'
+	else
+		return '='
+	end
 end
 
 return M

@@ -14,7 +14,7 @@ local M = {}
 ---@param _opts? table unused option overrides
 ---@return table cfg the TypeScript config table
 function M.ts_cfg(_opts)
-    return {}
+	return {}
 end
 
 return M

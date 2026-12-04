@@ -5,7 +5,7 @@ local M = {}
 -- The former gc/gcc <Nop> overrides are deliberately absent. Restart once after
 -- migration so anonymous autocmds from the old module cannot disable them again.
 function M.setup()
-    return true
+	return true
 end
 
 function M.teardown() end
