@@ -14,13 +14,6 @@ local M = {}
 
 vim.opt.packpath = vim.opt.runtimepath:get()
 
--- coq_nvim reads vim.g.coq_settings when it loads, so this must be set
--- before M.bootstrap() installs/loads the specs below. A plugin_setup entry
--- would be too late (it runs after the plugin is already loaded).
-vim.g.coq_settings = {
-    auto_start = false,
-}
-
 -- Every spec below sets all four vim.pack.Spec fields explicitly
 -- (verified against runtime/lua/vim/pack.lua, NVIM v0.13.0-dev):
 --   src     string (required)   clone URI
@@ -78,8 +71,6 @@ local lazy_plugins = {
 
 -- Post-install setup, keyed by spec src. Each entry runs after vim.pack.add
 -- has loaded the plugin (see M.setup_plugins). Sorted alphabetically by src.
--- NOTE: md-pdf.nvim and live-preview.nvim have setup entries but no matching
--- specs in `plugins`/`lazy_plugins`, so these two never run (kept as-is).
 local plugin_setup = {}
 plugin_setup[gh('nvim-treesitter/nvim-treesitter')] = function()
     require('config.core.tree').treesitter()

@@ -3,7 +3,6 @@
 -- Qompass AI Diver Types
 local M = {} ---@version JIT
 require('types.core.autocmds')
-require('types.core.cmp')
 require('types.core.fixer')
 require('types.core.lazy')
 require('types.core.lint')
@@ -13,7 +12,6 @@ require('types.core.quickfix')
 require('types.core.schema')
 require('types.core.tree')
 require('types.lang.c')
-require('types.lang.cmp')
 require('types.lang.cpp')
 require('types.lang.lua')
 require('types.lang.python')

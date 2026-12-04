@@ -86,7 +86,6 @@ function M.setup()
     g.table_mode_separator = '|'
     g.table_mode_syntax = 1
     g.table_mode_update_time = 300
-    g.use_blink_cmp = false
     g.vim_markdown_folding_disabled = 1
     g.vim_markdown_follow_anchor = 1
     g.vim_markdown_frontmatter = 1

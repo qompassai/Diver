@@ -11,7 +11,6 @@
 ---@field lua_version?                                     fun(): string, string
 ---@class Lua.Globals
 ---@field lazydev_enabled?                                 boolean
----@field use_blink_cmp?                                   boolean
 ---@type Lua.Module
 ---@alias luarocks.arch
 ---| 'aarch64'

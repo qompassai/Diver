@@ -26,7 +26,7 @@
 -- parser being installed, which keeps rendering deterministic and the
 -- headless tests honest. Not replicated: LaTeX rendering (needs an
 -- external lualatex -> image converter) and the old plugin's completion
--- filters (those belonged to blink.cmp/coq, not rendering).
+-- filters (completion is not rendering).
 
 local api = vim.api
 

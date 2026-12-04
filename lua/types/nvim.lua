@@ -114,7 +114,6 @@ function _G.gh(repo, opts) end
 ---@field table_mode_separator? string
 ---@field table_mode_syntax? integer
 ---@field table_mode_update_time? integer
----@field use_blink_cmp? boolean
 ---@field vim_markdown_folding_disabled? integer
 ---@field vim_markdown_follow_anchor? integer
 ---@field vim_markdown_frontmatter? integer
