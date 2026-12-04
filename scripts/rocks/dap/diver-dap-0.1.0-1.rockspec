@@ -28,6 +28,7 @@ build = {
         ['dap.cobol'] = 'lua/dap/cobol.lua',
         ['dap.cortex-debug'] = 'lua/dap/cortex-debug.lua',
         ['dap.csharp'] = 'lua/dap/csharp.lua',
+        ['dap.d'] = 'lua/dap/d.lua',
         ['dap.dap'] = 'lua/dap/dap.lua',
         ['dap.dart'] = 'lua/dap/dart.lua',
         ['dap.elixir'] = 'lua/dap/elixir.lua',
