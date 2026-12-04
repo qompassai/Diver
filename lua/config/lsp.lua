@@ -106,7 +106,8 @@ local servers = {
     'fstar_ls',
     --'futhark_ls',         ---:TODO install/compile and validate
     --'gauge_ls', ---:TODO validate ---@source https://github.com/getgauge/gauge/
-    'gdscript_ls',
+    'gdls_ls',
+    --'gdscript_ls', ---fallback of record: Godot editor TCP LSP (:6005); gdls_ls is the server of record (Owner ruling 2026-12-04)
     'gdshader_ls',
     --'ghactions_ls',
     'ghcide_ls',
