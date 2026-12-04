@@ -18,7 +18,12 @@
 #         linters/formatters module_sources tables, the config/lsp.lua
 #         enable list, and the plugin spec lists (by src, S-14);
 #   S-14  every declared vim.pack.Spec in lua/plugin/init.lua sets
-#         src, name, version, data explicitly.
+#         src, name, version, data explicitly;
+#   S-15  TODO-class markers in lua/ comment position take the ruled
+#         form -- TODO(owner-or-date): text (a marker is dashes directly
+#         before the keyword, so string literals, table keys and prose
+#         mentions are not markers), and no spaced EmmyLua annotation
+#         (--- @...) remains in lua/ or scripts/.
 #
 # Usage: python3 scripts/check_standardization.py
 # Exit 0 when every check passes, 1 naming each violation.
@@ -149,9 +154,24 @@ eager = srcs[:5]
 if [s.lower() for s in eager] != sorted(s.lower() for s in eager):
     problems.append(f'S-14 lua/plugin/init.lua: eager specs are not sorted by src: {eager}')
 
+# ---- S-15 ------------------------------------------------------------------
+TODO_MARK_RE = re.compile(r'-{2,}\s*:?\s*(TODO|FIXME|XXX)\b')
+TODO_OK_RE = re.compile(r'-- (TODO|FIXME|XXX)\([^)]+\):')
+SPACED_EMMY_RE = re.compile(r'---\s+@')
+for path in lua_files('lua'):
+    for n, line in enumerate(open(path, encoding='utf-8', errors='replace'), 1):
+        if TODO_MARK_RE.search(line) and not TODO_OK_RE.search(line):
+            problems.append(f'S-15 {path}:{n}: TODO-class marker is not in the ruled -- TODO(owner-or-date): form')
+        if SPACED_EMMY_RE.search(line):
+            problems.append(f'S-15 {path}:{n}: spaced EmmyLua annotation (--- @...)')
+for path in lua_files('scripts'):
+    for n, line in enumerate(open(path, encoding='utf-8', errors='replace'), 1):
+        if SPACED_EMMY_RE.search(line):
+            problems.append(f'S-15 {path}:{n}: spaced EmmyLua annotation (--- @...)')
+
 if problems:
     for p in problems:
         print(p)
     print(f'standardization check: {len(problems)} violation(s)')
     sys.exit(1)
-print('standardization check: PASS (S-6, S-8, S-10, S-11, S-12, S-14)')
+print('standardization check: PASS (S-6, S-8, S-10, S-11, S-12, S-14, S-15)')
