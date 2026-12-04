@@ -1,5 +1,7 @@
 -- /qompassai/Diver/lsp/stylua_ls.lua
 -- Qompass AI Diver Stylua LSP Spec
+-- The settings table below is the StyLua standard of record; the root
+-- .stylua.toml mirrors it exactly for CLI use (scripts/check_stylua.sh).
 ---@source https://github.com/JohnnyMorganz/StyLua
 return ---@type vim.lsp.Config
 {
