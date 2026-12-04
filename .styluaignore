@@ -1,0 +1,8 @@
+# .styluaignore -- named StyLua exemptions (standardisation Phase B, S-2).
+# lua/config/data/csv.lua: StyLua's parser cannot parse this hand-written
+# file's Lua 5.2 goto labels (::continue::/::done::/::next:: at block end)
+# under syntax = "All" -- the Luau type-cast reading of `::` conflicts
+# (stylua error: 'expected label name after ::'). Its indentation was
+# converted to tabs mechanically (long-string interiors untouched) and
+# it remains covered by luacheck, selene and the coverage battery.
+lua/config/data/csv.lua

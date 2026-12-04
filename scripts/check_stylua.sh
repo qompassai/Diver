@@ -19,16 +19,24 @@
 # Exit: 0 when every checked file is formatted; otherwise StyLua's own
 # exit code. Requires stylua on PATH.
 #
-# Baseline (2026-12-04, standardisation Phase A): the whole-tree run
-# reports the pre-existing Phase B migration surface -- 36 files with
-# diffs plus lua/config/data/csv.lua, which StyLua cannot parse under
-# syntax All. Until the Phase B per-area migration lands, the battery
-# consumes this gate per change via --changed.
+# Baseline (2026-12-04, standardisation Phase B): the tree is migrated
+# to the S-2 standard (Tabs, width 4) and the whole-tree run is green.
+# Sole named exemption: lua/config/data/csv.lua, listed in
+# .styluaignore -- StyLua cannot parse its Lua 5.2 goto labels under
+# syntax All (Luau type-cast conflict); its indentation was converted
+# mechanically and is verified by the luacheck/coverage battery.
+# Mirror drift between .stylua.toml and lsp/stylua_ls.lua is checked by
+# scripts/check_stylua_mirror.py, which this script runs first when
+# python3 is available.
 
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo"
+
+if command -v python3 >/dev/null 2>&1; then
+    python3 "$repo/scripts/check_stylua_mirror.py"
+fi
 
 if ! command -v stylua >/dev/null 2>&1; then
     echo "check_stylua: stylua not on PATH" >&2

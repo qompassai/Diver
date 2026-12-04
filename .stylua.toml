@@ -2,12 +2,13 @@
 # Qompass AI Diver StyLua CLI mirror -- the settings of record live in
 # lsp/stylua_ls.lua (its `settings.stylua` table); this file mirrors them
 # exactly for CLI use. If the two ever disagree, the LSP config wins.
+# Mirror drift is checked mechanically by scripts/check_stylua_mirror.py.
 
 block_newline_gaps = "Never"
 call_parentheses = "Always"
 collapse_simple_statement = "Never"
 column_width = 120
-indent_type = "Spaces"
+indent_type = "Tabs"
 indent_width = 4
 line_endings = "Unix"
 quote_style = "AutoPreferSingle"
