@@ -9,54 +9,54 @@
 local report_path = os.getenv('DEV_APPS_REPORT') or '/tmp/dev_apps_report.txt'
 local log_lines = {}
 local function emit(line)
-    log_lines[#log_lines + 1] = line
+	log_lines[#log_lines + 1] = line
 end
 local adv_passed, adv_failed = 0, 0
 local val_passed, val_failed = 0, 0
 local function adv_check(cond, msg)
-    if cond then
-        adv_passed = adv_passed + 1
-        emit('ok [A] - ' .. msg)
-    else
-        adv_failed = adv_failed + 1
-        emit('NOT OK [A] - ' .. msg)
-    end
+	if cond then
+		adv_passed = adv_passed + 1
+		emit('ok [A] - ' .. msg)
+	else
+		adv_failed = adv_failed + 1
+		emit('NOT OK [A] - ' .. msg)
+	end
 end
 local function val_check(cond, msg)
-    if cond then
-        val_passed = val_passed + 1
-        emit('ok [V] - ' .. msg)
-    else
-        val_failed = val_failed + 1
-        emit('NOT OK [V] - ' .. msg)
-    end
+	if cond then
+		val_passed = val_passed + 1
+		emit('ok [V] - ' .. msg)
+	else
+		val_failed = val_failed + 1
+		emit('NOT OK [V] - ' .. msg)
+	end
 end
 
 local apps = require('dev.apps')
 apps.setup({
-    apps = {
-        stub_true = { cmd = { 'true' }, desc = 'test stub' },
-        stub_missing = { cmd = { 'devapps-no-such-binary-xyz' }, desc = 'missing binary' },
-    },
+	apps = {
+		stub_true = { cmd = { 'true' }, desc = 'test stub' },
+		stub_missing = { cmd = { 'devapps-no-such-binary-xyz' }, desc = 'missing binary' },
+	},
 })
 
 -- Validation ---------------------------------------------------------------
 local names = apps.list()
 local has_btop, has_lynx = false, false
 for _, n in ipairs(names) do
-    if n == 'btop' then
-        has_btop = true
-    elseif n == 'lynx' then
-        has_lynx = true
-    end
+	if n == 'btop' then
+		has_btop = true
+	elseif n == 'lynx' then
+		has_lynx = true
+	end
 end
 val_check(has_btop and has_lynx, 'seeded catalog contains btop and lynx')
 
 local sorted = true
 for i = 2, #names do
-    if names[i - 1] > names[i] then
-        sorted = false
-    end
+	if names[i - 1] > names[i] then
+		sorted = false
+	end
 end
 val_check(sorted and #names >= 10, 'list() is sorted and includes seeds + stubs')
 

@@ -14,12 +14,12 @@ local git = require('utils.git')
 
 local failures = 0
 local function check(name, ok)
-    if ok then
-        print('PASS ' .. name)
-    else
-        failures = failures + 1
-        print('FAIL ' .. name)
-    end
+	if ok then
+		print('PASS ' .. name)
+	else
+		failures = failures + 1
+		print('FAIL ' .. name)
+	end
 end
 
 local tmp = vim.fn.tempname()
@@ -28,19 +28,19 @@ local ext_marker = tmp .. '/extdiff-fired'
 local fsm_marker = tmp .. '/fsmonitor-fired'
 
 local function write_script(name, marker)
-    local path = tmp .. '/' .. name
-    vim.fn.writefile({ '#!/bin/sh', "touch '" .. marker .. "'" }, path)
-    vim.fn.setfperm(path, 'rwxr-xr-x')
-    return path
+	local path = tmp .. '/' .. name
+	vim.fn.writefile({ '#!/bin/sh', "touch '" .. marker .. "'" }, path)
+	vim.fn.setfperm(path, 'rwxr-xr-x')
+	return path
 end
 
 local ext_script = write_script('ext.sh', ext_marker)
 local fsm_script = write_script('fsm.sh', fsm_marker)
 
 local function raw(args)
-    local argv = { 'git', '-C', tmp }
-    vim.list_extend(argv, args)
-    return vim.fn.system(argv)
+	local argv = { 'git', '-C', tmp }
+	vim.list_extend(argv, args)
+	return vim.fn.system(argv)
 end
 
 raw({ 'init', '-q' })
@@ -63,9 +63,9 @@ vim.fn.delete(fsm_marker)
 local status = git.lines({ 'status', '--porcelain' }, tmp)
 local found = false
 for _, line in ipairs(status) do
-    if line:find('tracked.txt', 1, true) then
-        found = true
-    end
+	if line:find('tracked.txt', 1, true) then
+		found = true
+	end
 end
 check('hardened status still reports the modified file', found)
 local numstat = git.lines({ 'diff', '--numstat', 'HEAD' }, tmp)

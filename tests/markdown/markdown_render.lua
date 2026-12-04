@@ -9,11 +9,11 @@ vim.opt.runtimepath:prepend(vim.fn.getcwd())
 local passed = 0
 local failures = {}
 local function check(value, message)
-    if value then
-        passed = passed + 1
-    else
-        failures[#failures + 1] = message
-    end
+	if value then
+		passed = passed + 1
+	else
+		failures[#failures + 1] = message
+	end
 end
 
 local render = require('config.markdown.render')
@@ -24,7 +24,7 @@ check(type(render.render) == 'function', 'render exposes render()')
 -- Idempotent setup: one augroup, no duplicate autocmds.
 render.setup()
 local function autocmd_count()
-    return #api.nvim_get_autocmds({ group = 'DiverMarkdownRender' })
+	return #api.nvim_get_autocmds({ group = 'DiverMarkdownRender' })
 end
 local owned = autocmd_count()
 check(owned > 0, 'setup installs DiverMarkdownRender autocmds')
@@ -33,35 +33,35 @@ check(autocmd_count() == owned, 'second setup() does not duplicate autocmds')
 
 -- Sample document covering every replicated feature.
 local sample = {
-    '# Title (headings stay plain)',
-    '',
-    '```lua',
-    "print('hi')",
-    '```',
-    '',
-    '---',
-    '',
-    '- item one',
-    '  - nested item',
-    '    - deep item',
-    '1. first',
-    '2. second',
-    '- [ ] todo unchecked',
-    '- [x] todo checked',
-    '- [-] custom todo',
-    '> a quote',
-    '>> nested quote',
-    '> [!NOTE] callout note',
-    '> [!WARNING] callout warn',
-    '',
-    '| Name | Age |',
-    '| ---- | ---:|',
-    '| Ada  | 36  |',
-    '',
-    'A [link](https://github.com/qompassai/diver) and `code` and ==mark==.',
-    'Footnote[^1] and [[WikiPage]] and <!-- a comment --> and <a@b.com>.',
-    '',
-    '[^1]: the footnote',
+	'# Title (headings stay plain)',
+	'',
+	'```lua',
+	"print('hi')",
+	'```',
+	'',
+	'---',
+	'',
+	'- item one',
+	'  - nested item',
+	'    - deep item',
+	'1. first',
+	'2. second',
+	'- [ ] todo unchecked',
+	'- [x] todo checked',
+	'- [-] custom todo',
+	'> a quote',
+	'>> nested quote',
+	'> [!NOTE] callout note',
+	'> [!WARNING] callout warn',
+	'',
+	'| Name | Age |',
+	'| ---- | ---:|',
+	'| Ada  | 36  |',
+	'',
+	'A [link](https://github.com/qompassai/diver) and `code` and ==mark==.',
+	'Footnote[^1] and [[WikiPage]] and <!-- a comment --> and <a@b.com>.',
+	'',
+	'[^1]: the footnote',
 }
 local path = vim.fn.tempname() .. '.md'
 vim.fn.writefile(sample, path)
@@ -79,7 +79,7 @@ check(type(nsid) == 'number', 'namespace diver_markdown_render exists')
 
 ---@param row integer 0-based
 local function marks_on(row)
-    return api.nvim_buf_get_extmarks(buf, nsid, { row, 0 }, { row, -1 }, { details = true })
+	return api.nvim_buf_get_extmarks(buf, nsid, { row, 0 }, { row, -1 }, { details = true })
 end
 
 ---@param row integer
@@ -87,67 +87,67 @@ end
 ---@param hl? string expected highlight of that chunk
 ---@param pos? string 'overlay' or 'inline'
 local function has_virt_text(row, needle, hl, pos)
-    for _, m in ipairs(marks_on(row)) do
-        local d = m[4]
-        if d.virt_text ~= nil and (pos == nil or d.virt_text_pos == pos) then
-            for _, chunk in ipairs(d.virt_text) do
-                if (needle == nil or chunk[1]:find(needle, 1, true) ~= nil) and (hl == nil or chunk[2] == hl) then
-                    return true
-                end
-            end
-        end
-    end
-    return false
+	for _, m in ipairs(marks_on(row)) do
+		local d = m[4]
+		if d.virt_text ~= nil and (pos == nil or d.virt_text_pos == pos) then
+			for _, chunk in ipairs(d.virt_text) do
+				if (needle == nil or chunk[1]:find(needle, 1, true) ~= nil) and (hl == nil or chunk[2] == hl) then
+					return true
+				end
+			end
+		end
+	end
+	return false
 end
 
 ---@param row integer
 ---@param hl string
 local function has_hl(row, hl)
-    for _, m in ipairs(marks_on(row)) do
-        local d = m[4]
-        if d.hl_group == hl or d.line_hl_group == hl then
-            return true
-        end
-    end
-    return false
+	for _, m in ipairs(marks_on(row)) do
+		local d = m[4]
+		if d.hl_group == hl or d.line_hl_group == hl then
+			return true
+		end
+	end
+	return false
 end
 
 ---@param row integer
 local function has_conceal(row)
-    for _, m in ipairs(marks_on(row)) do
-        if m[4].conceal ~= nil then
-            return true
-        end
-    end
-    return false
+	for _, m in ipairs(marks_on(row)) do
+		if m[4].conceal ~= nil then
+			return true
+		end
+	end
+	return false
 end
 
 ---@param row integer
 local function has_sign(row)
-    for _, m in ipairs(marks_on(row)) do
-        if m[4].sign_text ~= nil then
-            return true
-        end
-    end
-    return false
+	for _, m in ipairs(marks_on(row)) do
+		if m[4].sign_text ~= nil then
+			return true
+		end
+	end
+	return false
 end
 
 ---@param row integer
 ---@param needle string plain substring of a virt_lines chunk
 local function has_virt_lines(row, needle)
-    for _, m in ipairs(marks_on(row)) do
-        local d = m[4]
-        if d.virt_lines ~= nil then
-            for _, line in ipairs(d.virt_lines) do
-                for _, chunk in ipairs(line) do
-                    if chunk[1]:find(needle, 1, true) ~= nil then
-                        return true
-                    end
-                end
-            end
-        end
-    end
-    return false
+	for _, m in ipairs(marks_on(row)) do
+		local d = m[4]
+		if d.virt_lines ~= nil then
+			for _, line in ipairs(d.virt_lines) do
+				for _, chunk in ipairs(line) do
+					if chunk[1]:find(needle, 1, true) ~= nil then
+						return true
+					end
+				end
+			end
+		end
+	end
+	return false
 end
 
 -- Headings: disabled in the old config, untouched here.
@@ -160,9 +160,9 @@ check(has_conceal(2) and has_conceal(4), 'fence markers are concealed')
 check(has_sign(2) and has_sign(3) and has_sign(4), 'code block lines get signs')
 local top_border = false
 for _, m in ipairs(marks_on(2)) do
-    if m[4].virt_lines ~= nil then
-        top_border = true
-    end
+	if m[4].virt_lines ~= nil then
+		top_border = true
+	end
 end
 check(top_border, 'fence open draws the top border')
 
@@ -220,10 +220,10 @@ api.nvim_buf_clear_namespace(buf, nsid, 0, -1)
 api.nvim_exec_autocmds('TextChanged', { buffer = buf })
 check(#marks_on(8) == 0, 'scheduled render is debounced, not immediate')
 check(
-    vim.wait(2000, function()
-        return #marks_on(8) > 0
-    end, 20),
-    'debounced render fires and decorates'
+	vim.wait(2000, function()
+		return #marks_on(8) > 0
+	end, 20),
+	'debounced render fires and decorates'
 )
 
 -- File-size guard: a tiny limit skips rendering entirely.
@@ -246,11 +246,11 @@ api.nvim_buf_delete(buf, { force = true })
 vim.fn.delete(path)
 
 if #failures > 0 then
-    print(('FAIL: %d passed, %d failed'):format(passed, #failures))
-    for _, message in ipairs(failures) do
-        print('  - ' .. message)
-    end
-    vim.cmd('cquit 1')
+	print(('FAIL: %d passed, %d failed'):format(passed, #failures))
+	for _, message in ipairs(failures) do
+		print('  - ' .. message)
+	end
+	vim.cmd('cquit 1')
 else
-    print(('PASS: %d checks'):format(passed))
+	print(('PASS: %d checks'):format(passed))
 end

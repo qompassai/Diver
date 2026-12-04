@@ -3,12 +3,12 @@ vim.opt.runtimepath:prepend(vim.fn.getcwd())
 
 local pass, fail = 0, 0
 local function check(name, cond, detail)
-    if cond then
-        pass = pass + 1
-    else
-        fail = fail + 1
-        print('FAIL: ' .. name .. (detail and (' -- ' .. detail) or ''))
-    end
+	if cond then
+		pass = pass + 1
+	else
+		fail = fail + 1
+		print('FAIL: ' .. name .. (detail and (' -- ' .. detail) or ''))
+	end
 end
 
 local servers = require('dev.bsp.servers')
@@ -17,20 +17,20 @@ check('registry has 9 entries', #list == 9, 'got ' .. #list)
 
 local names = {}
 for _, e in ipairs(list) do
-    names[e.name] = true
-    local ok, mod = pcall(require, e.module)
-    check('loads ' .. e.module, ok and type(mod) == 'table')
-    if ok then
-        check(e.module .. ' has markers()', type(mod.markers) == 'function')
-        check(e.module .. ' has root()', type(mod.root) == 'function')
-        check(e.module .. ' has connection()', type(mod.connection) == 'function')
-        check(e.module .. ' has executable()', type(mod.executable) == 'function')
-        local okm, markers = pcall(mod.markers)
-        check(e.module .. ' markers non-empty', okm and #markers > 0)
-    end
+	names[e.name] = true
+	local ok, mod = pcall(require, e.module)
+	check('loads ' .. e.module, ok and type(mod) == 'table')
+	if ok then
+		check(e.module .. ' has markers()', type(mod.markers) == 'function')
+		check(e.module .. ' has root()', type(mod.root) == 'function')
+		check(e.module .. ' has connection()', type(mod.connection) == 'function')
+		check(e.module .. ' has executable()', type(mod.executable) == 'function')
+		local okm, markers = pcall(mod.markers)
+		check(e.module .. ' markers non-empty', okm and #markers > 0)
+	end
 end
 for _, n in ipairs({ 'gradle', 'cargo-bsp', 'bazelbsp', 'sbt', 'mill', 'bloop', 'scala-cli', 'pants', 'swift-bsp' }) do
-    check('registry contains ' .. n, names[n] == true)
+	check('registry contains ' .. n, names[n] == true)
 end
 
 local fts = servers.filetypes()
@@ -42,21 +42,21 @@ check('filetypes include scala', vim.tbl_contains(fts, 'scala'))
 -- detect_root against fixtures
 local fix = vim.fn.getcwd() .. '/tests/fixtures/bsp/'
 local cases = {
-    { 'gradle', 'gradle' },
-    { 'cargo', 'cargo-bsp' },
-    { 'sbt', 'sbt' },
-    { 'mill', 'mill' },
-    { 'bloop', 'bloop' },
-    { 'scalacli', 'scala-cli' },
-    { 'pants', 'pants' },
-    { 'pants-nogroups', 'pants' }, -- markers still detected at root level
-    { 'swift', 'swift-bsp' },
-    { 'bazel', 'bazelbsp' },
-    { 'weak', 'gradle' },
+	{ 'gradle', 'gradle' },
+	{ 'cargo', 'cargo-bsp' },
+	{ 'sbt', 'sbt' },
+	{ 'mill', 'mill' },
+	{ 'bloop', 'bloop' },
+	{ 'scalacli', 'scala-cli' },
+	{ 'pants', 'pants' },
+	{ 'pants-nogroups', 'pants' }, -- markers still detected at root level
+	{ 'swift', 'swift-bsp' },
+	{ 'bazel', 'bazelbsp' },
+	{ 'weak', 'gradle' },
 }
 for _, c in ipairs(cases) do
-    local entry = servers.detect_root(fix .. c[1])
-    check('detect_root ' .. c[1] .. ' -> ' .. c[2], entry and entry.name == c[2], entry and entry.name or 'nil')
+	local entry = servers.detect_root(fix .. c[1])
+	check('detect_root ' .. c[1] .. ' -> ' .. c[2], entry and entry.name == c[2], entry and entry.name or 'nil')
 end
 check('detect_root unknown -> nil', servers.detect_root(fix .. 'unknown') == nil)
 check('detect_root empty -> nil', servers.detect_root('') == nil)
@@ -78,9 +78,9 @@ check('sbt malformed json fails gracefully', bad_conn == nil and bad_err ~= nil,
 local pants = require('dev.bsp.servers.pants')
 local pg_conn, pg_err = pants.connection(fix .. 'pants-nogroups')
 check(
-    'pants without bsp-groups.toml fails informatively',
-    pg_conn == nil and pg_err:find('bsp%-groups%.toml') ~= nil,
-    pg_err
+	'pants without bsp-groups.toml fails informatively',
+	pg_conn == nil and pg_err:find('bsp%-groups%.toml') ~= nil,
+	pg_err
 )
 
 -- pants with groups: reads card
@@ -107,7 +107,7 @@ local bsp = require('dev.bsp')
 bsp.setup({ auto_start = false, notify = false })
 local cmds = vim.api.nvim_get_commands({})
 for _, c in ipairs({ 'BspStart', 'BspStop', 'BspTargets', 'BspCompile', 'BspInfo', 'BspReload', 'BspRestart' }) do
-    check('command :' .. c .. ' registered', cmds[c] ~= nil)
+	check('command :' .. c .. ' registered', cmds[c] ~= nil)
 end
 
 -- debugbridge loads with new registry integration
@@ -118,8 +118,8 @@ check('ai.debugbridge.bsp loads', ok_db and type(db) == 'table')
 local ok_ag, ag = pcall(require, 'dev.apps.android.gradle')
 check('dev.apps.android.gradle loads', ok_ag)
 if ok_ag then
-    local st = ag.bsp_status(fix .. 'unknown')
-    check('bsp_status honest on non-project', st.ok == false and st.reason ~= nil)
+	local st = ag.bsp_status(fix .. 'unknown')
+	check('bsp_status honest on non-project', st.ok == false and st.reason ~= nil)
 end
 
 -- adversarial: pinned server_name
@@ -156,17 +156,17 @@ check('missing executable fails honestly', ok_exe == false and exe_err ~= nil)
 local maldir = fix .. 'malformed/.bsp/'
 vim.fn.mkdir(maldir, 'p')
 local cases_mal = {
-    { 'empty.json', '' },
-    { 'noargv.json', '{"name":"x","bspVersion":"2.0.0"}' },
-    { 'badargv.json', '{"name":"x","argv":"notalist","bspVersion":"2.0.0"}' },
+	{ 'empty.json', '' },
+	{ 'noargv.json', '{"name":"x","bspVersion":"2.0.0"}' },
+	{ 'badargv.json', '{"name":"x","argv":"notalist","bspVersion":"2.0.0"}' },
 }
 for _, mc in ipairs(cases_mal) do
-    local mfh = io.open(maldir .. mc[1], 'w')
-    mfh:write(mc[2])
-    mfh:close()
-    local mc_conn, mc_err = util.read_connection_file(maldir .. mc[1])
-    check('malformed ' .. mc[1] .. ' rejected', mc_conn == nil and mc_err ~= nil)
-    os.remove(maldir .. mc[1])
+	local mfh = io.open(maldir .. mc[1], 'w')
+	mfh:write(mc[2])
+	mfh:close()
+	local mc_conn, mc_err = util.read_connection_file(maldir .. mc[1])
+	check('malformed ' .. mc[1] .. ' rejected', mc_conn == nil and mc_err ~= nil)
+	os.remove(maldir .. mc[1])
 end
 vim.fn.delete(maldir, 'd')
 vim.fn.delete(fix .. 'malformed', 'd')
@@ -203,6 +203,6 @@ vim.fn.delete(fix .. 'gradle/sub', 'rf')
 
 print(string.format('RESULT: %d passed, %d failed', pass, fail))
 if fail > 0 then
-    vim.cmd('cquit 1')
+	vim.cmd('cquit 1')
 end
 vim.cmd('quit')

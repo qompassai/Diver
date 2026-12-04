@@ -15,13 +15,13 @@ vim.opt.runtimepath:prepend(bundle)
 local failures = 0
 local count = 0
 local function check(value, label)
-    count = count + 1
-    if value then
-        print('PASS: ' .. label)
-    else
-        print('FAIL: ' .. label)
-        failures = failures + 1
-    end
+	count = count + 1
+	if value then
+		print('PASS: ' .. label)
+	else
+		print('FAIL: ' .. label)
+		failures = failures + 1
+	end
 end
 
 local scratch = fn.tempname()
@@ -30,8 +30,8 @@ fn.mkdir(scratch, 'p')
 local ok, ghidra = pcall(require, 'security.ghidra')
 check(ok and ghidra ~= nil, 'require(security.ghidra) loads')
 if not ok then
-    print(('ghidra: %d checks, %d failures'):format(count, failures))
-    os.exit(1)
+	print(('ghidra: %d checks, %d failures'):format(count, failures))
+	os.exit(1)
 end
 
 ghidra.setup({ scratch_root = scratch })
@@ -50,15 +50,15 @@ check(ghidra.status().bridge.present == false, 'bridge override to a missing pat
 ghidra.setup({ bridge_command = bundle .. '/tests/fixtures/ghidra/support/analyzeHeadless' })
 check(ghidra.status().bridge.present == true, 'bridge override to an executable reports present')
 if status.available then
-    check(type(status.analyze_headless) == 'string', 'available status names analyzeHeadless')
-    print('NOTE: Ghidra is installed here; unavailable-path checks skipped')
+	check(type(status.analyze_headless) == 'string', 'available status names analyzeHeadless')
+	print('NOTE: Ghidra is installed here; unavailable-path checks skipped')
 else
-    check(type(status.error) == 'string' and status.error ~= '', 'unavailable status carries a reason')
-    -- A valid binary still fails cleanly when Ghidra is absent.
-    local victim = scratch .. '/victim.bin'
-    fn.writefile({ 'MZ' }, victim, 'b')
-    local result, err = ghidra.analyze(victim)
-    check(result == nil and err ~= nil and err:find('not found') ~= nil, 'analyze() reports unavailable, never crashes')
+	check(type(status.error) == 'string' and status.error ~= '', 'unavailable status carries a reason')
+	-- A valid binary still fails cleanly when Ghidra is absent.
+	local victim = scratch .. '/victim.bin'
+	fn.writefile({ 'MZ' }, victim, 'b')
+	local result, err = ghidra.analyze(victim)
+	check(result == nil and err ~= nil and err:find('not found') ~= nil, 'analyze() reports unavailable, never crashes')
 end
 
 -- Input validation: every bad shape is a (nil, err), never a throw.
@@ -97,16 +97,16 @@ check(security.ghidra == ghidra, 'security.ghidra is wired into the toolkit')
 local report = security.audit()
 local ghidra_check = nil
 for _, entry in ipairs(report.checks) do
-    if entry.name == 'ghidra' then
-        ghidra_check = entry
-    end
+	if entry.name == 'ghidra' then
+		ghidra_check = entry
+	end
 end
 check(ghidra_check ~= nil, 'security.audit() includes a ghidra check')
 if ghidra_check ~= nil then
-    check(
-        ghidra_check.status == 'pass' or ghidra_check.status == 'skip',
-        'audit ghidra check is pass-or-skip, never fail for an optional tool'
-    )
+	check(
+		ghidra_check.status == 'pass' or ghidra_check.status == 'skip',
+		'audit ghidra check is pass-or-skip, never fail for an optional tool'
+	)
 end
 
 -- Harness tool registration: with ai.harness set up, the security audit's
@@ -116,29 +116,29 @@ end
 local harness_ok, harness = pcall(require, 'ai.harness')
 check(harness_ok and harness ~= nil, 'require(ai.harness) loads')
 if harness_ok then
-    local setup_ok, setup_err = harness.setup()
-    check(setup_ok == true, 'ai.harness setup succeeds: ' .. tostring(setup_err))
-    local report2 = security.audit()
-    local tool_check = nil
-    for _, entry in ipairs(report2.checks) do
-        if entry.name == 'ghidra_tool' then
-            tool_check = entry
-        end
-    end
-    check(tool_check ~= nil, 'security.audit() includes a ghidra_tool check')
-    if tool_check ~= nil then
-        check(tool_check.status == 'pass', 'audit ghidra_tool check passes once the harness is up')
-    end
-    local names = harness.list_tools()
-    check(
-        type(names) == 'table' and #names == 1 and names[1] == 'ghidra_analyze',
-        'harness registry lists exactly ghidra_analyze from the security side'
-    )
-    local result, dispatch_err = harness.dispatch_tool('ghidra_analyze', { path = '/usr/bin/true' })
-    check(
-        result == nil and dispatch_err ~= nil and dispatch_err:find('denied by policy') ~= nil,
-        'dispatch under the default policy denies and never invokes the tool'
-    )
+	local setup_ok, setup_err = harness.setup()
+	check(setup_ok == true, 'ai.harness setup succeeds: ' .. tostring(setup_err))
+	local report2 = security.audit()
+	local tool_check = nil
+	for _, entry in ipairs(report2.checks) do
+		if entry.name == 'ghidra_tool' then
+			tool_check = entry
+		end
+	end
+	check(tool_check ~= nil, 'security.audit() includes a ghidra_tool check')
+	if tool_check ~= nil then
+		check(tool_check.status == 'pass', 'audit ghidra_tool check passes once the harness is up')
+	end
+	local names = harness.list_tools()
+	check(
+		type(names) == 'table' and #names == 1 and names[1] == 'ghidra_analyze',
+		'harness registry lists exactly ghidra_analyze from the security side'
+	)
+	local result, dispatch_err = harness.dispatch_tool('ghidra_analyze', { path = '/usr/bin/true' })
+	check(
+		result == nil and dispatch_err ~= nil and dispatch_err:find('denied by policy') ~= nil,
+		'dispatch under the default policy denies and never invokes the tool'
+	)
 end
 
 fn.delete(scratch, 'rf')

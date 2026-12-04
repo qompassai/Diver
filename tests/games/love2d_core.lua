@@ -6,65 +6,65 @@
 --
 -- Split: 10 validation checks, 10 adversarial checks
 -- (grand total with love2d_libs_dev.lua: 20 validation, 20 adversarial).
-local versions = require('games.love2d.versions')
+local adapters = require('games.love2d.adapters')
 local config = require('games.love2d.config')
 local package = require('games.love2d.package')
 local release = require('games.love2d.release')
-local adapters = require('games.love2d.adapters')
+local versions = require('games.love2d.versions')
 
 local pass_count, fail_count = 0, 0
 local adversarial_pass, adversarial_fail = 0, 0
 
 local function check(name, cond, adversarial)
-    if cond then
-        pass_count = pass_count + 1
-        if adversarial then
-            adversarial_pass = adversarial_pass + 1
-        end
-    else
-        fail_count = fail_count + 1
-        if adversarial then
-            adversarial_fail = adversarial_fail + 1
-        end
-        print('FAIL: ' .. name)
-    end
+	if cond then
+		pass_count = pass_count + 1
+		if adversarial then
+			adversarial_pass = adversarial_pass + 1
+		end
+	else
+		fail_count = fail_count + 1
+		if adversarial then
+			adversarial_fail = adversarial_fail + 1
+		end
+		print('FAIL: ' .. name)
+	end
 end
 
 local tmpbase = vim.fn.tempname() .. '-love2d-core'
 
 local function write_file(path, text)
-    vim.fn.mkdir(vim.fs.dirname(path), 'p')
-    local fh = assert(io.open(path, 'w'))
-    fh:write(text)
-    fh:close()
+	vim.fn.mkdir(vim.fs.dirname(path), 'p')
+	local fh = assert(io.open(path, 'w'))
+	fh:write(text)
+	fh:close()
 end
 
 local function sample_project(name)
-    local dir = tmpbase .. '/' .. name
-    write_file(dir .. '/main.lua', "function love.draw()\n  love.graphics.print('hi', 10, 10)\nend\n")
-    write_file(dir .. '/conf.lua', "function love.conf(t)\n  t.title = 'diver-test'\nend\n")
-    write_file(dir .. '/assets/note.txt', 'asset\n')
-    return dir
+	local dir = tmpbase .. '/' .. name
+	write_file(dir .. '/main.lua', "function love.draw()\n  love.graphics.print('hi', 10, 10)\nend\n")
+	write_file(dir .. '/conf.lua', "function love.conf(t)\n  t.title = 'diver-test'\nend\n")
+	write_file(dir .. '/assets/note.txt', 'asset\n')
+	return dir
 end
 
 local function sha256(path)
-    local done = vim.system({ 'sha256sum', path }, { text = true }):wait()
-    return (done.stdout or ''):match('^%x+')
+	local done = vim.system({ 'sha256sum', path }, { text = true }):wait()
+	return (done.stdout or ''):match('^%x+')
 end
 
 local function good_adapter()
-    return {
-        engine_key = 'custom',
-        label = 'Custom engine bridge',
-        love_version_requirement = '11.5',
-        libraries = { 'bump' },
-        run_args = { '--console' },
-        asset_interchange = {
-            capabilities = { 'imports sprite sheets' },
-            limits = { 'no animation retargeting' },
-            runtime_interop = false,
-        },
-    }
+	return {
+		engine_key = 'custom',
+		label = 'Custom engine bridge',
+		love_version_requirement = '11.5',
+		libraries = { 'bump' },
+		run_args = { '--console' },
+		asset_interchange = {
+			capabilities = { 'imports sprite sheets' },
+			limits = { 'no animation retargeting' },
+			runtime_interop = false,
+		},
+	}
 end
 
 -- ============ validation ============
@@ -73,20 +73,20 @@ check('config.love_version matches versions.VERSION', config.love_version == ver
 
 local artifacts_ok = true
 for _, key in ipairs({ 'linux', 'win64', 'macos', 'android' }) do
-    local a = versions.ARTIFACTS[key]
-    if a == nil or type(a.url) ~= 'string' or not a.url:find('11.5', 1, true) then
-        artifacts_ok = false
-    end
-    if a ~= nil and a.sha256 ~= nil and (not a.sha256:match('^%x+$') or #a.sha256 ~= 64) then
-        artifacts_ok = false
-    end
+	local a = versions.ARTIFACTS[key]
+	if a == nil or type(a.url) ~= 'string' or not a.url:find('11.5', 1, true) then
+		artifacts_ok = false
+	end
+	if a ~= nil and a.sha256 ~= nil and (not a.sha256:match('^%x+$') or #a.sha256 ~= 64) then
+		artifacts_ok = false
+	end
 end
 check('artifacts registry: 11.5 URLs, 64-hex digests where recorded', artifacts_ok, false)
 check('artifact_path returns nil for unknown key', versions.artifact_path('bogus') == nil, false)
 check(
-    'entry_is_safe accepts normal paths',
-    package.entry_is_safe('main.lua') and package.entry_is_safe('a/b/c.lua'),
-    false
+	'entry_is_safe accepts normal paths',
+	package.entry_is_safe('main.lua') and package.entry_is_safe('a/b/c.lua'),
+	false
 )
 
 local proj = sample_project('good')
@@ -97,17 +97,17 @@ check('validate_project accepts a good project', ok and verr == nil, false)
 local out_love = tmpbase .. '/good.love'
 local path, info = package.package(proj, out_love)
 check(
-    'package() produces a .love',
-    path == out_love and type(info) == 'table' and info.entries == 3 and vim.fn.filereadable(out_love) == 1,
-    false
+	'package() produces a .love',
+	path == out_love and type(info) == 'table' and info.entries == 3 and vim.fn.filereadable(out_love) == 1,
+	false
 )
 
 local out_love2 = tmpbase .. '/good2.love'
 local path2 = package.package(proj, out_love2)
 check(
-    'deterministic packaging: identical tree -> identical bytes',
-    path2 ~= nil and sha256(out_love) ~= nil and sha256(out_love) == sha256(out_love2),
-    false
+	'deterministic packaging: identical tree -> identical bytes',
+	path2 ~= nil and sha256(out_love) ~= nil and sha256(out_love) == sha256(out_love2),
+	false
 )
 
 local ok_adapter, adapter_errors = adapters.validate_adapter(good_adapter())
@@ -116,17 +116,17 @@ check('validate_adapter accepts a well-formed adapter', ok_adapter and #adapter_
 write_file(proj .. '/game.love', 'fake-love-bytes')
 local unknown = release.release(proj .. '/game.love', tmpbase .. '/rel', { game = 'g', targets = { 'bogus-os' } })
 check(
-    'release() reports unknown targets instead of crashing',
-    #unknown == 1 and unknown[1].ok == false and unknown[1].err:find('unknown target') ~= nil,
-    false
+	'release() reports unknown targets instead of crashing',
+	#unknown == 1 and unknown[1].ok == false and unknown[1].err:find('unknown target') ~= nil,
+	false
 )
 
 -- ============ adversarial ============
 local traversal_rejected = true
 for _, bad in ipairs({ '../evil.lua', '/abs/path.lua', 'a\\b.lua', '', 'a/../../b.lua' }) do
-    if package.entry_is_safe(bad) then
-        traversal_rejected = false
-    end
+	if package.entry_is_safe(bad) then
+		traversal_rejected = false
+	end
 end
 check('entry_is_safe rejects traversal/absolute/backslash/empty', traversal_rejected, true)
 
@@ -152,9 +152,9 @@ vim.system({ 'ln', '-s', '/etc/hostname', link_proj .. '/sneaky.lua' }):wait()
 local link_out = tmpbase .. '/link.love'
 local link_path, link_info = package.package(link_proj, link_out)
 check(
-    'symlinks are skipped, never followed',
-    link_path ~= nil and type(link_info) == 'table' and link_info.skipped_symlinks == 1,
-    true
+	'symlinks are skipped, never followed',
+	link_path ~= nil and type(link_info) == 'table' and link_info.skipped_symlinks == 1,
+	true
 )
 
 local tamper = tmpbase .. '/tamper.bin'
@@ -164,10 +164,10 @@ check('verify_artifact rejects a checksum mismatch', vok == false, true)
 
 local bad_shapes = 0
 local function expect_invalid(mod)
-    local ok_bad = adapters.validate_adapter(mod)
-    if not ok_bad then
-        bad_shapes = bad_shapes + 1
-    end
+	local ok_bad = adapters.validate_adapter(mod)
+	if not ok_bad then
+		bad_shapes = bad_shapes + 1
+	end
 end
 expect_invalid('not a table')
 local m1 = good_adapter()
@@ -196,9 +196,9 @@ check('release() refuses an unsafe game name', not ok_name, true)
 
 local missing = release.release(tmpbase .. '/does-not-exist.love', tmpbase .. '/rel2', { game = 'g' })
 check(
-    'release() fails closed on a missing .love',
-    #missing == 1 and missing[1].ok == false and missing[1].err:find('no such .love') ~= nil,
-    true
+	'release() fails closed on a missing .love',
+	#missing == 1 and missing[1].ok == false and missing[1].err:find('no such .love') ~= nil,
+	true
 )
 
 local pkg_missing, pkg_missing_err = package.package(tmpbase .. '/no-such-dir', tmpbase .. '/x.love')
@@ -206,13 +206,13 @@ check('package() fails closed on a missing directory', pkg_missing == nil and pk
 
 vim.fn.delete(tmpbase, 'rf')
 print(
-    ('love2d_core: %d/%d passed (%d/%d adversarial)'):format(
-        pass_count,
-        pass_count + fail_count,
-        adversarial_pass,
-        adversarial_pass + adversarial_fail
-    )
+	('love2d_core: %d/%d passed (%d/%d adversarial)'):format(
+		pass_count,
+		pass_count + fail_count,
+		adversarial_pass,
+		adversarial_pass + adversarial_fail
+	)
 )
 if fail_count > 0 then
-    error(('love2d_core: %d failures'):format(fail_count))
+	error(('love2d_core: %d failures'):format(fail_count))
 end

@@ -12,11 +12,11 @@ vim.opt.runtimepath:prepend(vim.fn.getcwd())
 local passed = 0
 local failures = {}
 local function check(value, message)
-    if value then
-        passed = passed + 1
-    else
-        failures[#failures + 1] = message
-    end
+	if value then
+		passed = passed + 1
+	else
+		failures[#failures + 1] = message
+	end
 end
 
 local factory = require('linters._salesforce-code-analyzer')
@@ -28,33 +28,33 @@ check(type(spec.parser) == 'function', 'spec exposes parser()')
 ---@param file string|nil
 ---@return table
 local function make_violation(file)
-    return {
-        engine = 'flow',
-        rule = 'HardcodedId',
-        severity = 3,
-        message = 'hardcoded id',
-        locations = {
-            { file = file, startLine = 2, startColumn = 3 },
-        },
-    }
+	return {
+		engine = 'flow',
+		rule = 'HardcodedId',
+		severity = 3,
+		message = 'hardcoded id',
+		locations = {
+			{ file = file, startLine = 2, startColumn = 3 },
+		},
+	}
 end
 
 local function output_for(violations)
-    return vim.json.encode({ violations = violations })
+	return vim.json.encode({ violations = violations })
 end
 
 ---@param bufnr integer
 ---@param filename string
 ---@return LintContext
 local function context_for(bufnr, filename)
-    return {
-        bufnr = bufnr,
-        cwd = '/tmp',
-        filename = filename,
-        filetype = 'apex',
-        modified = false,
-        root = '/tmp',
-    }
+	return {
+		bufnr = bufnr,
+		cwd = '/tmp',
+		filename = filename,
+		filetype = 'apex',
+		modified = false,
+		root = '/tmp',
+	}
 end
 
 -- Two loaded buffers, same basename, different directories.
@@ -102,11 +102,11 @@ check(#diags_file == 1, 'file:// location no longer throws via the re-export')
 api.nvim_buf_delete(buf_a, { force = true })
 
 if #failures > 0 then
-    print(('FAIL: %d passed, %d failed'):format(passed, #failures))
-    for _, message in ipairs(failures) do
-        print('  - ' .. message)
-    end
-    vim.cmd('cquit 1')
+	print(('FAIL: %d passed, %d failed'):format(passed, #failures))
+	for _, message in ipairs(failures) do
+		print('  - ' .. message)
+	end
+	vim.cmd('cquit 1')
 else
-    print(('PASS: %d checks'):format(passed))
+	print(('PASS: %d checks'):format(passed))
 end

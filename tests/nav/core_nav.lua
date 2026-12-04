@@ -9,14 +9,14 @@ local api, fn = vim.api, vim.fn
 local count, messages = 0, {}
 -- rawset bypasses LuaLS duplicate-set-field; intentional test double.
 rawset(vim, 'notify', function(msg)
-    messages[#messages + 1] = tostring(msg)
+	messages[#messages + 1] = tostring(msg)
 end)
 local function check(value, message)
-    assert(value, message)
-    count = count + 1
+	assert(value, message)
+	count = count + 1
 end
 local function wait(predicate, message)
-    check(vim.wait(5000, predicate, 10), message)
+	check(vim.wait(5000, predicate, 10), message)
 end
 local bundle = vim.fn.getcwd()
 local root = fn.tempname() .. ' nav space'
@@ -30,7 +30,7 @@ vim.bo.filetype = 'lua'
 local source, window = api.nvim_get_current_buf(), api.nvim_get_current_win()
 local parser = require('config.core.parser')
 local diagnostics =
-    parser.simple_colon_parser('a/sample.lua:1:7: right\nb/sample.lua:1:1: wrong', source, { cwd = root })
+	parser.simple_colon_parser('a/sample.lua:1:7: right\nb/sample.lua:1:1: wrong', source, { cwd = root })
 check(#diagnostics == 1 and diagnostics[1].col == 6, 'Full paths isolate duplicate basenames')
 check(#parser.simple_colon_parser('a/sample.lua:0:1: invalid', source, { cwd = root }) == 0, 'Reject zero lines')
 require('config.core.filetype')
@@ -40,9 +40,9 @@ check(vim.filetype.match({ filename = '/test/example.pg.hcl' }) == 'atlas-schema
 local qf = require('config.core.qf')
 qf.setup()
 local entries = {
-    { filename = root .. '/a/sample.lua', lnum = 2, col = 1, text = 'second' },
-    { filename = root .. '/a/sample.lua', lnum = 1, col = 1, text = 'first' },
-    { filename = root .. '/a/sample.lua', lnum = 1, col = 1, text = 'first' },
+	{ filename = root .. '/a/sample.lua', lnum = 2, col = 1, text = 'second' },
+	{ filename = root .. '/a/sample.lua', lnum = 1, col = 1, text = 'first' },
+	{ filename = root .. '/a/sample.lua', lnum = 1, col = 1, text = 'first' },
 }
 fn.setqflist({}, ' ', { title = 'original', items = entries, context = { owner = 'test' } })
 local target = qf.target('qf')
@@ -61,7 +61,7 @@ local input = vim.ui.input
 ---@type fun(input?: string)?
 local delayed = nil
 rawset(vim.ui, 'input', function(_, callback)
-    delayed = callback
+	delayed = callback
 end)
 qf.run('filter', 'qf')
 fn.setqflist({}, ' ', { title = 'newer', items = entries })
@@ -72,8 +72,8 @@ vim.ui.input = input
 local selected
 local select_ui = vim.ui.select
 rawset(vim.ui, 'select', function(items, _, callback)
-    selected = items
-    callback(items[1])
+	selected = items
+	callback(items[1])
 end)
 qf.history(target)
 check(type(selected) == 'table' and #selected > 0, 'History picker')
@@ -89,39 +89,39 @@ local result = task:wait(5000)
 check(result.code == 0 and result.stdout:find('native async', 1, true), 'Real native task process')
 local complete
 local process, err = async.spawn({ 'python3', '-c', 'print("x"*10000)' }, { max_output_bytes = 512 }, function(value)
-    complete = value
+	complete = value
 end)
 check(process and not err, 'Callback process starts')
 wait(function()
-    return complete ~= nil
+	return complete ~= nil
 end, 'Bounded process finishes')
 check(complete.error ~= nil and #complete.stdout <= 512, 'Oversized output rejected')
 complete = nil
 async.spawn({ 'python3', '-c', 'import time; time.sleep(10)' }, { timeout = 50 }, function(value)
-    complete = value
+	complete = value
 end)
 wait(function()
-    return complete ~= nil
+	return complete ~= nil
 end, 'Timeout process finishes')
 local timed_out = assert(complete, 'deadline callback must deliver a result')
 check(timed_out.code ~= 0, 'Deadline failure')
 local observed
 local cancelled = async.system({ 'python3', '-c', 'import time; time.sleep(10)' })
 async.observe(cancelled, function(error)
-    observed = error
+	observed = error
 end)
 async.cancel(cancelled)
 wait(function()
-    return cancelled:completed()
+	return cancelled:completed()
 end, 'Native cancellation completes')
 wait(function()
-    return observed ~= nil
+	return observed ~= nil
 end, 'Cancellation observer receives error')
 local rg = require('config.nav.ripgrep')
 local before = fn.getqflist({ id = 0 }).id
 rg.search('needle', { cwd = root })
 wait(function()
-    return fn.getqflist({ id = 0 }).id ~= before
+	return fn.getqflist({ id = 0 }).id ~= before
 end, 'Real ripgrep completes')
 check(#fn.getqflist() == 3, 'Three ripgrep positions')
 local bad, parse_error = rg.parse('{invalid}\n', root)
@@ -130,7 +130,7 @@ local original_id = fn.getqflist({ id = 0 }).id
 api.nvim_set_current_win(window)
 rg.search('needle', { kind = 'loc', cwd = root })
 wait(function()
-    return #fn.getloclist(window) == 3
+	return #fn.getloclist(window) == 3
 end, 'rg location results')
 check(fn.getqflist({ id = 0 }).id == original_id, 'Local search preserves global list')
 vim.cmd.cclose()
@@ -140,20 +140,20 @@ local fzf = require('config.nav.fzf')
 check(fzf.setup({ picker = 'native' }), 'Native picker setup')
 local picked
 rawset(vim.ui, 'select', function(items, _, callback)
-    callback(items[1])
+	callback(items[1])
 end)
 fzf.fzf_pick({ { label = 'file', value = 42 } }, function(value)
-    picked = value
+	picked = value
 end)
 check(picked == 42, 'Native picker works without fzf')
 vim.ui.select = select_ui
 local searx = require('config.nav.searxng')
 local parsed = searx.parse(vim.json.encode({
-    results = {
-        { title = 'Docs', url = 'https://example.com/docs' },
-        { title = 'bad', url = 'file:///etc/passwd' },
-        { title = 'bad', url = 'javascript:alert(1)' },
-    },
+	results = {
+		{ title = 'Docs', url = 'https://example.com/docs' },
+		{ title = 'bad', url = 'file:///etc/passwd' },
+		{ title = 'bad', url = 'javascript:alert(1)' },
+	},
 }))
 local found = assert(parsed, 'valid fixture response must parse')
 check(#found == 1 and found[1].title == 'Docs', 'Only HTTP result URLs')
@@ -161,31 +161,31 @@ check(searx.parse('<html>forbidden</html>') == nil, 'Non-JSON response rejected'
 local spawn, open = async.spawn, vim.ui.open
 local requested, opened
 rawset(async, 'spawn', function(argv, _, callback)
-    requested = argv
-    vim.schedule(function()
-        callback({
-            code = 0,
-            signal = 0,
-            stdout = vim.json.encode({
-                results = {
-                    { title = 'Doc', url = 'https://example.com/doc' },
-                },
-            }),
-            stderr = '',
-        })
-    end)
-    return { kill = function() end }
+	requested = argv
+	vim.schedule(function()
+		callback({
+			code = 0,
+			signal = 0,
+			stdout = vim.json.encode({
+				results = {
+					{ title = 'Doc', url = 'https://example.com/doc' },
+				},
+			}),
+			stderr = '',
+		})
+	end)
+	return { kill = function() end }
 end)
 rawset(vim.ui, 'select', function(items, _, callback)
-    callback(items[1])
+	callback(items[1])
 end)
 rawset(vim.ui, 'open', function(url)
-    opened = url
+	opened = url
 end)
 searx.setup({ url = 'http://127.0.0.1:9999', engines = 'github' })
 searx.search('query & literal', 1)
 wait(function()
-    return opened ~= nil
+	return opened ~= nil
 end, 'SearXNG async result')
 check(vim.tbl_contains(requested, 'q=query & literal'), 'Query is one argv value')
 check(requested[2] == '-q' and requested[#requested] == 'http://127.0.0.1:9999/search', 'Explicit endpoint, no curlrc')
@@ -201,36 +201,36 @@ local server_done
 -- The handle is only kept as a GC root so the exit callback stays alive
 -- until the fixture finishes; nothing reads the handle itself.
 local _ = vim.system({ 'python3', bundle .. '/tests/searx_fixture.py', portfile }, {}, function(r)
-    server_done = r
+	server_done = r
 end)
 wait(function()
-    return fn.filereadable(portfile) == 1
+	return fn.filereadable(portfile) == 1
 end, 'Loopback fixture starts')
 local port = fn.readfile(portfile)[1]
 local title
 rawset(vim.ui, 'select', function(items, _, callback)
-    title = items[1].title
-    callback(items[1])
+	title = items[1].title
+	callback(items[1])
 end)
 rawset(vim.ui, 'open', function(url)
-    opened = url
+	opened = url
 end)
 opened = nil
 searx.setup({ url = 'http://127.0.0.1:' .. port })
 searx.search('literal & + q=one')
 wait(function()
-    return opened ~= nil
+	return opened ~= nil
 end, 'Real curl and JSON integration')
 check(title == 'literal & + q=one', 'POST encoding preserved over HTTP')
 local message_count = #messages
 searx.setup({ url = 'http://127.0.0.1:' .. port .. '/forbidden' })
 searx.search('permission response')
 wait(function()
-    return #messages > message_count
+	return #messages > message_count
 end, 'HTTP error reported')
 check(messages[#messages]:find('403', 1, true), 'Disabled JSON response is visible')
 wait(function()
-    return server_done ~= nil
+	return server_done ~= nil
 end, 'Fixture exits')
 check(server_done.code == 0, 'Fixture handled both requests')
 vim.ui.select, vim.ui.open = select_ui, open
@@ -238,7 +238,7 @@ searx.cancel()
 -- Export and import exercise native errorformat without overwriting files.
 fn.setqflist({}, ' ', { title = 'export', items = entries })
 rawset(vim.ui, 'input', function(_, callback)
-    callback(root .. '/errors.txt')
+	callback(root .. '/errors.txt')
 end)
 qf.run('write_file', 'qf')
 check(fn.filereadable(root .. '/errors.txt') == 1, 'Error file export')
@@ -259,8 +259,8 @@ api.nvim_create_user_command('ConfigSelfCheck', function() end, {})
 local mappings = require('mappings')
 check(mappings.setup(), 'Integrated setup')
 check(
-    fn.maparg(' hs', 'n', false, true).desc == 'ddxmap: Run config self-check',
-    'Self-check mapping survives watcher setup'
+	fn.maparg(' hs', 'n', false, true).desc == 'ddxmap: Run config self-check',
+	'Self-check mapping survives watcher setup'
 )
 check(fn.maparg(' ng', 'n', false, true).desc == 'navmap: Ripgrep to quickfix', 'rg key')
 check(fn.maparg(' qf', 'n', false, true).desc:find('Filter', 1, true), 'qf key')
@@ -279,7 +279,7 @@ check(vim.bo.filetype == 'qf', 'Quickfix filetype')
 check(fn.maparg('dd', 'n', false, true).desc == 'navmap: Remove quickfix entries into history', 'Quickfix deletion key')
 check(fn.maparg('p', 'n', false, true).buffer == 1, 'Quickfix preview local')
 rawset(vim.ui, 'select', function(items, _, callback)
-    callback(items[1])
+	callback(items[1])
 end)
 qf.pick(qf.target('qf'))
 check(vim.bo.filetype ~= 'qf', 'Quickfix pick focuses source window')

@@ -7,36 +7,36 @@ vim.g.maplocalleader = ','
 vim.o.hidden = true
 local passed, errors, notices = 0, {}, {}
 local mock_notify = function(message, level)
-    notices[#notices + 1] = tostring(message)
-    if level == vim.log.levels.ERROR then
-        errors[#errors + 1] = tostring(message)
-    end
+	notices[#notices + 1] = tostring(message)
+	if level == vim.log.levels.ERROR then
+		errors[#errors + 1] = tostring(message)
+	end
 end
 vim.notify = mock_notify
 local function check(value, message)
-    assert(value, message)
-    passed = passed + 1
+	assert(value, message)
+	passed = passed + 1
 end
 local function map(lhs, mode)
-    return vim.fn.maparg(lhs, mode or 'n', false, true)
+	return vim.fn.maparg(lhs, mode or 'n', false, true)
 end
 local function press(lhs, mode)
-    local found = map(lhs, mode)
-    assert(type(found.callback) == 'function', lhs .. ' must be a Lua mapping')
-    return found.callback()
+	local found = map(lhs, mode)
+	assert(type(found.callback) == 'function', lhs .. ' must be a Lua mapping')
+	return found.callback()
 end
 local function set_ft(ft)
-    vim.bo.filetype = ft
-    api.nvim_exec_autocmds('FileType', { buffer = 0 })
+	vim.bo.filetype = ft
+	api.nvim_exec_autocmds('FileType', { buffer = 0 })
 end
 local function groups_count()
-    local count = 0
-    for _, item in ipairs(api.nvim_get_autocmds({})) do
-        if (item.group_name or ''):match('^NativeMappings_') or item.group_name == 'LanguageMappings' then
-            count = count + 1
-        end
-    end
-    return count
+	local count = 0
+	for _, item in ipairs(api.nvim_get_autocmds({})) do
+		if (item.group_name or ''):match('^NativeMappings_') or item.group_name == 'LanguageMappings' then
+			count = count + 1
+		end
+	end
+	return count
 end
 local root = vim.fn.tempname() .. ' task space $literal'
 vim.fn.mkdir(root, 'p')
@@ -70,19 +70,19 @@ set_ft('python')
 local real_clients = vim.lsp.get_clients
 local definition_method = true
 local mock_clients = function(filter)
-    if filter.bufnr ~= python_buf then
-        return {}
-    end
-    return {
-        {
-            id = 700,
-            name = 'python-test-lsp',
-            supports_method = function(_, method, _bufnr)
-                return definition_method
-                    and (method == 'textDocument/definition' or method == 'textDocument/completion')
-            end,
-        },
-    }
+	if filter.bufnr ~= python_buf then
+		return {}
+	end
+	return {
+		{
+			id = 700,
+			name = 'python-test-lsp',
+			supports_method = function(_, method, _bufnr)
+				return definition_method
+					and (method == 'textDocument/definition' or method == 'textDocument/completion')
+			end,
+		},
+	}
 end
 vim.lsp.get_clients = mock_clients
 require('mappings.lspmap').on_attach({ buf = python_buf, data = { client_id = 700 } })
@@ -99,19 +99,19 @@ api.nvim_exec_autocmds('BufEnter', { buffer = python_buf })
 
 local linted, formatted
 package.loaded.linters = {
-    linters_by_ft = { python = { 'python-only' } },
-    run = function(bufnr)
-        linted = bufnr
-    end,
-    stop = function() end,
-    reset = function() end,
+	linters_by_ft = { python = { 'python-only' } },
+	run = function(bufnr)
+		linted = bufnr
+	end,
+	stop = function() end,
+	reset = function() end,
 }
 package.loaded.formatters = {
-    formatters_by_ft = { python = { { 'python-only' } } },
-    format = function(opts)
-        formatted = opts.bufnr
-    end,
-    stop = function() end,
+	formatters_by_ft = { python = { { 'python-only' } } },
+	format = function(opts)
+		formatted = opts.bufnr
+	end,
+	stop = function() end,
 }
 api.nvim_exec_autocmds('BufEnter', { buffer = python_buf })
 press(',cl')
@@ -123,29 +123,29 @@ set_ft('python')
 
 local ran
 local native = {
-    run = function(config)
-        ran = config.name
-    end,
-    step_into = function() end,
+	run = function(config)
+		ran = config.name
+	end,
+	step_into = function() end,
 }
 local wrapper = {
-    backend = function()
-        return native
-    end,
-    registry = function()
-        return {
-            configurations = {
-                python = { { name = 'Python only', type = 'python', request = 'launch' } },
-                rust = { { name = 'Rust must not appear', type = 'lldb', request = 'launch' } },
-            },
-        }
-    end,
+	backend = function()
+		return native
+	end,
+	registry = function()
+		return {
+			configurations = {
+				python = { { name = 'Python only', type = 'python', request = 'launch' } },
+				rust = { { name = 'Rust must not appear', type = 'lldb', request = 'launch' } },
+			},
+		}
+	end,
 }
 require('mappings.ddxmap').setup({ wrapper = wrapper, termdebug = false })
 local real_select = vim.ui.select
 local mock_select_items = function(items, _, callback)
-    check(#items == 1 and items[1].label == 'Python only', 'DAP choices are filetype filtered')
-    callback(items[1])
+	check(#items == 1 and items[1].label == 'Python only', 'DAP choices are filetype filtered')
+	callback(items[1])
 end
 vim.ui.select = mock_select_items
 press(',dr')
@@ -156,10 +156,10 @@ check(map(',dr').lhs == nil, 'missing backend does not leave broken debug mappin
 
 local query
 api.nvim_create_user_command('SfSoqlRun', function()
-    query = 'soql'
+	query = 'soql'
 end, {})
 api.nvim_create_user_command('SfSoslRun', function()
-    query = 'sosl'
+	query = 'sosl'
 end, {})
 set_ft('soql')
 press(',tr')
@@ -173,13 +173,13 @@ local language = require('mappings.langmap')
 local real_system = vim.system
 local spawned = 0
 local mock_system_count = function(...)
-    spawned = spawned + 1
-    return real_system(...)
+	spawned = spawned + 1
+	return real_system(...)
 end
 vim.system = mock_system_count
 local choose
 local mock_select_choose = function(_, _, callback)
-    choose = callback
+	choose = callback
 end
 vim.ui.select = mock_select_choose
 language.setup()
@@ -195,16 +195,16 @@ check(spawned == 0, 'modified source cannot run from stale authorization')
 vim.cmd.write()
 vim.ui.select = real_select
 language.setup({
-    is_trusted = function()
-        return true
-    end,
+	is_trusted = function()
+		return true
+	end,
 })
 language.run('r', python_buf)
 check(
-    vim.wait(5000, function()
-        return table.concat(notices, '\n'):find('exit 0, signal 0', 1, true) ~= nil
-    end, 10),
-    'real Python subprocess completes'
+	vim.wait(5000, function()
+		return table.concat(notices, '\n'):find('exit 0, signal 0', 1, true) ~= nil
+	end, 10),
+	'real Python subprocess completes'
 )
 check(spawned == 1, 'one action launches exactly one subprocess')
 language.output()
@@ -216,23 +216,23 @@ vim.system = real_system
 local completion
 local signals = {}
 local mock_system_overflow = function(_, opts, callback)
-    completion = callback
-    vim.schedule(function()
-        opts.stdout(nil, string.rep('x', 1024 * 1024 + 1))
-    end)
-    return {
-        kill = function(_, signal)
-            signals[#signals + 1] = signal
-        end,
-    }
+	completion = callback
+	vim.schedule(function()
+		opts.stdout(nil, string.rep('x', 1024 * 1024 + 1))
+	end)
+	return {
+		kill = function(_, signal)
+			signals[#signals + 1] = signal
+		end,
+	}
 end
 vim.system = mock_system_overflow
 language.run('r', python_buf)
 check(
-    vim.wait(1000, function()
-        return #signals > 0
-    end, 10),
-    'output overflow cancels task'
+	vim.wait(1000, function()
+		return #signals > 0
+	end, 10),
+	'output overflow cancels task'
 )
 completion({ code = 143, signal = 15 })
 vim.wait(20)

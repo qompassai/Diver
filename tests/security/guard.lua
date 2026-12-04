@@ -17,25 +17,25 @@ vim.opt.runtimepath:prepend(bundle)
 local failures = 0
 local count = 0
 local function check(value, label)
-    count = count + 1
-    if value then
-        print('PASS: ' .. label)
-    else
-        print('FAIL: ' .. label)
-        failures = failures + 1
-    end
+	count = count + 1
+	if value then
+		print('PASS: ' .. label)
+	else
+		print('FAIL: ' .. label)
+		failures = failures + 1
+	end
 end
 
 local notices = {}
 vim.notify = function(msg, _)
-    notices[#notices + 1] = msg
+	notices[#notices + 1] = msg
 end
 
 local ok, guard = pcall(require, 'security.guard')
 check(ok and guard ~= nil, 'require(security.guard) loads')
 if not ok then
-    print(('guard: %d checks, %d failures'):format(count, failures))
-    os.exit(1)
+	print(('guard: %d checks, %d failures'):format(count, failures))
+	os.exit(1)
 end
 
 guard.setup()
@@ -81,13 +81,13 @@ local notices_before = #notices
 vim.cmd('edit ' .. fn.fnameescape(secret_file))
 local leaked = false
 for _, b in ipairs(api.nvim_list_bufs()) do
-    if api.nvim_buf_is_valid(b) then
-        for _, line in ipairs(api.nvim_buf_get_lines(b, 0, -1, false)) do
-            if line:find('TOPSECRET', 1, true) then
-                leaked = true
-            end
-        end
-    end
+	if api.nvim_buf_is_valid(b) then
+		for _, line in ipairs(api.nvim_buf_get_lines(b, 0, -1, false)) do
+			if line:find('TOPSECRET', 1, true) then
+				leaked = true
+			end
+		end
+	end
 end
 check(not leaked, 'sensitive content never present in any buffer')
 check(#notices > notices_before, 'user notified about the wipe')
@@ -101,13 +101,13 @@ f2:close()
 vim.cmd('edit ' .. fn.fnameescape(tmp2))
 local found_hello = false
 for _, b in ipairs(api.nvim_list_bufs()) do
-    if api.nvim_buf_is_valid(b) then
-        for _, line in ipairs(api.nvim_buf_get_lines(b, 0, -1, false)) do
-            if line == 'hello' then
-                found_hello = true
-            end
-        end
-    end
+	if api.nvim_buf_is_valid(b) then
+		for _, line in ipairs(api.nvim_buf_get_lines(b, 0, -1, false)) do
+			if line == 'hello' then
+				found_hello = true
+			end
+		end
+	end
 end
 check(found_hello, 'ordinary file content loads normally')
 
@@ -123,13 +123,13 @@ f3:close()
 vim.cmd('edit ' .. fn.fnameescape(secret_file2))
 local found_token = false
 for _, b in ipairs(api.nvim_list_bufs()) do
-    if api.nvim_buf_is_valid(b) then
-        for _, line in ipairs(api.nvim_buf_get_lines(b, 0, -1, false)) do
-            if line == 'TOKEN123' then
-                found_token = true
-            end
-        end
-    end
+	if api.nvim_buf_is_valid(b) then
+		for _, line in ipairs(api.nvim_buf_get_lines(b, 0, -1, false)) do
+			if line == 'TOKEN123' then
+				found_token = true
+			end
+		end
+	end
 end
 check(found_token, 'disabled guard lets sensitive file open')
 vim.cmd('GuardToggle') -- re-enable
