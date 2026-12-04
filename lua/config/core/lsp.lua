@@ -345,6 +345,17 @@ local function configure_completion(client, bufnr)
     local popup_enabled = feature_enabled('lsp_popup_completion', true) and not inline_only
 
     if popup_enabled then
+        -- The completion engine (utils.completion) ships dark: it
+        -- takes the buffer only when its own kill flag is on, and
+        -- any failure to load or attach falls through to the
+        -- baseline wiring below, unchanged.
+        if feature_enabled('diver_completion_engine', false) then
+            local ok, engine = pcall(require, 'utils.completion')
+            if ok and engine.attach(client, bufnr) then
+                return
+            end
+        end
+
         lsp.completion.enable(true, client.id, bufnr, {
             autotrigger = true,
             commit_characters = true,
