@@ -36,7 +36,7 @@ local M = {}
 --
 ---@return string
 function M.options_cheatsheet()
-    return 'o=global, bo=buffer, wo=window, opt=list-aware (append/remove/prepend)'
+	return 'o=global, bo=buffer, wo=window, opt=list-aware (append/remove/prepend)'
 end
 
 -- ---------------------------------------------------------------------------
@@ -58,7 +58,7 @@ end
 ---@param rhs string|function
 ---@param opts? vim.keymap.set.Opts
 function M.map(mode, lhs, rhs, opts)
-    vim.keymap.set(mode, lhs, rhs, opts or {})
+	vim.keymap.set(mode, lhs, rhs, opts or {})
 end
 
 -- ---------------------------------------------------------------------------
@@ -81,9 +81,9 @@ end
 ---@param extra? table
 ---@return integer autocmd_id
 function M.on(event, callback, extra)
-    local spec = extra or {}
-    spec.callback = callback
-    return vim.api.nvim_create_autocmd(event, spec)
+	local spec = extra or {}
+	spec.callback = callback
+	return vim.api.nvim_create_autocmd(event, spec)
 end
 
 -- ---------------------------------------------------------------------------
@@ -103,7 +103,7 @@ end
 ---@param last_exclusive integer
 ---@return string[]
 function M.get_lines(bufnr, first_zero_based, last_exclusive)
-    return vim.api.nvim_buf_get_lines(bufnr, first_zero_based, last_exclusive, false)
+	return vim.api.nvim_buf_get_lines(bufnr, first_zero_based, last_exclusive, false)
 end
 
 -- ---------------------------------------------------------------------------
@@ -122,7 +122,7 @@ end
 ---@param callback fun(opts: table)
 ---@param attrs? table
 function M.command(name, callback, attrs)
-    vim.api.nvim_create_user_command(name, callback, attrs or {})
+	vim.api.nvim_create_user_command(name, callback, attrs or {})
 end
 
 -- ---------------------------------------------------------------------------
@@ -148,12 +148,12 @@ end
 ---@param bufnr integer
 ---@return boolean enabled
 function M.enable_completion(client, bufnr)
-    -- The guard is pure Lua truthiness on a (possibly nil) nested field.
-    if client and client.server_capabilities and client.server_capabilities.completionProvider then
-        vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })
-        return true
-    end
-    return false
+	-- The guard is pure Lua truthiness on a (possibly nil) nested field.
+	if client and client.server_capabilities and client.server_capabilities.completionProvider then
+		vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })
+		return true
+	end
+	return false
 end
 
 -- ---------------------------------------------------------------------------
@@ -172,11 +172,11 @@ end
 ---@param repos string[]
 ---@return vim.pack.Spec[]
 function M.pack_specs(repos)
-    local specs = {}
-    for _, repo in ipairs(repos) do
-        table.insert(specs, { src = 'https://github.com/' .. repo, update = true })
-    end
-    return specs
+	local specs = {}
+	for _, repo in ipairs(repos) do
+		table.insert(specs, { src = 'https://github.com/' .. repo, update = true })
+	end
+	return specs
 end
 
 return M

@@ -42,7 +42,7 @@ local M = {}
 ---@param value any
 ---@return type # one of: nil|boolean|number|string|function|table|userdata|thread
 function M.kind_of(value)
-    return type(value)
+	return type(value)
 end
 
 --- Demonstrate Lua truthiness.
@@ -60,9 +60,9 @@ end
 ---@param value any
 ---@return boolean
 function M.is_truthy(value)
-    -- `not not value` collapses any value to a real boolean: the first `not`
-    -- gives the opposite boolean, the second flips it back.
-    return not not value
+	-- `not not value` collapses any value to a real boolean: the first `not`
+	-- gives the opposite boolean, the second flips it back.
+	return not not value
 end
 
 -- ---------------------------------------------------------------------------
@@ -83,7 +83,7 @@ end
 ---@param fallback T
 ---@return T
 function M.default_to(value, fallback)
-    return value or fallback
+	return value or fallback
 end
 
 --- A safe ternary: `cond and a or b`.
@@ -98,7 +98,7 @@ end
 ---@param when_false any
 ---@return any
 function M.ternary(cond, when_true, when_false)
-    return cond and when_true or when_false
+	return cond and when_true or when_false
 end
 
 -- ---------------------------------------------------------------------------
@@ -116,7 +116,7 @@ end
 ---@param one_based number
 ---@return number
 function M.to_zero_based(one_based)
-    return one_based - 1
+	return one_based - 1
 end
 
 -- ---------------------------------------------------------------------------
@@ -135,8 +135,8 @@ end
 ---@return any first
 ---@return any last
 function M.bounds(list)
-    local n = #list
-    return n, list[1], list[n]
+	local n = #list
+	return n, list[1], list[n]
 end
 
 -- ---------------------------------------------------------------------------
@@ -156,11 +156,11 @@ end
 ---@return table|nil module
 ---@return string|nil err
 function M.safe_require(name)
-    local ok, mod = pcall(require, name)
-    if not ok then
-        return nil, mod -- on failure, `mod` holds the error string
-    end
-    return mod, nil
+	local ok, mod = pcall(require, name)
+	if not ok then
+		return nil, mod -- on failure, `mod` holds the error string
+	end
+	return mod, nil
 end
 
 --- Guard a call so a thrown error becomes a soft warning.
@@ -173,15 +173,15 @@ end
 ---@param arg any
 ---@return boolean ran_ok
 function M.call_if_function(maybe_fn, arg)
-    if type(maybe_fn) ~= 'function' then
-        return false
-    end
-    local ok, err = pcall(maybe_fn, arg)
-    if not ok then
-        -- `vim.notify` is the canonical way to surface messages in Neovim.
-        vim.notify(('learn_lua: call failed: %s'):format(err), vim.log.levels.WARN)
-    end
-    return ok
+	if type(maybe_fn) ~= 'function' then
+		return false
+	end
+	local ok, err = pcall(maybe_fn, arg)
+	if not ok then
+		-- `vim.notify` is the canonical way to surface messages in Neovim.
+		vim.notify(('learn_lua: call failed: %s'):format(err), vim.log.levels.WARN)
+	end
+	return ok
 end
 
 -- ---------------------------------------------------------------------------
@@ -202,11 +202,11 @@ end
 ---@param start? integer
 ---@return fun(): integer
 function M.make_counter(start)
-    local n = start or 0 -- captured by the closure below
-    return function()
-        n = n + 1
-        return n
-    end
+	local n = start or 0 -- captured by the closure below
+	return function()
+		n = n + 1
+		return n
+	end
 end
 
 return M

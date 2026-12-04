@@ -28,7 +28,7 @@ local M = {}
 -- @usage local list = learn_tables.make_list(); print(list[1]) --> "bounty"
 ---@return string[]
 function M.make_list()
-    return { 'bounty', 'clipboard', 'docs', 'mime' }
+	return { 'bounty', 'clipboard', 'docs', 'mime' }
 end
 
 --- Walk a list in order with `ipairs`.
@@ -41,9 +41,9 @@ end
 ---@param list any[]
 ---@param fn fun(index: integer, value: any)
 function M.each(list, fn)
-    for index, value in ipairs(list) do
-        fn(index, value)
-    end
+	for index, value in ipairs(list) do
+		fn(index, value)
+	end
 end
 
 -- ---------------------------------------------------------------------------
@@ -62,12 +62,12 @@ end
 ---@param desc string
 ---@return { noremap: boolean, silent: boolean, buffer: integer, desc: string }
 function M.keymap_opts(bufnr, desc)
-    return {
-        noremap = true,
-        silent = true,
-        buffer = bufnr,
-        desc = desc,
-    }
+	return {
+		noremap = true,
+		silent = true,
+		buffer = bufnr,
+		desc = desc,
+	}
 end
 
 --- Walk a map with `pairs` (order NOT guaranteed).
@@ -79,9 +79,9 @@ end
 ---@param map table<any, any>
 ---@param fn fun(key: any, value: any)
 function M.each_pair(map, fn)
-    for key, value in pairs(map) do
-        fn(key, value)
-    end
+	for key, value in pairs(map) do
+		fn(key, value)
+	end
 end
 
 -- ---------------------------------------------------------------------------
@@ -100,14 +100,14 @@ end
 ---@param path string[]
 ---@return any
 function M.dig(root, path)
-    local node = root
-    for _, key in ipairs(path) do
-        if type(node) ~= 'table' then
-            return nil
-        end
-        node = node[key]
-    end
-    return node
+	local node = root
+	for _, key in ipairs(path) do
+		if type(node) ~= 'table' then
+			return nil
+		end
+		node = node[key]
+	end
+	return node
 end
 
 -- ---------------------------------------------------------------------------
@@ -127,16 +127,16 @@ end
 ---@param overrides table
 ---@return table
 function M.merge(base, overrides)
-    -- `vim.tbl_extend('force', ...)` is Neovim's builtin. We re-implement it so
-    -- the mechanics are visible: copy base, then stamp overrides on top.
-    local out = {}
-    for k, v in pairs(base) do
-        out[k] = v
-    end
-    for k, v in pairs(overrides) do
-        out[k] = v
-    end
-    return out
+	-- `vim.tbl_extend('force', ...)` is Neovim's builtin. We re-implement it so
+	-- the mechanics are visible: copy base, then stamp overrides on top.
+	local out = {}
+	for k, v in pairs(base) do
+		out[k] = v
+	end
+	for k, v in pairs(overrides) do
+		out[k] = v
+	end
+	return out
 end
 
 -- ---------------------------------------------------------------------------
@@ -153,7 +153,7 @@ end
 --
 ---@return string
 function M.module_convention()
-    return 'A module is a `local M = {}` table, populated with M.fn = ..., then `return M`.'
+	return 'A module is a `local M = {}` table, populated with M.fn = ..., then `return M`.'
 end
 
 -- ---------------------------------------------------------------------------
@@ -173,11 +173,11 @@ end
 ---@param opts? { severity?: string, source?: string }
 ---@return { severity: string, source: string }
 function M.with_defaults(opts)
-    opts = opts or {}
-    return {
-        severity = opts.severity or 'WARN',
-        source = opts.source or 'diver',
-    }
+	opts = opts or {}
+	return {
+		severity = opts.severity or 'WARN',
+		source = opts.source or 'diver',
+	}
 end
 
 return M
