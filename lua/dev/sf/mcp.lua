@@ -1,4 +1,4 @@
--- /qompassai/Diver/lua/salesforce/mcp.lua
+-- /qompassai/Diver/lua/dev/sf/mcp.lua
 -- Qompass AI Diver Salesforce Hosted MCP Client
 --
 -- Plain words: connects Neovim to Salesforce Hosted MCP Servers over
@@ -23,7 +23,7 @@
 -- This is separate from ai.mcp.client, which speaks stdio JSON-RPC to
 -- local server processes. A remote hosted server cannot be spawned, so
 -- a different transport was required.
----@module 'salesforce.mcp'
+---@module 'dev.sf.mcp'
 
 local api = vim.api
 local fn = vim.fn

@@ -65,7 +65,7 @@ function M.setup(opts)
 	require('ai.dataaccess').setup()
 	require('ai.recon').setup()
 	require('ai.huggingface').setup()
-	require('salesforce.mcp').setup()
+	require('dev.sf.mcp').setup()
 end
 
 return M

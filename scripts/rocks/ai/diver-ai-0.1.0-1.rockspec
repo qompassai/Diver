@@ -5,7 +5,7 @@ source = {
     dir = 'luarocks/ai',
 }
 description = {
-    summary = 'Diver AI suite: ai.* harness (registry/supervisor/policy), MCP, ACP, A2A, herd, rose integration, media, recon, plus salesforce.mcp.',
+    summary = 'Diver AI suite: ai.* harness (registry/supervisor/policy), MCP, ACP, A2A, herd, rose integration, media, recon, plus dev.sf.mcp.',
     homepage = 'https://github.com/qompassai/luarocks',
     license = 'Apache-2.0',
 }
@@ -171,6 +171,6 @@ build = {
         ['ai.websocket.client'] = 'lua/ai/websocket/client.lua',
         ['ai.websocket.frame'] = 'lua/ai/websocket/frame.lua',
         ['ai.websocket.server'] = 'lua/ai/websocket/server.lua',
-        ['salesforce.mcp'] = 'lua/salesforce/mcp.lua'
+        ['dev.sf.mcp'] = 'lua/dev/sf/mcp.lua'
     }
 }

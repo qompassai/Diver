@@ -1,6 +1,6 @@
 # diver-ai
 
-Diver AI suite: ai.* harness (registry/supervisor/policy), MCP, ACP, A2A, herd, rose integration, media, recon, plus salesforce.mcp.
+Diver AI suite: ai.* harness (registry/supervisor/policy), MCP, ACP, A2A, herd, rose integration, media, recon, plus dev.sf.mcp.
 
 Part of [qompassai/luarocks](https://github.com/qompassai/luarocks) — the
 standalone LuaRocks distribution of the [diver](https://github.com/qompassai/diver)
@@ -179,7 +179,7 @@ bootstrap snippet.
 - `ai.websocket.client`
 - `ai.websocket.frame`
 - `ai.websocket.server`
-- `salesforce.mcp`
+- `dev.sf.mcp`
 
 ## Hosting note
 
