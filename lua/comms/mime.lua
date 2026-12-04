@@ -52,7 +52,7 @@ local function collect_mime_extensions()
 		end
 		for line in file:lines() do
 			if line:sub(1, 1) ~= '#' and line:match('%S') then
-				local _, mtype, glob = line:match('^([^:]+):([^:]+):([^:]+)') ---:TODO
+				local _, mtype, glob = line:match('^([^:]+):([^:]+):([^:]+)') -- TODO(matt):
 				if mtype and glob and glob ~= '__NOGLOBS__' then
 					local ext = glob:match('^%*%.([^%*]+)$')
 					if ext and ext ~= '' then

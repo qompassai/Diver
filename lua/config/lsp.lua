@@ -13,7 +13,7 @@ local M = {}
 local servers = {
 	'ada_ls',
 	'agentscript_ls',
-	'ai_ls', ---:TODO validate
+	'ai_ls', -- TODO(matt): validate
 	'aiken_ls',
 	'air_ls',
 	'alloy_ls',
@@ -22,13 +22,13 @@ local servers = {
 	'arduino_ls',
 	'asm_ls',
 	'astgrep_ls',
-	'astro_ls', ---:TODO  validate ---@source https://github.com/withastro/astro/tree/main/packages/language-tools
+	'astro_ls', -- TODO(matt): validate ---@source https://github.com/withastro/astro/tree/main/packages/language-tools
 	'atlas_ls',
 	'atopile_ls',
 	'autotoo_ls',
 	'avalonia_ls',
 	'awk_ls',
-	'b_ls', ---:TODO validate ---@source https://github.com/hhu-stups/b-language-server
+	'b_ls', -- TODO(matt): validate ---@source https://github.com/hhu-stups/b-language-server
 	'bacon_ls',
 	'basedpy_ls',
 	'bash_ls',
@@ -41,38 +41,38 @@ local servers = {
 	'bq_ls',
 	'brioche_ls',
 	'bsc_ls',
-	'buck2_ls', ---:TODO validate, add to README
+	'buck2_ls', -- TODO(matt): validate, add to README
 	'buf_ls',
 	'c3_ls',
 	'cairo_ls',
 	'cds_ls',
-	'chpl_ls', ---:TODO validate ---@source https://github.com/chapel-lang/chapel/tree/main/tools/chpl-language-server
+	'chpl_ls', -- TODO(matt): validate ---@source https://github.com/chapel-lang/chapel/tree/main/tools/chpl-language-server
 	'clangd_ls',
 	'clarinet_ls',
 	'clojure_ls',
 	'cmake_ls',
 	'cobol_ls',
-	'codeql_ls', ---:TODO ---@source https://github.com/github/codeql
-	-- 'copilot_ls.lua', ---:TODO validate
+	'codeql_ls', -- TODO(matt): ---@source https://github.com/github/codeql
+	-- 'copilot_ls.lua', -- TODO(matt): validate
 	'crates_ls',
 	'crystalline_ls',
 	'csharp_ls',
 	--lsp/dexter_ls.lua
 	--lsp/zizmor_ls.lua
-	'cucumber_ls', ---:TODO Validate
+	'cucumber_ls', -- TODO(matt): Validate
 	--cql_ls
-	'dafny_ls', ---:TODO validate
-	--'delphi_ls' ---:TODO
+	'dafny_ls', -- TODO(matt): validate
+	--'delphi_ls' -- TODO(matt):
 	---@source https://docwiki.embarcadero.com/RADStudio/Florence/en/Code_Insight_Reference
-	'dj_ls', ---:TODO
-	'djt_ls', ---:TODO
-	'docker_ls', ---:TODO
-	'dockercompose_ls', ---:TODO
+	'dj_ls', -- TODO(matt):
+	'djt_ls', -- TODO(matt):
+	'docker_ls', -- TODO(matt):
+	'dockercompose_ls', -- TODO(matt):
 	'dockerx_ls',
-	'dolmen_ls', ---:TODO validate
-	'dot_ls', ---:TODO
-	'dts_ls', ---:TODO validate
-	'earthly_ls', ---:TODO validate
+	'dolmen_ls', -- TODO(matt): validate
+	'dot_ls', -- TODO(matt):
+	'dts_ls', -- TODO(matt): validate
+	'earthly_ls', -- TODO(matt): validate
 	'elixir_ls',
 	'elm_ls',
 	'elp_ls',
@@ -90,42 +90,42 @@ local servers = {
 	'gleam_ls',
 	'glslana_ls',
 	'glsld_ls',
-	'gn_ls', ---:TODO validate
+	'gn_ls', -- TODO(matt): validate
 	-- os(https://github.com/google/gn-language-server) vs msft(https://github.com/microsoft/gnls)
-	'golangcilint_ls', ---:TODO validate
+	'golangcilint_ls', -- TODO(matt): validate
 	'gop_ls',
-	'grain_ls', --:TODO validate ---@source https://github.com/grain-lang/grain
+	'grain_ls', -- TODO(matt): validate ---@source https://github.com/grain-lang/grain
 	'graphql_ls',
-	--'groovymoon_ls'       ---:TODO ---@source https://github.com/GroovyLanguageServer/groovy-language-server
-	'h_ls', ---:TODO validate ---@source https://haskell-language-server.readthedocs.io/en/latest/index.html
+	--'groovymoon_ls'       -- TODO(matt): ---@source https://github.com/GroovyLanguageServer/groovy-language-server
+	'h_ls', -- TODO(matt): validate ---@source https://haskell-language-server.readthedocs.io/en/latest/index.html
 	'helm_ls',
-	'hlasm_ls', ---:TODO validate
+	'hlasm_ls', -- TODO(matt): validate
 	'hoon_ls',
 	'html_ls',
 	'htmlhint_ls',
 	'htmx_ls',
-	'idris2_ls', ---:TODO validate ---@source https://github.com/idris-community/idris2-lsp
+	'idris2_ls', -- TODO(matt): validate ---@source https://github.com/idris-community/idris2-lsp
 	'intelephense_ls',
-	--'intellisense_ls'     ---:TODO ---@source https://github.com/tailwindlabs/tailwindcss-intellisense
-	'janet_ls', ---:TODO install janet-lsp, jpm, validate ---@source
+	--'intellisense_ls'     -- TODO(matt): ---@source https://github.com/tailwindlabs/tailwindcss-intellisense
+	'janet_ls', -- TODO(matt): install janet-lsp, jpm, validate ---@source
 	'java_ls',
 	'jdt_ls',
-	'jimmerdto_ls', ---:TODO validate ---@source https://github.com/Enaium/jimmer-dto-lsp
-	'jinja_ls', ---:TODO
+	'jimmerdto_ls', -- TODO(matt): validate ---@source https://github.com/Enaium/jimmer-dto-lsp
+	'jinja_ls', -- TODO(matt):
 	'jq_ls',
 	'json_ls',
-	'jsonld_ls', ----:TODO validate
-	'jsonnet_ls', ---:TODO validate
+	'jsonld_ls', -- TODO(matt): validate
+	'jsonnet_ls', -- TODO(matt): validate
 	'julia_ls',
 	'just_ls',
-	'kconfig_ls', ---:TODO ---@source https://github.com/anakin4747/kconfig-language-server
-	--'kedro_ls'            ---:TODO ---@source https://github.com/kedro-org/vscode-kedro
+	'kconfig_ls', -- TODO(matt): ---@source https://github.com/anakin4747/kconfig-language-server
+	--'kedro_ls'            -- TODO(matt): ---@source https://github.com/kedro-org/vscode-kedro
 	'kotlin_ls',
 	'laravel_ls',
-	'larkparse_ls', ---:TODO validate ---@source https://github.com/dynovaio/lark-parser-language-server
+	'larkparse_ls', -- TODO(matt): validate ---@source https://github.com/dynovaio/lark-parser-language-server
 	'lean_ls',
-	'lelwel_ls', ---:TODO validate ---@source https://github.com/0x2a-42/lelwel
-	'lemminx_ls', ---:TODO validate
+	'lelwel_ls', -- TODO(matt): validate ---@source https://github.com/0x2a-42/lelwel
+	'lemminx_ls', -- TODO(matt): validate
 	'ltexplus_ls',
 	'lua_ls',
 	'luau_ls',
@@ -141,7 +141,7 @@ local servers = {
 	'mlirpdll_ls',
 	'mm0_ls',
 	'mojo_ls',
-	'motoko_ls', ---:TODO validate ---@source  https://github.com/dfinity/vscode-motoko
+	'motoko_ls', -- TODO(matt): validate ---@source  https://github.com/dfinity/vscode-motoko
 	'msbuildptoo_ls',
 	'muon_ls',
 	'mutt_ls',
@@ -158,48 +158,48 @@ local servers = {
 	'opencl_ls',
 	'openscad_ls',
 	'oxlint_ls', ---lsp/linter
-	'pas_ls', ---:TODO validate ---@source https://github.com/genericptr/pascal-language-server
-	'pb_ls', ---:TODO validate ---@source https://git.sr.ht/~rrc/pbls
+	'pas_ls', -- TODO(matt): validate ---@source https://github.com/genericptr/pascal-language-server
+	'pb_ls', -- TODO(matt): validate ---@source https://git.sr.ht/~rrc/pbls
 	'perl_ls',
-	'perlnav_ls', ---:TODO validate
+	'perlnav_ls', -- TODO(matt): validate
 	'perlp_ls',
-	'pest_ls', ---:TODO validate https://github.com/pest-parser/pest-ide-tools
+	'pest_ls', -- TODO(matt): validate https://github.com/pest-parser/pest-ide-tools
 	'phan_ls',
-	--'pharo_ls'            ---:TODO https://github.com/badetitou/Pharo-LanguageServer
+	--'pharo_ls'            -- TODO(matt): https://github.com/badetitou/Pharo-LanguageServer
 	'phpactor_ls',
-	'pico8_ls', ---:TODO validate
+	'pico8_ls', -- TODO(matt): validate
 	'please_ls',
-	'pli_ls', ---:TODO validate ---@source https://github.com/zowe/zowe-pli-language-support
-	'poryscript_ls', ---:TODO validate  ---@source https://github.com/huderlem/poryscript-pls
+	'pli_ls', -- TODO(matt): validate ---@source https://github.com/zowe/zowe-pli-language-support
+	'poryscript_ls', -- TODO(matt): validate  ---@source https://github.com/huderlem/poryscript-pls
 	'postgres_ls',
 	'prisma_ls',
-	'prolog_ls', ---:TODO validate
+	'prolog_ls', -- TODO(matt): validate
 	'proto_ls',
 	'psalm_ls', ---lsp/linter
 	'pug_ls',
 	'puppet_ls',
 	'pyrefly_ls',
-	'qlue_ls', ---:TODO validate
+	'qlue_ls', -- TODO(matt): validate
 	'qml_ls',
-	'racket_ls', ---:TODO
-	--'raku_ls'             ---:TODO ---@source https://github.com/bscan/RakuNavigator
-	--'rascal_ls'           ---:TODO validate
-	--'rech_ls'             ---:TODO https://github.com/RechInformatica/rech-editor-cobol/tree/master/src/lsp
-	'regal_ls', ---:TODO validate ---linter/lsp
-	'rego_ls', ---:TODO validate
+	'racket_ls', -- TODO(matt):
+	--'raku_ls'             -- TODO(matt): ---@source https://github.com/bscan/RakuNavigator
+	--'rascal_ls'           -- TODO(matt): validate
+	--'rech_ls'             -- TODO(matt): https://github.com/RechInformatica/rech-editor-cobol/tree/master/src/lsp
+	'regal_ls', -- TODO(matt): validate ---linter/lsp
+	'rego_ls', -- TODO(matt): validate
 	'rescript_ls',
 	'robotcode_ls',
 	'robotframework_ls',
-	'rocq_ls', ---:TODO validate ---@source https://github.com/rocq-prover/vsrocq
+	'rocq_ls', -- TODO(matt): validate ---@source https://github.com/rocq-prover/vsrocq
 	'ron_ls', ---@source https://github.com/jasonjmcghee/ron-lsp
 	'roslyn_ls',
 	'rpmspec_ls',
 	'rubocop_ls',
-	'ruby_ls', ---:TODO validate
+	'ruby_ls', -- TODO(matt): validate
 	'ruff_ls',
 	'rune_ls',
 	'rustana_ls',
-	'shopifytheme_ls', ---:TODO validate
+	'shopifytheme_ls', -- TODO(matt): validate
 	'slangd_ls', ---lsp/linter
 	'slint_ls',
 	'smithy_ls',
@@ -221,17 +221,17 @@ local servers = {
 	'superhtml_ls',
 	'sv_ls',
 	'svelte_ls',
-	--'sway_ls'   ---:TODO https://github.com/FuelLabs/sway/tree/master/sway-lsp
-	'sysl_ls', ---:TODO validate https://github.com/anz-bank/sysl
-	'systemd_ls', ---:TODO validate https://github.com/JFryy/systemd-lsp
+	--'sway_ls'   -- TODO(matt): https://github.com/FuelLabs/sway/tree/master/sway-lsp
+	'sysl_ls', -- TODO(matt): validate https://github.com/anz-bank/sysl
+	'systemd_ls', -- TODO(matt): validate https://github.com/JFryy/systemd-lsp
 	'tailwindcss_ls',
 	'taplo_ls',
-	'tcl_ls', ---:TODO validate https://github.com/nmoroze/tclint
+	'tcl_ls', -- TODO(matt): validate https://github.com/nmoroze/tclint
 	'templ_ls',
 	'termux_ls',
 	'texlab_ls',
 	'text_ls',
-	'tilt_ls', ---:TODO install/validate ---@source https://github.com/tilt-dev/tilt
+	'tilt_ls', -- TODO(matt): install/validate ---@source https://github.com/tilt-dev/tilt
 	'tofu_ls',
 	'tombi_ls', ---lsp/linter
 	'tsgo_ls',
@@ -240,20 +240,20 @@ local servers = {
 	'twiggy_ls',
 	'ty_ls',
 	'typeprof_ls',
-	'tyranoscript_ls', ---:TODO validate ---@source https://github.com/void2610/tyranoscript-lsp
-	'uiua_ls', ---:TODO validate  ---@source https://github.com/uiua-lang/uiua/
-	'unison_ls', ---:TODO validate
+	'tyranoscript_ls', -- TODO(matt): validate ---@source https://github.com/void2610/tyranoscript-lsp
+	'uiua_ls', -- TODO(matt): validate  ---@source https://github.com/uiua-lang/uiua/
+	'unison_ls', -- TODO(matt): validate
 	---@source https://github.com/unisonweb/unison/blob/trunk/docs/language-server.markdown
 	---'uv_ls', --doesn't compile
-	--'vana_ls' ---TODO: install/validate ---@source  https://github.com/vlang/v-analyzer
-	'vacuum_ls', ---TODO: install/validate ---@source  https://github.com/daveshanley/vacuum
+	--'vana_ls' -- TODO(matt): install/validate ---@source  https://github.com/vlang/v-analyzer
+	'vacuum_ls', -- TODO(matt): install/validate ---@source  https://github.com/daveshanley/vacuum
 	'veridian_ls',
 	'veryl_ls',
-	'vim_ls', ---TODO: validate ---@source https://github.com/iamcco/vim-language-server
+	'vim_ls', -- TODO(matt): validate ---@source https://github.com/iamcco/vim-language-server
 	'visualforce_ls', ---@source https://github.com/forcedotcom/salesforcedx-vscode
-	'vue_ls', ---:TODO validate ---@source  https://github.com/vuejs/language-tools/tree/master/packages/language-server
+	'vue_ls', -- TODO(matt): validate ---@source  https://github.com/vuejs/language-tools/tree/master/packages/language-server
 	'wasmlangtoo_ls',
-	'wc_ls', ---:TODO install/validate-  ---@source https://github.com/wc-toolkit/wc-language-server
+	'wc_ls', -- TODO(matt): install/validate-  ---@source https://github.com/wc-toolkit/wc-language-server
 	'wgslana_ls',
 	'yaml_ls',
 	'yara_ls',

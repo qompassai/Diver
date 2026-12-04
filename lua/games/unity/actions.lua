@@ -59,7 +59,7 @@ function M.build_project()
 	})
 end
 
--- TODO (README): "multi-target batch build (-buildTarget matrix)".
+-- TODO(matt): (README): "multi-target batch build (-buildTarget matrix)".
 function M.build_target_matrix()
 	local root = util.require_root()
 	if not root then

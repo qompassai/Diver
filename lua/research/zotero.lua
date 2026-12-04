@@ -298,7 +298,7 @@ end
 ---@param path string File path
 ---@return integer
 local function getmtime(path)
-	-- TODO: Check how frequently this function is called by different completion plugins
+	-- TODO(matt): Check how frequently this function is called by different completion plugins
 	-- local time_now = vim.uv.gettimeofday()
 	-- vim.notify("time now: " .. tostring(time_now))
 	local fd = vim.uv.fs_open(path, 'r', tonumber('0444', 8))
