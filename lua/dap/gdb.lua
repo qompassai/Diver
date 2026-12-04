@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/gdb.lua
+-- /qompassai/Diver/lua/dap/gdb.lua
 -- Qompass AI Diver Native GDB DAP Foundation Configuration
+-- ~/.config/nvim/lua/dap/gdb.lua
 ---@source https://sourceware.org/gdb/current/onlinedocs/gdb.html/Debugger-Adapter-Protocol.html
 ---@source https://github.com/bminor/binutils-gdb
 

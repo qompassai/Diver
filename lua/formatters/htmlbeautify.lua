@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/htmlbeautify.lua
+-- /qompassai/Diver/lua/formatters/htmlbeautify.lua
 -- Qompass AI Diver Htmlbeautify Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/htmlbeautify.lua
 ---@module 'formatters.htmlbeautify'
 ---@source https://github.com/threedaymonk/htmlbeautifier/blob/HEAD/README.md
 ---

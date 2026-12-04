@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/recon/parse.lua
+-- Qompass AI Diver Ai Recon Parse
 -- Parsers for recon tool output.
--- Copyright (C) 2026 Qompass AI, All rights reserved.
 -- ----------------------------------------
 --
 -- Plain words: recon tools print text. This module turns that

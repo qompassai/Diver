@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/dev/sf/apex.lua
+-- Qompass AI Diver Salesforce Apex Utils
 --- Salesforce Apex helpers — run and test Apex from Neovim.
 ---
 --- Plain-language version: Apex is Salesforce's programming language. This module runs the current file or
 --- selection, starts interactive sessions, tails logs, and runs test classes -- all through the Salesforce CLI. It
 --- runs when you invoke its commands; it needs the `sf` CLI and a Salesforce org to talk to.
 ---@module 'dev.sf.apex'
--- /qompassai/Diver/lua/dev/sf/apex.lua
--- Qompass AI Diver Salesforce Apex Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 local core = require('dev.sf.core')
 local fn = vim.fn

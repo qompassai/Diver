@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/wire.lua
+-- Qompass AI Diver Dev Browser Bidi Wire
+---@module 'dev.browser.bidi.wire'
 -- Purpose: WebDriver BiDi framing over one WebSocket. Owns NO socket:
 -- pure logic, plain-Lua testable. Tracks an id counter, a pending table
 -- mapping command ids to callbacks, and a method-keyed event handler

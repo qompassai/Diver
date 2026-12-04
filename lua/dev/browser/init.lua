@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/init.lua
+-- Qompass AI Diver Dev Browser
+---@module 'dev.browser'
 -- Purpose: lazy entry point for dev.browser. require() is side-effect
 -- free; setup() is idempotent, wires the BiDi session API and the :Bidi*
 -- commands, then pcall-guards a hook for the future dev.browser.cdp

@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/budget.lua
--- Qompass AI Agent Harness: run budgets (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/budget.lua
+-- Qompass AI Diver Agent Harness: run budgets (Tiger Style)
+---@module 'ai.harness.budget'
 -- ----------------------------------------
 -- Hard loop limits per run: turns, tool calls, tokens, wall time, bytes,
 -- and optional monetary cost. Exhausting a budget is a distinct terminal

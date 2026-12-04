@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/scalafmt.lua
+-- Qompass AI Diver Formatters Scalafmt
 -- ~/.config/nvim/lua/formatters/scalafmt.lua
 -- Native Scalafmt formatter specification for Neovim 0.13+ / LuaJIT.
 ---@source https://github.com/scalameta/scalafmt

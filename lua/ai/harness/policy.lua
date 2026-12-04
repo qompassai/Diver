@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/policy.lua
--- Qompass AI Agent Harness: one authorization decision point (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/policy.lua
+-- Qompass AI Diver Agent Harness: one authorization decision point (Tiger Style)
+---@module 'ai.harness.policy'
 -- ----------------------------------------
 -- The only path from a model proposal to a side effect. Risk classes, not
 -- a single confirmation boolean. Default-deny: a missing policy, a missing

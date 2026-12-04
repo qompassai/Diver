@@ -1,5 +1,6 @@
--- qompassai/lua/linters/commitlint.lua
+-- /qompassai/Diver/lua/linters/commitlint.lua
 -- Qompass AI Diver Native Commitlint Linter
+-- qompassai/lua/linters/commitlint.lua
 ---@module 'linters.commitlint'
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");

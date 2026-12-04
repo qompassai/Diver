@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/bean_format.lua
+-- Qompass AI Diver Formatters Bean Format
 -- ~/.config/nvim/lua/formatters/bean_format.lua
 -- Native bean-format Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.bean_format'

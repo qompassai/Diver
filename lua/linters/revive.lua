@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/revive.lua
+-- /qompassai/Diver/lua/linters/revive.lua
 -- Qompass AI Diver Revive Linter Spec
 ---@module 'linters.revive'
 return ---@type vim.lint.Config

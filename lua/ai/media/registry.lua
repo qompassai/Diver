@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/media/registry.lua
--- Qompass AI Media Backend Registry (Tiger Style)
+-- Qompass AI Diver Media Backend Registry (Tiger Style)
 ---@module 'ai.media.registry'
 -- Named registry of media-generation backends (audio/image/video).
 -- Detection is runtime probing only: a backend is available when its

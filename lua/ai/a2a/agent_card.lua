@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/a2a/agent_card.lua
--- Qompass AI A2A Agent Directory (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- Qompass AI Diver A2A Agent Directory (Tiger Style)
+---@module 'ai.a2a.agent_card'
 -- ----------------------------------------
 -- An AgentCard is A2A's discovery document: who the agent is, where to
 -- POST JSON-RPC, and what it can do. This module validates cards

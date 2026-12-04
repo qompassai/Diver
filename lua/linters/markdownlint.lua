@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/markdownlint.lua
+-- Qompass AI Diver Markdownlint
 -- /qompassai/lua/linters/markdownlint.lua
--- Qompass AI Markdownlint
 ---@module 'linters.markdownlint'
 return ---@type vim.lint.Config
 {

@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/store/init.lua
+-- Qompass AI Diver Dap Store
+---@module 'dap.store'
 -- ~/.config/nvim/lua/dap/store/init.lua
 local common = require('dap.store.common')
 

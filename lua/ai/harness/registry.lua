@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/registry.lua
--- Qompass AI Agent Harness: explicit adapter/tool/workflow registry (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/registry.lua
+-- Qompass AI Diver Agent Harness: explicit adapter/tool/workflow registry (Tiger Style)
+---@module 'ai.harness.registry'
 -- ----------------------------------------
 -- Explicit registration, never implicit discovery. Adapters, tools, and
 -- workflows are named, validated, and listed in sorted order so behavior

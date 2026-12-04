@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/ui.lua
+-- Qompass AI Diver Ai Rose Ui
 -- Native Rose chat buffer (Tiger Style)
 ---@module 'ai.rose.ui'
 -- The rose://chat scratch buffer: open/append/close with bounded memory.

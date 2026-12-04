@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/scalacli.lua
--- Qompass AI Scalacli
+-- /qompassai/Diver/lua/dev/bsp/servers/scalacli.lua
+-- Qompass AI Diver Scalacli
 --- scala-cli resolver for the native BSP client.
 ---
 --- Plain-language version: scala-cli is the friendly way to run Scala (and

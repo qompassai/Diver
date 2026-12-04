@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/gdscript-linter.lua
+-- Qompass AI Diver Checkcode
 -- /qompassai/lua/linters/checkcode.lua
--- Qompass AI Checkcode
 ---@module 'linters.gdscript-linter'
 
 ---@source https://github.com/graydwarf/godot-gdscript-linter

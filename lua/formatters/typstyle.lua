@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/typstyle.lua
+-- Qompass AI Diver Formatters Typstyle
 -- ~/.config/nvim/lua/formatters/typstyle.lua
 -- typstyle formatter
 ---@module 'formatters.typstyle'

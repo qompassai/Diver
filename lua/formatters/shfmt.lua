@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/shfmt.lua
+-- /qompassai/Diver/lua/formatters/shfmt.lua
 -- Qompass AI Diver shfmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/shfmt.lua
 ---@source https://github.com/mvdan/sh
 
 --- Shell formatter — tidies sh/bash scripts piped through stdin.

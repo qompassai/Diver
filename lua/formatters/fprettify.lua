@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/fprettify.lua
+-- Qompass AI Diver Formatters Fprettify
 -- ~/.config/nvim/lua/formatters/fprettify.lua
 -- Native fprettify Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.fprettify'

@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/zig_fmt.lua
+-- Qompass AI Diver Formatters Zig Fmt
 -- ~/.config/nvim/lua/formatters/zig_fmt.lua
 -- Native zig fmt Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.zig_fmt'

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/discovery.lua
--- Qompass AI MCP Server Discovery (Tiger Style)
+-- Qompass AI Diver MCP Server Discovery (Tiger Style)
 ---@module 'ai.mcp.discovery'
 -- Find MCP servers worth installing and register them after explicit
 -- user confirmation. Two search backends:

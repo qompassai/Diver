@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/linters/slang.lua
--- Qompass AI Slang SystemVerilog Linter
+-- Qompass AI Diver Slang SystemVerilog Linter
 ---@module 'linters.slang'
 ---@source https://github.com/MikePopoloski/slang
 ---@source https://sv-lang.com/command-line-ref.html

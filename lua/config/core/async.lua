@@ -1,9 +1,10 @@
 #!/usr/bin/env luajit
+-- /qompassai/Diver/lua/config/core/async.lua
+-- Qompass AI Diver Config Core Async
+---@module 'config.core.async'
 ---@version JIT
 -- #################################################################
--- /qompassai/Diver/lua/config/core/async.lua
 -- Native Neovim 0.13+ Async Utilities
--- Copyright (C) 2026, All rights reserved
 -- SPDX-License-Identifier: Apache-2.0
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");

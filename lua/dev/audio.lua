@@ -1,6 +1,6 @@
--- /qompassai/Diver/lua/media/csound.lua
+-- /qompassai/Diver/lua/dev/audio.lua
 -- Qompass AI Diver Media CSound Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
+---@module 'dev.audio'
 -- ----------------------------------------
 
 local M = {}

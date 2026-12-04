@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/perltidy.lua
+-- /qompassai/Diver/lua/formatters/perltidy.lua
 -- Qompass AI Diver Perltidy Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/perltidy.lua
 ---@module 'formatters.perltidy'
 ---@source https://metacpan.org/dist/Perl-Tidy/view/bin/perltidy
 ---

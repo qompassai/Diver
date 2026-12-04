@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/zombie.lua
+-- Qompass AI Diver Security Zombie
 --- Zombie-process guard — the "clean up your toys" rule.
 ---
 --- Plain-language version: when Neovim starts a helper program in the

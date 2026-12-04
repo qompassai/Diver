@@ -1,6 +1,6 @@
--- /qompassai/Diver/lua/ai/security/init.lua
--- Qompass AI AI-Security Entry Point (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/security/ai.lua
+-- Qompass AI Diver AI-Security Entry Point (Tiger Style)
+---@module 'security.ai'
 -- ----------------------------------------
 -- Content scanner that runs over files/images BEFORE they enter AI
 -- context or get executed, plus a tool-call confirmation policy

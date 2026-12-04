@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/latexindent.lua
+-- /qompassai/Diver/lua/formatters/latexindent.lua
 -- Qompass AI Diver Latexindent Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/latexindent.lua
 ---@module 'formatters.latexindent'
 ---@source https://www.tug.org/texmf/doc/support/latexindent/latexindent.pdf
 ---

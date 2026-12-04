@@ -1,6 +1,8 @@
+-- /qompassai/Diver/lua/dev/scip/registry.lua
+-- Qompass AI Diver SCIP Registry
+---@module 'dev.scip.registry'
 -- #################################################################
 -- /qompassai/lua/scip/registry.lua
--- Qompass AI Diver SCIP Registry
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 -- #################################################################

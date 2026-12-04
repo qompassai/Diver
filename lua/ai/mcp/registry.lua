@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/registry.lua
--- Qompass AI MCP Server Registry (Tiger Style)
+-- Qompass AI Diver MCP Server Registry (Tiger Style)
 ---@module 'ai.mcp.registry'
 -- CRUD over the MCP server registry: name -> {command, args, env, cwd,
 -- enabled}. Persisted as JSON at stdpath('data')/ai/mcp/servers.json with

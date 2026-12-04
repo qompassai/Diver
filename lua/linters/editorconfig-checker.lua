@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/editorconfig-checker.lua
+-- Qompass AI Diver Checkpatch
 --- editorconfig-checker linter adapter — .editorconfig rule checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches
@@ -7,7 +9,6 @@
 ---@module 'linters.editorconfig_checker'
 -- #################################################################
 -- /qompassai/lua/linters/checkpatch.lua
--- Qompass AI Checkpatch
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

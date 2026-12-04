@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/node.lua
+-- /qompassai/Diver/lua/dap/node.lua
 -- Qompass AI Diver Native JavaScript/TypeScript Debug Configuration
+-- ~/.config/nvim/lua/dap/node.lua
 ---@module 'dap.node'
 ---@source https://github.com/microsoft/vscode-js-debug
 ---@source https://github.com/microsoft/vscode-js-debug/blob/main/OPTIONS.md

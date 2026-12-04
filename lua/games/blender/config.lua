@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/config.lua
--- Qompass AI Blender Config
+-- Qompass AI Diver Blender Config
 ---@module 'games.blender.config'
 -- Blender engine configuration: binary discovery, the pinned
 -- release this module was validated against, and every bound the

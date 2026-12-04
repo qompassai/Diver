@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/linters/yq.lua
+-- Qompass AI Diver Linters Yq
 -- Native yq YAML syntax linter — Neovim 0.13+ / LuaJIT
 ---@module 'linters.yq'
 ---@source https://github.com/mikefarah/yq/tree/c14f446382944492701b16c1ddb48bb9dbe683e3

@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/gradle.lua
+-- Qompass AI Diver Gradle
 -- /qompassai/lua/dev/apps/android/gradle.lua
--- Qompass AI Gradle
 ---@module 'dev.apps.android.gradle'
 local M = {}
 

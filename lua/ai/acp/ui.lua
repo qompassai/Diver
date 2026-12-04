@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/ui.lua
--- Qompass AI ACP Chat Buffer Rendering (Tiger Style)
+-- Qompass AI Diver ACP Chat Buffer Rendering (Tiger Style)
 ---@module 'ai.acp.ui'
 
 local api = vim.api

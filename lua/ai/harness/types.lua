@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/harness/types.lua
--- Qompass AI Agent Harness: canonical contracts (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/types.lua
+-- Qompass AI Diver Agent Harness: canonical contracts (Tiger Style)
 ---@module 'ai.harness.types'
 -- Canonical run/event/budget/capability contracts for the protocol-neutral
 -- agent harness. Every protocol adapter (acp, a2a, mcp, phlow, rose, herd)

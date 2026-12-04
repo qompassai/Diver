@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/wgslfmt.lua
+-- Qompass AI Diver Formatters Wgslfmt
 --- WGSL formatter adapter — keeps GPU shader code tidy.
 ---
 --- Plain-language version: WGSL is the language used to write GPU shaders for

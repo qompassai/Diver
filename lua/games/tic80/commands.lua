@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/tic80/commands.lua
--- Qompass AI TIC-80 Commands
+-- Qompass AI Diver TIC-80 Commands
 --- User commands for TIC-80: `:Tic80` menu, `:Tic80Action <id>`, one
 --- `:Tic80<Id>` per action, plus the legacy `:Tic80Run`/`:Tic80Stop`/
 --- `:Tic80Watch` commands preserved from the original module.

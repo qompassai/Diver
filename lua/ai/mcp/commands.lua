@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/commands.lua
--- Qompass AI MCP User Commands (Tiger Style)
+-- Qompass AI Diver MCP User Commands (Tiger Style)
 ---@module 'ai.mcp.commands'
 -- The user-facing surface of the MCP manager: browse servers, register,
 -- enable/disable and remove them, inspect and call their tools, search

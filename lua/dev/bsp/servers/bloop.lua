@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/bloop.lua
--- Qompass AI Bloop
+-- /qompassai/Diver/lua/dev/bsp/servers/bloop.lua
+-- Qompass AI Diver Bloop
 --- Bloop compile server resolver for the native BSP client.
 ---
 --- Plain-language version: Bloop is a standalone compile server. sbt,

@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/phpinsights.lua
+-- Qompass AI Diver PHPInsights
 --- phpinsights linter adapter — PHP code-quality checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches
@@ -6,7 +8,6 @@
 ---@module 'linters.phpinsights'
 -- #################################################################
 -- /qompassai/lua/linters/phpinsights.lua
--- Qompass AI PHPInsights
 -- SPDX-License-Identifier: Apache-2.0
 -- Licensed under the Apache License, Version 2.0 (the "License");
 -- you may not use this file except in compliance with the License.

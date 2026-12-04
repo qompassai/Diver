@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/debugbridge/scanbreak.lua
--- Qompass AI Debug Bridge: scan-gate + stop-hook (Tiger Style)
+-- /qompassai/Diver/lua/ai/debugbridge/scanbreak.lua
+-- Qompass AI Diver Debug Bridge: scan-gate + stop-hook (Tiger Style)
 ---@module 'ai.debugbridge.scanbreak'
 -- Two halves of one tripwire.
 --

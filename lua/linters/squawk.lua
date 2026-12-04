@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/linters/squawk.lua
+-- Qompass AI Diver Linters Squawk
 -- Native Squawk PostgreSQL migration linter — Neovim 0.13+ / LuaJIT
 ---@module 'linters.squawk'
 ---@source https://github.com/sbdchd/squawk/tree/2167b892a6f204c96b08b522df782a88898c1d2d

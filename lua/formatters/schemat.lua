@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/schemat.lua
+-- /qompassai/Diver/lua/formatters/schemat.lua
 -- Qompass AI Diver schemat Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/schemat.lua
 ---@module 'formatters.schemat'
 ---@source https://github.com/raviqqe/schemat
 ---

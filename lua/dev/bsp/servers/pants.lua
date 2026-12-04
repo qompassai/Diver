@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/pants.lua
--- Qompass AI Pants
+-- /qompassai/Diver/lua/dev/bsp/servers/pants.lua
+-- Qompass AI Diver Pants
 --- Pants build server resolver for the native BSP client.
 ---
 --- Plain-language version: Pants is a monorepo build tool (Python, Java,

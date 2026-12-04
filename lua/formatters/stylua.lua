@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/stylua.lua
+-- Qompass AI Diver Formatters Stylua
 -- ~/.config/nvim/lua/formatters/stylua.lua
 -- stylua formatter
 ---@module 'formatters.stylua'

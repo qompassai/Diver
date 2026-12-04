@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dap/bash.lua
+-- Qompass AI Diver Dap Bash
 -- /qompassai/lua/dap/bash.lua
 -- Native Bash Debug Adapter Configuration
 ---@module 'dap.bash'

@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/games/unreal/init.lua
--- Qompass AI Unreal Native Tooling
+-- Qompass AI Diver Unreal Native Tooling
+---@module 'games.unreal'
 local M = {}
 M.actions = require('games.unreal.actions')
 M.commands = require('games.unreal.commands')

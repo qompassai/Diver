@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/driver.lua
+-- Qompass AI Diver Dev Browser Bidi Driver
+---@module 'dev.browser.bidi.driver'
 -- Purpose: WebDriver process lifecycle. Resolves the chromedriver or
 -- geckodriver binary, SHA256-verifies it against the pinned checksum in
 -- config.lua BEFORE first spawn (never auto-downloads; a missing binary

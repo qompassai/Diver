@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/superhtml.lua
+-- Qompass AI Diver Formatters Superhtml
 -- ~/.config/nvim/lua/formatters/superhtml.lua
 -- superhtml formatter
 ---@module 'formatters.superhtml'

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/adapters/unity.lua
--- Qompass AI LÖVE2D Engine Adapter: Unity
+-- Qompass AI Diver LÖVE2D Engine Adapter: Unity
 ---@module 'games.love2d.adapters.unity'
 -- Asset interchange ONLY between Unity and LÖVE 11.5. There is no
 -- LÖVE runtime interop with the Unity engine: Unity scenes, C#

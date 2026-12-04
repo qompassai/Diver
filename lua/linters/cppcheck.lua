@@ -1,9 +1,8 @@
--- /qompassai/lua/linters/cppcheck.lua
--- Qompass AI Cppcheck
----@module 'linters.cppcheck'
 -- /qompassai/Diver/lua/linters/cppcheck.lua
+-- Qompass AI Diver Cppcheck
+-- /qompassai/lua/linters/cppcheck.lua
+---@module 'linters.cppcheck'
 -- Qompass AI Diver Native Cppcheck Linter
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- SPDX-License-Identifier: Apache-2.0
 
 local diagnostic = vim.diagnostic

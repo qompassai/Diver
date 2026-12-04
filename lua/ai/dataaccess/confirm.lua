@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/dataaccess/confirm.lua
--- Qompass AI Data Access Write Confirmation (Tiger Style)
+-- Qompass AI Diver Data Access Write Confirmation (Tiger Style)
 ---@module 'ai.dataaccess.confirm'
 -- Reads run free; writes need the operator's explicit say-so. A write
 -- is any statement whose first keyword is not in the read set below.

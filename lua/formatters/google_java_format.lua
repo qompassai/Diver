@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/google_java_format.lua
+-- /qompassai/Diver/lua/formatters/google_java_format.lua
 -- Qompass AI Diver Native google-java-format Adapter
+-- ~/.config/nvim/lua/formatters/google_java_format.lua
 ---@module 'formatters.google_java_format'
 ---@source https://github.com/google/google-java-format/releases/tag/v1.36.1
 

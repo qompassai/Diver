@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/shared/output.lua
--- Qompass AI Games Shared Output
+-- Qompass AI Diver Games Shared Output
 ---@module 'games.shared.output'
 local api = vim.api
 local levels = vim.log.levels

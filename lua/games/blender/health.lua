@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/health.lua
--- Qompass AI Blender Health
+-- Qompass AI Diver Blender Health
 ---@module 'games.blender.health'
 -- checkhealth provider for games.blender: binary resolution,
 -- version against the pinned/minimum releases, and proof that the

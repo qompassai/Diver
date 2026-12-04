@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/rstcheck.lua
+-- Qompass AI Diver Rstcheck
 -- /qompassai/lua/linters/rstcheck.lua
--- Qompass AI Rstcheck
 ---@module 'linters.rstcheck'
 
 local diagnostic = vim.diagnostic

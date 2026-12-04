@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/ktlint.lua
+-- /qompassai/Diver/lua/formatters/ktlint.lua
 -- Qompass AI Diver Ktlint Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/ktlint.lua
 ---@module 'formatters.ktlint'
 ---@source https://github.com/pinterest/ktlint/discussions/3149
 ---

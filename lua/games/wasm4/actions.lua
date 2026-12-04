@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/wasm4/actions.lua
--- Qompass AI WASM-4 Actions
+-- Qompass AI Diver WASM-4 Actions
 --- Action implementations for the verified WASM-4 CLI surface (w4
 --- v2.7.1, `w4 <cmd> --help`, verified 2026-11-15):
 --- * `w4 new <dir> --lang <lang>` scaffolds a cart project.

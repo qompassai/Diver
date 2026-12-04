@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dap/progress.lua
+-- Qompass AI Diver Progress
 -- /qompassai/lua/dap/progress.lua
--- Qompass AI Progress
 ---@module 'dap.progress'
 local M = {}
 local messages = {}

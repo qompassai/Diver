@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/cue_fmt.lua
+-- Qompass AI Diver Formatters Cue Fmt
 -- ~/.config/nvim/lua/formatters/cue_fmt.lua
 -- Native cue fmt Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.cue_fmt'

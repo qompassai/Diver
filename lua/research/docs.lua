@@ -1,6 +1,6 @@
--- /qompassai/Diver/lua/config/autocmds.lua
+-- /qompassai/Diver/lua/research/docs.lua
 -- Qompass AI Diver Doc Utils Config
--- Copyright (C) 2025 Qompass AI, All rights reserved
+---@module 'research.docs'
 -- --------------------------------------------------
 local M = {}
 local api = vim.api

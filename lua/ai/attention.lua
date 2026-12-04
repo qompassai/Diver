@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/ai/attention.lua
+-- Qompass AI Diver Ai Attention
+---@module 'ai.attention'
 --- Joint-attention client for the editor (MATE protocol sketch).
 ---
 --- Landed in the live config 2026-10-12 on Matt's word (MATE decision

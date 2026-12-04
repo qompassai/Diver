@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/dprint.lua
+-- Qompass AI Diver Formatters Dprint
 -- ~/.config/nvim/lua/formatters/dprint.lua
 -- Native dprint Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.dprint'

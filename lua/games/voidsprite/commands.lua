@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/voidsprite/commands.lua
--- Qompass AI Voidsprite Commands
+-- Qompass AI Diver Voidsprite Commands
 --- User commands for voidsprite: `:Voidsprite` menu, `:VoidspriteAction
 --- <id>`, and one `:Voidsprite<Id>` per action.
 ---@module 'games.voidsprite.commands'

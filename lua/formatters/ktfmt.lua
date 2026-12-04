@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/ktfmt.lua
+-- /qompassai/Diver/lua/formatters/ktfmt.lua
 -- Qompass AI Diver Native Kotlin Formatter
+-- ~/.config/nvim/lua/formatters/ktfmt.lua
 ---@source https://github.com/facebook/ktfmt
 
 --- Kotlin formatter — Meta's ktfmt, run through a small Java adapter.

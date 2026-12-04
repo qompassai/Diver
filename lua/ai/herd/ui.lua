@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/herd/ui.lua
--- Qompass AI Herd Dashboard (Tiger Style)
+-- Qompass AI Diver Herd Dashboard (Tiger Style)
 ---@module 'ai.herd.ui'
 -- Floating window listing the persistent agents managed by ai.herd:
 -- one row per agent as name | cli | machine | status | task. Rows sort

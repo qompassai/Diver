@@ -1,6 +1,7 @@
 -- /qompassai/Diver/lua/ai/bulk.lua
+-- Qompass AI Diver Ai Bulk
+---@module 'ai.bulk'
 -- Bulk execution lane for the ai/ socket servers (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved.
 -- ----------------------------------------
 --
 -- Plain words: ai.sched decides the ORDER requests run in; this

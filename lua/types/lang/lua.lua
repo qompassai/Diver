@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/types/lang/lua.lua
 -- Qompass AI Diver Lua Lang Types
+---@module 'types.lang.lua'
 ---@meta
 ---@class Lua.Module
 ---@field lua_cmp                                          fun(): table

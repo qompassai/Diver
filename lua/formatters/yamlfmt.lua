@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/yamlfmt.lua
+-- Qompass AI Diver Formatters Yamlfmt
 -- ~/.config/nvim/lua/formatters/yamlfmt.lua
 -- yamlfmt formatter
 ---@module 'formatters.yamlfmt'

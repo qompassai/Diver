@@ -1,8 +1,8 @@
 #!/usr/bin/env lua
-
 -- /qompassai/Diver/lua/config/lang/kotlin.lua
 -- Qompass AI Diver Kotlin Config
--- Copyright (C) 2026 Qompass AI, All rights reserved
+---@module 'config.lang.kotlin'
+
 -- ----------------------------------------
 local M = {}
 local api = vim.api

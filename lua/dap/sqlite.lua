@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/sqlite.lua
+-- /qompassai/Diver/lua/dap/sqlite.lua
 -- Qompass AI Diver Native SQLite Debug / Inspection Configuration
+-- ~/.config/nvim/lua/dap/sqlite.lua
 ---@module 'dap.sqlite'
 ---@source https://sqlite.org/lang_explain.html
 ---@source https://sqlite.org/eqp.html

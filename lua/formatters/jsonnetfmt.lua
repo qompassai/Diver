@@ -1,5 +1,6 @@
--- /qompassai/lua/formatters/jsonnetfmt.lua
+-- /qompassai/Diver/lua/formatters/jsonnetfmt.lua
 -- Qompass AI Diver jsonnetfmt Native Formatter Spec
+-- /qompassai/lua/formatters/jsonnetfmt.lua
 ---@source https://github.com/google/jsonnet
 
 --- Jsonnet formatter — canonical layout for `.jsonnet` files.

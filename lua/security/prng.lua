@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/prng.lua
+-- Qompass AI Diver Security Prng
 --- prng.lua — Non-crypto RNG detection for security-sensitive contexts.
 ---
 --- Plain-language version: computers have two kinds of random number

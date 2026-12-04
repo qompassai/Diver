@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/cmake_format.lua
+-- Qompass AI Diver Formatters Cmake Format
 -- ~/.config/nvim/lua/formatters/cmake_format.lua
 -- Native cmake-format Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.cmake_format'

@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/session.lua
+-- Qompass AI Diver Dev Browser Bidi Session
+---@module 'dev.browser.bidi.session'
 -- Purpose: BiDi session module commands over a conn facade.
 -- conn = { wire_state, send(method, params, cb) }. Keeps the set of
 -- subscribed events so unsubscribe/teardown know what is active. All

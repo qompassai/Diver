@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/mix_format.lua
+-- /qompassai/Diver/lua/formatters/mix_format.lua
 -- Qompass AI Diver Mix Format Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/mix_format.lua
 ---@module 'formatters.mix_format'
 ---@source https://github.com/elixir-lang/elixir/issues/7411
 ---

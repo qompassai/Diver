@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/checkmake.lua
+-- Qompass AI Diver Checkmake
 -- /qompassai/lua/linters/checkmake.lua
--- Qompass AI Checkmake
 ---@module 'linters.checkmake'
 ---@source https://github.com/checkmake/checkmake
 

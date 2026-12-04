@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/validation.lua
+-- Qompass AI Diver Ai Rose Validation
 -- Host-owned verification gate for agent work (Tiger Style)
 ---@module 'ai.rose.validation'
 -- Verification is host-owned, not a model assertion: named checks, lint,

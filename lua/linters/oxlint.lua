@@ -1,9 +1,8 @@
--- /qompassai/lua/linters/oxlint.lua
--- Qompass AI Oxlint
----@module 'linters.oxlint'
 -- /qompassai/Diver/lua/linters/oxlint.lua
+-- Qompass AI Diver Oxlint
+-- /qompassai/lua/linters/oxlint.lua
+---@module 'linters.oxlint'
 -- Qompass AI Diver Native Oxlint Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- SPDX-License-Identifier: Apache-2.0
 
 local api = vim.api

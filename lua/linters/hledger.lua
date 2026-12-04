@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/hledger.lua
+-- Qompass AI Diver Linters Hledger
 -- ~/.config/nvim/lua/linters/hledger.lua
 -- Native hledger check adapter; uses utils/hledger.lua for explicit policy.
 ---@module 'linters.hledger'

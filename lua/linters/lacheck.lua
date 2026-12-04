@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/lacheck.lua
+-- Qompass AI Diver Lacheck
 -- /qompassai/lua/linters/lacheck.lua
--- Qompass AI Lacheck
 ---@module 'linters.lacheck'
 return {
 	append_fname = false,

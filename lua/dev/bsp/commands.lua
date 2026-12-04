@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/commands.lua
--- Qompass AI BSP Util Commands
+-- /qompassai/Diver/lua/dev/bsp/commands.lua
+-- Qompass AI Diver BSP Util Commands
 ---@module 'dev.bsp.commands'
 local api = vim.api
 local M = {}

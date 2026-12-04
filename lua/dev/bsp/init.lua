@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dev/bsp/init.lua
+-- Qompass AI Diver Init
 --- BSP client — talks to build servers so Neovim knows how your project builds.
 ---
 --- Plain-language version: a build server is a program that knows how to compile your project (which files, which
@@ -6,8 +8,6 @@
 --- back. It runs only when you invoke one of its commands; it needs a BSP-capable build server for your project.
 ---@module 'dev.bsp'
 -- #################################################################
--- /qompassai/Diver/lua/bsp/init.lua
--- Qompass AI Init
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

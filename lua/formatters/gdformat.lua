@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/gdformat.lua
+-- Qompass AI Diver Formatters Gdformat
 -- ~/.config/nvim/lua/formatters/gdformat.lua
 -- Native gdformat Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.gdformat'

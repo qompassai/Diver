@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/types/core/plugins.lua
 -- Qompass AI Diver Core Plugin Types
+---@module 'types.core.plugins'
 ---@meta
 ---@alias vim.pack.SpecList vim.pack.Spec[]
 ---@class             vim.pack.Spec

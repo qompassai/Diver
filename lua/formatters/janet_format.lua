@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/janet_format.lua
+-- /qompassai/Diver/lua/formatters/janet_format.lua
 -- Qompass AI Diver Janet Format Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/janet_format.lua
 ---@module 'formatters.janet_format'
 ---@source https://github.com/ilanpillemer/janetfmt
 ---

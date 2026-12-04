@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/wasm4/commands.lua
--- Qompass AI WASM-4 Commands
+-- Qompass AI Diver WASM-4 Commands
 --- User commands for WASM-4: `:Wasm4` menu, `:Wasm4Action <id>`, one
 --- `:Wasm4<Id>` per action, plus argument-taking `:Wasm4Run` and
 --- `:Wasm4Png2Src` variants force-registered after the generated ones

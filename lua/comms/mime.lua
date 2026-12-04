@@ -1,6 +1,6 @@
--- /qompassai/Diver/lua/research/mime.lua
+-- /qompassai/Diver/lua/comms/mime.lua
 -- Qompass AI Diver Doc Mime Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
+---@module 'comms.mime'
 -- ----------------------------------------
 local M = {} ---@version JIT
 local autocmd = vim.api.nvim_create_autocmd

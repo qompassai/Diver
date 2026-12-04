@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/air.lua
+-- Qompass AI Diver Formatters Air
 -- ~/.config/nvim/lua/formatters/air.lua
 -- Native Air Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.air'

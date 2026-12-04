@@ -1,7 +1,7 @@
--- /qompassai/lua/linters/secretlint.lua
--- Qompass AI Secretlint
----@module 'linters.secretlint'
 -- /qompassai/Diver/lua/linters/secretlint.lua
+-- Qompass AI Diver Secretlint
+-- /qompassai/lua/linters/secretlint.lua
+---@module 'linters.secretlint'
 -- Qompass AI Diver Native Secretlint Linter
 -- SPDX-License-Identifier: Apache-2.0
 --

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/declared_servers.lua
--- Qompass AI Declared MCP Servers (Tiger Style)
+-- Qompass AI Diver Declared MCP Servers (Tiger Style)
 ---@module 'ai.mcp.declared_servers'
 --
 -- Version-controlled MCP server declarations. This file is the source of

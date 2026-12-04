@@ -1,6 +1,7 @@
--- #################################################################
--- /qompassai/diver/lua/scip/config.lua
+-- /qompassai/Diver/lua/dev/scip/config.lua
 -- Qompass AI Diver SCIP Config
+---@module 'dev.scip.config'
+-- #################################################################
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

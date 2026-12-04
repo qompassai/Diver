@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/cabal_fmt.lua
+-- Qompass AI Diver Formatters Cabal Fmt
 -- ~/.config/nvim/lua/formatters/cabal_fmt.lua
 -- Native cabal-fmt Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.cabal_fmt'

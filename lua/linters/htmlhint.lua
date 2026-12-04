@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/htmlhint.lua
+-- Qompass AI Diver Detect Secrets
 -- /qompassai/lua/linters/detect_secrets.lua
--- Qompass AI Detect Secrets
 ---@module 'linters.htmlhint'
 
 ---@source https://htmlhint.com/configuration/

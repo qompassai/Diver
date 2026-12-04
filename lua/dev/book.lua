@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/dev/book.lua
+-- Qompass AI Diver Dev Book
 -- :DiverBook -- build and open the config's mdBook documentation.
 --
 -- Plain words: the book under the diver repo's docs/book/ is

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/config.lua
--- Qompass AI LÖVE2D Platform Config
+-- Qompass AI Diver LÖVE2D Platform Config
 ---@module 'games.love2d.config'
 -- Central knobs for the LÖVE2D platform core: pinned engine version,
 -- managed-install locations, packager size caps, and user-owned hooks

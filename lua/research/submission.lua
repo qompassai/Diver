@@ -1,11 +1,10 @@
+-- /qompassai/Diver/lua/research/submission.lua
+-- Qompass AI Diver Journal Submission Utils
 --- Journal submission helpers — checklists for submitting papers.
 ---
 --- Plain-language version: submitting an academic paper means satisfying a long checklist (formatting, files,
 --- metadata). This module holds helpers for that workflow. It runs when you invoke its commands.
 ---@module 'research.submission'
--- /qompassai/Diver/lua/research/submission.lua
--- Qompass AI Diver Journal Submission Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 local api = vim.api
 local fn = vim.fn

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/flow.lua
+-- Qompass AI Diver Ai Rose Flow
 -- Flow MCP workflow client with writer-ownership fencing (Tiger Style)
 ---@module 'ai.rose.flow'
 -- Spawns the configured Flow binary over MCP stdio and routes tool calls

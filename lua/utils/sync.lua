@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/sync/init.lua
+-- /qompassai/Diver/lua/utils/sync.lua
 -- Qompass AI Diver Sync -- Syncthing + Tailscale phone surface
 --- Phone/sync surface: Syncthing GUI status over the local REST API and a
 --- confirmation-gated push of the current buffer into the Sync dir, plus a

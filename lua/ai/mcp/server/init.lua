@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/mcp/server/init.lua
--- Qompass AI MCP Server Setup (Tiger Style)
+-- Qompass AI Diver MCP Server Setup (Tiger Style)
+---@module 'ai.mcp.server'
 -- In-editor wiring for the MCP server. `setup()` is idempotent and
 -- registers the `:McpServer` command; requiring this module has no side
 -- effects. The server itself runs as a separate headless process

@@ -1,4 +1,4 @@
--- /qompassai/Diver/lua/utils/clipboard.lua
+-- /qompassai/Diver/lua/research/clipboard.lua
 -- Qompass AI Diver Clipboard Integration for Wayland/X11
 ---@module 'research.clipboard'
 local M = {}

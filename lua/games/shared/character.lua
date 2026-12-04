@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/shared/character.lua
--- Qompass AI Games Shared Character Kit
+-- Qompass AI Diver Games Shared Character Kit
 ---@module 'games.shared.character'
 -- Engine-neutral character definition kit: named parts with anchors,
 -- palette recolor maps, keyframed timelines, and a 2D bone skeleton

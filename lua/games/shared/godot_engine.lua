@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/shared/godot_engine.lua
--- Qompass AI Godot-compatible Engine Factory
+-- Qompass AI Diver Godot-compatible Engine Factory
 ---@module 'games.shared.godot_engine'
 local events = require('games.shared.events')
 local output_factory = require('games.shared.output')

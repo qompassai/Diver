@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/vulkan/spirv.lua
+-- /qompassai/Diver/lua/dev/vulkan/spirv.lua
 -- Qompass AI Diver SPIR-V Inspection
 
 --- SPIR-V inspection, in plain language.

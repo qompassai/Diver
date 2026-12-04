@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/recon/commands.lua
+-- Qompass AI Diver Ai Recon Commands
 -- User commands for the recon subsystem.
--- Copyright (C) 2026 Qompass AI, All rights reserved.
 -- ----------------------------------------
 -- Requiring this module registers the commands; it starts nothing.
 --   :ReconBridge [start|stop|status] [port]  control the WebSocket bridge

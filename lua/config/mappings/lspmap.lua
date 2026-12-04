@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/lspmap.lua
+-- Qompass AI Diver Config Mappings Lspmap
+---@module 'config.mappings.lspmap'
 -- Native buffer-capability LSP actions. Native gr*, gO, K and i_CTRL-S stay intact.
 -- SPDX-License-Identifier: Apache-2.0
 local api = vim.api

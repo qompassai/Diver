@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/util.lua
+-- Qompass AI Diver Util
 -- /qompassai/lua/dev/apps/android/util.lua
--- Qompass AI Util
 ---@module 'dev.apps.android.util'
 local M = {}
 

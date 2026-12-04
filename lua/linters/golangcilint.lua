@@ -1,6 +1,7 @@
+-- /qompassai/Diver/lua/linters/golangcilint.lua
+-- Qompass AI Diver - [ ]
+---@module 'linters.golangcilint'
 -- golangcilint.lua
--- Qompass AI - [ ]
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- ----------------------------------------
 local core_parser = require('config.core.parser')
 return ---@type vim.lint.Config

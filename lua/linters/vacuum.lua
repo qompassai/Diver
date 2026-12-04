@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/vacuum.lua
+-- Qompass AI Diver Linters Vacuum
 --- vacuum linter adapter — OpenAPI spec checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches

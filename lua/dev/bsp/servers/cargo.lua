@@ -1,5 +1,6 @@
--- /qompassai/Diver/lua/bsp/servers/cargo.lua
--- Qompass AI Cargo
+-- /qompassai/Diver/lua/dev/bsp/servers/cargo.lua
+-- Qompass AI Diver Cargo
+---@module 'dev.bsp.servers.cargo'
 -- Cargo (Rust) connection resolver for the native BSP client.
 -- Plain-language version: reads the `.bsp/*.json` connection card written by
 -- cargo-bsp (https://github.com/cargo-bsp/cargo-bsp) and hands it to the

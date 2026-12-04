@@ -1,4 +1,6 @@
 #!/usr/bin/env luajit
+-- /qompassai/Diver/lua/config/data/csv.lua
+-- Qompass AI Diver Config Data Csv
 --- CSV power tools — rainbow columns, alignment, and SQL-ish queries for CSV files.
 ---
 --- Plain-language version: CSV files (spreadsheets saved as text with commas) are hard to read when the columns do

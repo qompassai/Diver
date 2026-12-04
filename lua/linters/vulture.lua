@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/linters/vulture.lua
+-- Qompass AI Diver Linters Vulture
 -- Native Vulture Python dead-code linter — Neovim 0.13+ / LuaJIT
 ---@module 'linters.vulture'
 ---@source https://github.com/jendrikseipp/vulture/tree/b0f67ba0044693aa9ec0d38fe460590facc98004

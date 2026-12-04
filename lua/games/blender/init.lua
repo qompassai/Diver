@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/games/blender/init.lua
--- Qompass AI Blender Native Tooling
+-- Qompass AI Diver Blender Native Tooling
+---@module 'games.blender'
 -- Native Blender tooling: headless still/turntable rendering,
 -- glTF/FBX export, sprite-sheet baking with a JSON manifest, and
 -- batch runs over .blend directories -- all through `blender -b`,

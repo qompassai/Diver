@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/ocamlformat.lua
+-- /qompassai/Diver/lua/formatters/ocamlformat.lua
 -- Qompass AI Diver Ocamlformat Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/ocamlformat.lua
 ---@module 'formatters.ocamlformat'
 ---@source https://github.com/ocaml-ppx/ocamlformat
 ---

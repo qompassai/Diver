@@ -1,6 +1,7 @@
 #!/usr/bin/env lua5.1, JIT
 -- /qompassai/Diver/lua/types/init.lua
 -- Qompass AI Diver Types
+---@module 'types'
 -- Require order in this file is load order, not alphabetical (S-11 exception):
 -- the sequence is semantic composition order; do not sort it.
 local M = {} ---@version JIT

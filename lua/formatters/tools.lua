@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/tools.lua
+-- Qompass AI Diver Formatters Tools
 -- ~/.config/nvim/lua/formatters/tools.lua
 -- Native formatter status, release checks and installation menus
 ---@module 'formatters.tools'

@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/tex_fmt.lua
+-- Qompass AI Diver Formatters Tex Fmt
 -- ~/.config/nvim/lua/formatters/tex_fmt.lua
 -- Native tex-fmt Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.tex_fmt'

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/release.lua
--- Qompass AI LÖVE2D Release Pipeline
+-- Qompass AI Diver LÖVE2D Release Pipeline
 ---@module 'games.love2d.release'
 -- Turns a .love file into per-OS distributables by fusing it with the
 -- pinned platform runtimes (see versions.lua):

@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/vulkan/preview.lua
+-- /qompassai/Diver/lua/dev/vulkan/preview.lua
 -- Qompass AI Diver Shader Preview
 
 --- One-shot shader preview, in plain language.

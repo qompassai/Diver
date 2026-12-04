@@ -1,6 +1,7 @@
 #!/usr/bin/env lua
--- /qompassai/Diver/lua/email/init.lua
+-- /qompassai/Diver/lua/comms/init.lua
 -- Qompass AI Diver Email Utils
+---@module 'comms'
 local M = {} ---@version JIT
 M.clients = require('comms.clients')
 M.mail = require('comms.mail')

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/model.lua
+-- Qompass AI Diver Ai Rose Model
 -- Full-config model router: rose default, cloud strictly opt-in (Tiger Style)
 ---@module 'ai.rose.model'
 

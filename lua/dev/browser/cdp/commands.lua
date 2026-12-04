@@ -1,9 +1,10 @@
+-- /qompassai/Diver/lua/dev/browser/cdp/commands.lua
+-- Qompass AI Diver Dev Browser Cdp Commands
 -- lua/dev/browser/cdp/commands.lua
 -- The seven :Browser* user commands. Thin glue: parse args, demand a
 -- connection, delegate to actions. No protocol logic here.
 -- Plain words: this is the command palette surface. :BrowserAttach picks
 -- a target and confirms; everything else needs a live connection first.
--- Copyright (C) 2026 Qompass AI. All rights reserved.
 -- SPDX-License-Identifier: Apache-2.0
 ---@module 'dev.browser.cdp.commands'
 

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/bridge.lua
+-- Qompass AI Diver Ai Rose Bridge
 -- Private editor bridge for the Flow MCP workflow (Tiger Style)
 ---@module 'ai.rose.bridge'
 -- Starts a private, same-user msgpack socket (0600 directory, 0600 socket)

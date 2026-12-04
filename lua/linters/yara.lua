@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/linters/yara.lua
+-- Qompass AI Diver Linters Yara
 -- Native YARA compiler linter
 ---@module 'linters.yara'
 ---@source https://github.com/VirusTotal/yara/tree/84b0e3cc0e42f8f8e6b84d19c97ec3ac6ff8aee8

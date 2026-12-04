@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/bounty/dashboard.lua
+-- Qompass AI Diver Security Bounty Dashboard
 -- dashboard.lua
 --
 -- Snapshot the on-disk bounty state for rendering (PNG dashboard, reports).

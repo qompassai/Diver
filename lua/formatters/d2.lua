@@ -1,5 +1,6 @@
--- /qompassai/lua/formatters/d2.lua
+-- /qompassai/Diver/lua/formatters/d2.lua
 -- Qompass AI Diver D2 Native Formatter Spec
+-- /qompassai/lua/formatters/d2.lua
 ---@module 'formatters.d2'
 -- Licensed under the Apache License, Version 2.0 (the "License");
 -- you may not use this file except in compliance with the License.

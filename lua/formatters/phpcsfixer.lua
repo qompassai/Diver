@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/phpcsfixer.lua
+-- /qompassai/Diver/lua/formatters/phpcsfixer.lua
 -- Qompass AI Diver PHP-CS-Fixer Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/phpcsfixer.lua
 ---@source https://github.com/PHP-CS-Fixer/PHP-CS-Fixer
 
 --- PHP fixer — applies the project's PHP-CS-Fixer rules to the buffer.

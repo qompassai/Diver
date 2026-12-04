@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/inference/speculative.lua
+-- Qompass AI Diver Ai Inference Speculative
 -- Speculative decoding helpers: llama.cpp integration + agent-level draft-verify (Tiger Style)
 ---@module 'ai.inference.speculative'
 -- Plain words: token-level speculative decoding needs engine support,

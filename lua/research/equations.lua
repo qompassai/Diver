@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/research/equations.lua
+-- Qompass AI Diver Research Equations
+---@module 'research.equations'
 -- ~/.config/nvim/lua/research/equations.lua
 -- Live equation preview: LuaLaTeX -> PNG -> native vim.ui.img (Neovim 0.13+).
 -- No plugin dependencies. Call require('research.equations').setup().

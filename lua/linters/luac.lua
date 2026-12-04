@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/luac.lua
+-- /qompassai/Diver/lua/linters/luac.lua
 -- Qompass AI Diver LuaC Linter Spec
 ---@module 'linters.luac'
 local core_parser = require('config.core.parser')

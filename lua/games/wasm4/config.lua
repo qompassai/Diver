@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/wasm4/config.lua
--- Qompass AI WASM-4 Config
+-- Qompass AI Diver WASM-4 Config
 --- Options and verified WASM-4 CLI surface.
 ---
 --- Every flag below comes from the w4 CLI itself (v2.7.1, `w4 <cmd>

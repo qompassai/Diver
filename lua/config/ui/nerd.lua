@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/ui/nerd.lua
+-- Qompass AI Diver Config Ui Nerd
+---@module 'config.ui.nerd'
 -- Generated with `python scripts/generator.py`
 return {
 	{ name = 'cod-account', code = 'eb99', char = '' },

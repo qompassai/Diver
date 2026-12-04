@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/cookstyle.lua
+-- /qompassai/Diver/lua/linters/cookstyle.lua
 -- Qompass AI Diver Cookstyle Linter Spec
 ---@module 'linters.cookstyle'
 return ---@type vim.lint.Config

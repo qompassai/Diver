@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/server/protocol.lua
--- Qompass AI MCP Server Protocol Engine (Tiger Style)
+-- Qompass AI Diver MCP Server Protocol Engine (Tiger Style)
 ---@module 'ai.mcp.server.protocol'
 -- Transport-agnostic JSON-RPC 2.0 engine for the MCP server side.
 --

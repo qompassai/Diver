@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/erlfmt.lua
+-- Qompass AI Diver Formatters Erlfmt
 -- ~/.config/nvim/lua/formatters/erlfmt.lua
 -- Native erlfmt Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.erlfmt'

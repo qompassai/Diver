@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/rustfmt.lua
+-- /qompassai/Diver/lua/formatters/rustfmt.lua
 -- Qompass AI Diver rustfmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/rustfmt.lua
 ---@module 'formatters.rustfmt'
 ---@source https://github.com/rust-lang/rustfmt
 ---

@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/bibclean.lua
+-- /qompassai/Diver/lua/linters/bibclean.lua
 -- Qompass AI Diver Bibclean Linter Spec
 ---@module 'linters.bibclean'
 return ---@type vim.lint.Config

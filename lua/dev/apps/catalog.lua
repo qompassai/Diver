@@ -1,5 +1,6 @@
--- lua/dev/apps/catalog.lua
+-- /qompassai/Diver/lua/dev/apps/catalog.lua
 -- Qompass AI Diver Dev Apps Catalog
+-- lua/dev/apps/catalog.lua
 ---@module 'dev.apps.catalog'
 -- Seeded catalog of interactive CLI/TUI applications from Matt's dotfiles
 -- (~/.config). Entries are DATA, not modules: adding an application is a few

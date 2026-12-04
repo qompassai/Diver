@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/providers/responses.lua
+-- Qompass AI Diver Ai Rose Providers Responses
 -- Responses-style API encode/decode (Tiger Style)
 ---@module 'ai.rose.providers.responses'
 -- Responses-style APIs: OpenAI, xAI, and Perplexity Agent.

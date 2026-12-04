@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/store/postgresql.lua
+-- Qompass AI Diver Dap Store Postgresql
+---@module 'dap.store.postgresql'
 -- ~/.config/nvim/lua/dap/store/postgresql.lua
 local common = require('dap.store.common')
 local schema = require('dap.store.schema')

@@ -1,6 +1,7 @@
--- #################################################################
 -- /qompassai/Diver/lua/linters/mypy.lua
 -- Qompass AI Diver Native Mypy Linter
+---@module 'linters.mypy'
+-- #################################################################
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

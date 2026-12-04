@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dap/rust.lua
+-- Qompass AI Diver Dap Rust
 -- ~/.config/nvim/lua/dap/rust.lua
 -- Native Rust Debug Adapter Configuration
 ---@module 'dap.rust'

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/unreal/character.lua
--- Qompass AI Unreal Character Builder
+-- Qompass AI Diver Unreal Character Builder
 ---@module 'games.unreal.character'
 -- Unreal import-pipeline hooks ONLY from a validated shared-character
 -- definition: a JSON frame manifest + a Python Editor Utility stub as

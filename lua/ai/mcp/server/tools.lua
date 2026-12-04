@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/server/tools.lua
--- Qompass AI MCP Server Tool Registry (Tiger Style)
+-- Qompass AI Diver MCP Server Tool Registry (Tiger Style)
 ---@module 'ai.mcp.server.tools'
 -- The MCP tool surface diver exposes as a server: four read tools and
 -- three write tools, all validated, bounded, and policy-gated.

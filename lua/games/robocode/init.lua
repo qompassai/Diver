@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/robocode/init.lua
--- Qompass AI Robocode Platform Core
+-- Qompass AI Diver Robocode Platform Core
 --- Robocode dev loop: scaffold Java robots, compile them with javac, and
 --- run headless battles from Neovim. Plain-language version: Robocode is
 --- the "program a battle tank" game -- you write a robot's brain in Java

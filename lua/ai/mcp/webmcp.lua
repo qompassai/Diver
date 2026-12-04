@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/webmcp.lua
+-- Qompass AI Diver Ai Mcp Webmcp
 -- WebMCP tool discovery: enumerate tools from a WebMCP bridge.
 --
 -- Plain words: a WebMCP-enabled page (or another Diver bridge)

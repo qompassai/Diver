@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/csharpier.lua
+-- Qompass AI Diver Formatters Csharpier
 -- ~/.config/nvim/lua/formatters/csharpier.lua
 -- Native CSharpier Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.csharpier'

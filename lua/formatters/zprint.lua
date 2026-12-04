@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/zprint.lua
+-- Qompass AI Diver Formatters Zprint
 -- ~/.config/nvim/lua/formatters/zprint.lua
 -- zprint formatter
 ---@module 'formatters.zprint'

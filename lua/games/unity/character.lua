@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/unity/character.lua
--- Qompass AI Unity Character Builder
+-- Qompass AI Diver Unity Character Builder
 ---@module 'games.unity.character'
 -- Unity import-pipeline hooks ONLY from a validated shared-character
 -- definition: a JSON frame manifest + a C# editor import script stub

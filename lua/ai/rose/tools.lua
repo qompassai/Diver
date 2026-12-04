@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/tools.lua
+-- Qompass AI Diver Ai Rose Tools
 -- Bounded native host tools for the agent (Tiger Style)
 ---@module 'ai.rose.tools'
 -- Language-agnostic, plugin-free, synchronous tool boundary for the Rose

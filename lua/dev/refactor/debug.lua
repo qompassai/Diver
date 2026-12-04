@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/refactor/debug.lua
+-- /qompassai/Diver/lua/dev/refactor/debug.lua
+-- Qompass AI Diver Dev Refactor Debug
 -- Native print-debug insertion and cleanup for Neovim 0.13+
 ---@module 'dev.refactor.debug'
 

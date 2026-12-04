@@ -1,5 +1,7 @@
--- qompassai/Diver/lua/config/data/sqlite.lua
+-- /qompassai/Diver/lua/config/data/sqlite.lua
 -- Qompass AI Diver Native SQLite Config
+---@module 'config.data.sqlite'
+-- qompassai/Diver/lua/config/data/sqlite.lua
 --
 -- Plugin-free SQLite tooling for Neovim 0.13+.
 --

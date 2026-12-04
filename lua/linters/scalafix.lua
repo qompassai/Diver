@@ -1,9 +1,8 @@
--- /qompassai/lua/scip/scalafix.lua
--- Qompass AI Diver Native Scalafix Linter
----@module 'linters.scalafix'
 -- /qompassai/Diver/lua/linters/scalafix.lua
+-- Qompass AI Diver Native Scalafix Linter
+-- /qompassai/lua/scip/scalafix.lua
+---@module 'linters.scalafix'
 
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- SPDX-License-Identifier: Apache-2.0
 local diagnostic = vim.diagnostic
 ---@param value any

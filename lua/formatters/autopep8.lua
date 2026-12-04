@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/autopep8.lua
+-- Qompass AI Diver Formatters Autopep8
 -- ~/.config/nvim/lua/formatters/autopep8.lua
 -- Native autopep8 Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.autopep8'

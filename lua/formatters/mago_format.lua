@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/mago_format.lua
+-- /qompassai/Diver/lua/formatters/mago_format.lua
 -- Qompass AI Diver Mago Format Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/mago_format.lua
 ---@module 'formatters.mago_format'
 ---@source https://github.com/carthage-software/mago/blob/HEAD/docs/content/en/tools/formatter/command-reference.md
 ---

@@ -1,10 +1,9 @@
+-- /qompassai/Diver/lua/linters/init.lua
+-- Qompass AI Diver Native Linter Runner
 --- Native linter runner — the foreman that runs all your linters.
 ---
 --- produce results.
 ---@module 'linters'
--- /qompassai/Diver/lua/linters/init.lua
--- Qompass AI Diver Native Linter Runner
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- SPDX-License-Identifier: Apache-2.0
 ------------------------------------------------
 ---@source https://github.com/mfussenegger/nvim-lint/tree/master/lua/lint/linters

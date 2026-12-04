@@ -1,5 +1,6 @@
--- /qompassai/lua/linters/unmake.lua
+-- /qompassai/Diver/lua/linters/unmake.lua
 -- Qompass AI Diver Native Unmake Linter
+-- /qompassai/lua/linters/unmake.lua
 ---@module 'linters.unmake'
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");

@@ -1,5 +1,6 @@
--- /qompassai/diver/lua/ai/harness/init.lua
--- Qompass AI Agent Harness: narrow public API (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/init.lua
+-- Qompass AI Diver Agent Harness: narrow public API (Tiger Style)
+---@module 'ai.harness'
 -- Protocol-neutral control plane for agent runs. The harness owns run
 -- lifecycle, cancellation, budgets, policy, context snapshots, structured
 -- events, persistence, and evaluation; protocol adapters only translate.

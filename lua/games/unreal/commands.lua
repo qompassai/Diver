@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/unreal/commands.lua
--- Qompass AI Unreal Commands
+-- Qompass AI Diver Unreal Commands
 ---@module 'games.unreal.commands'
 local actions = require('games.unreal.actions')
 local shared_util = require('games.shared.util')

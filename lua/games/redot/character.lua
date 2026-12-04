@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/redot/character.lua
--- Qompass AI Redot Character Builder
+-- Qompass AI Diver Redot Character Builder
 ---@module 'games.redot.character'
 -- Redot character interchange artifacts. Thin wrapper over the
 -- shared factory (games.shared.godot_character): this file supplies

@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/forge_fmt.lua
+-- Qompass AI Diver Formatters Forge Fmt
 -- ~/.config/nvim/lua/formatters/forge_fmt.lua
 -- Native forge fmt Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.forge_fmt'

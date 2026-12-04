@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/ghidra.lua
+-- Qompass AI Diver Security Ghidra
 --- Ghidra headless analysis -- the "x-ray machine" for mystery binaries.
 ---
 --- Plain-language version: Ghidra is the NSA's reverse-engineering tool.

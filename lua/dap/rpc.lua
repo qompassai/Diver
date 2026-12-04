@@ -1,5 +1,6 @@
--- /qompassai/lua/dap/rpc.lua
+-- /qompassai/Diver/lua/dap/rpc.lua
 -- Qompass AI Diver Debug Adapter Protocol (DAP) RPC Module
+-- /qompassai/lua/dap/rpc.lua
 ---@module 'dap.rpc'
 local utils = require('dap.utils')
 local M = {}

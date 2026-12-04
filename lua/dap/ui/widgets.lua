@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dap/ui/widgets.lua
+-- Qompass AI Diver Widgets
 -- /qompassai/lua/dap/ui/widgets.lua
--- Qompass AI Widgets
 ---@module 'dap.ui.widgets'
 local ui = require('dap.ui')
 local utils = require('dap.utils')

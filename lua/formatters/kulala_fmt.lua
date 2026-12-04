@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/kulala_fmt.lua
+-- /qompassai/Diver/lua/formatters/kulala_fmt.lua
 -- Qompass AI Diver Kulala Format Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/kulala_fmt.lua
 ---@module 'formatters.kulala_fmt'
 ---@source https://github.com/mistweaverco/kulala-fmt/blob/HEAD/README.md
 ---

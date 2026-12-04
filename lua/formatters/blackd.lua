@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/blackd.lua
+-- Qompass AI Diver Formatters Blackd
 -- ~/.config/nvim/lua/formatters/blackd.lua
 -- Native blackd Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.blackd'

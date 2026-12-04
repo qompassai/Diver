@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/bounty/submit.lua
+-- Qompass AI Diver Security Bounty Submit
 -- submit.lua
 --
 -- Submission: build the exact payload and show it. Never auto-submits.

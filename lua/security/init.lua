@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/init.lua
+-- Qompass AI Diver Security
 --- Security toolkit — the "seatbelts and smoke detectors" for this config.
 ---
 --- Plain-language version: Neovim is powerful -- it can run programs,

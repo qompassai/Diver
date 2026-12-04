@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/godot/character.lua
--- Qompass AI Godot Character Builder
+-- Qompass AI Diver Godot Character Builder
 ---@module 'games.godot.character'
 -- Godot character interchange artifacts. Thin wrapper over the
 -- shared factory (games.shared.godot_character): this file supplies

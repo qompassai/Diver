@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/server/stdio.lua
--- Qompass AI MCP Server stdio Transport (Tiger Style)
+-- Qompass AI Diver MCP Server stdio Transport (Tiger Style)
 ---@module 'ai.mcp.server.stdio'
 -- Newline-delimited JSON-RPC over the process's stdio.
 --

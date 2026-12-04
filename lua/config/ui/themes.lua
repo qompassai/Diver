@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/config/ui/themes.lua
+-- Qompass AI Diver Themes Config
 --- Theme manager — picks and applies your colorscheme.
 ---
 --- Plain-language version: a theme decides all the colors you see -- background, keywords, popups. This module
 --- remembers your chosen theme, applies it at startup, and keeps helper plugins (like the Discord presence plugin)
 --- in matching colors. It runs at startup and when you switch themes.
 ---@module 'config.ui.themes'
--- /qompassai/Diver/lua/config/ui/themes.lua
--- Qompass AI Diver Themes Config
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -----------------------------------------------------
 local M = {} ---@version JIT
 local ERROR = vim.log.levels.ERROR

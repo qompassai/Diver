@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/harness/adapters/phlow.lua
--- Qompass AI Agent Harness: Phlow adapter (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/adapters/phlow.lua
+-- Qompass AI Diver Agent Harness: Phlow adapter (Tiger Style)
 ---@module 'ai.harness.adapters.phlow'
 -- Capability probe over ai.phlow.client. Phlow is the durable external
 -- workflow control plane; wiring its transport into harness runs is

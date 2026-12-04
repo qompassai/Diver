@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/ruff_format.lua
+-- /qompassai/Diver/lua/formatters/ruff_format.lua
 -- Qompass AI Diver ruff format Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/ruff_format.lua
 ---@module 'formatters.ruff_format'
 ---@source https://github.com/astral-sh/ruff
 ---

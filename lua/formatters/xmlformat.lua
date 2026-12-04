@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/xmlformat.lua
+-- Qompass AI Diver Formatters Xmlformat
 -- ~/.config/nvim/lua/formatters/xmlformat.lua
 -- xmlformat formatter
 ---@module 'formatters.xmlformat'

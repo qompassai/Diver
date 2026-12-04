@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/kotlin.lua
+-- /qompassai/Diver/lua/dap/kotlin.lua
 -- Qompass AI Diver Native Kotlin Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/kotlin.lua
 ---@module 'dap.kotlin'
 
 local api = vim.api

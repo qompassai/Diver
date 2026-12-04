@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/bashate.lua
+-- /qompassai/Diver/lua/linters/bashate.lua
 -- Qompass AI Diver Bashate Linter Spec
 ---@module 'linters.bashate'
 return ---@type vim.lint.Config

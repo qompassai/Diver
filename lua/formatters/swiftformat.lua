@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/swiftformat.lua
+-- Qompass AI Diver Formatters Swiftformat
 -- ~/.config/nvim/lua/formatters/swiftformat.lua
 -- SwiftFormat formatter
 ---@module 'formatters.swiftformat'

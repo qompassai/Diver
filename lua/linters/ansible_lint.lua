@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/ansible_lint.lua
+-- /qompassai/Diver/lua/linters/ansible_lint.lua
 -- Qompass AI Diver Ansible Linter Spec
 ---@module 'linters.ansible_lint'
 return ---@type vim.lint.Config

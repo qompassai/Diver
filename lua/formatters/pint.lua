@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/pint.lua
+-- /qompassai/Diver/lua/formatters/pint.lua
 -- Qompass AI Diver Laravel Pint Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/pint.lua
 ---@source https://github.com/laravel/pint
 
 --- Laravel Pint — opinionated PHP formatting for the buffer.

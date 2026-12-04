@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/cljfmt.lua
+-- Qompass AI Diver Formatters Cljfmt
 -- ~/.config/nvim/lua/formatters/cljfmt.lua
 -- Native cljfmt Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.cljfmt'

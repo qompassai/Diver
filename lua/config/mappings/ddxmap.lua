@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/ddxmap.lua
+-- Qompass AI Diver Config Mappings Ddxmap
+---@module 'config.mappings.ddxmap'
 -- Filetype-aware debug actions; no nvim-dap, dap-python or dapui dependency.
 -- SPDX-License-Identifier: Apache-2.0
 local api = vim.api

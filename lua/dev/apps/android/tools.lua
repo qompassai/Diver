@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/tools.lua
+-- Qompass AI Diver Android toolchain manifest
 -- /qompassai/lua/dev/apps/android/tools.lua
--- Qompass AI Android toolchain manifest
 ---@module 'dev.apps.android.tools'
 --- Upstream tool verification record for the Android toolchain.
 ---

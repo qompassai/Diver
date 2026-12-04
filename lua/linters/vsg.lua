@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/vsg.lua
+-- /qompassai/Diver/lua/linters/vsg.lua
 -- Qompass AI Diver Native VHDL Style Guide Linter
+-- ~/.config/nvim/lua/linters/vsg.lua
 ---@module 'linters.vsg'
 ---@source https://github.com/jeremiah-c-leary/vhdl-style-guide
 ---@source https://vhdl-style-guide.readthedocs.io/en/latest/usage.html

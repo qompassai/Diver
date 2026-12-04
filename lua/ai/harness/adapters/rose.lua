@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/harness/adapters/rose.lua
--- Qompass AI Agent Harness: Rose adapter (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/adapters/rose.lua
+-- Qompass AI Diver Agent Harness: Rose adapter (Tiger Style)
 ---@module 'ai.harness.adapters.rose'
 -- Thin translator over ai.rose.agent. Preserves Rose native semantics:
 -- provider-native request/response fields travel through

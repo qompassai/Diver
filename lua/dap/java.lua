@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/java.lua
+-- /qompassai/Diver/lua/dap/java.lua
 -- Qompass AI Diver Native Java Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/java.lua
 ---@module 'dap.java'
 ---@source https://github.com/microsoft/java-debug
 ---@source https://github.com/microsoft/vscode-java-debug

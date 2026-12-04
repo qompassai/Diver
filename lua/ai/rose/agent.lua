@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/agent.lua
+-- Qompass AI Diver Ai Rose Agent
 -- Sequential planner/coder/reviewer agent workflow (Tiger Style)
 ---@module 'ai.rose.agent'
 -- Only the coder may edit; planner and reviewer are read-only. Host

@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/websocket/client.lua
+-- /qompassai/Diver/lua/ai/websocket/client.lua
+-- Qompass AI Diver Ai Websocket Client
 -- Native WebSocket client over vim.uv TCP (no FFI, no external plugin).
 --
 -- Plain words: this opens a real WebSocket connection to a server

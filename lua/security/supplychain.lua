@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/supplychain.lua
+-- Qompass AI Diver Security Supplychain
 --- Supply-chain guard — the "check the delivery list" rule.
 ---
 --- Plain-language version: Neovim installs plugins from the internet, and it

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/renderdoc.lua
+-- /qompassai/Diver/lua/dap/renderdoc.lua
 -- Qompass AI Diver RenderDoc Graphics-Debug Helper
+-- ~/.config/nvim/lua/dap/renderdoc.lua
 ---@source https://renderdoc.org/
 ---@source https://github.com/baldurk/renderdoc
 

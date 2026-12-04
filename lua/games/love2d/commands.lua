@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/commands.lua
--- Qompass AI LÖVE2D Commands
+-- Qompass AI Diver LÖVE2D Commands
 ---@module 'games.love2d.commands'
 -- User commands and keymaps for games.love2d. Wires the action list from
 -- actions.lua into :Love2d* commands and <leader>gl* keymaps.

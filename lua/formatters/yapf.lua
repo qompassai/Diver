@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/yapf.lua
+-- Qompass AI Diver Formatters Yapf
 -- ~/.config/nvim/lua/formatters/yapf.lua
 -- yapf formatter
 ---@module 'formatters.yapf'

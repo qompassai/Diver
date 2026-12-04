@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/security/mask.lua
+-- /qompassai/Diver/lua/security/mask.lua
 -- Qompass AI Diver Secret Masking
 -- vim: ts=4 sw=4 sts=4 et
 ---Secret masking for screen sharing — overlays secret values with `********`.

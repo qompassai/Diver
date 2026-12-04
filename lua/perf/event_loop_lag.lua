@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/perf/event_loop_lag.lua
+-- Qompass AI Diver Perf Event Loop Lag
 -- event_loop_lag.lua
 -- Event-loop lag monitor (saturation signal) for the Diver Neovim config.
 -- Suggested home: lua/config/perf/event_loop_lag.lua

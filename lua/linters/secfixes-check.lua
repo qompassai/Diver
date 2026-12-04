@@ -1,6 +1,6 @@
--- /qompassai/Diver/linters/secfixes_check.lua
+-- /qompassai/Diver/lua/linters/secfixes-check.lua
 -- Qompass AI Diver secfixes-check Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
+---@module 'linters.secfixes-check'
 -- ----------------------------------------
 return ---@type vim.lint.Config
 {

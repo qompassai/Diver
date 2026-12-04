@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/utils/ddx.lua
+-- Qompass AI Diver Util Differential Diagnosis (DDX) config
 --- DDX — differential diagnosis: every diagnostic, one searchable list.
 ---
 --- Plain-language version: Neovim collects complaints (diagnostics) from linters and language servers per file. DDX
@@ -5,9 +7,6 @@
 --- and self-checks that verify your tooling is healthy. It runs when you invoke its commands; it needs your linters
 --- and servers configured.
 ---@module 'utils.ddx'
--- /qompassai/Diver/lua/utils/ddx.lua
--- Qompass AI Diver Util Differential Diagnosis (DDX) config
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 local api = vim.api
 local fn = vim.fn

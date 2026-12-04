@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/unity/config.lua
--- Qompass AI Unity Config
+-- Qompass AI Diver Unity Config
 ---@module 'games.unity.config'
 local M = {}
 

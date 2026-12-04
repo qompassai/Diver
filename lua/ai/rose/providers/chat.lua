@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/providers/chat.lua
+-- Qompass AI Diver Ai Rose Providers Chat
 -- OpenAI-compatible chat completions encode/decode (Tiger Style)
 ---@module 'ai.rose.providers.chat'
 -- OpenAI-compatible chat completions: OpenAI, xAI, NIM, and Sonar's text/search API.

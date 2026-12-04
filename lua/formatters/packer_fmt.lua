@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/packer_fmt.lua
+-- /qompassai/Diver/lua/formatters/packer_fmt.lua
 -- Qompass AI Diver Packer Fmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/packer_fmt.lua
 ---@module 'formatters.packer_fmt'
 ---@source https://developer.hashiCorp.com/packer/docs/commands/fmt
 ---

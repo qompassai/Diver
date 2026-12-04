@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/julia_formatter.lua
+-- /qompassai/Diver/lua/formatters/julia_formatter.lua
 -- Qompass AI Diver Julia Formatter Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/julia_formatter.lua
 ---@module 'formatters.julia_formatter'
 ---@source https://github.com/juliaeditorsupport/juliaformatter.jl/blob/HEAD/docs/src/cli.md
 ---

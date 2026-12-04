@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/commands.lua
+-- Qompass AI Diver Commands
 -- /qompassai/lua/dev/apps/android/commands.lua
--- Qompass AI Commands
 ---@module 'dev.apps.android.commands'
 local M = {}
 local actions = require('dev.apps.android.actions')

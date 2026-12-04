@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/dev/bootdev.lua
--- Qompass AI bootdev-local Launcher (Tiger Style)
+-- Qompass AI Diver bootdev-local Launcher (Tiger Style)
 ---@module 'dev.bootdev'
 -- The bootdev-local lesson runner, folded into a single module: entry
 -- point, commands, and health check. Nothing runs at require-time;

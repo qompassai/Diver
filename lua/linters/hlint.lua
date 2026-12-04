@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/hlint.lua
+-- Qompass AI Diver HLint
 -- /qompassai/lua/linters/hlint.lua
--- Qompass AI HLint
 ---@module 'linters.hlint'
 
 ---@source https://github.com/ndmitchell/hlint

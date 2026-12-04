@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/actions.lua
--- Qompass AI LÖVE2D Actions
+-- Qompass AI Diver LÖVE2D Actions
 ---@module 'games.love2d.actions'
 -- Interactive LÖVE2D actions: run/watch/package/release the game under the
 -- cursor's project, vendor catalog libraries, and attach the dev hooks.

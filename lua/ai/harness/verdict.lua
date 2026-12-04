@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/verdict.lua
--- Qompass AI Agent Harness: deterministic acceptance verdicts (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/verdict.lua
+-- Qompass AI Diver Agent Harness: deterministic acceptance verdicts (Tiger Style)
+---@module 'ai.harness.verdict'
 -- ----------------------------------------
 -- The harness, not the model, decides whether acceptance criteria passed.
 -- Deterministic graders first: command exit status, diagnostics counts,

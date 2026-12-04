@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/php.lua
+-- /qompassai/Diver/lua/dap/php.lua
 -- Qompass AI Diver Native PHP Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/php.lua
 ---@source https://github.com/xdebug/vscode-php-debug
 ---@source https://xdebug.org/docs/
 

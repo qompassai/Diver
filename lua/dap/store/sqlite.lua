@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/store/sqlite.lua
+-- Qompass AI Diver Dap Store Sqlite
+---@module 'dap.store.sqlite'
 -- ~/.config/nvim/lua/dap/store/sqlite.lua
 local common = require('dap.store.common')
 local schema = require('dap.store.schema')

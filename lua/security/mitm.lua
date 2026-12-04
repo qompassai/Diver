@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/mitm.lua
+-- Qompass AI Diver Security Mitm
 --- Download guard — the "check the seal before you drink" rule.
 ---
 --- Plain-language version: when Neovim downloads something from the internet,

@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/ai/security/patterns.lua
--- Qompass AI Prompt-Injection Pattern Catalog (Tiger Style)
+-- /qompassai/Diver/lua/security/patterns.lua
+-- Qompass AI Diver Prompt-Injection Pattern Catalog (Tiger Style)
 ---@module 'security.patterns'
 -- The pattern tables consumed by ai.security.scanner. Every entry
 -- carries a stable code, a severity, the Lua pattern itself, and a

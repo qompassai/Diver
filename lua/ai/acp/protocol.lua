@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/protocol.lua
--- Qompass AI ACP Method Names and Message Builders (Tiger Style)
+-- Qompass AI Diver ACP Method Names and Message Builders (Tiger Style)
 ---@module 'ai.acp.protocol'
 -- Reference: https://agentclientprotocol.com
 --

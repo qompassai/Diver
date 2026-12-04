@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/glslc.lua
+-- /qompassai/Diver/lua/linters/glslc.lua
 -- Qompass AI Diver GLSLC Linter
+-- ~/.config/nvim/lua/linters/glslc.lua
 ---@module 'linters.glslc'
 ---@source https://github.com/google/shaderc
 ---@source https://github.com/google/shaderc/tree/main/glslc

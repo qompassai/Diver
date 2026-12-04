@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/scip/context.lua
+-- Qompass AI Diver Dev Scip Context
+---@module 'dev.scip.context'
 -- #################################################################
 -- /qompassai/lua/scip/context.lua
 -- -- Qompass AI SCIP Context

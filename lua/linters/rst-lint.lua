@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/linters/rst-lint.lua
--- Qompass AI reStructuredText Lint
+-- Qompass AI Diver reStructuredText Lint
 ---@module 'linters.rst-lint'
 ---@source https://github.com/twolfson/restructuredtext-lint
 

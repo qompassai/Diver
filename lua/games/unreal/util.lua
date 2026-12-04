@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/unreal/util.lua
--- Qompass AI Unreal Util
+-- Qompass AI Diver Unreal Util
 ---@module 'games.unreal.util'
 local config = require('games.unreal.config')
 local shared_util = require('games.shared.util')

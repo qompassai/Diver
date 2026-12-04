@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/verible_verilog_format.lua
+-- Qompass AI Diver Formatters Verible Verilog Format
 -- ~/.config/nvim/lua/formatters/verible_verilog_format.lua
 -- verible-verilog-format formatter
 ---@module 'formatters.verible_verilog_format'

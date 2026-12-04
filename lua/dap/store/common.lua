@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/store/common.lua
+-- Qompass AI Diver Dap Store Common
+---@module 'dap.store.common'
 -- ~/.config/nvim/lua/dap/store/common.lua
 local uv = vim.uv
 

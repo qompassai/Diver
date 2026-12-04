@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/debugbridge/sessions.lua
--- Qompass AI Debug Bridge: session registry (Tiger Style)
+-- Qompass AI Diver Debug Bridge: session registry (Tiger Style)
 -- Plain-language version: one debug adapter process per
 -- language+adapter+target. This registry makes sure AI agents reuse an
 -- already-running adapter instead of spawning a second one, counts how

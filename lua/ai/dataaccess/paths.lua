@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/dataaccess/paths.lua
--- Qompass AI Data Access Path Validation (Tiger Style)
+-- Qompass AI Diver Data Access Path Validation (Tiger Style)
 ---@module 'ai.dataaccess.paths'
 -- Validates filesystem paths before a file-backed data adapter (sqlite,
 -- duckdb) or a credential-file field (mysql defaults_file, psql

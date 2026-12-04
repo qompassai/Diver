@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/crystal_format.lua
+-- Qompass AI Diver Formatters Crystal Format
 -- ~/.config/nvim/lua/formatters/crystal_format.lua
 -- Native crystal tool format Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.crystal_format'

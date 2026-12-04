@@ -1,5 +1,6 @@
--- qompassai/lua/linters/chktex.lua
+-- /qompassai/Diver/lua/linters/chktex.lua
 -- Qompass AI Diver Native ChkTeX Linter
+-- qompassai/lua/linters/chktex.lua
 ---@module 'linters.chktex'
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/eugene.lua
+-- /qompassai/Diver/lua/linters/eugene.lua
 -- Qompass AI Diver Eugene Linter
+-- ~/.config/nvim/lua/linters/eugene.lua
 ---@module 'linters.eugene'
 ---@source https://github.com/kaaveland/eugene
 ---@source https://kaveland.no/eugene/lint.html

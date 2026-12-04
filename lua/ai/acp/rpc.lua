@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/rpc.lua
--- Qompass AI ACP JSON-RPC Transport (Tiger Style)
+-- Qompass AI Diver ACP JSON-RPC Transport (Tiger Style)
 ---@module 'ai.acp.rpc'
 -- ACP is JSON-RPC 2.0 framed as one JSON object per newline-delimited
 -- line over the agent process's stdio -- no Content-Length headers, unlike

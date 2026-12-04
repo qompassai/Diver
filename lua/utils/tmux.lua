@@ -1,6 +1,5 @@
--- /qompassai/Diver/lua/tmux/init.lua
+-- /qompassai/Diver/lua/utils/tmux.lua
 -- Qompass AI Diver Tmux Integration (Tiger Style)
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 -- The Neovim side of Matt's tmux setup
 -- (~/workspace/repos/dotfiles/.config/tmux/tmux.conf).

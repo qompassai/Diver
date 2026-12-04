@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/commands.lua
+-- Qompass AI Diver Dev Browser Bidi Commands
+---@module 'dev.browser.bidi.commands'
 -- Purpose: the :Bidi* user commands. Thin wrappers over the bidi
 -- session API. :BidiEval never runs without explicit per-invocation
 -- confirmation, mirroring ai/mcp/tools.lua: the ai.security policy module

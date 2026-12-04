@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/actions.lua
--- Qompass AI Blender Actions
+-- Qompass AI Diver Blender Actions
 ---@module 'games.blender.actions'
 -- Interactive Blender actions: prompt for a .blend and an output,
 -- then run the operation through the shared output window with

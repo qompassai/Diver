@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/utils/ux/ui.lua
--- Qompass AI UX-UI Utils
+-- /qompassai/Diver/lua/config/ui/ui.lua
+-- Qompass AI Diver UX-UI Utils
 ---@module 'config.ui.ui'
 local M = {}
 local transparency = require('config.ui.transparency')

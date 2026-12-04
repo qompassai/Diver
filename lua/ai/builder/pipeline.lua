@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/builder/pipeline.lua
--- Qompass AI Interactive Application Builder: Plan/Generate/Validate/Review (Tiger Style)
+-- Qompass AI Diver Interactive Application Builder: Plan/Generate/Validate/Review (Tiger Style)
 ---@module 'ai.builder.pipeline'
 -- The interactive build loop. Each stage (plan, generate, validate,
 -- review) produces an artifact and then STOPS: the user must answer

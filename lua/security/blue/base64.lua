@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/security/blue/base64.lua
+-- Qompass AI Diver User Experience(UX) Utils Base64
 --- Base64 helpers — turn binary into text and back.
 ---
 --- Plain-language version: base64 is a way to spell arbitrary bytes using only safe text characters (useful for
 --- tokens, data URLs, and API payloads). This module encodes and decodes base64 for you. It is a pure helper: no
 --- setup, no side effects, just call its functions.
 ---@module 'security.blue.base64'
--- /qompassai/Diver/lua/utils/ux/base64.lua
--- Qompass AI User Experience(UX) Utils Base64
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 ---@version JIT
 local bit = bit or require('bit')

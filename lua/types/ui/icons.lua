@@ -1,7 +1,8 @@
 #!/usr/bin/env luajit
----@version >5.1
 -- /qompassai/Diver/lua/types/ui/icons.lua
 -- Qompass AI Diver UI Icon Types
+---@module 'types.ui.icons'
+---@version >5.1
 ---@meta
 local M = {}
 ---@class                    nerdy.config

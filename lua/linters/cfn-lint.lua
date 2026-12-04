@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/cfn-lint.lua
+-- Qompass AI Diver Native AWS CloudFormation Linter
 --- cfn-lint linter adapter — AWS CloudFormation template checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches
@@ -6,8 +8,6 @@
 ---@module 'linters.cfn_lint'
 -- #################################################################
 -- ~/.config/nvim/lua/linters/cfn-lint.lua
--- Qompass AI Diver Native AWS CloudFormation Linter
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- SPDX-License-Identifier: Apache-2.0
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");

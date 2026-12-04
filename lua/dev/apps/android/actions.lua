@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/actions.lua
+-- Qompass AI Diver Actions
 -- /qompassai/lua/dev/apps/android/actions.lua
--- Qompass AI Actions
 ---@module 'dev.apps.android.actions'
 -- #################################################################
 -- /qompassai/utils/dev/apps/android/actions.lua

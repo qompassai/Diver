@@ -1,5 +1,6 @@
--- lua/config/ui/illuminate.lua
+-- /qompassai/Diver/lua/config/ui/illuminate.lua
 -- Qompass AI Diver Illuminate Config
+-- lua/config/ui/illuminate.lua
 ---Cursor-word illumination. Requiring this module has no side effects;
 ---call setup() to configure the plugin. setup() is idempotent.
 ---@module 'config.ui.illuminate'

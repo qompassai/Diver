@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/websocket/server.lua
+-- /qompassai/Diver/lua/ai/websocket/server.lua
+-- Qompass AI Diver Ai Websocket Server
 -- Native WebSocket server over vim.uv TCP (no FFI, no external plugin).
 --
 -- Plain words: this listens on a TCP port, shakes hands with each

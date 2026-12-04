@@ -1,5 +1,6 @@
--- /qompassai/lua/linters/proselint.lua
+-- /qompassai/Diver/lua/linters/proselint.lua
 -- Qompass AI Diver Native Proselint Linter
+-- /qompassai/lua/linters/proselint.lua
 ---@module 'linters.proselint'
 ---@source https://github.com/amperser/proselint
 ---@source https://github.com/amperser/proselint/blob/main/docs/wire-schema.md

@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/recon/init.lua
+-- Qompass AI Diver Ai Recon
 -- Recon subsystem: skills, CLI tools, gate, and bridge wiring.
--- Copyright (C) 2026 Qompass AI, All rights reserved.
 -- ----------------------------------------
 --
 -- Plain words: this is the front door of the pentest tooling.

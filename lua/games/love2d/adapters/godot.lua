@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/adapters/godot.lua
--- Qompass AI LÖVE2D Engine Adapter: Godot 4
+-- Qompass AI Diver LÖVE2D Engine Adapter: Godot 4
 ---@module 'games.love2d.adapters.godot'
 -- Asset interchange between Godot 4 and LÖVE 11.5: sprite sheets,
 -- audio, and tilemap shape data, exported from a Godot project and

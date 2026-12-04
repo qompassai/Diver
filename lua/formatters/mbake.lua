@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/mbake.lua
+-- /qompassai/Diver/lua/formatters/mbake.lua
 -- Qompass AI Diver Mbake Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/mbake.lua
 ---@module 'formatters.mbake'
 ---@source https://github.com/ebodshojaei/bake/blob/HEAD/README.md
 ---

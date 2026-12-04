@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/acp/context.lua
--- Qompass AI Agent Context Protocol Tooling
+-- /qompassai/Diver/lua/ai/context.lua
+-- Qompass AI Diver Agent Context Protocol Tooling
 ---@module 'ai.context'
 ---@source https://github.com/prmichaelsen/agent-context-protocol
 --

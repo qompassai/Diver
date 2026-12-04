@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/csharp.lua
+-- /qompassai/Diver/lua/dap/csharp.lua
 -- Qompass AI Diver Native C# / Razor Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/csharp.lua
 ---@module 'dap.csharp'
 ---@source https://github.com/Samsung/netcoredbg
 ---@source https://learn.microsoft.com/dotnet/core/tools/

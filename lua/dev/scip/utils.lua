@@ -1,6 +1,8 @@
+-- /qompassai/Diver/lua/dev/scip/utils.lua
+-- Qompass AI Diver SCIP Utils
+---@module 'dev.scip.utils'
 -- #################################################################
 -- /qompassai/lua/scip/utils.lua
--- Qompass AI SCIP Utils
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

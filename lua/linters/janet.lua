@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/janet.lua
+-- Qompass AI Diver Janet
 -- /qompassai/lua/linters/janet.lua
--- Qompass AI Janet
 ---@module 'linters.janet'
 
 local diagnostic = vim.diagnostic

@@ -1,7 +1,8 @@
 #!/usr/bin/env luajit
----@version >5.1
 -- /qompassai/Diver/lua/config/init.lua
 -- Qompass AI Diver Config Module
+---@module 'config'
+---@version >5.1
 -- Require order in this file is load order, not alphabetical (S-11 exception):
 -- the sequence is semantic composition order; do not sort it.
 local M = {}

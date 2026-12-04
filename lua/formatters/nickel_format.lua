@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/nickel_format.lua
+-- /qompassai/Diver/lua/formatters/nickel_format.lua
 -- Qompass AI Diver Nickel Format Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/nickel_format.lua
 ---@module 'formatters.nickel_format'
 ---@source https://github.com/nickel-lang/nickel
 ---

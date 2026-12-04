@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/tic80/actions.lua
--- Qompass AI TIC-80 Actions
+-- Qompass AI Diver TIC-80 Actions
 --- Action implementations for the verified TIC-80 CLI/console surface.
 ---
 --- Verified upstream (wiki, 2026-09-28):

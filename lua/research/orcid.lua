@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/research/orcid.lua
+-- Qompass AI Diver ORCID
 --- ORCID integration — your researcher identity, in Neovim.
 ---
 --- Plain-language version: ORCID is like a DOI for people — a permanent ID
@@ -8,7 +10,6 @@
 ---@module 'research.orcid'
 -- #################################################################
 -- /qompassai/lua/research/orcid.lua
--- Qompass AI ORCID
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

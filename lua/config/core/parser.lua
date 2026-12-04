@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/config/core/parser.lua
+-- Qompass AI Diver Config Core Parser
 -- Bounded colon diagnostics; compare full paths, never just equal basenames.
 ---@module 'config.core.parser'
 local api = vim.api

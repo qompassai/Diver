@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/nomad_fmt.lua
+-- /qompassai/Diver/lua/formatters/nomad_fmt.lua
 -- Qompass AI Diver Nomad Fmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/nomad_fmt.lua
 ---@module 'formatters.nomad_fmt'
 ---@source https://docs.hashicorp.com/nomad/commands/fmt
 ---

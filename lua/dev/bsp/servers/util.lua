@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/util.lua
--- Qompass AI Util
+-- /qompassai/Diver/lua/dev/bsp/servers/util.lua
+-- Qompass AI Diver Util
 --- Shared helpers for `bsp.servers.*` connection resolvers.
 --- Plain-language version: every build server leaves a small JSON card under
 --- `<project>/.bsp/` saying "here is how to start me". These helpers find the

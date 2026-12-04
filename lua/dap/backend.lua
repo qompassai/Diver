@@ -1,5 +1,6 @@
--- lua/dap/backend.lua
+-- /qompassai/Diver/lua/dap/backend.lua
 -- Qompass AI Diver DebugBackend Registry
+-- lua/dap/backend.lua
 ---@source https://microsoft.github.io/debug-adapter-protocol/
 ---@source https://microsoft.github.io/debug-adapter-protocol/implementors/adapters/
 ---@source https://sourceware.org/gdb/current/onlinedocs/gdb.html/Debugger-Adapter-Protocol.html

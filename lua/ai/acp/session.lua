@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/session.lua
--- Qompass AI ACP Session Lifecycle (Tiger Style)
+-- Qompass AI Diver ACP Session Lifecycle (Tiger Style)
 ---@module 'ai.acp.session'
 -- Owns the mapping from a running agent process to a single active ACP
 -- session: spawn, initialize handshake, session/new, prompt turns, cancel,

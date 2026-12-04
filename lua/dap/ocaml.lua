@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/ocaml.lua
+-- /qompassai/Diver/lua/dap/ocaml.lua
 -- Qompass AI Diver Native OCaml Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/ocaml.lua
 ---@source https://github.com/hackwaly/ocamlearlybird
 ---@source https://github.com/hackwaly/ocamlearlybird/blob/master/src/main/main.ml
 ---@source https://github.com/mason-org/mason-registry/pull/4871

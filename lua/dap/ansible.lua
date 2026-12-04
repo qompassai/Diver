@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/ansible.lua
+-- /qompassai/Diver/lua/dap/ansible.lua
 -- Qompass AI Diver Native Ansible Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/ansible.lua
 ---@source https://github.com/xbglowx/ansibug
 ---@source https://github.com/ansible/vscode-ansible
 

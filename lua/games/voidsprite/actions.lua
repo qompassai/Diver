@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/voidsprite/actions.lua
--- Qompass AI Voidsprite Actions
+-- Qompass AI Diver Voidsprite Actions
 --- GUI launch actions for voidsprite. The only verified CLI surface is
 --- `voidsprite <file>` (upstream .desktop `Exec=voidsprite %U`); there is
 --- no documented headless/batch mode, so export stays inside the editor.

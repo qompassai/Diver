@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/utils/snippets.lua
+-- Qompass AI Diver Utils Snippets
+---@module 'utils.snippets'
 -- Native snippets using vim.snippet (Neovim 0.10+).
 -- Replaces LuaSnip + friendly-snippets (no plugins needed).
 

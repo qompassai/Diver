@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/games/love2d/apidefs/love.lua
+-- Qompass AI Diver Games Love2d Apidefs Love
+---@module 'games.love2d.apidefs.love'
 ---@meta
 -- luacheck: ignore 111 112 113 212
 -- (bare globals by design in this generated ---@meta stub file)

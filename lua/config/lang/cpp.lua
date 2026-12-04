@@ -1,8 +1,8 @@
 #!/usr/bin/env lua
-
 -- /qompassai/Diver/lua/config/lang/cpp.lua
 -- Qompass AI Diver C++ Config
----@copyright 2026 Qompass AI, All rights reserved
+---@module 'config.lang.cpp'
+
 ---@see https://clangd.llvm.org/
 -- ----------------------------------------
 ---@class CppModule

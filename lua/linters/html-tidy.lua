@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/html-tidy.lua
+-- /qompassai/Diver/lua/linters/html-tidy.lua
 -- Qompass AI Diver Native HTML Tidy Linter
+-- ~/.config/nvim/lua/linters/html-tidy.lua
 ---@module 'linters.html-tidy'
 ---@source https://www.html-tidy.org/
 ---@source https://www.html-tidy.org/documentation/

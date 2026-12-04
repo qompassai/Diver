@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/a2a/sdks.lua
--- Qompass AI A2A SDK Registry (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- Qompass AI Diver A2A SDK Registry (Tiger Style)
+---@module 'ai.a2a.sdks'
 -- ----------------------------------------
 -- The official Agent2Agent SDKs, one per language: what they are,
 -- whether they are installed here, and how to drive them from

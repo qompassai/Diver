@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/herd/remotes.lua
--- Qompass AI Herd Remote Machines (Tiger Style)
+-- Qompass AI Diver Herd Remote Machines (Tiger Style)
 ---@module 'ai.herd.remotes'
 -- v1 scope: a registry of SSH machines (target -> diver checkout path)
 -- plus one-shot queries against a remote machine's own herd socket API.

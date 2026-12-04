@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/gradle.lua
--- Qompass AI Gradle
+-- /qompassai/Diver/lua/dev/bsp/servers/gradle.lua
+-- Qompass AI Diver Gradle
 --- Gradle build server resolver for the native BSP client.
 ---
 --- Plain-language version: Gradle is the build tool behind Android apps and

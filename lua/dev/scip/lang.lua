@@ -1,6 +1,7 @@
+-- /qompassai/Diver/lua/dev/scip/lang.lua
+-- Qompass AI Diver SCIP Language Resolver
 -- #################################################################
 -- /qompassai/lua/scip/lang.lua
--- Qompass AI SCIP Language Resolver
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

@@ -1,6 +1,7 @@
 -- /qompassai/Diver/lua/ai/model_request.lua
+-- Qompass AI Diver Ai Model Request
+---@module 'ai.model_request'
 -- Provider-neutral ModelRequest for Phlow forward-compatibility (Tiger Style)
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 -- NEUTRAL SHAPE (this module) <-> LEGACY PER-PROVIDER SHAPE (existing code)
 --

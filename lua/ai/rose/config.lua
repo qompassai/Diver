@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/config.lua
+-- Qompass AI Diver Ai Rose Config
 -- Resolved Rose configuration: defaults and validation (Tiger Style)
 ---@module 'ai.rose.config'
 -- Port of rose.nvim's config resolver, trimmed to what the folded-in

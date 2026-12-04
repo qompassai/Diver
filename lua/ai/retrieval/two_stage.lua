@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/retrieval/two_stage.lua
+-- Qompass AI Diver Ai Retrieval Two Stage
 -- Coarse-to-fine candidate ranker for the ai/ stack (Tiger Style)
 ---@module 'ai.retrieval.two_stage'
 --

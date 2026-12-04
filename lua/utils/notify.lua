@@ -1,4 +1,4 @@
--- /qompassai/Diver/lua/tools/notify.lua
+-- /qompassai/Diver/lua/utils/notify.lua
 -- Qompass AI Diver Long-Task Notifications (Tiger Style)
 -- Desktop + in-editor toast notifications when long tasks finish. The model
 -- is Matt's fish `done` plugin

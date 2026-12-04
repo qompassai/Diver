@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/adapters/aseprite.lua
--- Qompass AI LÖVE2D Engine Adapter: Aseprite
+-- Qompass AI Diver LÖVE2D Engine Adapter: Aseprite
 ---@module 'games.love2d.adapters.aseprite'
 -- Asset interchange between Aseprite and LÖVE 11.5. This is the
 -- strongest of the six adapters: Aseprite exports raster sprite sheets

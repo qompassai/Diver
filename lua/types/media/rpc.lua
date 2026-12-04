@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/types/media/rpc.lua
+-- Qompass AI Diver Media RPC Types Config
 --- Media RPC message types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
 --- (type annotations) for the lua-language-server type checker, so the editor can offer completions and catch
 --- mistakes while you edit. Think of it as the answer key the teacher uses, not a lesson.
 ---@module 'types.media.rpc'
--- /qompassai/Diver/lua/types/media/rpc.lua
--- Qompass AI Media RPC Types Config
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 ---@meta
 ---@class media.rpc.Stream

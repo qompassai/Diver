@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/rubocop.lua
+-- /qompassai/Diver/lua/formatters/rubocop.lua
 -- Qompass AI Diver RuboCop Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/rubocop.lua
 ---@module 'formatters.rubocop'
 ---@source https://github.com/rubocop/rubocop
 ---

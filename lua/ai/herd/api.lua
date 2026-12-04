@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/herd/api.lua
--- Qompass AI Herd Agent API (Tiger Style)
+-- Qompass AI Diver Herd Agent API (Tiger Style)
 ---@module 'ai.herd.api'
 -- Agent-native control surface for the herd project (a Herdr-like
 -- persistent agent runtime): a unix-domain socket server speaking

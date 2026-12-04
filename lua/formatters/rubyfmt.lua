@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/rubyfmt.lua
+-- /qompassai/Diver/lua/formatters/rubyfmt.lua
 -- Qompass AI Diver rubyfmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/rubyfmt.lua
 ---@module 'formatters.rubyfmt'
 ---@source https://github.com/fables-tales/rubyfmt
 ---

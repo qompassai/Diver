@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/doctor.lua
+-- Qompass AI Diver Android doctor
 -- /qompassai/lua/dev/apps/android/doctor.lua
--- Qompass AI Android doctor
 ---@module 'dev.apps.android.doctor'
 --- :AndroidDoctor — health check for the Android toolchain and project.
 ---

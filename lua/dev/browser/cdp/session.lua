@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dev/browser/cdp/session.lua
+-- Qompass AI Diver Dev Browser Cdp Session
 -- lua/dev/browser/cdp/session.lua
 -- CDP session: per-session id allocation, pending-request matching with
 -- timeouts, and event dispatch keyed by "Domain.event".
@@ -5,7 +7,6 @@
 -- outgoing commands (starting at 1, independently per session), remembers
 -- which callback each answer belongs to, fails requests that take too
 -- long, and routes incoming events to registered handlers.
--- Copyright (C) 2026 Qompass AI. All rights reserved.
 -- SPDX-License-Identifier: Apache-2.0
 ---@module 'dev.browser.cdp.session'
 

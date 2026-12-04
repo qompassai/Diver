@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/health.lua
--- Qompass AI ACP checkhealth (Tiger Style)
+-- Qompass AI Diver ACP checkhealth (Tiger Style)
 ---@module 'ai.acp.health'
 -- Run with :checkhealth ai.acp
 

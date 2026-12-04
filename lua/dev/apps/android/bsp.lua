@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/bsp.lua
+-- Qompass AI Diver Android BSP integration
 -- /qompassai/lua/dev/apps/android/bsp.lua
--- Qompass AI Android BSP integration
 ---@module 'dev.apps.android.bsp'
 --- BSP-aware build entry points for the Android suite.
 ---

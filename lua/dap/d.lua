@@ -1,6 +1,7 @@
--- ~/.config/nvim/lua/dap/d.lua
+-- /qompassai/Diver/lua/dap/d.lua
 -- Qompass AI Diver D DAP Config
--- Copyright (C) 2026 Qompass AI, All rights reserved
+---@module 'dap.d'
+-- ~/.config/nvim/lua/dap/d.lua
 -- --------------------------------------------------
 --
 -- There is no D-specific debug adapter upstream: serve-d is an

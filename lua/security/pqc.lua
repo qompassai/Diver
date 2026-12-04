@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/security/pqc.lua
+-- Qompass AI Diver Security Pqc
+---@module 'security.pqc'
 -- pqc.lua — Post-quantum / hybrid / classic cryptography for recon tooling.
 --
 -- What it is: key generation, digital signatures, and KEM key exchange in

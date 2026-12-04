@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/agx.lua
--- Qompass AI agx Trace Inspector (Tiger Style)
--- Copyright (C) 2026 Qompass AI, All rights reserved
+-- Qompass AI Diver agx Trace Inspector (Tiger Style)
+---@module 'ai.agx'
 -- ----------------------------------------
 -- The agx agent-trace inspector, folded into a single module: entry point,
 -- commands, and health check. Nothing runs at require-time; :Agx opens the

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/purs_tidy.lua
+-- /qompassai/Diver/lua/formatters/purs_tidy.lua
 -- Qompass AI Diver purs-tidy Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/purs_tidy.lua
 ---@module 'formatters.purs_tidy'
 ---@source https://github.com/i-am-the-slime/purescript-tidy
 ---

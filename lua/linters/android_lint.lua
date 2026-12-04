@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/android_lint.lua
+-- Qompass AI Diver Android Lint linter adapter
 -- /qompassai/lua/linters/android_lint.lua
--- Qompass AI Android Lint linter adapter
 ---@module 'linters.android_lint'
 --- Android Lint via the Gradle wrapper, reported through SARIF.
 ---

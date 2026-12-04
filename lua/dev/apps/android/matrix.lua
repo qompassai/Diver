@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/matrix.lua
+-- Qompass AI Diver Android build matrices
 -- /qompassai/lua/dev/apps/android/matrix.lua
--- Qompass AI Android build matrices
 ---@module 'dev.apps.android.matrix'
 --- Supported build matrices for Android + F-Droid work, as data.
 ---

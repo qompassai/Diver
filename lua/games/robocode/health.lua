@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/robocode/health.lua
--- Qompass AI Robocode Health (:checkhealth games.robocode)
+-- Qompass AI Diver Robocode Health (:checkhealth games.robocode)
 ---@module 'games.robocode.health'
 -- checkhealth provider for games.robocode: Java/JDK presence, Robocode
 -- install-root resolution, launcher-wrapper sanity (the AUR 1.11.1

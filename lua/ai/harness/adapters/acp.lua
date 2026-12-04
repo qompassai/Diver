@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/harness/adapters/acp.lua
--- Qompass AI Agent Harness: ACP adapter (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/adapters/acp.lua
+-- Qompass AI Diver Agent Harness: ACP adapter (Tiger Style)
 ---@module 'ai.harness.adapters.acp'
 -- Thin translator over ai.acp.session / ai.acp.permissions. Preserves ACP
 -- native semantics: session/turn separation, permission requests,

@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/init.lua
--- Qompass AI Init
+-- /qompassai/Diver/lua/dev/bsp/servers/init.lua
+-- Qompass AI Diver Init
 --- Registry of every build server the native BSP client knows how to talk
 --- to. Plain-language version: each entry names one program that can answer
 --- "how does this project build?" and points at the Lua module that knows

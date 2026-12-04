@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/lintmap.lua
+-- Qompass AI Diver Config Mappings Lintmap
+---@module 'config.mappings.lintmap'
 -- One owner for diagnostics and filetype-aware native lint/format runners.
 -- SPDX-License-Identifier: Apache-2.0
 local core = require('config.mappings._core')

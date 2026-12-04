@@ -1,5 +1,6 @@
--- qompassai/Diver/lua/config/data/common.lua
+-- /qompassai/Diver/lua/config/data/common.lua
 -- Qompass AI Diver Data Common Config
+-- qompassai/Diver/lua/config/data/common.lua
 ---@module 'config.data.common'
 local M = {}
 function M.detect_sql_root_dir(fname)

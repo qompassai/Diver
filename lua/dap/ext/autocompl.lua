@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dap/ext/autocompl.lua
+-- Qompass AI Diver Autocompl
 -- /qompassai/lua/dap/ext/autocompl.lua
--- Qompass AI Autocompl
 ---@module 'dap.ext.autocompl'
 local M = {}
 local api = vim.api

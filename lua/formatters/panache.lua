@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/panache.lua
+-- /qompassai/Diver/lua/formatters/panache.lua
 -- Qompass AI Diver Panache Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/panache.lua
 ---@module 'formatters.panache'
 ---@source https://github.com/jolars/panache
 ---

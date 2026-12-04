@@ -1,5 +1,7 @@
--- qompassai/Diver/lua/config/data/redis.lua
+-- /qompassai/Diver/lua/config/data/redis.lua
 -- Qompass AI Diver Native Redis Config
+---@module 'config.data.redis'
+-- qompassai/Diver/lua/config/data/redis.lua
 --
 -- Plugin-free Redis tooling for Neovim 0.13+.
 --

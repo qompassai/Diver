@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/checkbashisms.lua
+-- Qompass AI Diver Native Checkbashisms Linter
 --- checkbashisms linter adapter — shell-script portability checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches
@@ -5,8 +7,6 @@
 --- runs when linting is triggered (usually on save), and only if `checkbashisms` is installed on your computer.
 ---@module 'linters.checkbashisms'
 -- #################################################################
--- /qompassai/Diver/lua/linters/checkbashisms.lua
--- Qompass AI Diver Native Checkbashisms Linter
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

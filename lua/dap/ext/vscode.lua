@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dap/ext/vscode.lua
+-- Qompass AI Diver Vscode
 --- VS Code launch.json loader — reuse VS Code debug configs.
 ---
 --- Plain-language version: VS Code stores debugger settings in a file called
@@ -6,7 +8,6 @@
 ---@module 'dap.ext.vscode'
 -- #################################################################
 -- /qompassai/lua/dap/ext/vscode.lua
--- Qompass AI Vscode
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

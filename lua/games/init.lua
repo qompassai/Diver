@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/games/init.lua
--- Qompass AI Games Native Tooling Init
+-- Qompass AI Diver Games Native Tooling Init
+---@module 'games'
 local function safe_require(module)
 	local ok, result = pcall(require, module)
 	if not ok then

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/config/core/qf.lua
+-- Qompass AI Diver Config Core Qf
 -- Native quickfix/location lists: stable IDs, bounded edits, public highlighting APIs.
 ---@module 'config.core.qf'
 local api, fn = vim.api, vim.fn

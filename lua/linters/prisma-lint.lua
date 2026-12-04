@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/linters/prisma_lint.lua
+-- /qompassai/Diver/lua/linters/prisma-lint.lua
+-- Qompass AI Diver Linters Prisma Lint
 -- Native prisma-lint schema linter -- Neovim 0.13+ / LuaJIT
 ---@module 'linters.prisma-lint'
 ---@source https://github.com/loop-payments/prisma-lint/tree/7aa8ad22490e4bf599594e004ccf335a595240f3

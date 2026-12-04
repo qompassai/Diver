@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/media/image_provider.lua
--- Qompass AI Image Generation Backend (Tiger Style)
+-- Qompass AI Diver Image Generation Backend (Tiger Style)
 ---@module 'ai.media.image_provider'
 -- OpenAI images API via the ported provider module `ai.rose.provider.openai`
 -- (Module 1, landing in parallel). The provider module is REQUIRED: it is

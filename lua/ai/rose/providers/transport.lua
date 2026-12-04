@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/providers/transport.lua
+-- Qompass AI Diver Ai Rose Providers Transport
 -- Authenticated cloud transport over curl with a stdin config (Tiger Style)
 ---@module 'ai.rose.providers.transport'
 -- Intentionally separate from the native rose HTTP client. Credentials

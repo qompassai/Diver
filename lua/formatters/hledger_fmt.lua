@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/hledger_fmt.lua
+-- /qompassai/Diver/lua/formatters/hledger_fmt.lua
 -- Qompass AI Diver hledger-fmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/hledger_fmt.lua
 ---@module 'formatters.hledger_fmt'
 ---@source https://github.com/mondeja/hledger-fmt/blob/HEAD/README.md
 ---

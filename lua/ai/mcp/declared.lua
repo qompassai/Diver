@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/declared.lua
--- Qompass AI Declared MCP Server Loader (Tiger Style)
+-- Qompass AI Diver Declared MCP Server Loader (Tiger Style)
 ---@module 'ai.mcp.declared'
 --
 -- Loads lua/ai/mcp/declared_servers.lua, validates each declaration through

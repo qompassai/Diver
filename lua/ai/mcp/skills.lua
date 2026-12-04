@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/skills.lua
+-- Qompass AI Diver Ai Mcp Skills
 -- Loader for SKILL.md skill libraries (uphiago/recon-skills).
 --
 -- Plain words: the recon-skills repo is a library of Markdown

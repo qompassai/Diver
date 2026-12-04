@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/mappings/navmap.lua
+-- /qompassai/Diver/lua/config/mappings/navmap.lua
+-- Qompass AI Diver Config Mappings Navmap
 -- Navigation owns leader n*, quickfix q*, location lists l*; LSP actions are buffer-local.
 ---@module 'config.mappings.navmap'
 local api = vim.api

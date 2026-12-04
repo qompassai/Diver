@@ -1,10 +1,11 @@
+-- /qompassai/Diver/lua/dev/browser/cdp/domains.lua
+-- Qompass AI Diver Dev Browser Cdp Domains
 -- lua/dev/browser/cdp/domains.lua
 -- Thin typed wrappers over raw CDP commands. Each wrapper validates its
 -- inputs, sends one command on the given session, and passes the raw
 -- result (or error) to the callback. No UI, no policy here.
 -- Plain words: small named functions like page.navigate so callers never
 -- hand-write the JSON-RPC-ish command tables.
--- Copyright (C) 2026 Qompass AI. All rights reserved.
 -- SPDX-License-Identifier: Apache-2.0
 ---@module 'dev.browser.cdp.domains'
 

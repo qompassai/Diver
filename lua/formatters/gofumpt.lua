@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/gofumpt.lua
+-- /qompassai/Diver/lua/formatters/gofumpt.lua
 -- Qompass AI Diver Gofumpt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/gofumpt.lua
 ---@source https://github.com/mvdan/gofumpt
 
 --- Stricter Go formatter — gofmt plus extra rules, import-safe.

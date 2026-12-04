@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/gawk.lua
+-- Qompass AI Diver Native gawk Linter
 --- gawk linter adapter — awk script warning checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches
@@ -6,7 +8,6 @@
 ---@module 'linters.gawk'
 -- #################################################################
 -- ~/.config/nvim/lua/linters/gawk.lua
--- Qompass AI Diver Native gawk Linter
 -- SPDX-License-Identifier: Apache-2.0
 -- #################################################################
 ---@source https://www.gnu.org/software/gawk/manual/html_node/Options.html

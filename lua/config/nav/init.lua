@@ -1,7 +1,8 @@
 #!/usr/bin/env luajit
----@version >5.1
 -- /qompassai/Diver/lua/config/nav/init.lua
 -- Qompass AI Diver Nav Config Module
+---@module 'config.nav'
+---@version >5.1
 local M = {}
 
 local fmt = string.format

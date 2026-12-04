@@ -1,5 +1,6 @@
--- /qompassai/diver/lua/dev/init.lua
--- Qompass AI Dev Utils Init
+-- /qompassai/Diver/lua/dev/init.lua
+-- Qompass AI Diver Dev Utils Init
+---@module 'dev'
 local M = {}
 local android = require('dev.apps.android')
 local apps = require('dev.apps')

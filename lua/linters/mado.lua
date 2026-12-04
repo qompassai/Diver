@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/mado.lua
+-- /qompassai/Diver/lua/linters/mado.lua
 -- Qompass AI Diver Mado Linter Spec
 ---@module 'linters.mado'
 ---@type vim.lint.Config

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/package.lua
--- Qompass AI LÖVE2D .love Packager
+-- Qompass AI Diver LÖVE2D .love Packager
 ---@module 'games.love2d.package'
 -- Zips a LÖVE project directory into a .love file deterministically:
 -- entries are sorted, every staged file gets the same fixed mtime, and

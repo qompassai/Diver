@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/types/core/lsp.lua
+-- Qompass AI Diver Core LSP
 --- Core LSP option types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
 --- (type annotations) for the lua-language-server type checker, so the editor can offer completions and catch
 --- mistakes while you edit. Think of it as the answer key the teacher uses, not a lesson.
 ---@module 'types.core.lsp'
--- /qompassai/Diver/lua/types/core/lsp.lua
--- Qompass AI Diver Core LSP
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- --------------------------------------------------
 ---@meta
 ---@alias HlsMode

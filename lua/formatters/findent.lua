@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/findent.lua
+-- Qompass AI Diver Formatters Findent
 -- ~/.config/nvim/lua/formatters/findent.lua
 -- Native findent Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.findent'

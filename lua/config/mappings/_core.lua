@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/_core.lua
+-- Qompass AI Diver Config Mappings Core
+---@module 'config.mappings._core'
 -- Shared mapping ownership and native UI helpers; Neovim 0.13+ / LuaJIT.
 -- SPDX-License-Identifier: Apache-2.0
 local api = vim.api

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/builder/menu.lua
--- Qompass AI Interactive Application Builder: Option Gathering (Tiger Style)
+-- Qompass AI Diver Interactive Application Builder: Option Gathering (Tiger Style)
 ---@module 'ai.builder.menu'
 -- Collects a BuilderSpec through vim.ui.select menus (project type,
 -- language, features multi-pick, model) plus vim.ui.input free write-in

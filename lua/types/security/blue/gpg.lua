@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/types/security/blue/gpg.lua
+-- Qompass AI Diver Types Security Blue Gpg
 --- GnuPG helper types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes

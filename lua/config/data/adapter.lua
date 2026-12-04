@@ -1,5 +1,7 @@
--- qompassai/Diver/lua/config/data/adapter.lua
+-- /qompassai/Diver/lua/config/data/adapter.lua
 -- Qompass AI Diver Native DB Adapter Registry
+---@module 'config.data.adapter'
+-- qompassai/Diver/lua/config/data/adapter.lua
 --
 -- What db/adapter.vim did: given a URL, extract its scheme, turn that into
 -- a function-name prefix (db#adapter#{scheme}#), and lazily `runtime` an

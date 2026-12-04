@@ -1,5 +1,6 @@
--- lua/dap/registry/init.lua
+-- /qompassai/Diver/lua/dap/registry/init.lua
 -- Qompass AI Diver DAP Adapter Registry
+-- lua/dap/registry/init.lua
 
 --- Declarative DAP adapter registry with readiness tracking.
 ---

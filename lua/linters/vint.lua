@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/vint.lua
+-- Qompass AI Diver Vint
 -- /qompassai/lua/linters/vint.lua
--- Qompass AI Vint
 ---@module 'linters.vint'
 return {
 	append_fname = false,

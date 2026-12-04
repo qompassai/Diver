@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/swift.lua
--- Qompass AI Swift
+-- /qompassai/Diver/lua/dev/bsp/servers/swift.lua
+-- Qompass AI Diver Swift
 --- Swift build server resolver for the native BSP client.
 ---
 --- Plain-language version: there is no single official Swift build server

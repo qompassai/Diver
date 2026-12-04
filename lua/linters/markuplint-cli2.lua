@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/markuplint-cli2.lua
+-- Qompass AI Diver Linters Markuplint Cli2
 --- markdownlint-cli2 linter adapter — Markdown style checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches

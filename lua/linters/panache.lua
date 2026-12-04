@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/panache.lua
+-- Qompass AI Diver Panache Linter Spec
 -- /qompassai/lua/linters/panache.lua
--- Qompass AI Panache Linter Spec
 ---@module 'linters.panache'
 ---@source https://github.com/jolars/panache
 

@@ -1,5 +1,6 @@
--- /qompassai/lua/diver/utils/ux/transparency.lua
+-- /qompassai/Diver/lua/config/ui/transparency.lua
 -- Qompass AI Diver Transparency Utility
+-- /qompassai/lua/diver/utils/ux/transparency.lua
 ---@module 'config.ui.transparency'
 local M = {}
 

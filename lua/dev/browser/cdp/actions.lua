@@ -1,10 +1,11 @@
+-- /qompassai/Diver/lua/dev/browser/cdp/actions.lua
+-- Qompass AI Diver Dev Browser Cdp Actions
 -- lua/dev/browser/cdp/actions.lua
 -- The seven MVP browser actions. Thin orchestration over domains plus
 -- the security policy; rendering lives in small bounded helpers.
 -- Plain words: open/attach/navigate/evaluate/screenshot/console/network.
 -- Every privileged step (attach, eval) demands explicit confirmation;
 -- evaluation never runs from an autocmd or an untrusted buffer.
--- Copyright (C) 2026 Qompass AI. All rights reserved.
 -- SPDX-License-Identifier: Apache-2.0
 ---@module 'dev.browser.cdp.actions'
 

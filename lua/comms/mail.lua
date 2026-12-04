@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/comms/mail.lua
+-- Qompass AI Diver Comms Mail
+---@module 'comms.mail'
 -- mail.lua - Consolidated mail utility with CSV functions
 local M = {}
 local api = vim.api

@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/sbt.lua
--- Qompass AI Sbt
+-- /qompassai/Diver/lua/dev/bsp/servers/sbt.lua
+-- Qompass AI Diver Sbt
 --- sbt build server resolver for the native BSP client.
 ---
 --- Plain-language version: sbt is the classic Scala build tool, and since

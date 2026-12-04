@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/builder/scip.lua
--- Qompass AI Builder SCIP Context (Tiger Style)
+-- Qompass AI Diver Builder SCIP Context (Tiger Style)
 ---@module 'ai.builder.scip'
 -- SCIP code-intelligence context for the plan → generate → validate →
 -- review build loop, in both async (editor) and sync (headless) flavors.

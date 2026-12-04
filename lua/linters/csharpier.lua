@@ -1,7 +1,7 @@
--- /qompassai/lua/linters/csharpier.lua
--- Qompass AI CSharpier
----@module 'linters.csharpier'
 -- /qompassai/Diver/lua/linters/csharpier.lua
+-- Qompass AI Diver CSharpier
+-- /qompassai/lua/linters/csharpier.lua
+---@module 'linters.csharpier'
 -- Qompass AI Diver Native CSharpier Linter
 -- SPDX-License-Identifier: Apache-2.0
 --

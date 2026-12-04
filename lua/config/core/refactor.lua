@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/config/core/refactor.lua
+-- Qompass AI Diver Config Core Refactor
 -- Native Diver refactor facade configuration; no third-party refactor plugin.
 ---@module 'config.core.refactor'
 local M = {}

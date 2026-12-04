@@ -1,5 +1,6 @@
--- qompassai/Diver/lua/dev/ansible.lua
+-- /qompassai/Diver/lua/dev/ansible.lua
 -- Qompass AI Diver Ansible Tooling (Tiger Style)
+-- qompassai/Diver/lua/dev/ansible.lua
 -- Native Ansible workflow: lint, syntax-check, run playbooks, manage
 -- vault secrets, and inspect inventory — all through argv-form subprocess
 -- calls. DAP debugging lives in dap.ansible; this module is the

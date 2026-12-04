@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/ruby.lua
+-- /qompassai/Diver/lua/dap/ruby.lua
 -- Qompass AI Diver Native Ruby Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/ruby.lua
 ---@source https://github.com/ruby/debug
 ---@source https://github.com/ruby/debug/blob/master/lib/debug/server_dap.rb
 ---@source https://github.com/ruby/vscode-rdbg/blob/master/src/extension.ts

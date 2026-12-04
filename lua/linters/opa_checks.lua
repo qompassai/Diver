@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/opa_checks.lua
+-- Qompass AI Diver Linters Opa Checks
 -- /qompassai/lua/linters/opa_checks.lua
 -- Native cds-snc/opa_checks Terraform-plan linter — Neovim 0.13+ / LuaJIT
 ---@module 'linters.opa_checks'

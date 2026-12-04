@@ -1,5 +1,7 @@
+-- /qompassai/Diver/lua/linters/phpmd.lua
+-- Qompass AI Diver PHPMD
+---@module 'linters.phpmd'
 -- /qompassai/lua/linters/phpmd.lua
--- Qompass AI PHPMD
 --     https://www.apache.org/licenses/LICENSE-2.0
 -- implied. See the License for the specific language governing
 -- permissions and limitations under the License.

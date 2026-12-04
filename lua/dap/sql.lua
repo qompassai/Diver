@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/sql.lua
+-- /qompassai/Diver/lua/dap/sql.lua
 -- Qompass AI Diver Native SQL Debug / Inspection Configuration
+-- ~/.config/nvim/lua/dap/sql.lua
 ---@module 'dap.sql'
 ---@source https://www.postgresql.org/docs/current/sql-explain.html
 ---@source https://www.sqlite.org/lang_explain.html

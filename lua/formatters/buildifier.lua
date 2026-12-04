@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/buildifier.lua
+-- Qompass AI Diver Formatters Buildifier
 -- ~/.config/nvim/lua/formatters/buildifier.lua
 -- Native Buildifier Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.buildifier'

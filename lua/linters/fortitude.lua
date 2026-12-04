@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/fortitude.lua
+-- /qompassai/Diver/lua/linters/fortitude.lua
 -- Qompass AI Diver Native Fortitude Fortran Linter
+-- ~/.config/nvim/lua/linters/fortitude.lua
 ---@module 'linters.fortitude'
 ---@source https://github.com/PlasmaFAIR/fortitude
 ---@source https://github.com/PlasmaFAIR/fortitude/blob/main/docs/configuration.md

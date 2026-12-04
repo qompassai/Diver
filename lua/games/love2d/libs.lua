@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/libs.lua
--- Qompass AI LÖVE2D Library Catalog
+-- Qompass AI Diver LÖVE2D Library Catalog
 ---@module 'games.love2d.libs'
 -- Curated subset of love2d-community/awesome-love2d (snapshot 2026-09-27).
 -- Every entry pins an exact commit, a source URL, a SHA-256 of the pinned

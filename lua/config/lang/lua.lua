@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/config/lang/lua.lua
+-- Qompass AI Diver Lua Lang Config
 --- Lua language config — formatters, linters, and helpers for editing Lua.
 ---
 --- Plain-language version: when you open a Lua file, this module sets up the Lua-specific tooling: which formatter
 --- to use, which linters to run, and LuaRocks conveniences. It runs on Lua filetypes; the tools it references must
 --- be installed to do anything.
 ---@module 'config.lang.lua'
--- /qompassai/Diver/lua/config/lang/lua.lua
--- Qompass AI Diver Lua Lang Config
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- --------------------------------------------------
 local M = {}
 local api = vim.api

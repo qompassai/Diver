@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/test.lua
+-- /qompassai/Diver/lua/dev/test.lua
 -- Qompass AI Diver Test Runner (Tiger Style)
 ---@module 'dev.test'
 --

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/commands.lua
--- Qompass AI Blender Commands
+-- Qompass AI Diver Blender Commands
 ---@module 'games.blender.commands'
 local actions = require('games.blender.actions')
 local shared_util = require('games.shared.util')

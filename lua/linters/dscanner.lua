@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/linters/dscanner.lua
 -- Qompass AI Diver DScanner Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
+---@module 'linters.dscanner'
 -- ----------------------------------------
 ---@source https://github.com/dlang-community/D-Scanner
 ---

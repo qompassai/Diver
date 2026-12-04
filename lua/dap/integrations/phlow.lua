@@ -1,5 +1,6 @@
--- ~/workspace/repos/diver/lua/dap/integrations/phlow.lua
+-- /qompassai/Diver/lua/dap/integrations/phlow.lua
 -- Qompass AI Diver Native Phlow DAP Integration
+-- ~/workspace/repos/diver/lua/dap/integrations/phlow.lua
 ---@module 'dap.integrations.phlow'
 ---Thin presentation-side client for Phlow-brokered debug sessions.
 ---

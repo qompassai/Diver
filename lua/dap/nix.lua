@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/nix.lua
+-- /qompassai/Diver/lua/dap/nix.lua
 -- Qompass AI Diver Native Nix / Flake Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/nix.lua
 ---@module 'dap.nix'
 ---@source https://github.com/DieracDelta/DAWN
 ---@source https://nlnet.nl/project/NixDebugAdaptor/

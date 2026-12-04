@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/cargo/init.lua
+-- /qompassai/Diver/lua/dev/cargo/init.lua
 -- Qompass AI Diver Cargo Task Runner
 --- Cargo task runner: mirrors the [alias] section of
 --- ~/.config/cargo/config.toml as :Cargo subcommands with completion,

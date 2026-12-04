@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/context.lua
--- Qompass AI Agent Harness: immutable budgeted context snapshots (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/context.lua
+-- Qompass AI Diver Agent Harness: immutable budgeted context snapshots (Tiger Style)
+---@module 'ai.harness.context'
 -- ----------------------------------------
 -- Context is an immutable snapshot assembled by explicit providers, never
 -- an ever-growing transcript and never scraped ad hoc by adapters.

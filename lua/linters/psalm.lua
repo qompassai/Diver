@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/linters/psalm.lua
+-- Qompass AI Diver Linters Psalm
 -- Native Psalm Linter — Neovim 0.13+ / LuaJIT
 ---@module 'linters.psalm'
 ---@source https://github.com/vimeo/psalm/releases/tag/6.17.1

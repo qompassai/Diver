@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/acp/init.lua
--- Qompass AI ACP Entry Point (Tiger Style)
+-- Qompass AI Diver ACP Entry Point (Tiger Style)
+---@module 'ai.acp'
 -- Wires the Agent Client Protocol modules (registry, rpc, protocol,
 -- session, permissions, store, ui, commands, health) into one setup()
 -- entrypoint. The unrelated Agent Context Protocol module now lives at

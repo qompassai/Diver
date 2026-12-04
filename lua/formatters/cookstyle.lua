@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/cookstyle.lua
+-- Qompass AI Diver Formatters Cookstyle
 -- ~/.config/nvim/lua/formatters/cookstyle.lua
 -- Native Cookstyle Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.cookstyle'

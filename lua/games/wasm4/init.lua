@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/wasm4/init.lua
--- Qompass AI WASM-4 Native Dev Loop
+-- Qompass AI Diver WASM-4 Native Dev Loop
 --- Native WASM-4 dev loop: scaffold, build, run, watch, and bundle
 --- carts through the w4 CLI (v2.7.1) without leaving Neovim.
 ---

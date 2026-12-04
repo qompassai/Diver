@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dev/browser/cdp/init.lua
+-- Qompass AI Diver Dev Browser Cdp
 -- lua/dev/browser/cdp/init.lua
 -- CDP connection manager: HTTP discovery, WebSocket transport, flat-mode
 -- attach, and frame routing to per-session state.
@@ -5,7 +7,6 @@
 -- URL (used verbatim, never reconstructed), opens one WebSocket, proves
 -- it is really CDP via Browser.getVersion, attaches to a page target, and
 -- hands you a connection whose target session carries the sessionId.
--- Copyright (C) 2026 Qompass AI. All rights reserved.
 -- SPDX-License-Identifier: Apache-2.0
 ---@module 'dev.browser.cdp'
 

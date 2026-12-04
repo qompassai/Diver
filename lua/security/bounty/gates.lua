@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/bounty/gates.lua
+-- Qompass AI Diver Security Bounty Gates
 -- gates.lua
 --
 -- The three non-negotiable approval gates for the bug-bounty pipeline.

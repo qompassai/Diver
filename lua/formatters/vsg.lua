@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/vsg.lua
+-- Qompass AI Diver Formatters Vsg
 -- ~/.config/nvim/lua/formatters/vsg.lua
 -- vsg formatter
 ---@module 'formatters.vsg'

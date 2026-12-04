@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/just_fmt.lua
+-- /qompassai/Diver/lua/formatters/just_fmt.lua
 -- Qompass AI Diver Just Format Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/just_fmt.lua
 ---@module 'formatters.just_fmt'
 ---@source https://github.com/casey/just
 ---

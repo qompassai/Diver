@@ -1,6 +1,6 @@
--- /qompassai/Diver/linters/statix.lua
+-- /qompassai/Diver/lua/linters/statix.lua
 -- Qompass AI Diver Statix Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
+---@module 'linters.statix'
 -- ----------------------------------------
 return ---@type vim.lint.Config
 {

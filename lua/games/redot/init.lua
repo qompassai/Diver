@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/games/redot/init.lua
--- Qompass AI Redot Native Tooling
+-- Qompass AI Diver Redot Native Tooling
+---@module 'games.redot'
 local factory = require('games.shared.godot_engine')
 return factory.new({
 	binaries = {

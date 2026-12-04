@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/bibtex_tidy.lua
+-- Qompass AI Diver Formatters Bibtex Tidy
 -- ~/.config/nvim/lua/formatters/bibtex_tidy.lua
 -- Native bibtex-tidy Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.bibtex_tidy'

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/ghdl.lua
+-- /qompassai/Diver/lua/linters/ghdl.lua
 -- Qompass AI Diver GHDL Linter
+-- ~/.config/nvim/lua/linters/ghdl.lua
 ---@module 'linters.ghdl'
 ---@source https://github.com/ghdl/ghdl
 ---@source https://ghdl.github.io/ghdl/using/InvokingGHDL.html

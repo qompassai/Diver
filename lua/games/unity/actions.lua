@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/unity/actions.lua
--- Qompass AI Unity Actions
+-- Qompass AI Diver Unity Actions
 ---@module 'games.unity.actions'
 local async_util = require('games.shared.async_util')
 local config = require('games.unity.config')

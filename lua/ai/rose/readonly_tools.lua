@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/readonly_tools.lua
+-- Qompass AI Diver Ai Rose Readonly Tools
 -- Read-only view of the native Rose tool set: every tool except file_write.
 ---@module 'ai.rose.readonly_tools'
 -- The plan/generate entry points (ai.rose.plan, ai.rose.generate) inject

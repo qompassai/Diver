@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/sqlfluff.lua
+-- /qompassai/Diver/lua/linters/sqlfluff.lua
 -- Qompass AI Diver SQLFluff Linter
+-- ~/.config/nvim/lua/linters/sqlfluff.lua
 ---@module 'linters.sqlfluff'
 ---@source https://docs.sqlfluff.com/en/stable/
 ---@source https://docs.sqlfluff.com/en/stable/reference/cli.html

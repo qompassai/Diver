@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/games/unity/util.lua
+-- Qompass AI Diver Unity Util
 --- Unity helpers — find the Unity editor and project for game work.
 ---
 --- Plain-language version: to work on a Unity game you need two things: the project folder and the Unity editor
@@ -5,8 +7,6 @@
 --- have to. It is a helper library the Unity modules call into.
 ---@module 'games.unity.util'
 -- #################################################################
--- /qompassai/Diver/lua/games/unity/util.lua
--- Qompass AI Unity Util
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

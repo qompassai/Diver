@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/dev.lua
--- Qompass AI LÖVE2D Development Loop
+-- Qompass AI Diver LÖVE2D Development Loop
 ---@module 'games.love2d.dev'
 -- The inner dev loop: run the game through the managed binary, watch the
 -- project tree and restart on change, and attach the debug console

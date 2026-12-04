@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/nimpretty.lua
+-- Qompass AI Diver Formatters Nimpretty
 -- ~/.config/nvim/lua/formatters/nimpretty.lua
 -- Native nimpretty Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.nimpretty'

@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/breakpoints.lua
+-- Qompass AI Diver Dap Breakpoints
+---@module 'dap.breakpoints'
 --[[
 #################################################################
 # /qompassai/lua/dap/breakpoints.lua

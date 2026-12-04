@@ -1,5 +1,7 @@
+-- /qompassai/Diver/lua/dev/apps/android/init.lua
+-- Qompass AI Diver Init
+---@module 'dev.apps.android'
 -- /qompassai/lua/dev/apps/android/init.lua
--- Qompass AI Init
 local M = {}
 M.actions = require('dev.apps.android.actions')
 M.bsp = require('dev.apps.android.bsp')

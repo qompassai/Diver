@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/utils/gated_commands.lua
+-- Qompass AI Diver Gated Commands
 --- Gated commands: register a suite's commands buffer-locally, only
 --- in buffers where the suite applies.
 ---
@@ -8,9 +10,6 @@
 --- so they exist (and complete) only where they can actually work,
 --- instead of occupying every buffer's command namespace.
 ---@module 'utils.gated_commands'
--- /qompassai/Diver/lua/utils/gated_commands.lua
--- Qompass AI Diver Gated Commands
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 
 local api = vim.api

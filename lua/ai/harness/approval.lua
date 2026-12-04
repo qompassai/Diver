@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/harness/approval.lua
--- Qompass AI Agent Harness: async user approval queue (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/approval.lua
+-- Qompass AI Diver Agent Harness: async user approval queue (Tiger Style)
 ---@module 'ai.harness.approval'
 -- Human approval is adaptive: high-impact or irreversible operations wait
 -- here; deterministic low-risk work never enters. Requests expire to

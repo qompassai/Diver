@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/provider/openai.lua
+-- Qompass AI Diver Ai Rose Provider Openai
 -- OpenAI legacy provider class (Tiger Style)
 ---@module 'ai.rose.provider.openai'
 -- Historical provider-class interface kept for compatibility. The modern

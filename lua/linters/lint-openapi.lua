@@ -1,6 +1,7 @@
+-- /qompassai/Diver/lua/linters/lint-openapi.lua
+-- Qompass AI Diver OpenAPI Linter Spec
+---@module 'linters.lint-openapi'
 -- lint-openapi.lua
--- Qompass AI OpenAPI Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- ----------------------------------------
 local severities = {
 	---@type { [string]: vim.diagnostic.Severity }

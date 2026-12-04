@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/postgres.lua
+-- /qompassai/Diver/lua/dap/postgres.lua
 -- Qompass AI Diver Native PostgreSQL PL/pgSQL Debug Configuration
+-- ~/.config/nvim/lua/dap/postgres.lua
 ---@module 'dap.postgres'
 ---@source https://github.com/EnterpriseDB/pldebugger
 ---@source https://www.pgadmin.org/docs/pgadmin4/latest/developer_tools.html

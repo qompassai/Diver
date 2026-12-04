@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/erb_formatter.lua
+-- Qompass AI Diver Formatters Erb Formatter
 -- ~/.config/nvim/lua/formatters/erb_formatter.lua
 -- Native erb-format Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.erb_formatter'

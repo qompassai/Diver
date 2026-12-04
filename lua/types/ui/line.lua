@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/types/ui/line.lua
--- Qompass AI LuaLine Types Config
+-- Qompass AI Diver LuaLine Types Config
+---@module 'types.ui.line'
 ---@meta
 ---@class                    lualine.Config
 ---@field options                                          lualine.Options

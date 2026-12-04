@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/ai/debugbridge/bsp.lua
+-- Qompass AI Diver Ai Debugbridge Bsp
 --- BSP side of the AI debug bridge — lets agents drive builds through the
 --- notify-based bsp/ layer and get results back through callbacks.
 ---

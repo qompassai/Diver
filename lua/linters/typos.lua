@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/linters/typos.lua
+-- Qompass AI Diver Linters Typos
+---@module 'linters.typos'
 -- ~/.config/nvim/lua/linters/typos.lua
 local fs = vim.fs
 local severity = vim.diagnostic.severity

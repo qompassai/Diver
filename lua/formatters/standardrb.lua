@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/standardrb.lua
+-- /qompassai/Diver/lua/formatters/standardrb.lua
 -- Qompass AI Diver StandardRB Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/standardrb.lua
 ---@module 'formatters.standardrb'
 ---@source https://github.com/standardrb/standard
 ---

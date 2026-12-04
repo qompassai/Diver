@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/adapter.lua
--- Qompass AI Agent Harness: adapter contract and negotiation (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/adapter.lua
+-- Qompass AI Diver Agent Harness: adapter contract and negotiation (Tiger Style)
+---@module 'ai.harness.adapter'
 -- ----------------------------------------
 -- Adapters are capability-driven, never identified by protocol name in
 -- harness logic. Capability negotiation decides whether a workflow may

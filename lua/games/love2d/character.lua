@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/character.lua
--- Qompass AI LÖVE Character Builder
+-- Qompass AI Diver LÖVE Character Builder
 ---@module 'games.love2d.character'
 -- Build a runnable LÖVE 11.5 project skeleton from a validated
 -- shared-character definition: conf.lua + main.lua (a timeline player

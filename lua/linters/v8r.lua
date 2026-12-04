@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/v8r.lua
+-- Qompass AI Diver Linters V8r
 --- v8r linter adapter — JSON/YAML validity checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches

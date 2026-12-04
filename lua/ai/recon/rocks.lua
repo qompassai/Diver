@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/recon/rocks.lua
+-- Qompass AI Diver Ai Recon Rocks
 -- Recommended LuaRocks, triaged from forhappy/awesome-lua.
--- Copyright (C) 2026 Qompass AI, All rights reserved.
 -- ----------------------------------------
 --
 -- Plain words: the awesome-lua list is mostly a 2015 time

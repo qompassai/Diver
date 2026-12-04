@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/prettierd.lua
+-- /qompassai/Diver/lua/formatters/prettierd.lua
 -- Qompass AI Diver Prettierd Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/prettierd.lua
 ---@module 'formatters.prettierd'
 ---@source https://github.com/fsouza/prettierd
 ---

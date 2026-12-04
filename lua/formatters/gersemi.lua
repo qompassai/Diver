@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/gersemi.lua
+-- Qompass AI Diver Formatters Gersemi
 -- ~/.config/nvim/lua/formatters/gersemi.lua
 -- Native Gersemi formatter specification for Neovim 0.13+ / LuaJIT.
 ---@source https://github.com/BlankSpruce/gersemi

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/shared/events.lua
--- Qompass AI Games Shared Task-Completion Events
+-- Qompass AI Diver Games Shared Task-Completion Events
 ---@module 'games.shared.events'
 local api = vim.api
 

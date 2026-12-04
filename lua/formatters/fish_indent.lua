@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/fish_indent.lua
+-- Qompass AI Diver Formatters Fish Indent
 -- ~/.config/nvim/lua/formatters/fish_indent.lua
 -- Native fish_indent Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.fish_indent'

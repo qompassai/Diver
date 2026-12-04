@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/probe-rs.lua
+-- /qompassai/Diver/lua/dap/probe-rs.lua
 -- Qompass AI Diver probe-rs DAP Configuration
+-- ~/.config/nvim/lua/dap/probe-rs.lua
 ---@source https://probe.rs/docs/tools/debugger/
 ---@source https://github.com/probe-rs/probe-rs
 

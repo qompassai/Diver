@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/oelint-adv.lua
+-- Qompass AI Diver Linters Oelint Adv
 --- oelint-adv linter adapter — Yocto/OpenEmbedded recipe checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches

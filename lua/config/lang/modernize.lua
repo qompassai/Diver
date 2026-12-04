@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/config/lang/modernize.lua
+-- Qompass AI Diver Config Lang Modernize
 --- Shared deprecation-modernizing machinery for config.lang modules.
 ---
 --- Each language defines a REPLACEMENTS table (alphabetical by pattern):

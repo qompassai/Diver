@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/alejandra.lua
+-- Qompass AI Diver Formatters Alejandra
 -- ~/.config/nvim/lua/formatters/alejandra.lua
 -- Native Alejandra Nix Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.alejandra'

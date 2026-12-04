@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/dataaccess/sessions.lua
--- Qompass AI Data Access Session Registry (Tiger Style)
+-- Qompass AI Diver Data Access Session Registry (Tiger Style)
 ---@module 'ai.dataaccess.sessions'
 -- Refcounted session manager over the lua/config/data/ adapters. One
 -- session object exists per (adapter, dsn-key); acquiring the same key

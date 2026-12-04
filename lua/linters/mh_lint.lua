@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/mh_lint.lua
+-- Qompass AI Diver Linters Mh Lint
 --- mh_lint linter adapter — miss_hit MATLAB style checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches

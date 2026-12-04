@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/stylelint.lua
+-- /qompassai/Diver/lua/linters/stylelint.lua
 -- Qompass AI Diver Native Stylelint Linter
+-- ~/.config/nvim/lua/linters/stylelint.lua
 ---@module 'linters.stylelint'
 ---@source https://stylelint.io/
 ---@source https://stylelint.io/user-guide/cli/

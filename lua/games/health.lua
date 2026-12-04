@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/games/health.lua
+-- Qompass AI Diver Games Doctor (:checkhealth games / :GamesDoctor)
 --- Games doctor — :checkhealth for the games utilities.
 ---
 --- Plain-language version: `:checkhealth` is Neovim's built-in doctor visit: it checks that everything a feature
@@ -5,8 +7,6 @@
 --- missing. It runs when you run `:checkhealth games` or `:GamesDoctor`.
 ---@module 'games.health'
 -- #################################################################
--- /qompassai/Diver/lua/games/health.lua
--- Qompass AI Games Doctor (:checkhealth games / :GamesDoctor)
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

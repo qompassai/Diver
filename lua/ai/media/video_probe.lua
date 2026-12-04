@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/media/video_probe.lua
--- Qompass AI Video Generation Probe (Tiger Style)
+-- Qompass AI Diver Video Generation Probe (Tiger Style)
 ---@module 'ai.media.video_probe'
 -- HONEST STUB. There is no wired text-to-video path here. detect() probes
 -- for real, verifiable local text-to-video CLIs and reports what it found;

@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/mbake.lua
+-- Qompass AI Diver Mbake
 -- /qompassai/lua/linters/mbake.lua
--- Qompass AI Mbake
 ---@module 'linters.mbake'
 
 local diagnostic = vim.diagnostic

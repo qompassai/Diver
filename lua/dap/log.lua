@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/log.lua
+-- Qompass AI Diver Dap Log
+---@module 'dap.log'
 --[[
 #################################################################
 # /qompassai/lua/dap/log.lua

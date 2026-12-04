@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/docstrfmt.lua
+-- Qompass AI Diver Formatters Docstrfmt
 -- ~/.config/nvim/lua/formatters/docstrfmt.lua
 -- Native docstrfmt Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.docstrfmt'

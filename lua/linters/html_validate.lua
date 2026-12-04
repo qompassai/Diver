@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/html_validate.lua
+-- Qompass AI Diver HTML Validate
 -- /qompassai/lua/linters/html_validate.lua
--- Qompass AI HTML Validate
 ---@module 'linters.html_validate'
 return {
 	append_fname = true,

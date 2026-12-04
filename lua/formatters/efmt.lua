@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/efmt.lua
+-- Qompass AI Diver Formatters Efmt
 -- ~/.config/nvim/lua/formatters/efmt.lua
 -- Native efmt Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.efmt'

@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/vulkan/init.lua
+-- /qompassai/Diver/lua/dev/vulkan/init.lua
 -- Qompass AI Diver Vulkan Utils Init
 
 --- Vulkan workflow hub, in plain language.

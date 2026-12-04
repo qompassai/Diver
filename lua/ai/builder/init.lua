@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/builder/init.lua
--- Qompass AI Interactive Application Builder: Entry Point (Tiger Style)
+-- Qompass AI Diver Interactive Application Builder: Entry Point (Tiger Style)
+---@module 'ai.builder'
 -- Iterative, interactive full-application builder. The pipeline:
 --
 --   menu.lua      Gathers a BuilderSpec through vim.ui.select menus

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/muon_fmt.lua
+-- /qompassai/Diver/lua/formatters/muon_fmt.lua
 -- Qompass AI Diver Muon Fmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/muon_fmt.lua
 ---@module 'formatters.muon_fmt'
 ---@source https://manpages.debian.org/unstable/muon-meson/muon-meson.1.en.html
 ---

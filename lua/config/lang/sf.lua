@@ -1,8 +1,8 @@
 #!/usr/bin/env lua
-
 -- /qompassai/Diver/lua/config/lang/sf.lua
--- Qompass AI Salesforce Lang Config
--- Copyright (C) 2026 Qompass AI, All rights reserved
+-- Qompass AI Diver Salesforce Lang Config
+---@module 'config.lang.sf'
+
 -- ----------------------------------------
 local M = {}
 

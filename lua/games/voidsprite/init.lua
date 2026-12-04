@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/voidsprite/init.lua
--- Qompass AI Voidsprite Native Tooling
+-- Qompass AI Diver Voidsprite Native Tooling
 --- Native voidsprite tooling: launch the editor against the current sprite
 --- file and bridge PNG sprite sheets into TIC-80 carts -- no plugin.
 ---

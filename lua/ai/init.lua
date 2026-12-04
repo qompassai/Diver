@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/init.lua
--- Qompass AI Agent Protocols Entry Point (Tiger Style)
+-- Qompass AI Diver Agent Protocols Entry Point (Tiger Style)
+---@module 'ai'
 -- Top-level entry for Diver's agent-protocol integrations. Wires the
 -- subprotocol modules into one setup() call. Nothing in this file does
 -- I/O at require-time; each submodule spawns its sessions lazily and

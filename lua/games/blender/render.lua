@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/render.lua
--- Qompass AI Blender Render
+-- Qompass AI Diver Blender Render
 ---@module 'games.blender.render'
 -- Headless rendering through `blender -b`. Still frames and camera
 -- turntables share one contract: argv is built as a list (never a

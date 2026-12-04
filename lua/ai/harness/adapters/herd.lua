@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/harness/adapters/herd.lua
--- Qompass AI Agent Harness: Herd adapter (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/adapters/herd.lua
+-- Qompass AI Diver Agent Harness: Herd adapter (Tiger Style)
 ---@module 'ai.harness.adapters.herd'
 -- Thin translator over ai.herd. Preserves Herd native semantics: worker
 -- identity, process ownership, remote topology. A run maps to one herd

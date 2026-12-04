@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/health.lua
--- Qompass AI LÖVE2D Health (:checkhealth games.love2d)
+-- Qompass AI Diver LÖVE2D Health (:checkhealth games.love2d)
 ---@module 'games.love2d.health'
 -- checkhealth provider for games.love2d: binary resolution, version against
 -- the pinned 11.5 release, API definition presence, library catalog

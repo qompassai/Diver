@@ -1,5 +1,7 @@
--- lua/dev/apps/init.lua
+-- /qompassai/Diver/lua/dev/apps/init.lua
 -- Qompass AI Diver Dev Apps Launcher
+---@module 'dev.apps'
+-- lua/dev/apps/init.lua
 -- Generic launcher for interactive CLI/TUI applications (btop, neomutt, ...).
 -- One module drives every app in catalog.lua: adding an application is data
 -- in the catalog, never a new module. Always uses argv form, never a shell

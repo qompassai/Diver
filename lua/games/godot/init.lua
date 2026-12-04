@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/games/godot/init.lua
--- Qompass AI Godot Native Tooling
+-- Qompass AI Diver Godot Native Tooling
+---@module 'games.godot'
 -- Native Godot 4 tooling: editor/project-manager launch, running the
 -- project or the current scene, headless script checks, and
 -- release/debug export -- all without an external plugin.

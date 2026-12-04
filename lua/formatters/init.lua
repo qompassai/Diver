@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/formatters/init.lua
+-- Qompass AI Diver Formatters
+---@module 'formatters'
 -- #################################################################
 -- ~/.config/nvim/lua/formatters/init.lua
 -- Native Formatter Runner — Neovim 0.13+ / LuaJIT

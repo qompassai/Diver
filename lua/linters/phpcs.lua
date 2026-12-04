@@ -1,5 +1,7 @@
+-- /qompassai/Diver/lua/linters/phpcs.lua
+-- Qompass AI Diver PHP_CodeSniffer
+---@module 'linters.phpcs'
 -- /qompassai/lua/linters/phpcs.lua
--- Qompass AI PHP_CodeSniffer
 --     https://www.apache.org/licenses/LICENSE-2.0
 -- implied. See the License for the specific language governing
 -- permissions and limitations under the License.

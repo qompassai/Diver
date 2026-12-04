@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/media/init.lua
--- Qompass AI Media Generation Entry Point (Tiger Style)
+-- Qompass AI Diver Media Generation Entry Point (Tiger Style)
+---@module 'ai.media'
 -- HONESTY CONTRACT. Every backend in this module is probed at runtime,
 -- never assumed. A backend is offered to the user only when its detect()
 -- finds the real tool, model, or credential it needs:

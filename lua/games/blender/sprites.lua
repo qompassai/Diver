@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/sprites.lua
--- Qompass AI Blender Sprites
+-- Qompass AI Diver Blender Sprites
 ---@module 'games.blender.sprites'
 -- 2D sprite-sheet baking: render N frames (the scene's own
 -- animation, or a camera turntable) with a fixed orthographic

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/builder/writer.lua
--- Qompass AI Interactive Application Builder: Confirmed File Writer (Tiger Style)
+-- Qompass AI Diver Interactive Application Builder: Confirmed File Writer (Tiger Style)
 ---@module 'ai.builder.writer'
 -- Writes generated files to disk only after the review stage is
 -- confirmed. Creates directories with mkdir -p, refuses to overwrite an

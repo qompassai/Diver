@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/powershell.lua
+-- /qompassai/Diver/lua/dap/powershell.lua
 -- Qompass AI Diver Native PowerShell Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/powershell.lua
 ---@module 'dap.powershell'
 ---@source https://github.com/PowerShell/PowerShellEditorServices
 ---@source https://github.com/PowerShell/vscode-powershell

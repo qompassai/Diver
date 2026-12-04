@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/v_fmt.lua
+-- Qompass AI Diver Formatters V Fmt
 -- ~/.config/nvim/lua/formatters/v_fmt.lua
 -- Native v fmt Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.v_fmt'

@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/brittany.lua
+-- Qompass AI Diver Formatters Brittany
 -- ~/.config/nvim/lua/formatters/brittany.lua
 -- Native Brittany Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.brittany'

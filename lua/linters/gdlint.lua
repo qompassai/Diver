@@ -1,5 +1,6 @@
--- /qompassai/lua/linters/gdlint.lua
+-- /qompassai/Diver/lua/linters/gdlint.lua
 -- Qompass AI Diver Native GDScript Linter
+-- /qompassai/lua/linters/gdlint.lua
 ---@module 'linters.gdlint'
 ---@source https://godotengine.org/asset-library/asset/4612
 ---@source https://github.com/graydwarf/godot-gdscript-linter

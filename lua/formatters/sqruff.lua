@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/sqruff.lua
+-- /qompassai/Diver/lua/formatters/sqruff.lua
 -- Qompass AI Diver sqruff fix Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/sqruff.lua
 ---@module 'formatters.sqruff'
 ---@source https://github.com/quarylabs/sqruff
 ---

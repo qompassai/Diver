@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/perf/autocmd_cost.lua
+-- Qompass AI Diver Perf Autocmd Cost
 -- autocmd_cost.lua
 -- Per-autocmd handler cost tracker for the Diver Neovim config.
 -- Suggested home: lua/config/perf/autocmd_cost.lua

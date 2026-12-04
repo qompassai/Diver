@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/jq.lua
+-- /qompassai/Diver/lua/formatters/jq.lua
 -- Qompass AI Diver Jq Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/jq.lua
 ---@module 'formatters.jq'
 ---@source https://jqlang.org/manual/
 ---

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/sqlfluff.lua
+-- /qompassai/Diver/lua/formatters/sqlfluff.lua
 -- Qompass AI Diver sqlfluff fix Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/sqlfluff.lua
 ---@module 'formatters.sqlfluff'
 ---@source https://github.com/sqlfluff/sqlfluff
 ---

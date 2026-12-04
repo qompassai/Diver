@@ -1,4 +1,4 @@
--- /qompassai/Diver/lua/email/clients/aerc.lua
+-- /qompassai/Diver/lua/comms/clients/aerc.lua
 -- Qompass AI Diver Aerc Email Client Backend (Tiger Style)
 -- Aerc backend. Opens aerc in a float terminal, runs notmuch searches,
 -- validates the aerc + neomutt accounts the module reads, and generates

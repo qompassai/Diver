@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/tools/video.lua
+-- Qompass AI Diver Tools Video
 --- video.lua — Video-to-tokens conversion for AI review.
 ---
 --- Plain-language version: when Matt sends a screen recording (like a README

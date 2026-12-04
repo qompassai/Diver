@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/voidsprite/config.lua
--- Qompass AI Voidsprite Config
+-- Qompass AI Diver Voidsprite Config
 --- Options for voidsprite, Matt's pixel-art editor (AUR voidsprite-git,
 --- counter185/voidsprite: free C++/SDL3 pixel-art editor).
 ---

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/cortex-debug.lua
+-- /qompassai/Diver/lua/dap/cortex-debug.lua
 -- Qompass AI Diver Cortex-Debug GDB Server Matrix Configuration
+-- ~/.config/nvim/lua/dap/cortex-debug.lua
 ---@source https://github.com/mason-org/mason-registry/blob/main/packages/cortex-debug/package.yaml
 ---@source https://github.com/Marus/cortex-debug
 ---@source https://openocd.org/doc/html/index.html

@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/security/blue/dap.lua
--- Qompass AI Dap
+-- /qompassai/Diver/lua/security/blue/dap.lua
+-- Qompass AI Diver Dap
 ---@module 'security.blue.dap'
 
 local M = {}

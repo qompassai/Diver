@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/robocode/actions.lua
--- Qompass AI Robocode Actions
+-- Qompass AI Diver Robocode Actions
 ---@module 'games.robocode.actions'
 -- Interactive Robocode actions: scaffold a robot from Robocode's own
 -- "new robot" template, compile it with javac, pick combatants for a

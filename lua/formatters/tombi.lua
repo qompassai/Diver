@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/tombi.lua
+-- Qompass AI Diver Formatters Tombi
 -- ~/.config/nvim/lua/formatters/tombi.lua
 -- tombi formatter
 ---@module 'formatters.tombi'

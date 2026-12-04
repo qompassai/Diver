@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/sshfs.lua
+-- Qompass AI Diver Native SSHFS
 --- Native SSHFS client — mount remote filesystems without plugins.
 ---
 --- Plain-language version: SSHFS lets you mount a remote server's files as if
@@ -5,9 +7,6 @@
 --- with the `sshfs` command, and unmounts them when done. It needs `sshfs`
 --- installed. Replaces the `remote-sshfs.nvim` plugin.
 ---@module 'security.sshfs'
--- /qompassai/Diver/lua/dev/sshfs.lua
--- Qompass AI Diver Native SSHFS
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 local M = {} ---@version JIT
 

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/mcp.lua
+-- Qompass AI Diver Ai Rose Mcp
 -- MCP stdio client: one JSON-RPC 2.0 object per line (Tiger Style)
 ---@module 'ai.rose.mcp'
 -- Spawns MCP servers over stdio with argv only: no shell, no LSP framing,

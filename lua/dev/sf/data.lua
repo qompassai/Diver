@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/dev/sf/data.lua
+-- Qompass AI Diver Salesforce Data Utils
 --- Salesforce data helpers — query and edit org data from Neovim.
 ---
 --- Plain-language version: this module talks to your Salesforce org's data: run SOQL queries, create/update/delete
 --- records, import and export -- with results shown in Neovim buffers. It runs when you invoke its commands; it
 --- needs the `sf` CLI and a connected org.
 ---@module 'dev.sf.data'
--- /qompassai/Diver/lua/dev/sf/data.lua
--- Qompass AI Diver Salesforce Data Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 local api = vim.api
 local fn = vim.fn

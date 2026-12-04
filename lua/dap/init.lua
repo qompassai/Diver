@@ -1,5 +1,7 @@
--- ~/.config/nvim/lua/dap/init.lua
+-- /qompassai/Diver/lua/dap/init.lua
 -- Qompass AI Diver Native Debug Adapter Configuration
+---@module 'dap'
+-- ~/.config/nvim/lua/dap/init.lua
 
 local api = vim.api
 local fn = vim.fn

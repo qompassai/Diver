@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/providers/sse.lua
+-- Qompass AI Diver Ai Rose Providers Sse
 -- Incremental SSE parser for provider streams (Tiger Style)
 ---@module 'ai.rose.providers.sse'
 -- A raw event API, never wired directly into the text UI.

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/aseprite/actions.lua
--- Qompass AI Aseprite Actions
+-- Qompass AI Diver Aseprite Actions
 ---@module 'games.aseprite.actions'
 local config = require('games.aseprite.config')
 local import_pipeline = require('games.aseprite.import')

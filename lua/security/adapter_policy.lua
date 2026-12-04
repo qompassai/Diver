@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/adapter_policy.lua
+-- Qompass AI Diver Security Adapter Policy
 --- Adapter launch policy — the "who gets a badge" rule for debug adapters.
 ---
 --- Plain-language version: when Neovim launches a debug adapter (the helper

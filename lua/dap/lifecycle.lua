@@ -1,5 +1,6 @@
--- lua/dap/lifecycle.lua
+-- /qompassai/Diver/lua/dap/lifecycle.lua
 -- Qompass AI Diver DAP Session Lifecycle Tracker
+-- lua/dap/lifecycle.lua
 
 --- Explicit DAP lifecycle state machine (presentation side only).
 ---

@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/sandbox.lua
--- Qompass AI Agent Harness: execution profiles (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/sandbox.lua
+-- Qompass AI Diver Agent Harness: execution profiles (Tiger Style)
+---@module 'ai.harness.sandbox'
 -- ----------------------------------------
 -- Execution profiles for untrusted tools and coding agents. The Neovim
 -- process coordinates agents; it is not their security boundary. Profiles

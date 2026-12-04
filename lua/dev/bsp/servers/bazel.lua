@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/bazel.lua
--- Qompass AI Bazel BSP (Hirschgarten)
+-- /qompassai/Diver/lua/dev/bsp/servers/bazel.lua
+-- Qompass AI Diver Bazel BSP (Hirschgarten)
 ---@module 'dev.bsp.servers.bazel'
 --
 -- Neovim 0.13+ companion for lua/bsp/init.lua.

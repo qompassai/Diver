@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/linters/rubocop.lua
--- Qompass AI RuboCop
+-- Qompass AI Diver RuboCop
 ---@module 'linters.rubocop'
 ---@source https://github.com/rubocop/rubocop
 

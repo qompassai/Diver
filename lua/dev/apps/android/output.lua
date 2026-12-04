@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/output.lua
+-- Qompass AI Diver Output
 -- /qompassai/lua/dev/apps/android/output.lua
--- Qompass AI Output
 ---@module 'dev.apps.android.output'
 -- #################################################################
 -- /qompassai/utils/dev/apps/android/output.lua

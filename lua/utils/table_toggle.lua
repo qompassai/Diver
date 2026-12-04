@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/utils/table_toggle.lua
+-- Qompass AI Diver Table Toggle
 --- Table toggle: expand or collapse the table constructor at the
 --- cursor, one field per line or joined onto a single line.
 ---
@@ -35,9 +37,6 @@
 ---     and, per buffer, vim.b.table_toggle_auto_expand (false
 ---     disables); the :TableToggleAuto command flips the global flag.
 ---@module 'utils.table_toggle'
--- /qompassai/Diver/lua/utils/table_toggle.lua
--- Qompass AI Diver Table Toggle
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 
 local api = vim.api

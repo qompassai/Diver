@@ -1,6 +1,5 @@
--- /qompassai/Diver/lua/git/init.lua
+-- /qompassai/Diver/lua/dev/git.lua
 -- Qompass AI Diver Git Integration (Tiger Style)
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 -- Native git + git-lfs + git-xet integration: graph log, signoff/GPG
 -- commits, branch-aware push/pull, gutter signs, cursor-line blame, and

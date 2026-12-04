@@ -1,5 +1,7 @@
+-- /qompassai/Diver/lua/formatters/uncrustify.lua
+-- Qompass AI Diver Uncrustify Native Formatter Spec
+---@module 'formatters.uncrustify'
 -- /qompassai/lua/formatters/uncrustify.lua
--- Qompass AI Uncrustify Native Formatter Spec
 -- All Uncrustify policy is defined in this module. No uncrustify.cfg file is
 -- read and no -c configuration-file argument is passed to Uncrustify.
 -- To add settings from a former uncrustify.cfg, paste `name = value` lines

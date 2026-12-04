@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/biome.lua
+-- Qompass AI Diver Formatters Biome
 -- ~/.config/nvim/lua/formatters/biome.lua
 -- Native Biome Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.biome'

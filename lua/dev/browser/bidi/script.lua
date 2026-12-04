@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/script.lua
+-- Qompass AI Diver Dev Browser Bidi Script
+---@module 'dev.browser.bidi.script'
 -- Purpose: BiDi script module. Evaluates JS in a browsing context
 -- (confirmation is enforced by the commands layer, not here) and converts
 -- RemoteValue results to Lua. Conversion is depth-bounded and item-bounded:

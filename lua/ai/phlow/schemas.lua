@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/phlow/schemas.lua
+-- /qompassai/Diver/lua/ai/phlow/schemas.lua
+-- Qompass AI Diver Ai Phlow Schemas
 -- Versioned Phlow API schemas: command names, required params, event names.
 --
 -- Plain words: this is the menu of everything Diver is allowed to ask

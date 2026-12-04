@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/betterleaks.lua
+-- Qompass AI Diver Betterleaks
 -- /qompassai/lua/linters/betterleaks.lua
--- Qompass AI Betterleaks
 ---@module 'linters.betterleaks'
 
 local diagnostic = vim.diagnostic

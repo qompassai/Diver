@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/mojo.lua
+-- /qompassai/Diver/lua/dap/mojo.lua
 -- Qompass AI Diver Native Mojo Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/mojo.lua
 ---@module 'dap.mojo'
 ---@source https://mojolang.org/docs/tools/debugging/
 ---@source https://mojolang.org/docs/cli/debug/

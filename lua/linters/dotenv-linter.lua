@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/dotenv-linter.lua
+-- Qompass AI Diver Dotenv Linter
 -- /qompassai/lua/linters/dotenv-linter.lua
--- Qompass AI Dotenv Linter
 ---@module 'linters.dotenv-linter'
 return {
 	append_fname = true,

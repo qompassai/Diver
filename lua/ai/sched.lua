@@ -1,6 +1,7 @@
 -- /qompassai/Diver/lua/ai/sched.lua
+-- Qompass AI Diver Ai Sched
+---@module 'ai.sched'
 -- Control-first request pump shared by the ai/ socket servers (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved.
 -- ----------------------------------------
 --
 -- Plain words: the herd/debugbridge socket servers used to serve

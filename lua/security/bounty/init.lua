@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/bounty/init.lua
+-- Qompass AI Diver Security Bounty
 -- bounty/init.lua
 -- Bug-bounty workflow: docs utils plus the staged pipeline.
 --

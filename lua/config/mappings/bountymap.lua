@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/bountymap.lua
+-- Qompass AI Diver Config Mappings Bountymap
+---@module 'config.mappings.bountymap'
 -- Bug-bounty pipeline keymaps; leader accelerators for the :Bounty* commands.
 -- SPDX-License-Identifier: Apache-2.0
 local core = require('config.mappings._core')

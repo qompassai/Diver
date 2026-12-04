@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/utils/encoder.lua
+-- Qompass AI Diver Media Encoder
 --- Media encoder — convert audio/video with ffmpeg from Neovim.
 ---
 --- Plain-language version: ffmpeg is the Swiss-army program that converts between audio and video formats. This
 --- module builds its command lines for you and runs the conversions. It runs when you invoke its commands; it needs
 --- `ffmpeg` installed.
 ---@module 'utils.encoder'
--- /qompassai/Diver/lua/media/encoder.lua
--- Qompass AI Diver Media Encoder
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 local ffi = require('ffi')
 local fn = vim.fn

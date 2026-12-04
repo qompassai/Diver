@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/nginxfmt.lua
+-- /qompassai/Diver/lua/formatters/nginxfmt.lua
 -- Qompass AI Diver Nginxfmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/nginxfmt.lua
 ---@module 'formatters.nginxfmt'
 ---@source https://github.com/nginxfmt/nginxfmt/blob/HEAD/README.md
 ---

@@ -1,5 +1,7 @@
--- qompassai/Diver/lua/config/data/psql.lua
+-- /qompassai/Diver/lua/config/data/psql.lua
 -- Qompass AI Diver Native PostgreSQL Config
+---@module 'config.data.psql'
+-- qompassai/Diver/lua/config/data/psql.lua
 --
 -- Plugin-free PostgreSQL tooling for Neovim 0.13+.
 --

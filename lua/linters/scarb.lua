@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/scarb.lua
+-- /qompassai/Diver/lua/linters/scarb.lua
 -- Qompass AI Diver Scarb Linter Spec
 ---@module 'linters.scarb'
 return ---@type vim.lint.Config

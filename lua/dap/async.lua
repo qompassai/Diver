@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dap/async.lua
+-- Qompass AI Diver Async
 -- /qompassai/lua/dap/async.lua
--- Qompass AI Async
 ---@module 'dap.async'
 local M = {}
 

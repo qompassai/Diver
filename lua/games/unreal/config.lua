@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/unreal/config.lua
--- Qompass AI Unreal Config
+-- Qompass AI Diver Unreal Config
 ---@module 'games.unreal.config'
 local M = {}
 M.build_configurations = {

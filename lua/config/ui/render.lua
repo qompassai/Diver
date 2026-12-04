@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/config/ui/render.lua
+-- /qompassai/Diver/lua/config/ui/render.lua
 -- Qompass AI Diver Native Markdown Renderer
 ---@module 'config.ui.render'
 -- ELI5: Neovim can hide text (conceal) and draw little pictures over it

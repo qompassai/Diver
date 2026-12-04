@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/powershell_formatter.lua
+-- /qompassai/Diver/lua/formatters/powershell_formatter.lua
 -- Qompass AI Diver Powershell Formatter Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/powershell_formatter.lua
 ---@module 'formatters.powershell_formatter'
 ---@source https://github.com/kjanat/powershell-formatter
 ---

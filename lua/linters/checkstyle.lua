@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/linters/checkstyle.lua
--- Qompass AI Checkstyle
+-- Qompass AI Diver Checkstyle
 ---@module 'linters.checkstyle'
 ---@source https://github.com/checkstyle/checkstyle
 

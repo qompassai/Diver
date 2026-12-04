@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/kics.lua
+-- Qompass AI Diver Linters Kics
 --- kics linter adapter — infrastructure-as-code security checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches

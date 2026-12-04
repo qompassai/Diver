@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/csslint.lua
+-- Qompass AI Diver CSSLint
 -- /qompassai/lua/linters/csslint.lua
--- Qompass AI CSSLint
 ---@module 'linters.csslint'
 return {
 	append_fname = false,

@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/dev/sf/core.lua
+-- Qompass AI Diver Salesforce Core Utils
 --- Salesforce core helpers — shared plumbing for the sf modules.
 ---
 --- Plain-language version: this module holds the pieces the other Salesforce modules share: notifications, command
 --- registration, and running `sf` CLI commands safely. It is a library other modules call into; it needs the `sf`
 --- CLI installed.
 ---@module 'dev.sf.core'
--- /qompassai/Diver/lua/dev/sf/core.lua
--- Qompass AI Diver Salesforce Core Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 local api = vim.api
 local fn = vim.fn

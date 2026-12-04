@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/config/nav/nt.lua
+-- Qompass AI Diver Config Nav Nt
 --- Native directory browser — a file explorer built from Neovim's own parts.
 ---
 --- Plain-language version: instead of installing a file-explorer plugin, this module builds one out of Neovim's
@@ -5,7 +7,6 @@
 --- shows git status, and can even do privileged (sudo) edits. It runs when you open the browser; everything it
 --- needs is already inside Neovim.
 ---@module 'config.nav.nt'
--- /qompassai/Diver/lua/config/nav/nt.lua
 -- SPDX-License-Identifier: Apache-2.0
 local api = vim.api
 local fn = vim.fn

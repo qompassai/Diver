@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/rce.lua
+-- Qompass AI Diver Security Rce
 --- RCE guard — the "stranger-danger" rule for running other programs.
 ---
 --- Plain-language version: sometimes Neovim needs to ask the computer to run

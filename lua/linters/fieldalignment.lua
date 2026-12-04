@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/fieldalignment.lua
+-- Qompass AI Diver Fieldalignment
 -- /qompassai/lua/linters/fieldalignment.lua
--- Qompass AI Fieldalignment
 ---@module 'linters.fieldalignment'
 
 local diagnostic = vim.diagnostic

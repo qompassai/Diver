@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/subsystems.lua
+-- Qompass AI Diver Android subsystem wiring
 -- /qompassai/lua/dev/apps/android/subsystems.lua
--- Qompass AI Android subsystem wiring
 ---@module 'dev.apps.android.subsystems'
 --- Presence checks for the diver subsystems that serve Android work.
 ---

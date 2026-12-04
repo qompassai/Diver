@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/robocode/config.lua
--- Qompass AI Robocode Platform Config
+-- Qompass AI Diver Robocode Platform Config
 ---@module 'games.robocode.config'
 -- Central knobs for the Robocode engine module: install-root discovery,
 -- the user-owned robot development tree, headless battle defaults, and

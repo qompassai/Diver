@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/formatters/process.lua
+-- Qompass AI Diver Formatter bounded asynchronous process queue
 -- /qompassai/lua/formatters/process.lua
--- Qompass AI Formatter bounded asynchronous process queue
 ---@module 'formatters.process'
 ---@source https://github.com/qompassai/diver
 local M = {}

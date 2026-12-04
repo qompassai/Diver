@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/terraform_fmt.lua
+-- Qompass AI Diver Formatters Terraform Fmt
 -- ~/.config/nvim/lua/formatters/terraform_fmt.lua
 -- terraform fmt formatter
 ---@module 'formatters.terraform_fmt'

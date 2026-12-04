@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/herd/commands.lua
--- Qompass AI Herd User Commands (Tiger Style)
+-- Qompass AI Diver Herd User Commands (Tiger Style)
 ---@module 'ai.herd.commands'
 -- The user-facing surface of the herd runtime: spawn, prompt, kill and
 -- restore agents, open the status dashboard, and manage remote machines.

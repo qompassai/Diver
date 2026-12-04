@@ -1,10 +1,9 @@
+-- /qompassai/Diver/lua/linters/cython-lint.lua
+-- Qompass AI Diver - [ ]
+---@module 'linters.cython-lint'
 -- cython-lint.lua
--- Qompass AI - [ ]
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- ----------------------------------------
--- /qompassai/Diver/linters/cython-lint.lua
 -- Qompass AI Diver Cython-Lint Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- ----------------------------------------
 return ---@type vim.lint.Config
 {

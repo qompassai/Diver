@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/bsp/servers/mill.lua
--- Qompass AI Mill
+-- /qompassai/Diver/lua/dev/bsp/servers/mill.lua
+-- Qompass AI Diver Mill
 --- Mill build server resolver for the native BSP client.
 ---
 --- Plain-language version: Mill is a fast Scala/Java/Kotlin build tool with

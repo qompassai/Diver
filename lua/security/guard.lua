@@ -1,7 +1,6 @@
--- #################################################################
--- /qompassai/diver/lua/security/guard.lua
+-- /qompassai/Diver/lua/security/guard.lua
 -- Qompass AI Diver Sensitive File Guard
--- Copyright (C) 2026 Qompass AI, All rights reserved
+-- #################################################################
 -- SPDX-License-Identifier: Apache-2.0
 -- SPDX-FileCopyrightText: 2026 Qompass AI
 --

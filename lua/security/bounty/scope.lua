@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/bounty/scope.lua
+-- Qompass AI Diver Security Bounty Scope
 -- scope.lua
 --
 -- Scope intake: pull program scopes from bbscope and file them on disk.

@@ -1,4 +1,4 @@
--- /qompassai/Diver/lua/email/clients/neomutt.lua
+-- /qompassai/Diver/lua/comms/clients/neomutt.lua
 -- Qompass AI Diver Neomutt Email Client Backend (Tiger Style)
 -- Neomutt backend for his five-account setup. Opens neomutt in a float
 -- terminal, parses his real neomuttrc + account files (never hardcodes his

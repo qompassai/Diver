@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/linters/ameba.lua
+-- Qompass AI Diver Ameba Linter Spec
 --- ameba linter adapter — Crystal code spell-checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches
 --- Neovim how to run the `ameba` program and turn its complaints into squiggles under your code. It only runs when
 --- linting is triggered (usually on save), and only if `ameba` is installed on your computer.
 ---@module 'linters.ameba'
--- /qompassai/Diver/linters/ameba.lua
--- Qompass AI Diver Ameba Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- ----------------------------------------
 return ---@type vim.lint.Config
 {

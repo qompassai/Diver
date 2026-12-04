@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/checkpatch.lua
+-- Qompass AI Diver Checkpatch
 --- checkpatch linter adapter — Linux kernel patch style checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches
@@ -6,7 +8,6 @@
 ---@module 'linters.checkpatch'
 -- #################################################################
 -- /qompassai/lua/linters/checkpatch.lua
--- Qompass AI Checkpatch
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

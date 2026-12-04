@@ -1,5 +1,6 @@
--- qompassai/Diver/lua/utils/shell.lua
+-- /qompassai/Diver/lua/utils/shell.lua
 -- Qompass AI Diver CICD Shell Config
+-- qompassai/Diver/lua/utils/shell.lua
 ---@module 'utils.shell'
 local M = {}
 function M.sh_filetype_detection()

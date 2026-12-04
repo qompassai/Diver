@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/mdformat.lua
+-- /qompassai/Diver/lua/formatters/mdformat.lua
 -- Qompass AI Diver Mdformat Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/mdformat.lua
 ---@module 'formatters.mdformat'
 ---@source https://pypi.org/project/mdformat/
 ---

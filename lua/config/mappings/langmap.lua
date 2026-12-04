@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/config/mappings/langmap.lua
+-- Qompass AI Diver Config Mappings Langmap
 -- ~/.config/nvim/lua/mappings/langmap.lua
 -- Native filetype tasks; explicit argv, saved files, bounded jobs/output/deadlines.
 ---@module 'config.mappings.langmap'

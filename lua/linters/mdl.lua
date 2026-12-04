@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/mdl.lua
+-- Qompass AI Diver MDL
 -- /qompassai/lua/linters/mdl.lua
--- Qompass AI MDL
 ---@module 'linters.mdl'
 return {
 	append_fname = true,

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/linters/perlcritic.lua
+-- Qompass AI Diver Linters Perlcritic
 -- Native Perl::Critic Linter — Neovim 0.13+ / LuaJIT
 ---@module 'linters.perlcritic'
 ---@source https://github.com/Perl-Critic/Perl-Critic

@@ -1,4 +1,6 @@
 #!/usr/bin/env lua5.1, JIT
+-- /qompassai/Diver/lua/types/security/blue/dap.lua
+-- Qompass AI Diver - [ ]
 --- Blueteam DAP helper types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
@@ -7,8 +9,6 @@
 ---@module 'types.security.blue.dap'
 
 -- dap.lua
--- Qompass AI - [ ]
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 ---@meta
 

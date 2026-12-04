@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/flawfinder.lua
+-- /qompassai/Diver/lua/linters/flawfinder.lua
 -- Qompass AI Diver Native Flawfinder Linter
+-- ~/.config/nvim/lua/linters/flawfinder.lua
 ---@module 'linters.flawfinder'
 ---@source https://github.com/david-a-wheeler/flawfinder
 ---@source https://dwheeler.com/flawfinder/

@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/vulkan/compile.lua
+-- /qompassai/Diver/lua/dev/vulkan/compile.lua
 -- Qompass AI Diver Vulkan Compile-on-Save
 
 --- Compile-on-save for shaders, in plain language.

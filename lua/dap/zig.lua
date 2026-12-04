@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/zig.lua
+-- /qompassai/Diver/lua/dap/zig.lua
 -- Qompass AI Diver Zig DAP Config
+-- ~/.config/nvim/lua/dap/zig.lua
 ---@module 'dap.zig'
 local api = vim.api
 local debug = vim.debug

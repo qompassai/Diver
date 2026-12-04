@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/aseprite/prompts.lua
--- Qompass AI Aseprite AI-Art Prompt Builder
+-- Qompass AI Diver Aseprite AI-Art Prompt Builder
 ---@module 'games.aseprite.prompts'
 -- Builds copyright-safe AI image prompts for sprite art. Every emitted
 -- prompt describes an ORIGINAL character and generic pixel-art style

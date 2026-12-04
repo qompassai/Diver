@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/store/schema.lua
+-- Qompass AI Diver Dap Store Schema
+---@module 'dap.store.schema'
 -- ~/.config/nvim/lua/dap/store/schema.lua
 local M = {}
 

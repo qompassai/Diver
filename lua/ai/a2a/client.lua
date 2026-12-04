@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/a2a/client.lua
--- Qompass AI A2A JSON-RPC Client (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- Qompass AI Diver A2A JSON-RPC Client (Tiger Style)
+---@module 'ai.a2a.client'
 -- ----------------------------------------
 -- Speaks the Agent2Agent v0.3.x JSON-RPC 2.0 binding over HTTP(S)
 -- with curl through vim.system in argv form: no shell, no extra

@@ -1,6 +1,8 @@
+-- /qompassai/Diver/lua/dev/scip/state.lua
+-- Qompass AI Diver SCIP State
+---@module 'dev.scip.state'
 -- #################################################################
 -- /qompassai/lua/scip/state.lua
--- Qompass AI SCIP State
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

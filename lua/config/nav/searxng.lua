@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/config/nav/searxng.lua
+-- Qompass AI Diver Config Nav Searxng
 -- Explicit queries to a configured SearXNG instance; bounded JSON, native result picker.
 ---@module 'config.nav.searxng'
 local async = require('config.core.async')

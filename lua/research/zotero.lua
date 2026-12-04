@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/research/zotero.lua
+-- Qompass AI Diver Zotero
 --- Zotero helpers — citations from your reference library, in Neovim.
 ---
 --- Plain-language version: Zotero is the app where researchers keep their library of papers. This module pulls from
@@ -6,7 +8,6 @@
 ---@module 'research.zotero'
 -- #################################################################
 -- /qompassai/lua/research/zotero.lua
--- Qompass AI Zotero
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

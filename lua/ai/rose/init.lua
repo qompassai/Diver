@@ -1,4 +1,6 @@
 -- /qompassai/Diver/lua/ai/rose/init.lua
+-- Qompass AI Diver Ai Rose
+---@module 'ai.rose'
 -- Native Rose entrypoint: chat, agent, flow, MCP (Tiger Style)
 -- Requiring or setting up Rose never loads the legacy provider classes.
 -- setup() is idempotent and spawns nothing; commands are registered once.

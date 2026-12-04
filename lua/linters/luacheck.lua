@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/linters/luacheck.lua
 -- Qompass AI Diver Native Luacheck Linter
+---@module 'linters.luacheck'
 -- Detects a Lua target per buffer. Precedence:
 -- 1. vim.b[bufnr].luacheck_std
 -- 2. A Lua shebang, e.g. #!/usr/bin/env lua5.4 or luajit

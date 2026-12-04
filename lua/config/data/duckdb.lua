@@ -1,5 +1,7 @@
--- qompassai/Diver/lua/config/data/duckdb.lua
+-- /qompassai/Diver/lua/config/data/duckdb.lua
 -- Qompass AI Diver Native DuckDB Config
+---@module 'config.data.duckdb'
+-- qompassai/Diver/lua/config/data/duckdb.lua
 --
 -- Plugin-free DuckDB tooling for Neovim 0.13+.
 --

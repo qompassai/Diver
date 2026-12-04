@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/tic80/util.lua
--- Qompass AI TIC-80 Util
+-- Qompass AI Diver TIC-80 Util
 --- Binary discovery and headless `--cli --cmd` plumbing for TIC-80.
 ---@module 'games.tic80.util'
 

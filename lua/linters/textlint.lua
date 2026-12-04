@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/textlint.lua
+-- Qompass AI Diver Textlint
 -- /qompassai/lua/linters/textlint.lua
--- Qompass AI Textlint
 ---@module 'linters.textlint'
 ---@source https://textlint.org/docs/cli/
 ---@source https://textlint.org/docs/formatter/

@@ -1,5 +1,6 @@
--- qompassai/Diver/lua/config/lang/js.lua
+-- /qompassai/Diver/lua/config/lang/js.lua
 -- Qompass AI Diver Javascript Lang Config
+-- qompassai/Diver/lua/config/lang/js.lua
 ---@module 'config.lang.js'
 local M = {}
 local modernize = require('config.lang.modernize')

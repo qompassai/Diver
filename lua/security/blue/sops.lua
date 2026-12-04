@@ -1,6 +1,6 @@
 #!/usr/bin/env lua
 -- /qompassai/Diver/lua/security/blue/sops.lua
--- Qompass AI Secret Operations (SOPs) Utils
+-- Qompass AI Diver Secret Operations (SOPs) Utils
 ---@module 'security.blue.sops'
 local M = {} ---@version JIT
 local augroup = vim.api.nvim_create_augroup

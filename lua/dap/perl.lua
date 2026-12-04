@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/perl.lua
+-- /qompassai/Diver/lua/dap/perl.lua
 -- Qompass AI Diver Native Perl Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/perl.lua
 ---@source https://github.com/Nihilus118/perl-debug-adapter
 ---@source https://raw.githubusercontent.com/mason-org/mason-registry/main/packages/perl-debug-adapter/package.yaml
 

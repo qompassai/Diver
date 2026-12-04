@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/gofmt.lua
+-- /qompassai/Diver/lua/formatters/gofmt.lua
 -- Qompass AI Diver Gofmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/gofmt.lua
 ---@module 'formatters.gofmt'
 ---@source https://manpages.debian.org/unstable/gccgo-go/gofmt.1.en.html
 ---

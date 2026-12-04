@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/config/lang/rust.lua
+-- Qompass AI Diver Rust Lang Config
 --- Rust language config — autocmds, crates helpers, and DAP for Rust.
 ---
 --- Plain-language version: when you open a Rust file, this module wires up the Rust-specific extras: automatic
 --- commands, crates.io dependency helpers, and debugger settings. It runs on Rust filetypes; cargo and friends must
 --- be installed for the helpers to work.
 ---@module 'config.lang.rust'
--- /qompassai/Diver/lua/config/lang/rust.lua
--- Qompass AI Diver Rust Lang Config
--- Copyright (C) 2025 Qompass AI, All rights reserved
 ------------------------------------------------------------
 local M = {}
 local api = vim.api

@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/genmap.lua
+-- Qompass AI Diver Config Mappings Genmap
+---@module 'config.mappings.genmap'
 -- General editing and native directory browsing, independent of LSP attachment.
 -- SPDX-License-Identifier: Apache-2.0
 local api = vim.api

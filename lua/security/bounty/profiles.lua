@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/bounty/profiles.lua
+-- Qompass AI Diver Security Bounty Profiles
 -- profiles.lua
 --
 -- Program profiles: named rulebooks for bug-bounty programs, stored as pure

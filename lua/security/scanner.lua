@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/ai/security/scanner.lua
--- Qompass AI Content Scanner (Tiger Style)
+-- /qompassai/Diver/lua/security/scanner.lua
+-- Qompass AI Diver Content Scanner (Tiger Style)
 ---@module 'security.scanner'
 -- Byte-level checks over file heads and text, run BEFORE content
 -- enters AI context or gets executed. Covers magic-byte sniffing,

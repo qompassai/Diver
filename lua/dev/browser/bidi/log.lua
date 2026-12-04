@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/log.lua
+-- Qompass AI Diver Dev Browser Bidi Log
+---@module 'dev.browser.bidi.log'
 -- Purpose: BiDi log module. Subscribes to log.entryAdded and turns each
 -- entry into a quickfix item. _to_qf_item is pure and unit-tested; the
 -- Neovim quickfix sink lives here too, fed by bidi/init wiring.

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/hclfmt.lua
+-- /qompassai/Diver/lua/formatters/hclfmt.lua
 -- Qompass AI Diver Hclfmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/hclfmt.lua
 ---@module 'formatters.hclfmt'
 ---@source https://pkg.go.dev/github.com/haggishunk/hclfmt
 ---

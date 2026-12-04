@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/types/media/encoder.lua
+-- Qompass AI Diver - [ ]
 --- Media encoder option types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
 --- (type annotations) for the lua-language-server type checker, so the editor can offer completions and catch
 --- mistakes while you edit. Think of it as the answer key the teacher uses, not a lesson.
 ---@module 'types.media.encoder'
--- /qompassai/Diver/lua/types/utils/encoder.lua
--- Qompass AI - [ ]
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 ---@meta
 ---@alias media.GetFgFn                                    fun(fg: integer|nil): integer

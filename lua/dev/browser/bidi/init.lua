@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/init.lua
+-- Qompass AI Diver Dev Browser Bidi
+---@module 'dev.browser.bidi'
 -- Purpose: public BiDi session API. Owns the session lifecycle: open
 -- (verify driver -> spawn -> /status -> POST /session -> WebSocket ->
 -- session.status -> create tab), the conn facade handed to the protocol

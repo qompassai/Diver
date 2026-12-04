@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/shellcheck_braces.lua
+-- /qompassai/Diver/lua/formatters/shellcheck_braces.lua
 -- Qompass AI Diver shellcheck-braces-fix Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/shellcheck_braces.lua
 ---@module 'formatters.shellcheck_braces'
 ---
 --- ELI5: Applies ShellCheck's own fixes for SC2250

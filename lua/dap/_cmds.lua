@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dap/_cmds.lua
+-- Qompass AI Diver Cmds
 -- /qompassai/lua/dap/_cmds.lua
--- Qompass AI Cmds
 ---@module 'dap._cmds'
 local api = vim.api
 local M = {}

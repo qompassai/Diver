@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/servers.lua
+-- Qompass AI Diver Ai Rose Servers
 -- Named MCP server registry with explicit trust gates (Tiger Style)
 ---@module 'ai.rose.servers'
 -- Third-party executable trust is distinct from workspace edit trust: a

@@ -1,7 +1,7 @@
+-- /qompassai/Diver/lua/config/ui/float.lua
+-- Qompass AI Diver - [ ]
 ---@module 'config.ui.float'
 -- float.lua
--- Qompass AI - [ ]
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 local M = {}
 ---@type table|nil shared default instance, created on first use

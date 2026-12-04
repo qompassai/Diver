@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/latex.lua
+-- Qompass AI Diver Latex
 -- /qompassai/lua/linters/latex.lua
--- Qompass AI Latex
 ---@module 'linters.latex'
 -- #################################################################
 -- /qompassai/lua/scip/indexers/latex.lua

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/dataaccess/scip.lua
--- Qompass AI Data Access: SCIP Index Metadata (Tiger Style)
+-- Qompass AI Diver Data Access: SCIP Index Metadata (Tiger Style)
 ---@module 'ai.dataaccess.scip'
 -- Managed read-only metadata about SCIP indexes for AI agents.
 --

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/dataaccess/log.lua
--- Qompass AI Data Access Audit Log (Tiger Style)
+-- Qompass AI Diver Data Access Audit Log (Tiger Style)
 ---@module 'ai.dataaccess.log'
 -- Append-only JSONL audit log for the data-access layer: every
 -- refused query, every refused result set, every approved write, and

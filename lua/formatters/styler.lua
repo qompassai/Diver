@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/styler.lua
+-- /qompassai/Diver/lua/formatters/styler.lua
 -- Qompass AI Diver styler Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/styler.lua
 ---@module 'formatters.styler'
 ---@source https://github.com/r-lib/styler
 ---

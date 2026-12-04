@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/repl.lua
+-- Qompass AI Diver Dap Repl
+---@module 'dap.repl'
 --[[
 # #################################################################
 # /qompassai/lua/dap/repl.lua

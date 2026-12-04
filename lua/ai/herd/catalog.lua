@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/herd/catalog.lua
--- Qompass AI herd Agent CLI Catalog (Tiger Style)
+-- Qompass AI Diver herd Agent CLI Catalog (Tiger Style)
 ---@module 'ai.herd.catalog'
 -- Curated catalog of interactive coding-agent CLIs the herd spawner may
 -- launch. Pure data plus `vim.fn.executable` probes: no subprocesses are

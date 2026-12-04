@@ -1,5 +1,7 @@
+-- /qompassai/Diver/lua/security/blue/gpg.lua
+-- Qompass AI Diver Security Blue Gpg
+---@module 'security.blue.gpg'
 -- gnupg.lua - GnuPG utility for Neovim
--- Copyright (C) 2025 Qompass AI, All rights reserved
 ------------------------------------------------------
 local M = {} ---@version JIT
 local api = vim.api

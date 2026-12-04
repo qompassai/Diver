@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/dev/sf/init.lua
 -- Qompass AI Diver Salesforce Utils Init
+---@module 'dev.sf'
 local api = vim.api
 
 local M = {}

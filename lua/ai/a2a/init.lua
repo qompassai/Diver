@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/a2a/init.lua
--- Qompass AI A2A Entry Point (Tiger Style)
+-- Qompass AI Diver A2A Entry Point (Tiger Style)
+---@module 'ai.a2a'
 -- Wires the Agent2Agent console modules (agent_card, client, tasks,
 -- fanout, ui, sdks, commands) into one setup() entrypoint. Nothing in this
 -- file does I/O at require-time; commands.lua registers the actual

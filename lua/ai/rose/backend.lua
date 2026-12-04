@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/backend.lua
+-- Qompass AI Diver Ai Rose Backend
 -- Rose chat backend over the bounded native HTTP client (Tiger Style)
 ---@module 'ai.rose.backend'
 -- Rose speaks the Ollama API dialect; this module is the client for the

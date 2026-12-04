@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/firefox.lua
+-- /qompassai/Diver/lua/dap/firefox.lua
 -- Qompass AI Diver Native Firefox Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/firefox.lua
 ---@source https://github.com/firefox-devtools/vscode-firefox-debug
 ---@source https://github.com/firefox-devtools/vscode-firefox-debug/blob/HEAD/README.md
 ---@source https://github.com/mfussenegger/nvim-dap/issues/1513

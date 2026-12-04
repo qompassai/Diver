@@ -1,5 +1,6 @@
--- lua/dev/apps/commands.lua
+-- /qompassai/Diver/lua/dev/apps/commands.lua
 -- Qompass AI Diver Dev Apps Commands
+-- lua/dev/apps/commands.lua
 ---@module 'dev.apps.commands'
 -- User commands for dev.apps. Kept separate so init.lua stays about
 -- launching; this file is about discoverability: :Apps with cmdline

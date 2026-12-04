@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/pyrefly.lua
+-- Qompass AI Diver Pyrefly
 -- /qompassai/lua/linters/pyrefly.lua
--- Qompass AI Pyrefly
 ---@module 'linters.pyrefly'
 local diagnostic = vim.diagnostic
 ---@class PyreflyError

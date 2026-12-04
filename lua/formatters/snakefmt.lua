@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/snakefmt.lua
+-- /qompassai/Diver/lua/formatters/snakefmt.lua
 -- Qompass AI Diver snakefmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/snakefmt.lua
 ---@module 'formatters.snakefmt'
 ---@source https://github.com/snakemake/snakefmt
 ---

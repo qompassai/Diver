@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/fantomas.lua
+-- Qompass AI Diver Formatters Fantomas
 -- ~/.config/nvim/lua/formatters/fantomas.lua
 -- Native Fantomas Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.fantomas'

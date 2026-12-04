@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/disable.lua
+-- Qompass AI Diver Config Mappings Disable
+---@module 'config.mappings.disable'
 -- Preserve Neovim's native commenting and editing defaults.
 -- SPDX-License-Identifier: Apache-2.0
 local M = {}

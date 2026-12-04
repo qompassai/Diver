@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/bootlint.lua
+-- Qompass AI Diver Bootlint
 -- /qompassai/lua/linters/bootlint.lua
--- Qompass AI Bootlint
 ---@module 'linters.bootlint'
 return {
 	append_fname = true,

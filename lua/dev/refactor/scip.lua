@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dev/refactor/scip.lua
+-- Qompass AI Diver Dev Refactor Scip
 -- /qompassai/lua/refactor/scip.lua
 -- SCIP-aware refactor pre-flight
 ---Cross-file safety checks for LSP-driven refactors, backed by SCIP.

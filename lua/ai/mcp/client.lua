@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/client.lua
--- Qompass AI MCP stdio JSON-RPC Client (Tiger Style)
+-- Qompass AI Diver MCP stdio JSON-RPC Client (Tiger Style)
 ---@module 'ai.mcp.client'
 -- MCP speaks JSON-RPC 2.0 as newline-delimited messages over the server
 -- process's stdio (no Content-Length framing, unlike LSP). This module owns

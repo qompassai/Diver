@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/cobol.lua
+-- /qompassai/Diver/lua/dap/cobol.lua
 -- Qompass AI Diver Native COBOL Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/cobol.lua
 ---@source https://gnucobol.sourceforge.io/
 ---@source https://sourceware.org/gdb/current/onlinedocs/gdb.html/Debugger-Adapter-Protocol.html
 

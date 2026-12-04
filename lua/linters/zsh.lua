@@ -1,6 +1,7 @@
--- #################################################################
 -- /qompassai/Diver/lua/linters/zsh.lua
 -- Qompass AI Diver Native Zsh Syntax Linter
+---@module 'linters.zsh'
+-- #################################################################
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

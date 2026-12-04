@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/refmt.lua
+-- /qompassai/Diver/lua/formatters/refmt.lua
 -- Qompass AI Diver refmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/refmt.lua
 ---@module 'formatters.refmt'
 ---@source https://github.com/reasonml/reasonml.github.io/blob/HEAD/docs/refmt.md
 ---

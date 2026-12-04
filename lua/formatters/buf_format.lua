@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/buf_format.lua
+-- Qompass AI Diver Formatters Buf Format
 -- ~/.config/nvim/lua/formatters/buf_format.lua
 -- Native Buf Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.buf_format'

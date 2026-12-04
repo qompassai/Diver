@@ -1,5 +1,6 @@
--- /qompassai/lua/linters/yamllint.lua
+-- /qompassai/Diver/lua/linters/yamllint.lua
 -- Qompass AI Diver Native Yamllint Linter
+-- /qompassai/lua/linters/yamllint.lua
 ---@module 'linters.yamllint'
 
 ---@source https://yamllint.readthedocs.io/en/stable/quickstart.html

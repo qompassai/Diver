@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/research/license.lua
+-- Qompass AI Diver License
 -- /qompassai/lua/research/license.lua
--- Qompass AI License
 ---@module 'research.license'
 local M = {}
 local group_name = 'DiverLicense'

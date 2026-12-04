@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/cicdmap.lua
+-- Qompass AI Diver Config Mappings Cicdmap
+---@module 'config.mappings.cicdmap'
 -- Reusable native terminals. Shells are interactive and user initiated.
 -- SPDX-License-Identifier: Apache-2.0
 local api = vim.api

@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/harness/events.lua
--- Qompass AI Agent Harness: append-only typed event stream (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/events.lua
+-- Qompass AI Diver Agent Harness: append-only typed event stream (Tiger Style)
 ---@module 'ai.harness.events'
 -- All harness behavior becomes typed events in one append-only stream.
 -- The sink is in-memory for Phase 1; persistence lives in store.lua.

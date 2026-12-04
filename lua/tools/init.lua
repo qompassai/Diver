@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/tools/init.lua
 -- Qompass AI Diver Tools Init
+---@module 'tools'
 local M = {}
 
 M.video = require('tools.video')

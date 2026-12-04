@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/dart_format.lua
+-- Qompass AI Diver Formatters Dart Format
 -- ~/.config/nvim/lua/formatters/dart_format.lua
 -- Native dart format Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.dart_format'

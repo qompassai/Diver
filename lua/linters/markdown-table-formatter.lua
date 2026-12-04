@@ -1,9 +1,8 @@
--- /qompassai/lua/linters/markdown-table-formatter.lua
--- Qompass AI Markdown Table Formatter
----@module 'linters.markdown-table-formatter'
 -- /qompassai/Diver/lua/linters/markdown-table-formatter.lua
+-- Qompass AI Diver Markdown Table Formatter
+-- /qompassai/lua/linters/markdown-table-formatter.lua
+---@module 'linters.markdown-table-formatter'
 -- Qompass AI Diver Native Markdown Table Formatter Check
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- SPDX-License-Identifier: Apache-2.0
 ---@param context LintContext
 ---@return integer, integer

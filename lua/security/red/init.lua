@@ -1,6 +1,7 @@
 #!/usr/bin/env lua
 -- /qompassai/Diver/lua/security/red/init.lua
 -- Qompass AI Diver Redteam Utils
+---@module 'security.red'
 local M = {}
 local modules = { ---@version JIT
 	'red',

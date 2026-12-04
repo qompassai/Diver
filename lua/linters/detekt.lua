@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/linters/detekt.lua
--- Qompass AI Detekt
+-- Qompass AI Diver Detekt
 ---@module 'linters.detekt'
 ---@source https://github.com/detekt/detekt
 

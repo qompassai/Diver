@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/games/love2d/adapters/init.lua
--- Qompass AI LÖVE2D Engine Adapter Contract
+-- Qompass AI Diver LÖVE2D Engine Adapter Contract
+---@module 'games.love2d.adapters'
 -- The adapter contract for engine-specific LÖVE2D integrations. There are
 -- no per-engine files in this directory: an adapter is any Lua module that
 -- satisfies the Love2dEngineAdapter shape below. validate_adapter/1 is the

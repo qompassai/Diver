@@ -1,6 +1,6 @@
--- #################################################################
 -- /qompassai/Diver/lua/games/tic80/config.lua
--- Qompass AI TIC-80 Config
+-- Qompass AI Diver TIC-80 Config
+-- #################################################################
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

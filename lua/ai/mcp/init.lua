@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/mcp/init.lua
--- Qompass AI MCP Manager Entry Point (Tiger Style)
+-- Qompass AI Diver MCP Manager Entry Point (Tiger Style)
+---@module 'ai.mcp'
 -- Native MCP (Model Context Protocol) server manager, mcphub.nvim-like,
 -- zero plugins. Requiring this module has no side effects; setup() is
 -- idempotent and spawns nothing -- server processes start lazily on first

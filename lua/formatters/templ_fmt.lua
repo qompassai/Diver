@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/templ_fmt.lua
+-- Qompass AI Diver Formatters Templ Fmt
 -- ~/.config/nvim/lua/formatters/templ_fmt.lua
 -- templ fmt formatter
 ---@module 'formatters.templ_fmt'

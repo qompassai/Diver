@@ -1,6 +1,8 @@
+-- /qompassai/Diver/lua/dev/scip/health.lua
+-- Qompass AI Diver Health
+---@module 'dev.scip.health'
 -- #################################################################
 -- /qompassai/lua/scip/health.lua
--- Qompass AI Health
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/shared/godot_character.lua
--- Qompass AI Godot-Family Character Builder Factory
+-- Qompass AI Diver Godot-Family Character Builder Factory
 ---@module 'games.shared.godot_character'
 -- Per-character interchange artifacts from a validated
 -- shared-character definition, for the Godot-family engines (Godot

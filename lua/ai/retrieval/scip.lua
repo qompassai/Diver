@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/retrieval/scip.lua
--- Qompass AI Retrieval: SCIP Symbol Candidates (Tiger Style)
+-- Qompass AI Diver Retrieval: SCIP Symbol Candidates (Tiger Style)
 ---@module 'ai.retrieval.scip'
 --
 -- Plain words: the two-stage ranker needs candidates to rank. Text

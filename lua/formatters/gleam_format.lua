@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/gleam_format.lua
+-- Qompass AI Diver Formatters Gleam Format
 -- ~/.config/nvim/lua/formatters/gleam_format.lua
 -- Native gleam format Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.gleam_format'

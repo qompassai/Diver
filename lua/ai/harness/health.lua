@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/health.lua
--- Qompass AI Agent Harness: runtime health report (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/health.lua
+-- Qompass AI Diver Agent Harness: runtime health report (Tiger Style)
+---@module 'ai.harness.health'
 -- ----------------------------------------
 -- Honest capability reporting: every field says what was actually probed.
 -- Unavailable adapters, missing storage, and absent sandbox profiles are

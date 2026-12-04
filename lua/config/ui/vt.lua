@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/config/ui/vt.lua
+-- Qompass AI Diver Vt
 -- /qompassai/lua/utils/ux/vt.lua
--- Qompass AI Vt
 ---@module 'config.ui.vt'
 local M = {}
 local ns = vim.api.nvim_create_namespace('utils_virtual')

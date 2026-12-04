@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/vulkan/lsp.lua
+-- /qompassai/Diver/lua/dev/vulkan/lsp.lua
 -- Qompass AI Diver Vulkan Shader LSP Status
 ---@source https://github.com/nolanderc/glsl_analyzer
 

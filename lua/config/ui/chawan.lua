@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/config/ui/chawan.lua
+-- Qompass AI Diver UX Chawan Utils
 --- Chawan browser helpers — browse the web inside Neovim with a modern text engine.
 ---
 --- Plain-language version: Chawan is a text-mode web browser with its own CSS and JavaScript engine and inline
@@ -6,9 +8,6 @@
 --- reach for Chawan when a page needs CSS or JavaScript that w3m cannot render. It runs when you invoke its
 --- commands; it needs `cha` installed.
 ---@module 'config.ui.chawan'
--- /qompassai/Diver/lua/config/ui/chawan.lua
--- Qompass AI Diver UX Chawan Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
 ------------------------------------------------------
 local M = {}
 local api = vim.api

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/store.lua
--- Qompass AI ACP Transcript Persistence (Tiger Style)
+-- Qompass AI Diver ACP Transcript Persistence (Tiger Style)
 ---@module 'ai.acp.store'
 local fs = vim.fs
 local M = {}

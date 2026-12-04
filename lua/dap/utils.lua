@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/utils.lua
+-- Qompass AI Diver Dap Utils
+---@module 'dap.utils'
 --[[# #################################################################
 # /qompassai/lua/dap/utils.lua
 # Qompass AI Utils

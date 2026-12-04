@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/robocode/commands.lua
--- Qompass AI Robocode Commands
+-- Qompass AI Diver Robocode Commands
 ---@module 'games.robocode.commands'
 -- User commands and keymaps for games.robocode. Wires the action list
 -- from actions.lua into :Robocode* commands and <leader>gc* keymaps

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/http.lua
+-- Qompass AI Diver Ai Rose Http
 -- Bounded asynchronous HTTP for local model endpoints (Tiger Style)
 ---@module 'ai.rose.http'
 -- Used for rose chat requests. Never invokes a shell and never reads

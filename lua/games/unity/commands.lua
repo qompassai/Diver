@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/unity/commands.lua
--- Qompass AI Unity Commands
+-- Qompass AI Diver Unity Commands
 ---@module 'games.unity.commands'
 local actions = require('games.unity.actions')
 local shared_util = require('games.shared.util')

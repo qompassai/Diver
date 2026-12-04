@@ -1,4 +1,4 @@
--- /qompassai/diver/linters/nvcc.lua
+-- /qompassai/Diver/lua/linters/nvcc.lua
 -- Qompass AI Diver NVCC Linter Spec
 ---@module 'linters.nvcc'
 return {

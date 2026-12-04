@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/pony-lint.lua
+-- /qompassai/Diver/lua/linters/pony-lint.lua
 -- Qompass AI Diver Native Pony Linter
+-- ~/.config/nvim/lua/linters/pony-lint.lua
 ---@module 'linters.pony-lint'
 ---@source https://www.ponylang.io/use/linting/
 ---@source https://www.ponylang.io/use/linting/rule-reference/

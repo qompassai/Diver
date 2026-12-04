@@ -1,5 +1,6 @@
--- /qompassai/lua/linters/snakefmt.lua
+-- /qompassai/Diver/lua/linters/snakefmt.lua
 -- Qompass AI Diver Native Snakefmt Linter
+-- /qompassai/lua/linters/snakefmt.lua
 ---@module 'linters.snakefmt'
 ---@source https://github.com/snakemake/snakefmt
 ---@source https://github.com/snakemake/snakefmt/blob/master/README.md

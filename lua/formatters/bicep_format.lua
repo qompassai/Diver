@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/bicep_format.lua
+-- Qompass AI Diver Formatters Bicep Format
 -- ~/.config/nvim/lua/formatters/bicep_format.lua
 -- Native bicep format Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.bicep_format'

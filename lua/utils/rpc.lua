@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/utils/rpc.lua
+-- Qompass AI Diver Media RPC Util
 --- Media RPC streams — message plumbing for media tools.
 ---
 --- Plain-language version: RPC (remote procedure call) is how two programs ask each other to do things over a pipe.
 --- This module implements the low-level message streams (packed with mpack) that the media tools use to talk. It is
 --- plumbing other modules build on.
 ---@module 'utils.rpc'
--- /qompassai/Diver/lua/media/rpc.lua
--- Qompass AI Media RPC Util
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 local mpack = vim.mpack
 local uv = vim.uv

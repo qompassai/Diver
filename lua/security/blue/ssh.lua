@@ -1,12 +1,11 @@
 #!/usr/bin/env lua
+-- /qompassai/Diver/lua/security/blue/ssh.lua
+-- Qompass AI Diver Blueteam SSH Utils
 --- SSH helpers — small conveniences for remote work.
 ---
 --- Plain-language version: SSH is how you securely reach other computers. This module holds small helpers used
 --- around SSH workflows in this config. It is a helper library other modules call into.
 ---@module 'security.blue.ssh'
--- /qompassai/Diver/lua/security/blue/ssh.lua
--- Qompass AI Diver Blueteam SSH Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 local M = {} ---@version 5.1, JIT
 local ERROR = vim.log.levels.ERROR

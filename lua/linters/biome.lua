@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/biome.lua
+-- Qompass AI Diver Biome
 -- /qompassai/lua/linters/biome.lua
--- Qompass AI Biome
 ---@module 'linters.biome'
 ---@source https://biomejs.dev/linter/
 

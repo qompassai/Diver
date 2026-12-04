@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/robotidy.lua
+-- /qompassai/Diver/lua/formatters/robotidy.lua
 -- Qompass AI Diver Robotidy Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/robotidy.lua
 ---@module 'formatters.robotidy'
 ---@source https://github.com/marketsquare/robotframework-tidy
 ---

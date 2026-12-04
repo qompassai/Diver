@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/go.lua
+-- /qompassai/Diver/lua/dap/go.lua
 -- Qompass AI Diver Native Go Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/go.lua
 ---@module 'dap.go'
 ---@source https://github.com/go-delve/delve
 ---@source https://github.com/go-delve/delve/blob/master/Documentation/usage/dlv_dap.md

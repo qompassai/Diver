@@ -1,5 +1,7 @@
--- qompassai/Diver/lua/config/data/mysql.lua
+-- /qompassai/Diver/lua/config/data/mysql.lua
 -- Qompass AI Diver Native MySQL Config
+---@module 'config.data.mysql'
+-- qompassai/Diver/lua/config/data/mysql.lua
 --
 -- Plugin-free MySQL tooling for Neovim 0.13+.
 --

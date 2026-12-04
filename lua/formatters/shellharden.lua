@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/shellharden.lua
+-- /qompassai/Diver/lua/formatters/shellharden.lua
 -- Qompass AI Diver shellharden Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/shellharden.lua
 ---@module 'formatters.shellharden'
 ---@source https://github.com/anordal/shellharden
 ---

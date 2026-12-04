@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/aseprite/character.lua
--- Qompass AI Aseprite Character Builder
+-- Qompass AI Diver Aseprite Character Builder
 ---@module 'games.aseprite.character'
 -- Character definition -> Aseprite CLI sheet export. Generates a
 -- batch-safe Aseprite Lua assembly script (one layer per part, part

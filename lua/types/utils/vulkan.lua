@@ -1,6 +1,7 @@
 #!/usr/bin/env lua
 -- /qompassai/Diver/lua/types/utils/vulkan.lua
--- Qompass AI Vulkan Util Types
+-- Qompass AI Diver Vulkan Util Types
+---@module 'types.utils.vulkan'
 ---@meta
 ---@version                  JIT
 ---@class                    VulkanModule

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/linters/npm_groovy_lint.lua
+-- Qompass AI Diver Linters Npm Groovy Lint
 -- Native npm-groovy-lint linter and opt-in formatter — Neovim 0.13+ / LuaJIT
 ---@module 'linters.npm_groovy_lint'
 -- #################################################################

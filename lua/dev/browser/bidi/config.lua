@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/config.lua
+-- Qompass AI Diver Dev Browser Bidi Config
+---@module 'dev.browser.bidi.config'
 -- Purpose: every knob for the BiDi track in one place. Driver binary
 -- locations, pinned versions with SHA256 checksums (filled in by Matt
 -- from the official release pages before first spawn -- empty means

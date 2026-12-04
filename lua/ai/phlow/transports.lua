@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/phlow/transports.lua
+-- /qompassai/Diver/lua/ai/phlow/transports.lua
+-- Qompass AI Diver Ai Phlow Transports
 -- Pluggable Phlow transports: unix socket, TCP, TLS (stub), WebSocket.
 --
 -- Plain words: these are the different roads a message can travel to

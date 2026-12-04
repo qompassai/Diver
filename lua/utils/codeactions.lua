@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/utils/codeactions.lua
+-- Qompass AI Diver Codeactions
 -- /qompassai/lua/utils/codeactions.lua
--- Qompass AI Codeactions
 ---@module 'utils.codeactions'
 
 local api = vim.api

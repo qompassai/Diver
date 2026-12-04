@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dap/dap.lua
+-- Qompass AI Diver Dap Dap
 --- DAP client core — the debugger's control room.
 ---
 --- Plain-language version: this is the main debugger module: starting and stopping debug

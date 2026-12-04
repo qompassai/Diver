@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/adapters/blender.lua
--- Qompass AI LÖVE2D Engine Adapter: Blender
+-- Qompass AI Diver LÖVE2D Engine Adapter: Blender
 ---@module 'games.love2d.adapters.blender'
 -- Asset interchange between Blender and LÖVE 11.5. The LÖVE-bound path
 -- is sprite baking: games/blender/sprites.lua renders scene animation

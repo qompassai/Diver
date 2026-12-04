@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/herb.lua
+-- Qompass AI Diver Linters Herb
 --- herb linter adapter — HTML+ERB template checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches

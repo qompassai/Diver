@@ -1,5 +1,5 @@
--- /qompassai/Diver/linters/deadnix.lua
--- Qompass AI Deadnix Linter Spec
+-- /qompassai/Diver/lua/linters/deadnix.lua
+-- Qompass AI Diver Deadnix Linter Spec
 ---@module 'linters.deadnix'
 --local core_parser = require('config.core.parser')
 return ---@type vim.lint.Config

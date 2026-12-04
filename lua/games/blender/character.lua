@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/character.lua
--- Qompass AI Blender Character Builder
+-- Qompass AI Diver Blender Character Builder
 ---@module 'games.blender.character'
 -- Per-character Blender artifacts from a validated shared-character
 -- definition.

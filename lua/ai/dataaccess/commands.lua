@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/dataaccess/commands.lua
--- Qompass AI Data Access User Commands (Tiger Style)
+-- Qompass AI Diver Data Access User Commands (Tiger Style)
 ---@module 'ai.dataaccess.commands'
 -- The user-facing surface of the data-access layer:
 --

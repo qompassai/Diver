@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/config/nav/motion.lua
+-- /qompassai/Diver/lua/config/nav/motion.lua
 -- Qompass AI Diver Motion Pack (Tiger Style)
 ---@module 'config.nav.motion'
 --

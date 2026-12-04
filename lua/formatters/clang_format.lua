@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/clang_format.lua
+-- /qompassai/Diver/lua/formatters/clang_format.lua
 -- Qompass AI Diver Native Clang-Format Formatter
+-- ~/.config/nvim/lua/formatters/clang_format.lua
 ---@source https://clang.llvm.org/docs/ClangFormat.html
 
 --- C-family formatter — applies the project's `.clang-format` on save.

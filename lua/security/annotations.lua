@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/ai/security/annotations.lua
+-- /qompassai/Diver/lua/security/annotations.lua
+-- Qompass AI Diver Security Annotations
 -- WebMCP ToolAnnotations model for Diver's agent tools.
 --
 -- Plain words: every tool an agent can call gets safety labels

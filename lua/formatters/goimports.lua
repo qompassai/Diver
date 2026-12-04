@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/goimports.lua
+-- /qompassai/Diver/lua/formatters/goimports.lua
 -- Qompass AI Diver Goimports Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/goimports.lua
 ---@source https://pkg.go.dev/golang.org/x/tools/cmd/goimports
 
 --- Go import manager — adds missing imports, drops unused ones.

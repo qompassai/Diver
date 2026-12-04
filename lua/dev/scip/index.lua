@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dev/scip/index.lua
+-- Qompass AI Diver Index
 --- SCIP indexer glue — code intelligence for precise jump-to-definition.
 ---
 --- Plain-language version: SCIP is a format for pre-computed code knowledge: exactly where every symbol is defined
@@ -6,7 +8,6 @@
 ---@module 'dev.scip.index'
 -- #################################################################
 -- /qompassai/lua/scip/index.lua
--- Qompass AI Index
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

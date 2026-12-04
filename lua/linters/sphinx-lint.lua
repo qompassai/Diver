@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/sphinx-lint.lua
+-- /qompassai/Diver/lua/linters/sphinx-lint.lua
 -- Qompass AI Diver Sphinx-Lint Linter Spec
 ---@module 'linters.sphinx-lint'
 return ---@type vim.lint.Config

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/bibtex_tidy.lua
+-- /qompassai/Diver/lua/formatters/bibtex-tidy.lua
 -- Qompass AI Diver Native BibTeX Tidy Formatter
+-- ~/.config/nvim/lua/formatters/bibtex_tidy.lua
 ---@source https://github.com/FlamingTempura/bibtex-tidy
 
 --- BibTeX database tidier — straightens `.bib` files on save.

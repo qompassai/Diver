@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/a2a/fanout.lua
--- Qompass AI A2A Scatter-Gather (Tiger Style)
+-- Qompass AI Diver A2A Scatter-Gather (Tiger Style)
 ---@module 'ai.a2a.fanout'
 -- The multi-agent primitive: hand the same job (or a per-agent
 -- variant) to N agents at once and get one callback with every

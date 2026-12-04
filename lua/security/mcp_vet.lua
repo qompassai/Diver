@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/ai/security/mcp_vet.lua
--- Qompass AI MCP Tool-Metadata Vetting (Tiger Style)
+-- /qompassai/Diver/lua/security/mcp_vet.lua
+-- Qompass AI Diver MCP Tool-Metadata Vetting (Tiger Style)
 ---@module 'security.mcp_vet'
 -- Client-side vetting of MCP server tool metadata (names + descriptions)
 -- at registration/discovery time, BEFORE the descriptions enter AI

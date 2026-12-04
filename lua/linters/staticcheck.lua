@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/staticcheck.lua
+-- /qompassai/Diver/lua/linters/staticcheck.lua
 -- Qompass AI Diver Native Staticcheck Linter
+-- ~/.config/nvim/lua/linters/staticcheck.lua
 ---@module 'linters.staticcheck'
 ---@source https://staticcheck.dev/
 ---@source https://staticcheck.dev/docs/configuration/

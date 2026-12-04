@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/providers/common.lua
+-- Qompass AI Diver Ai Rose Providers Common
 -- Shared normalized-chat helpers for cloud provider adapters (Tiger Style)
 ---@module 'ai.rose.providers.common'
 -- Roles the normalized chat shape accepts; anything else is a caller bug, not provider data.

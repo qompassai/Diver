@@ -1,5 +1,6 @@
--- qompassai/lua/utils/hledger.lua
+-- /qompassai/Diver/lua/utils/hledger.lua
 -- Qompass AI Diver hledger journal policy
+-- qompassai/lua/utils/hledger.lua
 ---@module 'utils.hledger'
 --
 -- ELI5: `hledger check` is a spell-checker for your money journal. It reads

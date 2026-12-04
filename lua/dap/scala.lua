@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/scala.lua
+-- /qompassai/Diver/lua/dap/scala.lua
 -- Qompass AI Diver Native Scala Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/scala.lua
 ---@module 'dap.scala'
 ---@source https://github.com/scalameta/metals
 ---@source https://scalameta.org/metals/docs/integrations/new-editor/

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/ollama.lua
+-- Qompass AI Diver Ai Rose Ollama
 -- Legacy module path for the rose chat backend (Tiger Style)
 ---@module 'ai.rose.ollama'
 -- The backend moved to ai.rose.backend when the provider took the rose

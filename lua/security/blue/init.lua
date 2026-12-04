@@ -1,6 +1,7 @@
 #!/usr/bin/env lua5.1 JIT
 -- /qompassai/Diver/lua/security/blue/init.lua
 -- Qompass AI Diver BlueTeam Utils
+---@module 'security.blue'
 local M = {}
 require('security.blue.base64')
 require('security.blue.gpg')

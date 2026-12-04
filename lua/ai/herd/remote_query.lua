@@ -1,4 +1,6 @@
 -- /qompassai/Diver/lua/ai/herd/remote_query.lua
+-- Qompass AI Diver Ai Herd Remote Query
+---@module 'ai.herd.remote_query'
 -- Remote end of ai.herd.remotes.query, run on the REMOTE machine via
 -- ssh as: nvim --headless --noplugin
 --   -l <diver_path>/lua/ai/herd/remote_query.lua

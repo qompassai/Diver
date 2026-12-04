@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/websocket/init.lua
+-- /qompassai/Diver/lua/ai/websocket/init.lua
+-- Qompass AI Diver Ai Websocket
 -- Native WebSocket for Neovim (no FFI, no external plugin).
 --
 -- Plain words: this is the front door of the native WebSocket

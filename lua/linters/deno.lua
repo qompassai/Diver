@@ -1,6 +1,7 @@
--- #################################################################
 -- /qompassai/Diver/lua/linters/deno.lua
 -- Qompass AI Diver Native Deno Linter
+---@module 'linters.deno'
+-- #################################################################
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

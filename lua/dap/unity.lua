@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dap/unity.lua
+-- Qompass AI Diver Unity
 --- Unity game debugger — debug Unity games from Neovim.
 ---
 --- Plain-language version: Unity is a game engine with its own way of running
@@ -7,7 +9,6 @@
 ---@module 'dap.unity'
 -- #################################################################
 -- /qompassai/lua/dap/unity.lua
--- Qompass AI Unity
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

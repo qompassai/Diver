@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/djlint.lua
+-- Qompass AI Diver DjLint
 -- /qompassai/lua/linters/djlint.lua
--- Qompass AI DjLint
 ---@module 'linters.djlint'
 return {
 	append_fname = false,

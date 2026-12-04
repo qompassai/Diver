@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/fdroid.lua
+-- Qompass AI Diver F-Droid readiness checks
 -- /qompassai/lua/dev/apps/android/fdroid.lua
--- Qompass AI F-Droid readiness checks
 ---@module 'dev.apps.android.fdroid'
 --- F-Droid readiness checks for an Android project.
 ---

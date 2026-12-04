@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/vulkan/prompts.lua
+-- /qompassai/Diver/lua/dev/vulkan/prompts.lua
 -- Qompass AI Diver Vulkan-Aware Rose Prompt Templates
 
 --- Vulkan-aware prompt templates, in plain language.

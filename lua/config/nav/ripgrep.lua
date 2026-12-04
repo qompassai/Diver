@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/config/nav/ripgrep.lua
+-- Qompass AI Diver Config Nav Ripgrep
 -- ripgrep JSON -> native quickfix/location lists; no shell command construction.
 ---@module 'config.nav.ripgrep'
 local api, fs = vim.api, vim.fs

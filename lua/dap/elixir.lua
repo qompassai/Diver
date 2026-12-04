@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/elixir.lua
+-- /qompassai/Diver/lua/dap/elixir.lua
 -- Qompass AI Diver Native Elixir Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/elixir.lua
 ---@source https://github.com/elixir-lsp/elixir-ls
 ---@source https://github.com/juantascon/asdf-elixir-ls/issues/3
 ---@source https://github.com/swaits/turbo-debug.nvim/blob/HEAD/CHANGELOG.md

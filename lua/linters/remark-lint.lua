@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/remark-lint.lua
+-- Qompass AI Diver Remark Lint
 -- /qompassai/lua/linters/remark_lint.lua
--- Qompass AI Remark Lint
 ---@module 'linters.remark-lint'
 return {
 	append_fname = true,

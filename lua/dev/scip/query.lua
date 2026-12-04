@@ -1,6 +1,7 @@
+-- /qompassai/Diver/lua/dev/scip/query.lua
+-- Qompass AI Diver SCIP Index Query
 -- #################################################################
 -- /qompassai/lua/scip/query.lua
--- Qompass AI SCIP Index Query
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

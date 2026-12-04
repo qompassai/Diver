@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/a2a/tasks.lua
--- Qompass AI A2A Task Supervisor (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- Qompass AI Diver A2A Task Supervisor (Tiger Style)
+---@module 'ai.a2a.tasks'
 -- ----------------------------------------
 -- Owns the local lifecycle of every agent task Neovim dispatches: a
 -- bounded number run concurrently, overflow waits in a FIFO queue,

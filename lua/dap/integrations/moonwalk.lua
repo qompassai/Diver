@@ -1,5 +1,6 @@
--- ~/workspace/repos/diver/lua/dap/integrations/moonwalk.lua
+-- /qompassai/Diver/lua/dap/integrations/moonwalk.lua
 -- Qompass AI Diver Native Moonwalk DAP Integration
+-- ~/workspace/repos/diver/lua/dap/integrations/moonwalk.lua
 ---@module 'dap.integrations.moonwalk'
 ---Thin Moonwalk DAP integration for Diver: executable resolution, launch and
 ---attach configuration builders honoring the security baseline. Presentation

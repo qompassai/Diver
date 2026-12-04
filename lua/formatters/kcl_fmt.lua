@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/kcl_fmt.lua
+-- /qompassai/Diver/lua/formatters/kcl_fmt.lua
 -- Qompass AI Diver KCL Format Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/kcl_fmt.lua
 ---@module 'formatters.kcl_fmt'
 ---@source https://www.kcl-lang.io/docs/next/tools/cli/kcl/fmt
 ---

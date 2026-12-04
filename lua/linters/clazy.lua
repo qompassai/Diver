@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/linters/clazy.lua
--- Qompass AI Clazy Qt/C++ Linter
+-- Qompass AI Diver Clazy Qt/C++ Linter
 ---@module 'linters.clazy'
 ---@source https://github.com/KDE/clazy
 

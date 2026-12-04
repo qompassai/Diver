@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/providers/anthropic.lua
+-- Qompass AI Diver Ai Rose Providers Anthropic
 -- Anthropic Messages API encode/decode (Tiger Style)
 ---@module 'ai.rose.providers.anthropic'
 -- Normalized chat over the Anthropic Messages API. Reasoning and

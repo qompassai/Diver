@@ -1,6 +1,8 @@
+-- /qompassai/Diver/lua/dev/scip/ui.lua
+-- Qompass AI Diver SCIP UI
+---@module 'dev.scip.ui'
 -- #################################################################
 -- /qompassai/lua/scip/ui.lua
--- Qompass AI SCIP UI
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 -- #################################################################

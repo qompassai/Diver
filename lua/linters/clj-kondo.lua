@@ -1,5 +1,5 @@
--- /qompassai/Diver/linters/clj-kondo.lua
--- Qompass AI CLJ-Kondo Linter Spec
+-- /qompassai/Diver/lua/linters/clj-kondo.lua
+-- Qompass AI Diver CLJ-Kondo Linter Spec
 ---@module 'linters.clj-kondo'
 return ---@type vim.lint.Config
 {

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/permissions.lua
--- Qompass AI ACP Permission Prompts (Tiger Style)
+-- Qompass AI Diver ACP Permission Prompts (Tiger Style)
 ---@module 'ai.acp.permissions'
 -- ACP agents request permission before running tools (file writes, shell
 -- commands, etc.) via the agent -> client `permission/request` method.

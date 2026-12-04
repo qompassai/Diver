@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/psscryptanalyzer.lua
+-- Qompass AI Diver Psscryptanalyzer
 -- /qompassai/lua/linters/psscryptanalyzer.lua
--- Qompass AI Psscryptanalyzer
 ---@module 'linters.psscryptanalyzer'
 local diagnostic = vim.diagnostic
 local fn = vim.fn

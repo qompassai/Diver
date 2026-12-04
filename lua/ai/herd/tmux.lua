@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/herd/tmux.lua
+-- Qompass AI Diver Ai Herd Tmux
 -- Herdr tmux driver (Tiger Style)
 ---@module 'ai.herd.tmux'
 -- The ONLY herd module allowed to shell out to tmux. Every subprocess

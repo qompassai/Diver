@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/fourmolu.lua
+-- Qompass AI Diver Formatters Fourmolu
 -- ~/.config/nvim/lua/formatters/fourmolu.lua
 -- Native Fourmolu Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.fourmolu'

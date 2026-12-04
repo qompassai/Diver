@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/deno_fmt.lua
+-- Qompass AI Diver Formatters Deno Fmt
 -- ~/.config/nvim/lua/formatters/deno_fmt.lua
 -- Native deno fmt Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.deno_fmt'

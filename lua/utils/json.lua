@@ -1,6 +1,7 @@
--- qompassai/Diver/lua/utils/build.lua
+-- /qompassai/Diver/lua/utils/json.lua
 -- Qompass AI Diver CICD JSON Config
--- Copyright (C) 2025 Qompass AI, All rights reserved
+---@module 'utils.json'
+-- qompassai/Diver/lua/utils/build.lua
 -- --------------------------------------------------
 local M = {}
 function M.json_autocmds()

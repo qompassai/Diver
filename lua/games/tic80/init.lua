@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/tic80/init.lua
--- Qompass AI TIC-80 Native Dev Loop
+-- Qompass AI Diver TIC-80 Native Dev Loop
 --- Native TIC-80 dev loop for the free build: run a cart or script file,
 --- and optionally restart it every time a watched Lua file is saved.
 --- This reproduces the PRO "external editor" workflow (save in Neovim,

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/batch.lua
--- Qompass AI Blender Batch
+-- Qompass AI Diver Blender Batch
 ---@module 'games.blender.batch'
 -- Batch operations over a directory of .blend files: one bounded
 -- pass, one operation per file, a per-file timeout, and a summary

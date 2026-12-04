@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/bounty/report.lua
+-- Qompass AI Diver Security Bounty Report
 -- report.lua
 --
 -- Report generation: validated findings become per-platform Markdown reports.

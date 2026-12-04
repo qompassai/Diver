@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/actions.lua
+-- Qompass AI Diver Dev Browser Bidi Actions
+---@module 'dev.browser.bidi.actions'
 -- Purpose: action-menu entries for the BiDi track, following the
 -- dev.apps.android action convention ({id, label, group, keywords, run}).
 -- Each action shells out to the matching :Bidi* command so there is one

@@ -1,5 +1,5 @@
--- /qompassai/Diver/lua/ai/security/commands.lua
--- Qompass AI Security User Commands (Tiger Style)
+-- /qompassai/Diver/lua/security/commands.lua
+-- Qompass AI Diver Security User Commands (Tiger Style)
 ---@module 'security.commands'
 -- The user-facing surface of the security scanner: AiScan shows a
 -- scan report for a file in a scratch buffer, AiQuarantine moves a

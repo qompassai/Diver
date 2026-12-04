@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/puppet-lint.lua
+-- Qompass AI Diver Puppet Lint
 -- /qompassai/lua/linters/puppet.lua
--- Qompass AI Puppet Lint
 ---@module 'linters.puppet-lint'
 return {
 	append_fname = true,

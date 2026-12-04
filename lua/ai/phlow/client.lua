@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/phlow/client.lua
+-- /qompassai/Diver/lua/ai/phlow/client.lua
+-- Qompass AI Diver Ai Phlow Client
 -- Phlow API client: requests, notifications, events over a transport.
 --
 -- Plain words: this is the clerk who talks to Phlow. You hand it a

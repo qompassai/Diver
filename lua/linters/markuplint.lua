@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/linters/markuplint.lua
+-- Qompass AI Diver Linters Markuplint
+---@module 'linters.markuplint'
 -- ~/.config/nvim/lua/linters/markuplint.lua
 -- Native markuplint adapter for Neovim 0.13+ (Lua 5.1 compatible).
 ---@source https://github.com/markuplint/markuplint

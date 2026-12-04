@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/mh_style.lua
+-- /qompassai/Diver/lua/formatters/mh_style.lua
 -- Qompass AI Diver MH Style Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/mh_style.lua
 ---@module 'formatters.mh_style'
 ---@source https://github.com/florianschanda/miss_hit
 ---

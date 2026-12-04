@@ -1,5 +1,7 @@
+-- /qompassai/Diver/lua/dev/scip/root.lua
+-- Qompass AI Diver SCIP Root
+---@module 'dev.scip.root'
 -- /qompassai/lua/scip/root.lua
--- Qompass AI SCIP Root
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

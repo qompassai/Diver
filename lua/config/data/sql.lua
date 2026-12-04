@@ -1,5 +1,7 @@
--- qompassai/Diver/lua/config/data/sql.lua
+-- /qompassai/Diver/lua/config/data/sql.lua
 -- Qompass AI Diver Native SQL Language Toolkit
+---@module 'config.data.sql'
+-- qompassai/Diver/lua/config/data/sql.lua
 --
 -- Backend-agnostic SQL utilities for Neovim 0.13+.
 --

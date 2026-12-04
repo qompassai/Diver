@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/systemd-analyze.lua
+-- Qompass AI Diver Systemd Analyze
 --- systemd-analyze linter adapter — systemd unit file verifier wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches
@@ -6,7 +8,6 @@
 ---@module 'linters.systemd_analyze'
 -- #################################################################
 -- /qompassai/lua/linters/systemd_analyze.lua
--- Qompass AI Systemd Analyze
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

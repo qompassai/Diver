@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/devices.lua
+-- Qompass AI Diver Devices
 -- /qompassai/lua/dev/apps/android/devices.lua
--- Qompass AI Devices
 ---@module 'dev.apps.android.devices'
 local M = {}
 

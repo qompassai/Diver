@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/aseprite/config.lua
--- Qompass AI Aseprite Config
+-- Qompass AI Diver Aseprite Config
 ---@module 'games.aseprite.config'
 
 ---@alias AsepriteAlphaRange

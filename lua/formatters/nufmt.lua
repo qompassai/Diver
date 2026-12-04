@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/nufmt.lua
+-- /qompassai/Diver/lua/formatters/nufmt.lua
 -- Qompass AI Diver Nufmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/nufmt.lua
 ---@module 'formatters.nufmt'
 ---@source https://github.com/nushell/nufmt
 ---

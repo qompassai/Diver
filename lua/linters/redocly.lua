@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/linters/redocly.lua
--- Qompass AI Redocly CLI Linter
+-- Qompass AI Diver Redocly CLI Linter
 ---@module 'linters.redocly'
 ---@source https://github.com/Redocly/redocly-cli
 ---@source https://redocly.com/docs/cli/commands/lint

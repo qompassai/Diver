@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/scalastyle.lua
+-- Qompass AI Diver Scalastyle
 -- /qompassai/lua/linters/scalastyle.lua
--- Qompass AI Scalastyle
 ---@module 'linters.scalastyle'
 return {
 	append_fname = false,

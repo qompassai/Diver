@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/ai/security/auditlog.lua
+-- /qompassai/Diver/lua/security/auditlog.lua
+-- Qompass AI Diver Security Auditlog
 -- Append-only invocation log for agent tool calls.
 --
 -- Plain words: every time an agent (or the dashboard) runs a tool,

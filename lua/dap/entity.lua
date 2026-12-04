@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dap/entity.lua
+-- Qompass AI Diver Dap Entity
+---@module 'dap.entity'
 -- lua/dap/entity.lua
 --
 -- Purpose: rendering helpers and tree specs for DAP entities (stack frames,

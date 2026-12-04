@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/ormolu.lua
+-- /qompassai/Diver/lua/formatters/ormolu.lua
 -- Qompass AI Diver Ormolu Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/ormolu.lua
 ---@module 'formatters.ormolu'
 ---@source https://github.com/tweag/ormolu/blob/HEAD/README.md
 ---

@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/supervisor.lua
--- Qompass AI Agent Harness: run lifecycle supervisor (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/supervisor.lua
+-- Qompass AI Diver Agent Harness: run lifecycle supervisor (Tiger Style)
+---@module 'ai.harness.supervisor'
 -- ----------------------------------------
 -- Owns all asynchronous run work: structured parent/child ownership,
 -- cooperative cancellation, per-run deadlines, concurrency limits, bounded

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/phpcbf.lua
+-- /qompassai/Diver/lua/formatters/phpcbf.lua
 -- Qompass AI Diver Phpcbf Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/phpcbf.lua
 ---@module 'formatters.phpcbf'
 ---@source https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Fixing-Errors-Automatically
 ---

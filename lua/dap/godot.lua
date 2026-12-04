@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/godot.lua
+-- /qompassai/Diver/lua/dap/godot.lua
 -- Qompass AI Diver Native Godot/GDScript Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/godot.lua
 ---@source https://docs.godotengine.org/en/stable/tutorials/editor/external_editor.html
 ---@source https://github.com/godotengine/godot
 ---@source https://github.com/godotengine/godot/pull/109637

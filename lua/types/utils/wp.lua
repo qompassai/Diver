@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/types/utils/wp.lua
+-- Qompass AI Diver WirePlumber Types Config
 --- WordPress helper types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
 --- (type annotations) for the lua-language-server type checker, so the editor can offer completions and catch
 --- mistakes while you edit. Think of it as the answer key the teacher uses, not a lesson.
 ---@module 'types.utils.wp'
--- /qompassai/Diver/lua/types/config/wp.lua
--- Qompass AI Diver WirePlumber Types Config
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 ---@meta
 ---@alias                    WPAccess

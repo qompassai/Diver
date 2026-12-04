@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/rumdl_fmt.lua
+-- /qompassai/Diver/lua/formatters/rumdl_fmt.lua
 -- Qompass AI Diver rumdl fmt Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/rumdl_fmt.lua
 ---@module 'formatters.rumdl_fmt'
 ---@source https://github.com/rvben/rumdl
 ---

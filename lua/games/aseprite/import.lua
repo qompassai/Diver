@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/aseprite/import.lua
--- Qompass AI Aseprite AI-Art Import Pipeline
+-- Qompass AI Diver Aseprite AI-Art Import Pipeline
 ---@module 'games.aseprite.import'
 -- Turns AI-generated art into clean, Aseprite-ready sprite PNGs:
 -- background removal, nearest-neighbor downscale to a frame size, and

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/debugbridge/ui.lua
--- Qompass AI Debug Bridge Dashboard (Tiger Style)
+-- Qompass AI Diver Debug Bridge Dashboard (Tiger Style)
 ---@module 'ai.debugbridge.ui'
 -- Floating window over the debug bridge: active debug sessions,
 -- DAP breakpoints (security-flagged first), recent security log lines,

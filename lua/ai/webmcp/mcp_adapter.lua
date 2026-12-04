@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/webmcp/mcp_adapter.lua
+-- Qompass AI Diver Ai Webmcp Mcp Adapter
 -- MCP (Model Context Protocol) surface for the WebMCP bridge.
 --
 -- Plain words: the bridge speaks its own tiny frame protocol

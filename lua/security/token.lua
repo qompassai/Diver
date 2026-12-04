@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/security/token.lua
+-- Qompass AI Diver Security Token
+---@module 'security.token'
 -- token.lua — Signed capability tokens for the recon bridge.
 --
 -- What it is: the bridge's authorization. Instead of trusting anything that

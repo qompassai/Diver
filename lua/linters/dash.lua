@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/dash.lua
+-- /qompassai/Diver/lua/linters/dash.lua
 -- Qompass AI Diver Native dash Linter
+-- ~/.config/nvim/lua/linters/dash.lua
 ---@module 'linters.dash'
 ---@source http://gondor.apana.org.au/~herbert/dash/
 -- Native Linter/LintContext interface from cfn-lint.lua, Lua 5.1 compatible.

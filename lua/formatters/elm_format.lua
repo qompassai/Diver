@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/elm_format.lua
+-- Qompass AI Diver Formatters Elm Format
 -- ~/.config/nvim/lua/formatters/elm_format.lua
 -- Native elm-format Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.elm_format'

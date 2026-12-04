@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/recon/gate.lua
+-- Qompass AI Diver Ai Recon Gate
 -- Execution gate for recon/pentest tooling.
 --
 -- Plain words: before any recon skill or CLI tool runs, it passes

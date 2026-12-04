@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/nixfmt.lua
+-- Qompass AI Diver Formatters Nixfmt
 -- ~/.config/nvim/lua/formatters/nixfmt.lua
 -- Native nixfmt Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.nixfmt'

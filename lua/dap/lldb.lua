@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/lldb.lua
+-- /qompassai/Diver/lua/dap/lldb.lua
 -- Qompass AI Diver Native LLDB DAP Foundation Configuration
+-- ~/.config/nvim/lua/dap/lldb.lua
 ---@source https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-dap
 ---@source https://lldb.llvm.org/
 

@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/rose/commands.lua
+-- Qompass AI Diver Ai Rose Commands
 -- Rose* user commands (Tiger Style)
 ---@module 'ai.rose.commands'
 -- The user-facing command surface for native Rose. Registration is

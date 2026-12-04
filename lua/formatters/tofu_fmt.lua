@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/tofu_fmt.lua
+-- Qompass AI Diver Formatters Tofu Fmt
 -- ~/.config/nvim/lua/formatters/tofu_fmt.lua
 -- tofu fmt formatter
 ---@module 'formatters.tofu_fmt'

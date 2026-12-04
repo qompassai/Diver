@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/wasm4/util.lua
--- Qompass AI WASM-4 Util
+-- Qompass AI Diver WASM-4 Util
 --- Binary discovery, project detection, and the Rust link fix for WASM-4.
 ---@module 'games.wasm4.util'
 

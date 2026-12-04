@@ -1,4 +1,4 @@
--- /qompassai/Diver/lua/pass/init.lua
+-- /qompassai/Diver/lua/security/pass/init.lua
 -- Qompass AI Diver pass(1) Password-Store Picker (Tiger Style)
 -- Fuzzy picker over `pass ls` entries: yank password/OTP into the + and *
 -- registers behind a single-owner auto-clear timer, insert the password at

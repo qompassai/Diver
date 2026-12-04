@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/aseprite/commands.lua
--- Qompass AI Aseprite Commands
+-- Qompass AI Diver Aseprite Commands
 ---@module 'games.aseprite.commands'
 local actions = require('games.aseprite.actions')
 local shared_util = require('games.shared.util')

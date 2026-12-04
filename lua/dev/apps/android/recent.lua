@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/recent.lua
+-- Qompass AI Diver Recent
 -- /qompassai/lua/dev/apps/android/recent.lua
--- Qompass AI Recent
 ---@module 'dev.apps.android.recent'
 local M = {}
 

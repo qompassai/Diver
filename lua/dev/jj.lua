@@ -1,6 +1,5 @@
--- /qompassai/Diver/lua/jj/init.lua
+-- /qompassai/Diver/lua/dev/jj.lua
 -- Qompass AI Diver Jujutsu (jj) Integration (Tiger Style)
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 -- Native jj (Jujutsu) surface: status/log/diff floats, change creation and
 -- squash behind explicit confirmation, a GPG-signing report, and per-tool

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/linters/mago_analyze.lua
--- Qompass AI Mago Analyze
+-- Qompass AI Diver Mago Analyze
 ---@module 'linters.mago_analyze'
 ---@source https://github.com/carthage-software/mago
 ---@source https://mago.carthage.software/main/en/tools/analyzer/command-reference

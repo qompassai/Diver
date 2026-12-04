@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/djlint.lua
+-- Qompass AI Diver Formatters Djlint
 -- ~/.config/nvim/lua/formatters/djlint.lua
 -- Native djlint Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.djlint'

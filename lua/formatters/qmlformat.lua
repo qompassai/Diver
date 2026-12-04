@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/qmlformat.lua
+-- /qompassai/Diver/lua/formatters/qmlformat.lua
 -- Qompass AI Diver qmlformat Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/qmlformat.lua
 ---@module 'formatters.qmlformat'
 ---@source https://doc.qt.io/qt-6.8/qtqml-tooling-qmlformat.html
 ---

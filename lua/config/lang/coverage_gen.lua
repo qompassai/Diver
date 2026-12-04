@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/config/lang/coverage_gen.lua
+-- Qompass AI Diver Config Lang Coverage Gen
 -- lua/config/lang/coverage_gen.lua
 -- Coverage manifest generator: reads the live tooling registries and emits
 -- lua/config/lang/coverage.lua, the sorted filetype -> tooling map.
@@ -355,7 +357,9 @@ function M.emit(manifest, stats)
 	local fts = sorted_keys(manifest)
 	---@type string[]
 	local head = {
-		'-- lua/config/lang/coverage.lua',
+		'-- /qompassai/Diver/lua/config/lang/coverage.lua',
+		'-- Qompass AI Diver Lang Coverage Manifest',
+		"---@module 'config.lang.coverage'",
 		'-- GENERATED FILE -- do not edit by hand. Regenerate with :LangCoverage or:',
 		'--   nvim --headless -i NONE -u <repo>/init.lua -l scripts/gen_lang_coverage.lua',
 		'--',

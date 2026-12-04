@@ -1,4 +1,4 @@
--- /qompassai/Diver/lua/email/clients/init.lua
+-- /qompassai/Diver/lua/comms/clients/init.lua
 -- Qompass AI Diver Email Client Chooser (Tiger Style)
 -- :EmailClient -- a two-step chooser between the neomutt and aerc
 -- backends. The client choice can be remembered in

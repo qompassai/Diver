@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/erlang.lua
+-- /qompassai/Diver/lua/dap/erlang.lua
 -- Qompass AI Diver Native Erlang Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/erlang.lua
 ---@source https://github.com/whatsapp/edb/blob/HEAD/docs/DAP.md
 ---@source https://github.com/whatsapp/edb/blob/HEAD/README.md
 ---@source https://github.com/erlang-ls/erlang-ls.github.io/blob/HEAD/docs/articles/tutorial-debugger.md

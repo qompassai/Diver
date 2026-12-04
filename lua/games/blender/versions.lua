@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/versions.lua
--- Qompass AI Blender Versions
+-- Qompass AI Diver Blender Versions
 ---@module 'games.blender.versions'
 -- Blender binary discovery and version guards. Every CLI wrapper in
 -- this engine calls check_version() before spawning blender, so an

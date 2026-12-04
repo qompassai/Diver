@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/debugbridge/commands.lua
--- Qompass AI Debug Bridge User Commands (Tiger Style)
+-- Qompass AI Diver Debug Bridge User Commands (Tiger Style)
 ---@module 'ai.debugbridge.commands'
 -- The user-facing surface of the debug bridge: security-scanned DAP
 -- launches, session listing/killing, breakpoints, quarantine, and BSP

@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/clippy.lua
+-- Qompass AI Diver Cargo Clippy Fix
 -- /qompassai/lua/linters/cargo_clippy_fix.lua
--- Qompass AI Cargo Clippy Fix
 ---@module 'linters.clippy'
 return {
 	append_fname = false,

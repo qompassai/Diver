@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/awkfmt.lua
+-- Qompass AI Diver Formatters Awkfmt
 -- ~/.config/nvim/lua/formatters/awkfmt.lua
 -- awkfmt formatter
 ---@module 'formatters.awkfmt'

@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/browsing_context.lua
+-- Qompass AI Diver Dev Browser Bidi Browsing Context
+---@module 'dev.browser.bidi.browsing_context'
 -- Purpose: BiDi browsingContext module. Creates tabs, navigates them,
 -- captures screenshots (base64 PNG, bounded -- oversize data is rejected,
 -- never kept), and reads the context tree. Keeps a small registry of

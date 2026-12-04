@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/dhall_format.lua
+-- Qompass AI Diver Formatters Dhall Format
 -- ~/.config/nvim/lua/formatters/dhall_format.lua
 -- Native dhall format Formatter Spec — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.dhall_format'

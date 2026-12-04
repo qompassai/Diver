@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/websocket/frame.lua
+-- /qompassai/Diver/lua/ai/websocket/frame.lua
+-- Qompass AI Diver Ai Websocket Frame
 -- Shared WebSocket (RFC 6455) framing for the native websocket modules.
 --
 -- Plain words: both the client and the server speak WebSocket by

@@ -1,5 +1,6 @@
--- lua/dap/adapters/moonwalk.lua
+-- /qompassai/Diver/lua/dap/adapters/moonwalk.lua
 -- Qompass AI Diver Moonwalk DAP Adapter Descriptor
+-- lua/dap/adapters/moonwalk.lua
 
 --- Declarative descriptor for the Moonwalk DAP executable (Lua).
 ---

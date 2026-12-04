@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dev/browser/cdp/security.lua
+-- Qompass AI Diver Dev Browser Cdp Security
 -- lua/dev/browser/cdp/security.lua
 -- CDP security policy: localhost-only gate, isolated-profile rule, and
 -- explicit per-invocation confirmation for privileged operations.
@@ -5,7 +7,6 @@
 -- hard error with no override flag in the MVP; launched browsers always
 -- get a fresh throwaway profile; JS evaluation and attaching to a
 -- running browser each require the user to say yes with full context.
--- Copyright (C) 2026 Qompass AI. All rights reserved.
 -- SPDX-License-Identifier: Apache-2.0
 ---@module 'dev.browser.cdp.security'
 

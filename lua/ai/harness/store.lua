@@ -1,6 +1,6 @@
--- /qompassai/diver/lua/ai/harness/store.lua
--- Qompass AI Agent Harness: run persistence and checkpoints (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
+-- /qompassai/Diver/lua/ai/harness/store.lua
+-- Qompass AI Diver Agent Harness: run persistence and checkpoints (Tiger Style)
+---@module 'ai.harness.store'
 -- ----------------------------------------
 -- Phase 1 store is in-memory with deep copies at the boundary: runs,
 -- checkpoints, and content-addressed artifacts. The database holds hashes

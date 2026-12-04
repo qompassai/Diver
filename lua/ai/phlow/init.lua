@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/phlow/init.lua
+-- /qompassai/Diver/lua/ai/phlow/init.lua
+-- Qompass AI Diver Ai Phlow
 -- Public surface of the versioned Phlow API client (presentation side).
 --
 -- Plain words: this is the front door. You call connect() with where

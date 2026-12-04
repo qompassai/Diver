@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/adapters/redot.lua
--- Qompass AI LÖVE2D Engine Adapter: Redot
+-- Qompass AI Diver LÖVE2D Engine Adapter: Redot
 ---@module 'games.love2d.adapters.redot'
 -- Asset interchange between Redot and LÖVE 11.5. Redot is a Godot 4
 -- fork, so the interchange formats are identical to the godot adapter

@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/calendar/init.lua
+-- /qompassai/Diver/lua/utils/calendar.lua
 -- Qompass AI Diver Khal Calendar
 --- Khal calendar integration: a floating agenda window over
 --- `khal list --json`, read-only event detail on <CR>, and a

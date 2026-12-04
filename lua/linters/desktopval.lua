@@ -1,6 +1,6 @@
--- /qompassai/Diver/linters/desktop-file-validate.lua
+-- /qompassai/Diver/lua/linters/desktopval.lua
 -- Qompass AI Diver desktop-file-validate Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
+---@module 'linters.desktopval'
 -- ----------------------------------------
 return ---@type vim.lint.Config
 {

@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dap/session.lua
+-- Qompass AI Diver Dap Session
 --- DAP session manager — keeps track of one debugging conversation.
 ---
 --- Plain-language version: a debug session is one ongoing conversation

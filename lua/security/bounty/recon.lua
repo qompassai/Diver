@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/security/bounty/recon.lua
+-- Qompass AI Diver Security Bounty Recon
 -- recon.lua
 --
 -- Reconnaissance job control: staged discovery with the scope gate enforced.

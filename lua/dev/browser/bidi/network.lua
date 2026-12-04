@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/network.lua
+-- Qompass AI Diver Dev Browser Bidi Network
+---@module 'dev.browser.bidi.network'
 -- Purpose: BiDi network observation for the MVP. Installs an
 -- observe-only intercept (no blocking, no response mocking -- that is
 -- phase 2) and normalizes network events into small stable Lua tables for

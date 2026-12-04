@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/vulkan/sdk.lua
+-- /qompassai/Diver/lua/dev/vulkan/sdk.lua
 -- Qompass AI Diver Vulkan SDK Detection
 ---@source https://vulkan.lunarg.com/doc/sdk/latest/linux/loader_layer_configuration.html
 ---@source https://docs.vulkan.org/spec/latest/chapters/extensions.html

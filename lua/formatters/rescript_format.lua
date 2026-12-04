@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/rescript_format.lua
+-- Qompass AI Diver Formatters Rescript Format
 -- ~/.config/nvim/lua/formatters/rescript_format.lua
 -- Native rescript format Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.rescript_format'

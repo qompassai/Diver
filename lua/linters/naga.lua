@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/naga.lua
+-- /qompassai/Diver/lua/linters/naga.lua
 -- Qompass AI Diver Naga Linter Spec
 ---@module 'linters.naga'
 return {

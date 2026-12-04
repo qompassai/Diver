@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/harness/adapters/a2a.lua
--- Qompass AI Agent Harness: A2A adapter (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/adapters/a2a.lua
+-- Qompass AI Diver Agent Harness: A2A adapter (Tiger Style)
 ---@module 'ai.harness.adapters.a2a'
 -- Thin translator over ai.a2a.tasks / ai.a2a.client. Preserves A2A native
 -- semantics: Agent Cards, task ids, artifacts, input-required, task

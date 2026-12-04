@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/formatters/catalog.lua
+-- Qompass AI Diver Formatters Catalog
+---@module 'formatters.catalog'
 -- #################################################################
 -- ~/.config/nvim/lua/formatters/catalog.lua
 -- Trusted formatter package metadata and installation recipes

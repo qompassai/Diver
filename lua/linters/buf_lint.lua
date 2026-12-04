@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/buf_lint.lua
+-- Qompass AI Diver Buf Lint
 -- /qompassai/lua/linters/buf_lint.lua
--- Qompass AI Buf Lint
 ---@module 'linters.buf_lint'
 ---@source https://buf.build/docs/lint/
 

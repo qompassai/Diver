@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/refactor/lsp.lua
+-- /qompassai/Diver/lua/dev/refactor/lsp.lua
+-- Qompass AI Diver Dev Refactor Lsp
 -- Native LSP-backed semantic refactors for Neovim 0.13+
 ---@module 'dev.refactor.lsp'
 

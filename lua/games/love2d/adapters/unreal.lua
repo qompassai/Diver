@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/adapters/unreal.lua
--- Qompass AI LÖVE2D Engine Adapter: Unreal Engine
+-- Qompass AI Diver LÖVE2D Engine Adapter: Unreal Engine
 ---@module 'games.love2d.adapters.unreal'
 -- Asset interchange ONLY between Unreal Engine and LÖVE 11.5. There
 -- is no LÖVE runtime interop with Unreal Engine: Blueprints, C++

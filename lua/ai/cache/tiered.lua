@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/cache/tiered.lua
+-- Qompass AI Diver Ai Cache Tiered
 -- Two-tier context/prefix cache for the ai/ stack (Tiger Style)
 ---@module 'ai.cache.tiered'
 --

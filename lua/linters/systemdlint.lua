@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/systemdlint.lua
+-- /qompassai/Diver/lua/linters/systemdlint.lua
 -- Qompass AI Diver Native SystemdLint Linter
+-- ~/.config/nvim/lua/linters/systemdlint.lua
 ---@module 'linters.systemdlint'
 ---@source https://github.com/priv-kweihmann/systemdlint
 ---@source https://pypi.org/project/systemdlint/

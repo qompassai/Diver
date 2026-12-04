@@ -1,4 +1,6 @@
 -- /qompassai/Diver/lua/linters/json5.lua
+-- Qompass AI Diver Linters Json5
+---@module 'linters.json5'
 local diagnostic = vim.diagnostic
 local fs = vim.fs
 

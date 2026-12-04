@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/shellcheck.lua
+-- /qompassai/Diver/lua/linters/shellcheck.lua
 -- Qompass AI Diver ShellCheck Linter Spec
 ---@module 'linters.shellcheck'
 return ---@type vim.lint.Config

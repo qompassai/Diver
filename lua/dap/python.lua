@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/python.lua
+-- /qompassai/Diver/lua/dap/python.lua
 -- Qompass AI Diver Native Python Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/python.lua
 ---@module 'dap.python'
 ---@source https://github.com/microsoft/debugpy
 ---@source https://github.com/microsoft/debugpy/wiki/Debug-configuration-settings

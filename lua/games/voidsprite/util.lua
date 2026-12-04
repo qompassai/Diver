@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/voidsprite/util.lua
--- Qompass AI Voidsprite Util
+-- Qompass AI Diver Voidsprite Util
 --- Binary discovery for voidsprite, mirroring the games.aseprite.util shape.
 ---@module 'games.voidsprite.util'
 

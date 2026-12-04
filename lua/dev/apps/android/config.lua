@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/config.lua
+-- Qompass AI Diver Config
 -- /qompassai/lua/dev/apps/android/config.lua
--- Qompass AI Config
 ---@module 'dev.apps.android.config'
 local M = {}
 M.group_order = {

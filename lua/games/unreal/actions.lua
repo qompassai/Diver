@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/unreal/actions.lua
--- Qompass AI Unreal Actions
+-- Qompass AI Diver Unreal Actions
 ---@module 'games.unreal.actions'
 local async_util = require('games.shared.async_util')
 local config = require('games.unreal.config')

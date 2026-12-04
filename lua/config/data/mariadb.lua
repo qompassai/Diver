@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/config/data/mariadb.lua
+-- Qompass AI Diver Native MariaDB Config
 --- MariaDB/MySQL companion — run queries without leaving Neovim.
 ---
 --- Plain-language version: this module lets you talk to a MariaDB or MySQL database from inside Neovim: list
@@ -6,8 +8,6 @@
 ---@module 'config.data.mariadb'
 -- #################################################################
 -- qompassai/Diver/lua/config/data/mariadb.lua
--- Qompass AI Diver Native MariaDB Config
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 --
 -- Plugin-free MariaDB tooling for Neovim 0.13+.

@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/plugin/init.lua
 -- Qompass AI Diver Plugins Init
+---@module 'plugin'
 local add = vim.pack.add
 local api = vim.api
 local update = vim.pack.update

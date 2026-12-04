@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/cmake-lint.lua
+-- /qompassai/Diver/lua/linters/cmake-lint.lua
 -- Qompass AI Diver CMake-Lint Linter Spec
 ---@module 'linters.cmake-lint'
 return ---@type vim.lint.Config

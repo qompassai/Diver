@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/dap/android.lua
+-- Qompass AI Diver Dap Android
 -- Native Android Debug Adapter Configuration
 ---@module 'dap.android'
 ---@source https://developer.android.com/studio/debug

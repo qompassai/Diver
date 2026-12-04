@@ -1,4 +1,4 @@
--- /qompassai/Diver/linters/cypher-lint.lua
+-- /qompassai/Diver/lua/linters/cypher-lint.lua
 -- Qompass AI Diver Cypher-Lint Linter Spec
 ---@module 'linters.cypher-lint'
 return ---@type vim.lint.Config

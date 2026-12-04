@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/dataaccess/secrets.lua
--- Qompass AI Data Access Secret Hygiene (Tiger Style)
+-- Qompass AI Diver Data Access Secret Hygiene (Tiger Style)
 ---@module 'ai.dataaccess.secrets'
 -- Keeps secrets out of logs, errors, notifications, and socket
 -- replies. Three jobs:

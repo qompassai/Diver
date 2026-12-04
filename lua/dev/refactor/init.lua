@@ -1,4 +1,6 @@
--- /qompassai/Diver/lua/refactor/init.lua
+-- /qompassai/Diver/lua/dev/refactor/init.lua
+-- Qompass AI Diver Dev Refactor
+---@module 'dev.refactor'
 -- Native Neovim 0.13+ refactor facade
 
 local core = require('dev.refactor.core')

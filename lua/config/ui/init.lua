@@ -1,7 +1,7 @@
 #!/usr/bin/env luajit
--- lua/config/ui/init.lua
+-- /qompassai/Diver/lua/config/ui/init.lua
 -- Qompass AI Diver UI Init
--- Copyright (C) 2026 Qompass AI, All rights reserved
+-- lua/config/ui/init.lua
 -- ----------------------------------------
 -- Native UI setup. Markdown decorations and PNG previews use the local
 -- config.ui.render and config.ui.image modules, not image.nvim.

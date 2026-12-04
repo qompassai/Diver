@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/shared/async_util.lua
--- Qompass AI Games Shared Async Helpers
+-- Qompass AI Diver Games Shared Async Helpers
 ---@module 'games.shared.async_util'
 
 local M = {}

@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/r.lua
+-- /qompassai/Diver/lua/dap/r.lua
 -- Qompass AI Diver Native R Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/r.lua
 ---@module 'dap.r'
 ---@source https://github.com/ManuelHentschel/VSCode-R-Debugger
 ---@source https://github.com/ManuelHentschel/VSCode-R-Debugger/blob/master/src/debugConfig.ts

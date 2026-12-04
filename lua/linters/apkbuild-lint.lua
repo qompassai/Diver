@@ -1,10 +1,9 @@
+-- /qompassai/Diver/lua/linters/apkbuild-lint.lua
+-- Qompass AI Diver - [ ]
+---@module 'linters.apkbuild-lint'
 -- apkbuild-lint.lua
--- Qompass AI - [ ]
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- ----------------------------------------
--- /qompassai/Diver/linters/apkbuild_lint.lua
 -- Qompass AI Diver apkbuild-lint Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- ----------------------------------------
 return ---@type vim.lint.Config
 {

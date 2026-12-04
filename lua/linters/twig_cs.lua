@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/linters/twig_cs.lua
+-- Qompass AI Diver Linters Twig Cs
+---@module 'linters.twig_cs'
 -- Native Twig-CS-Fixer lint adapter; Neovim 0.13+, no nvim-lint dependency.
 -- SPDX-License-Identifier: Apache-2.0
 -- Upstream GitlabReporter is JSON; there is no built-in --report=json.

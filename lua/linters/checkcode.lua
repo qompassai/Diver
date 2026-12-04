@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/linters/checkcode.lua
+-- Qompass AI Diver CheckCode Linter Config
 --- checkcode linter adapter — kernel-style patch checker wiring.
 ---
 --- Plain-language version: a linter is like a spell-checker, but for code instead of words. This file teaches
@@ -6,7 +8,6 @@
 ---@module 'linters.checkcode'
 -- #################################################################
 -- /qompassai/lua/linters/checkcode.lua
--- Qompass AI CheckCode Linter Config
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --

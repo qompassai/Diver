@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/blender/export.lua
--- Qompass AI Blender Export
+-- Qompass AI Diver Blender Export
 ---@module 'games.blender.export'
 -- glTF (.glb) and FBX export through `blender -b <blend> --python`.
 -- The exporter scripts are static text: the output path travels via

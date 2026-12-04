@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/ui/cmdline.lua
+-- Qompass AI Diver Config Ui Cmdline
+---@module 'config.ui.cmdline'
 --- Native floating command-line (no plugins).
 ---
 --- Emulates noice.nvim's centered cmdline_popup using vim.ui_attach

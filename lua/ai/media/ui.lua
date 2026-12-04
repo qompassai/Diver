@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/media/ui.lua
--- Qompass AI Media Backend Picker (Tiger Style)
+-- Qompass AI Diver Media Backend Picker (Tiger Style)
 ---@module 'ai.media.ui'
 -- The `AiMedia` picker: lists every registered backend grouped by kind
 -- with its live availability and reason. Unavailable entries are shown

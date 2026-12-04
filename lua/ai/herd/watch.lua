@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/herd/watch.lua
+-- Qompass AI Diver Ai Herd Watch
 -- Herdr agent pane watcher (Tiger Style)
 ---@module 'ai.herd.watch'
 -- Pane-state classifier plus a timer-driven poller that watches tmux

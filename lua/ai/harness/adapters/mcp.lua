@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/ai/harness/adapters/mcp.lua
--- Qompass AI Agent Harness: MCP adapter (Tiger Style)
+-- /qompassai/Diver/lua/ai/harness/adapters/mcp.lua
+-- Qompass AI Diver Agent Harness: MCP adapter (Tiger Style)
 ---@module 'ai.harness.adapters.mcp'
 -- Thin translator over ai.mcp.client. Preserves MCP native semantics: one
 -- client per server boundary, initialization/capabilities, tools/resources/

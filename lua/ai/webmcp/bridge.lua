@@ -1,7 +1,7 @@
 -- /qompassai/Diver/lua/ai/webmcp/bridge.lua
+-- Qompass AI Diver Ai Webmcp Bridge
 -- Firenvim-style bridge without the plugin: a WebSocket server
 -- inside Neovim exposing named RPC endpoints.
--- Copyright (C) 2026 Qompass AI, All rights reserved.
 -- ----------------------------------------
 --
 -- Plain words: Firenvim works by attaching to Neovim over its

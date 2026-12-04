@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/linters/actionlint.lua
--- Qompass AI Actionlint Linter Spec
+-- Qompass AI Diver Actionlint Linter Spec
 ---@module 'linters.actionlint'
 ---@type vim.lint.Config
 local actionlint = {

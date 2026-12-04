@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/credo.lua
+-- Qompass AI Diver Credo
 -- /qompassai/lua/linters/credo.lua
--- Qompass AI Credo
 ---@module 'linters.credo'
 
 local diagnostic = vim.diagnostic

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/love2d/versions.lua
--- Qompass AI LÖVE2D Version Manager
+-- Qompass AI Diver LÖVE2D Version Manager
 ---@module 'games.love2d.versions'
 -- Owns the managed LÖVE install: which release is pinned, where its
 -- artifacts live, and how the binary gets onto disk. Every other module

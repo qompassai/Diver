@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/taplo.lua
+-- Qompass AI Diver Formatters Taplo
 -- ~/.config/nvim/lua/formatters/taplo.lua
 -- taplo formatter
 ---@module 'formatters.taplo'

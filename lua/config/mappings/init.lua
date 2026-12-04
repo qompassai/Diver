@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/init.lua
+-- Qompass AI Diver Config Mappings
+---@module 'config.mappings'
 -- Native mapping loader; set Leader and LocalLeader before calling setup().
 -- SPDX-License-Identifier: Apache-2.0
 local core = require('config.mappings._core')

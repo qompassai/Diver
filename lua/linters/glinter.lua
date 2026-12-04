@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/glinter.lua
+-- /qompassai/Diver/lua/linters/glinter.lua
 -- Qompass AI Diver Native Glinter Linter
+-- ~/.config/nvim/lua/linters/glinter.lua
 ---@module 'linters.glinter'
 ---@source https://github.com/pairshaped/glinter
 --

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/shared/util.lua
--- Qompass AI Games Shared Util
+-- Qompass AI Diver Games Shared Util
 ---@module 'games.shared.util'
 local M = {}
 

@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/linters/spectral.lua
+-- Qompass AI Diver Linters Spectral
+---@module 'linters.spectral'
 -- ~/.config/nvim/lua/linters/spectral.lua
 -- Native Spectral linter for Neovim 0.13+; Lua 5.1 language contract.
 ---@source https://github.com/stoplightio/spectral

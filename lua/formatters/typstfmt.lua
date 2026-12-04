@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/typstfmt.lua
+-- Qompass AI Diver Formatters Typstfmt
 -- ~/.config/nvim/lua/formatters/typstfmt.lua
 -- typstfmt formatter
 ---@module 'formatters.typstfmt'

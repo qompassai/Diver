@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/mcp/secrets.lua
--- Qompass AI MCP Secret Resolution (Tiger Style)
+-- Qompass AI Diver MCP Secret Resolution (Tiger Style)
 ---@module 'ai.mcp.secrets'
 --
 -- Secret *references* for MCP server declarations. A declaration names the

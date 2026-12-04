@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/formatters/pg_format.lua
+-- Qompass AI Diver Formatters Pg Format
 -- ~/.config/nvim/lua/formatters/pg_format.lua
 -- Native pgFormatter Formatter — Neovim 0.13+ / LuaJIT
 ---@module 'formatters.pg_format'

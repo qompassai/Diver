@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/dart.lua
+-- /qompassai/Diver/lua/dap/dart.lua
 -- Qompass AI Diver Native Dart/Flutter Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/dart.lua
 ---@source https://dart.dev/tools/dart-tool
 ---@source https://github.com/dart-code/dart-code/blob/HEAD/AGENTS.md
 ---@source https://github.com/flutter/flutter/blob/master/packages/flutter_tools/lib/src/debug_adapters/README.md

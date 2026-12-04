@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/games/love2d/init.lua
--- Qompass AI LÖVE2D Platform Core
+-- Qompass AI Diver LÖVE2D Platform Core
+---@module 'games.love2d'
 -- Centralized LÖVE2D platform core: pinned 11.5 runtime management,
 -- deterministic .love packaging, per-OS release fusion, a curated library
 -- catalog, the dev loop (run / hot-reload / debug console / profiler), an

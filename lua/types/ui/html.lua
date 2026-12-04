@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/types/ui/html.lua
 -- Qompass AI Diver UI HTML Types Config
+---@module 'types.ui.html'
 ---@meta
 ---@version JIT
 ---@class HtmlPreviewConfig

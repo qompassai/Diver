@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/bidi/transport.lua
+-- Qompass AI Diver Dev Browser Bidi Transport
+---@module 'dev.browser.bidi.transport'
 -- Purpose: WebSocket transport for BiDi, adapted over
 -- ai.websocket.client. Reconnect is forced OFF: a dropped BiDi socket
 -- invalidates the whole session, so a silent reconnect would hand the

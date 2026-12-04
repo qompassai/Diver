@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/dap/haskell.lua
+-- /qompassai/Diver/lua/dap/haskell.lua
 -- Qompass AI Diver Native Haskell Debug Adapter Configuration
+-- ~/.config/nvim/lua/dap/haskell.lua
 ---@source https://github.com/well-typed/haskell-debugger
 ---@source https://well-typed.github.io/haskell-debugger/
 ---@source https://codeberg.org/mfussenegger/nvim-dap/wiki/Debug-Adapter-installation#haskell-hdb

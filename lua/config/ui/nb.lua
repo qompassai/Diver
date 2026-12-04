@@ -1,4 +1,4 @@
--- /qompassai/Diver/lua/utils/nb.lua
+-- /qompassai/Diver/lua/config/ui/nb.lua
 -- Qompass AI Diver Notebook Utils
 ---@module 'config.ui.nb'
 local M = {} ---@version JIT

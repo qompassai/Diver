@@ -1,6 +1,6 @@
 -- /qompassai/Diver/lua/ai/recon/tools.lua
+-- Qompass AI Diver Ai Recon Tools
 -- Bounded wrappers around external recon CLI binaries.
--- Copyright (C) 2026 Qompass AI, All rights reserved.
 -- ----------------------------------------
 --
 -- Plain words: the recon skills name real command-line tools

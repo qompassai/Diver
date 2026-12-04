@@ -1,5 +1,6 @@
--- lua/dap/registry/discovery.lua
+-- /qompassai/Diver/lua/dap/registry/discovery.lua
 -- Qompass AI Diver DAP Adapter Discovery and Probing
+-- lua/dap/registry/discovery.lua
 
 --- Executable discovery, version probing, and health checks for adapters.
 ---

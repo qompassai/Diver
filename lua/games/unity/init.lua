@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/games/unity/init.lua
--- Qompass AI Unity Native Tooling
+-- Qompass AI Diver Unity Native Tooling
+---@module 'games.unity'
 -- Native Unity tooling: resolves the Hub-installed Editor version
 -- matching ProjectSettings/ProjectVersion.txt, then launches, builds
 -- (-batchmode -executeMethod), tests, and reimports without a plugin.

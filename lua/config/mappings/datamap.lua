@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/config/mappings/datamap.lua
+-- Qompass AI Diver Config Mappings Datamap
+---@module 'config.mappings.datamap'
 -- Filetype-local math annotations and query templates; no preview plugins.
 -- SPDX-License-Identifier: Apache-2.0
 local api = vim.api

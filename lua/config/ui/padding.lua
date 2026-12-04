@@ -1,6 +1,7 @@
--- padding.lua
+-- /qompassai/Diver/lua/config/ui/padding.lua
 -- Qompass AI Diver UI Padding Config
--- Copyright (C) 2026 Qompass AI, All rights reserved
+---@module 'config.ui.padding'
+-- padding.lua
 -- ----------------------------------------
 local M = {}
 local enabled = false

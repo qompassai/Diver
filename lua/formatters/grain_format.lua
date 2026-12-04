@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/formatters/grain_format.lua
+-- /qompassai/Diver/lua/formatters/grain_format.lua
 -- Qompass AI Diver Grain Format Native Formatter Spec
+-- ~/.config/nvim/lua/formatters/grain_format.lua
 ---@module 'formatters.grain_format'
 ---@source https://github.com/grain-lang/grain-lang.org/blob/HEAD/src_blog/_posts/Grain-Formatter.md
 ---

@@ -1,4 +1,6 @@
--- lua/config/lang/coverage.lua
+-- /qompassai/Diver/lua/config/lang/coverage.lua
+-- Qompass AI Diver Lang Coverage Manifest
+---@module 'config.lang.coverage'
 -- GENERATED FILE -- do not edit by hand. Regenerate with :LangCoverage or:
 --   nvim --headless -i NONE -u <repo>/init.lua -l scripts/gen_lang_coverage.lua
 --

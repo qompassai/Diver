@@ -1,5 +1,5 @@
--- /qompassai/diver/lua/linters/hadolint.lua
--- Qompass AI Hadolint
+-- /qompassai/Diver/lua/linters/hadolint.lua
+-- Qompass AI Diver Hadolint
 ---@module 'linters.hadolint'
 ---@source https://github.com/hadolint/hadolint
 

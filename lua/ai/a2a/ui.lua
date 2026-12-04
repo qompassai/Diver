@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/a2a/ui.lua
--- Qompass AI A2A Task Monitor (Tiger Style)
+-- Qompass AI Diver A2A Task Monitor (Tiger Style)
 ---@module 'ai.a2a.ui'
 -- One floating window listing every known A2A task: id, agent, state,
 -- elapsed time. It subscribes to the supervisor once (lazily, on first

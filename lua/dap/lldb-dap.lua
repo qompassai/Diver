@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dap/lldb-dap.lua
+-- Qompass AI Diver Lldb Dap
 --- LLDB debugger configs — ready-made debug recipes for compiled languages.
 ---
 --- Plain-language version: LLDB is the debugger for C, C++, Rust, and
@@ -7,9 +9,7 @@
 ---@module 'dap.lldb-dap'
 -- #################################################################
 -- /qompassai/lua/dap/lldb-dap.lua
--- Qompass AI Diver Lldb Dap
 -- SPDX-License-Identifier: Apache-2.0
--- Copyright (C) 2026 Qompass AI, All rights reserved
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");
 -- you may not use this file except in compliance with the License.

@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/detect-secrets.lua
+-- Qompass AI Diver Detect Secrets
 -- /qompassai/lua/linters/detect_secrets.lua
--- Qompass AI Detect Secrets
 ---@module 'linters.detect-secrets'
 
 ---@source https://github.com/Yelp/detect-secrets

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/registry.lua
--- Qompass AI ACP Agent Registry (Tiger Style)
+-- Qompass AI Diver ACP Agent Registry (Tiger Style)
 ---@module 'ai.acp.registry'
 -- Two sources of truth, merged:
 --   1. M.manual   -- agents that are NOT in the official registry (bridges,

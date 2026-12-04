@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/dev/apps/android/ui.lua
+-- Qompass AI Diver Ui
 -- /qompassai/lua/dev/apps/android/ui.lua
--- Qompass AI Ui
 ---@module 'dev.apps.android.ui'
 local M = {}
 local config = require('dev.apps.android.config')

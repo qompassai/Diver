@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/dap/apex.lua
+-- Qompass AI Diver Native Salesforce Apex Debug Adapter Configuration
 --- Salesforce Apex debugger — debug Apex code from Neovim.
 ---
 --- Plain-language version: DAP (Debug Adapter Protocol) is the agreed-upon
@@ -7,9 +9,6 @@
 --- it needs the Apex debug adapter installed.
 ---@module 'dap.apex'
 -- #################################################################
--- /qompassai/diver/lua/dap/apex.lua
--- Qompass AI Diver Native Salesforce Apex Debug Adapter Configuration
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- SPDX-License-Identifier: Apache-2.0
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");

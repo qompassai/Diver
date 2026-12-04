@@ -1,8 +1,8 @@
 #!/usr/bin/env lua
-
 -- /qompassai/Diver/lua/config/lang/toml.lua
 -- Qompass AI Diver TOML Lang Config
--- Copyright (C) 2025 Qompass AI, All rights reserved
+---@module 'config.lang.toml'
+
 -- ---------------------------------------------------
 local M = {}
 local api = vim.api

@@ -1,6 +1,7 @@
--- vulkan.lua
+-- /qompassai/Diver/lua/dev/vulkan.lua
 -- Qompass AI Diver Vulkan Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
+---@module 'dev.vulkan'
+-- vulkan.lua
 -- ----------------------------------------
 local M = {} ---@version JIT
 local api = vim.api

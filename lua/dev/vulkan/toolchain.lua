@@ -1,4 +1,4 @@
--- /qompassai/diver/lua/dev/vulkan/toolchain.lua
+-- /qompassai/Diver/lua/dev/vulkan/toolchain.lua
 -- Qompass AI Diver Vulkan Shader Toolchain Probing
 ---@source https://github.com/google/shaderc
 ---@source https://github.com/KhronosGroup/glslang

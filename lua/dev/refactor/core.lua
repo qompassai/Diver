@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/refactor/core.lua
+-- /qompassai/Diver/lua/dev/refactor/core.lua
+-- Qompass AI Diver Dev Refactor Core
 -- Native Neovim 0.13+ refactor core
 ---@module 'dev.refactor.core'
 

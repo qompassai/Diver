@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/linters/fsharplint.lua
+-- Qompass AI Diver Linters Fsharplint
+---@module 'linters.fsharplint'
 -- ~/.config/nvim/lua/linters/fsharplint.lua
 -- Native Neovim 0.13+ linter; Lua 5.1 syntax; no plugin dependency.
 ---@source https://github.com/fsprojects/FSharpLint

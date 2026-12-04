@@ -1,5 +1,6 @@
--- ~/.config/nvim/lua/linters/protolint.lua
+-- /qompassai/Diver/lua/linters/protolint.lua
 -- Qompass AI Diver Native Protolint Linter
+-- ~/.config/nvim/lua/linters/protolint.lua
 ---@module 'linters.protolint'
 ---@source https://github.com/yoheimuta/protolint
 ---@source https://github.com/yoheimuta/protolint#usage

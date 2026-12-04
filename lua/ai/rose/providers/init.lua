@@ -1,4 +1,6 @@
 -- /qompassai/Diver/lua/ai/rose/providers/init.lua
+-- Qompass AI Diver Ai Rose Providers
+---@module 'ai.rose.providers'
 -- Lazy, explicit cloud-provider registry (Tiger Style)
 -- Requiring/validating never reads keys. The key is read from the
 -- environment only at request time, and cloud egress needs both

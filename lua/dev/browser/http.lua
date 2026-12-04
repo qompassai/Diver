@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/browser/http.lua
+-- Qompass AI Diver Dev Browser Http
+---@module 'dev.browser.http'
 -- Purpose: minimal synchronous HTTP/1.1 client over native vim.uv TCP.
 -- Built for loopback automation endpoints only (the WebDriver BiDi
 -- `/session` handshake and the CDP discovery client share it). Localhost

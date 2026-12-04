@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/debugbridge/api.lua
--- Qompass AI Debug Bridge Socket API (Tiger Style)
+-- Qompass AI Diver Debug Bridge Socket API (Tiger Style)
 ---@module 'ai.debugbridge.api'
 -- Agent-native control surface for the debug bridge (one managed
 -- bridge over diver's lua/dap/ DAP client suite and lua/bsp/ build

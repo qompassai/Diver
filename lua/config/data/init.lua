@@ -1,5 +1,7 @@
--- qompassai/Diver/lua/config/data/init.lua
+-- /qompassai/Diver/lua/config/data/init.lua
 -- Qompass AI Diver Native Database Orchestrator
+---@module 'config.data'
+-- qompassai/Diver/lua/config/data/init.lua
 --
 -- What this reproduces from db.vim:
 --   - URL resolution: explicit arg > named connection (dbx.lua) > b:db >

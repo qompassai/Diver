@@ -1,6 +1,6 @@
--- /qompassai/Diver/linters/llvm_mc.lua
+-- /qompassai/Diver/lua/linters/llvm-mc.lua
 -- Qompass AI Diver LLVM-MC Linter Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
+---@module 'linters.llvm-mc'
 -- ----------------------------------------
 return ---@type vim.lint.Config
 {

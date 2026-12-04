@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/config/ui/w3m.lua
+-- Qompass AI Diver UX W3M Utils
 --- w3m browser helpers — browse the web inside Neovim.
 ---
 --- Plain-language version: w3m is a text-mode web browser that can run inside a terminal. This module opens pages
 --- in it from Neovim, manages its user agent, and wires up commands. It runs when you invoke its commands; it needs
 --- `w3m` installed.
 ---@module 'config.ui.w3m'
--- /qompassai/Diver/lua/utils/w3m.lua
--- Qompass AI Diver UX W3M Utils
--- Copyright (C) 2026 Qompass AI, All rights reserved
 ------------------------------------------------------
 local M = {}
 local api = vim.api

@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/commands.lua
--- Qompass AI ACP User Commands (Tiger Style)
+-- Qompass AI Diver ACP User Commands (Tiger Style)
 ---@module 'ai.acp.commands'
 
 local api = vim.api

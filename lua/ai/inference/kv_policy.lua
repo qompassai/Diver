@@ -1,4 +1,5 @@
 -- /qompassai/Diver/lua/ai/inference/kv_policy.lua
+-- Qompass AI Diver Ai Inference Kv Policy
 -- KV-cache quantization precision policy (Tiger Style)
 ---@module 'ai.inference.kv_policy'
 -- Plain words: this module does NOT quantize anything and cannot make

@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/perf/init.lua
+-- Qompass AI Diver Perf
 ---@module 'perf'
 ---Performance monitors, wired at startup from the root init.lua.
 ---

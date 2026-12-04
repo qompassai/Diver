@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/debugbridge/init.lua
--- Qompass AI Debug Bridge Entry Point (Tiger Style)
+-- Qompass AI Diver Debug Bridge Entry Point (Tiger Style)
+---@module 'ai.debugbridge'
 -- Top-level wiring for ai.debugbridge: one managed bridge over
 -- diver's lua/dap/ full DAP client suite and lua/bsp/ build client so
 -- AI agents can drive debugging and builds with session reuse (no
