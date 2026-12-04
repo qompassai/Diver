@@ -249,8 +249,8 @@ local servers = {
 	'vacuum_ls', ---TODO: install/validate ---@source  https://github.com/daveshanley/vacuum
 	'veridian_ls',
 	'veryl_ls',
-	'visualforce_ls', ---@source https://github.com/forcedotcom/salesforcedx-vscode
 	'vim_ls', ---TODO: validate ---@source https://github.com/iamcco/vim-language-server
+	'visualforce_ls', ---@source https://github.com/forcedotcom/salesforcedx-vscode
 	'vue_ls', ---:TODO validate ---@source  https://github.com/vuejs/language-tools/tree/master/packages/language-server
 	'wasmlangtoo_ls',
 	'wc_ls', ---:TODO install/validate-  ---@source https://github.com/wc-toolkit/wc-language-server
