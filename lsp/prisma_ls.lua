@@ -4,20 +4,20 @@
 --Reference: https://www.npmjs.com/package/@prisma/language-server
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'prisma-language-server',
-        '--stdio',
-    },
-    filetypes = { ---@type string[]
-        'prisma',
-    },
-    settings = {
-        prisma = {
-            prismaFmtBinPath = '',
-        },
-    },
-    root_markers = { ---@type string[]
-        '.git',
-        'package.json',
-    },
+	cmd = { ---@type string[]
+		'prisma-language-server',
+		'--stdio',
+	},
+	filetypes = { ---@type string[]
+		'prisma',
+	},
+	settings = {
+		prisma = {
+			prismaFmtBinPath = '',
+		},
+	},
+	root_markers = { ---@type string[]
+		'.git',
+		'package.json',
+	},
 }

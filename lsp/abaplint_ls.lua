@@ -4,16 +4,16 @@
 -- Qompass AI Diver Abaplint LSP Spec
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'abaplint',
-        '--lsp',
-    },
-    filetypes = {
-        'abap',
-    },
-    root_markers = {
-        'abaplint.json',
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'abaplint',
+		'--lsp',
+	},
+	filetypes = {
+		'abap',
+	},
+	root_markers = {
+		'abaplint.json',
+		'.git',
+	},
+	settings = {},
 }

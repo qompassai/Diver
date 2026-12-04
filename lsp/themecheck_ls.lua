@@ -4,15 +4,15 @@
 -- ----------------------------------------
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'theme-check-language-server',
-        '--stdio',
-    },
-    filetypes = {
-        'liquid',
-    },
-    root_markers = {
-        '.theme-check.yml',
-    },
-    settings = {},
+	cmd = {
+		'theme-check-language-server',
+		'--stdio',
+	},
+	filetypes = {
+		'liquid',
+	},
+	root_markers = {
+		'.theme-check.yml',
+	},
+	settings = {},
 }

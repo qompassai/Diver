@@ -13,15 +13,15 @@
 -- it is commented out of the enable lists, not removed.
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        '/home/phaedrus/.local/share/theodolite/bin/gdls',
-    },
-    filetypes = { ---@type string[]
-        'gdscript',
-    },
-    root_markers = { ---@type string[]
-        'project.godot',
-        '.git',
-    },
-    settings = {},
+	cmd = { ---@type string[]
+		'/home/phaedrus/.local/share/theodolite/bin/gdls',
+	},
+	filetypes = { ---@type string[]
+		'gdscript',
+	},
+	root_markers = { ---@type string[]
+		'project.godot',
+		'.git',
+	},
+	settings = {},
 }

@@ -5,50 +5,50 @@
 
 ---@type vim.lsp.Config
 return {
-    cmd = {
-        'sql-language-server',
-        'up',
-        '--method',
-        'stdio',
-    },
+	cmd = {
+		'sql-language-server',
+		'up',
+		'--method',
+		'stdio',
+	},
 
-    filetypes = {
-        'mysql',
-        'pgsql',
-        'sql',
-    },
+	filetypes = {
+		'mysql',
+		'pgsql',
+		'sql',
+	},
 
-    root_markers = {
-        '.sqllsrc.json',
+	root_markers = {
+		'.sqllsrc.json',
 
-        {
-            '.sqlfluff',
-            'pyproject.toml',
-            'dbt_project.yml',
-        },
+		{
+			'.sqlfluff',
+			'pyproject.toml',
+			'dbt_project.yml',
+		},
 
-        '.git',
-    },
+		'.git',
+	},
 
-    settings = {
-        sqlLanguageServer = {
-            lint = {
-                rules = {
-                    ['align-column-to-the-first'] = 'off',
+	settings = {
+		sqlLanguageServer = {
+			lint = {
+				rules = {
+					['align-column-to-the-first'] = 'off',
 
-                    ['align-where-clause-to-the-first'] = 'off',
+					['align-where-clause-to-the-first'] = 'off',
 
-                    ['column-new-line'] = 'off',
+					['column-new-line'] = 'off',
 
-                    ['linebreak-after-clause-keyword'] = 'off',
+					['linebreak-after-clause-keyword'] = 'off',
 
-                    ['reserved-word-case'] = 'off',
+					['reserved-word-case'] = 'off',
 
-                    ['space-surrounding-operators'] = 'off',
+					['space-surrounding-operators'] = 'off',
 
-                    ['where-clause-new-line'] = 'off',
-                },
-            },
-        },
-    },
+					['where-clause-new-line'] = 'off',
+				},
+			},
+		},
+	},
 }

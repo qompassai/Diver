@@ -2,15 +2,15 @@
 -- Qompass AI Diver Pact LSP Spec
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'pact-lsp',
-    },
-    filetypes = {
-        'pact',
-    },
-    on_attach = require('config.core.lsp').on_attach,
-    root_markers = {
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'pact-lsp',
+	},
+	filetypes = {
+		'pact',
+	},
+	on_attach = require('config.core.lsp').on_attach,
+	root_markers = {
+		'.git',
+	},
+	settings = {},
 }

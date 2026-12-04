@@ -3,14 +3,14 @@
 -- Reference: https://github.com/FacilityApi/FacilityLanguageServer
 ---@type vim.lsp.Config
 return {
-    cmd = {
-        'dotnet',
-        vim.fn.expand('$XDG_DATA_HOME/facility-language-server/libexec/Facility.LanguageServer.dll'),
-    },
-    filetypes = {
-        'fsd',
-    },
-    root_markers = {
-        '.git',
-    },
+	cmd = {
+		'dotnet',
+		vim.fn.expand('$XDG_DATA_HOME/facility-language-server/libexec/Facility.LanguageServer.dll'),
+	},
+	filetypes = {
+		'fsd',
+	},
+	root_markers = {
+		'.git',
+	},
 }

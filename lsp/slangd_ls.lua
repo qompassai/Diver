@@ -5,34 +5,34 @@
 --Reference: https://github.com/shader-slang/slang
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'slangd',
-    },
-    filetypes = {
-        'hlsl',
-        'shaderslang',
-    },
-    init_options = {
-        slang = {
-            additionalSearchPaths = {},
-            predefinedMacros = {},
-            searchInAllWorkspaceDirectories = true,
-            completion = {
-                commitCharacters = 'memberOnly',
-            },
-            format = {
-                clangFormatLocation = 'clang-format',
-                clangFormatStyle = 'file',
-                clangFormatFallbackStyle = 'LLVM',
-            },
-        },
-        inlayHints = {
-            deducedTypes = true,
-            parameterNames = true,
-        },
-    },
-    root_markers = {
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'slangd',
+	},
+	filetypes = {
+		'hlsl',
+		'shaderslang',
+	},
+	init_options = {
+		slang = {
+			additionalSearchPaths = {},
+			predefinedMacros = {},
+			searchInAllWorkspaceDirectories = true,
+			completion = {
+				commitCharacters = 'memberOnly',
+			},
+			format = {
+				clangFormatLocation = 'clang-format',
+				clangFormatStyle = 'file',
+				clangFormatFallbackStyle = 'LLVM',
+			},
+		},
+		inlayHints = {
+			deducedTypes = true,
+			parameterNames = true,
+		},
+	},
+	root_markers = {
+		'.git',
+	},
+	settings = {},
 }

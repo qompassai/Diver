@@ -4,14 +4,14 @@
 -- Reference: https://github.com/juliosueiras/nomad-lsp
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'nomad-lsp',
-    },
-    filetypes = { ---@type string[]
-        'hcl.nomad',
-        'nomad',
-    },
-    root_markers = { ---@type string[]
-        '*.nomad',
-    },
+	cmd = { ---@type string[]
+		'nomad-lsp',
+	},
+	filetypes = { ---@type string[]
+		'hcl.nomad',
+		'nomad',
+	},
+	root_markers = { ---@type string[]
+		'*.nomad',
+	},
 }

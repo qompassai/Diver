@@ -4,15 +4,15 @@
 -----------------------------------------------------
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'ziggy',
-        'lsp',
-    },
-    filetypes = {
-        'ziggy',
-    },
-    root_markers = {
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'ziggy',
+		'lsp',
+	},
+	filetypes = {
+		'ziggy',
+	},
+	root_markers = {
+		'.git',
+	},
+	settings = {},
 }

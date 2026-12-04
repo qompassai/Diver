@@ -4,13 +4,13 @@
 ------------------------------------------------------
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'svls',
-    },
-    filetypes = {
-        'verilog',
-        'systemverilog',
-    },
-    root_markers = {},
-    settings = {},
+	cmd = {
+		'svls',
+	},
+	filetypes = {
+		'verilog',
+		'systemverilog',
+	},
+	root_markers = {},
+	settings = {},
 }

@@ -14,16 +14,16 @@
 --    https://github.com/rocq-prover/vsrocq/releases/download/v2.3.4/vsrocq-language-server-2.3.4.tar.gz
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'vsrocqtop',
-    },
-    filetypes = {
-        'coq',
-    },
-    root_markers = {
-        '_CoqProject',
-        '.git',
-        '_RocqProject',
-    },
-    settings = {},
+	cmd = {
+		'vsrocqtop',
+	},
+	filetypes = {
+		'coq',
+	},
+	root_markers = {
+		'_CoqProject',
+		'.git',
+		'_RocqProject',
+	},
+	settings = {},
 }

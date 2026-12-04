@@ -4,21 +4,21 @@
 -- pnpm add -g solidity-ls@latest
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'solidity-ls',
-        '--stdio',
-    },
-    filetypes = { ---@type string[]
-        'solidity',
-    },
-    root_markers = { ---@type string[]
-        '.git',
-        'package.json',
-    },
-    settings = {
-        solidity = {
-            includePath = '',
-            remapping = {},
-        },
-    },
+	cmd = { ---@type string[]
+		'solidity-ls',
+		'--stdio',
+	},
+	filetypes = { ---@type string[]
+		'solidity',
+	},
+	root_markers = { ---@type string[]
+		'.git',
+		'package.json',
+	},
+	settings = {
+		solidity = {
+			includePath = '',
+			remapping = {},
+		},
+	},
 }

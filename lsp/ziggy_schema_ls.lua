@@ -5,16 +5,16 @@
 ---@source:  https://ziggy-lang.io/documentation/ziggy-lsp/
 ---@type vim.lsp.Config
 return {
-    cmd = {
-        'ziggy', ---@type string[]
-        'lsp',
-        '--schema',
-    },
-    filetypes = {
-        'ziggy_schema',
-    },
-    root_markers = {
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'ziggy', ---@type string[]
+		'lsp',
+		'--schema',
+	},
+	filetypes = {
+		'ziggy_schema',
+	},
+	root_markers = {
+		'.git',
+	},
+	settings = {},
 }

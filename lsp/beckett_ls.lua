@@ -16,15 +16,15 @@
 -- commented out.
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        '/home/phaedrus/.local/share/theodolite/bin/beckett',
-    },
-    filetypes = { ---@type string[]
-        'gdscript',
-    },
-    root_markers = { ---@type string[]
-        'project.godot',
-        '.git',
-    },
-    settings = {},
+	cmd = { ---@type string[]
+		'/home/phaedrus/.local/share/theodolite/bin/beckett',
+	},
+	filetypes = { ---@type string[]
+		'gdscript',
+	},
+	root_markers = { ---@type string[]
+		'project.godot',
+		'.git',
+	},
+	settings = {},
 }

@@ -4,13 +4,13 @@
 ------------------------------------------------------
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'poryscript-pls',
-    },
-    filetypes = {
-        'pory',
-    },
-    root_markers = {
-        '.git',
-    },
+	cmd = {
+		'poryscript-pls',
+	},
+	filetypes = {
+		'pory',
+	},
+	root_markers = {
+		'.git',
+	},
 }

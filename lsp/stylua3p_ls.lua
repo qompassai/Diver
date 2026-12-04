@@ -3,15 +3,15 @@
 --Reference: https://github.com/antonk52/lua-3p-language-servers
 ---@type vim.lsp.Config
 return {
-    cmd = {
-        'stylua-3p-language-server',
-    },
-    filetypes = {
-        'lua',
-    },
-    root_markers = {
-        '.stylua.toml',
-        'stylua.toml',
-    },
-    settings = {},
+	cmd = {
+		'stylua-3p-language-server',
+	},
+	filetypes = {
+		'lua',
+	},
+	root_markers = {
+		'.stylua.toml',
+		'stylua.toml',
+	},
+	settings = {},
 }

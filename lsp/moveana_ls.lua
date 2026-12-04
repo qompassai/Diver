@@ -6,14 +6,14 @@
 -- Note: For Aptos/Sui Move, consider aptos-language-server or sui-move-analyzer
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'move-analyzer',
-    },
-    filetypes = { ---@type string[]
-        'move',
-    },
-    root_markers = { ---@type string[]
-        'Move.toml',
-        '.git',
-    },
+	cmd = { ---@type string[]
+		'move-analyzer',
+	},
+	filetypes = { ---@type string[]
+		'move',
+	},
+	root_markers = { ---@type string[]
+		'Move.toml',
+		'.git',
+	},
 }

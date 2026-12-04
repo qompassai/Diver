@@ -4,20 +4,20 @@
 --pnpm add -g graphql-language-service-server
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'graphql-lsp',
-        'server',
-        '-m',
-        'stream',
-    },
-    filetypes = {
-        'graphql',
-        'javascriptreact',
-        'typescriptreact',
-    },
-    root_markers = {
-        '.graphqlrc*',
-        '.graphql.config.*',
-        'graphql.config.*',
-    },
+	cmd = { ---@type string[]
+		'graphql-lsp',
+		'server',
+		'-m',
+		'stream',
+	},
+	filetypes = {
+		'graphql',
+		'javascriptreact',
+		'typescriptreact',
+	},
+	root_markers = {
+		'.graphqlrc*',
+		'.graphql.config.*',
+		'graphql.config.*',
+	},
 }

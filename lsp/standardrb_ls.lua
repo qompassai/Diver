@@ -5,15 +5,15 @@
 --Reference:  https://github.com/testdouble/standard
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'standardrb',
-        '--lsp',
-    },
-    filetypes = { ---@type string[]
-        'ruby',
-    },
-    root_markers = { ---@string []
-        'Gemfile',
-        '.git',
-    },
+	cmd = { ---@type string[]
+		'standardrb',
+		'--lsp',
+	},
+	filetypes = { ---@type string[]
+		'ruby',
+	},
+	root_markers = { ---@string []
+		'Gemfile',
+		'.git',
+	},
 }

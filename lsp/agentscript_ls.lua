@@ -15,29 +15,29 @@
 ---@source https://github.com/salesforce/agentscript
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'agentscript-lsp',
-        '--stdio',
-    },
-    filetypes = {
-        'agentscript',
-    },
-    root_markers = {
-        '.git',
-        'package.json',
-        'pnpm-workspace.yaml',
-        'sfdx-project.json',
-    },
-    settings = {
-        agentscript = {
-            enable_completion = true,
-            enable_diagnostics = true,
-            enable_document_symbols = true,
-            enable_formatting = true,
-            enable_hover = true,
-            enable_references = true,
-            enable_rename = true,
-            enable_validation = true,
-        },
-    },
+	cmd = {
+		'agentscript-lsp',
+		'--stdio',
+	},
+	filetypes = {
+		'agentscript',
+	},
+	root_markers = {
+		'.git',
+		'package.json',
+		'pnpm-workspace.yaml',
+		'sfdx-project.json',
+	},
+	settings = {
+		agentscript = {
+			enable_completion = true,
+			enable_diagnostics = true,
+			enable_document_symbols = true,
+			enable_formatting = true,
+			enable_hover = true,
+			enable_references = true,
+			enable_rename = true,
+			enable_validation = true,
+		},
+	},
 }

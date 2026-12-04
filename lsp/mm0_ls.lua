@@ -4,14 +4,14 @@
 
 return ---@type vim.lsp.Config
 {
-    cmd = { ---@type string[]
-        'mm0-rs',
-        'server',
-    },
-    root_markers = { ---@type string[]
-        '.git',
-    },
-    filetypes = { ---@type string[]
-        'metamath-zero',
-    },
+	cmd = { ---@type string[]
+		'mm0-rs',
+		'server',
+	},
+	root_markers = { ---@type string[]
+		'.git',
+	},
+	filetypes = { ---@type string[]
+		'metamath-zero',
+	},
 }

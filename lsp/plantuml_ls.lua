@@ -4,14 +4,14 @@
 -- ----------------------------------------
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'plantuml-lsp',
-    },
-    filetypes = {
-        'platuml',
-    },
-    root_markers = {
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'plantuml-lsp',
+	},
+	filetypes = {
+		'platuml',
+	},
+	root_markers = {
+		'.git',
+	},
+	settings = {},
 }

@@ -21,73 +21,73 @@
 -- omission.
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'vscode-html-language-server',
-        '--stdio',
-    },
-    filetypes = {
-        'html',
-    },
-    init_options = {
-        provideFormatter = true,
-        embeddedLanguages = {
-            css = true,
-            javascript = true,
-        },
-        configurationSection = {
-            'css',
-            'html',
-            'javascript',
-        },
-    },
-    root_markers = {
-        '.git',
-        'package.json',
-    },
-    -- Every key below is a real html.* / css.* contribution point with its
-    -- upstream default, verified against
-    -- extensions/html-language-features/package.json on microsoft/vscode
-    -- main. Null-default keys (html.format.maxPreserveNewLines,
-    -- html.format.wrapAttributesIndentSize, html.customData) are omitted:
-    -- omitted is the null default.
-    settings = {
-        css = {
-            validate = true,
-        },
-        html = {
-            autoClosingTags = true,
-            autoCreateQuotes = true,
-            completion = {
-                attributeDefaultValue = 'doublequotes',
-            },
-            format = {
-                enable = true,
-                contentUnformatted = 'pre,code,textarea',
-                extraLiners = 'head, body, /html',
-                indentHandlebars = false,
-                indentInnerHtml = false,
-                preserveNewLines = true,
-                templating = false,
-                unformatted = 'wbr',
-                unformattedContentDelimiter = '',
-                wrapAttributes = 'auto',
-                wrapLineLength = 120,
-            },
-            hover = {
-                documentation = true,
-                references = true,
-            },
-            suggest = {
-                hideEndTagSuggestions = false,
-                html5 = true,
-            },
-            trace = {
-                server = 'off',
-            },
-            validate = {
-                scripts = true,
-                styles = true,
-            },
-        },
-    },
+	cmd = {
+		'vscode-html-language-server',
+		'--stdio',
+	},
+	filetypes = {
+		'html',
+	},
+	init_options = {
+		provideFormatter = true,
+		embeddedLanguages = {
+			css = true,
+			javascript = true,
+		},
+		configurationSection = {
+			'css',
+			'html',
+			'javascript',
+		},
+	},
+	root_markers = {
+		'.git',
+		'package.json',
+	},
+	-- Every key below is a real html.* / css.* contribution point with its
+	-- upstream default, verified against
+	-- extensions/html-language-features/package.json on microsoft/vscode
+	-- main. Null-default keys (html.format.maxPreserveNewLines,
+	-- html.format.wrapAttributesIndentSize, html.customData) are omitted:
+	-- omitted is the null default.
+	settings = {
+		css = {
+			validate = true,
+		},
+		html = {
+			autoClosingTags = true,
+			autoCreateQuotes = true,
+			completion = {
+				attributeDefaultValue = 'doublequotes',
+			},
+			format = {
+				enable = true,
+				contentUnformatted = 'pre,code,textarea',
+				extraLiners = 'head, body, /html',
+				indentHandlebars = false,
+				indentInnerHtml = false,
+				preserveNewLines = true,
+				templating = false,
+				unformatted = 'wbr',
+				unformattedContentDelimiter = '',
+				wrapAttributes = 'auto',
+				wrapLineLength = 120,
+			},
+			hover = {
+				documentation = true,
+				references = true,
+			},
+			suggest = {
+				hideEndTagSuggestions = false,
+				html5 = true,
+			},
+			trace = {
+				server = 'off',
+			},
+			validate = {
+				scripts = true,
+				styles = true,
+			},
+		},
+	},
 }

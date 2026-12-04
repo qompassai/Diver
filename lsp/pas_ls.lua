@@ -2,16 +2,16 @@
 -- Qompass AI Diver Pascal LSP Spec
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'pasls',
-    },
-    filetypes = {
-        'pascal',
-    },
-    root_markers = {
-        '*.lpi',
-        '*.lpk',
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'pasls',
+	},
+	filetypes = {
+		'pascal',
+	},
+	root_markers = {
+		'*.lpi',
+		'*.lpk',
+		'.git',
+	},
+	settings = {},
 }
