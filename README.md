@@ -385,7 +385,7 @@ limitations under the License.
 │   ├── phan_ls.lua
 │   ├── phpactor_ls.lua
 │   ├── pico8_ls.lua
-│   ├── platuml_ls.lua
+│   ├── plantuml_ls.lua
 │   ├── please_ls.lua
 │   ├── pli_ls.lua
 │   ├── poryscript_ls.lua
@@ -517,7 +517,7 @@ limitations under the License.
 │   ├── yang_ls.lua
 │   ├── y_ls.lua
 │   ├── ziggy_ls.lua
-│   ├── ziggyschema_ls.lua
+│   ├── ziggy_schema_ls.lua
 │   ├── zizmor_ls.lua
 │   ├── zk_ls.lua
 │   ├── z_ls.lua

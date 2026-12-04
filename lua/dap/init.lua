@@ -881,6 +881,14 @@ local function module_names()
     return result
 end
 
+--- The MODULES catalog's module names, sorted. Exported for tooling
+--- (scripts/check_registries.lua enumerates the standard backend set
+--- through the loader instead of parsing this file).
+---@return string[]
+function M.module_names()
+    return module_names()
+end
+
 ---@param name string
 ---@param adapter table
 ---@return boolean

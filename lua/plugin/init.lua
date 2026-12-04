@@ -137,6 +137,26 @@ function M.setup_plugins()
     end
 end
 
+--- The deferred (lazy) spec list. Exported for tooling
+--- (scripts/check_registries.lua reads the full declared plugin set
+--- through the loader instead of parsing this file).
+---@return table[]
+function M.lazy_specs()
+    return lazy_plugins
+end
+
+--- The plugin_setup table's source keys, sorted: which declared
+--- plugins carry a post-install setup hook in this module.
+---@return string[]
+function M.setup_sources()
+    local sources = {}
+    for src in pairs(plugin_setup) do
+        sources[#sources + 1] = src
+    end
+    table.sort(sources)
+    return sources
+end
+
 --- @return table[]
 function M.specs()
     return plugins

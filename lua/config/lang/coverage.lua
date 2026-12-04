@@ -11,7 +11,7 @@
 --   formatters: require('formatters').formatters_by_ft
 --   linters:    require('linters').linters_by_ft
 --   lsp:        loadable lsp/*_ls.lua files with a filetypes table
---               (361 files, 355 loaded, 6 skipped)
+--               (362 files, 356 loaded, 6 skipped)
 --   dap:        filetype catalog (MODULES) in lua/dap/init.lua
 --               (24 entries)
 --   bsp:        require('dev.bsp.servers').filetypes()
@@ -1173,7 +1173,7 @@ local M = {
     ['gdscript'] = {
         formatters = { 'gdformat' },
         linters = { 'gdlint', 'gdscript_linter' },
-        lsp = { 'gdls_ls', 'gdscript_ls' },
+        lsp = { 'beckett_ls', 'gdls_ls', 'gdscript_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -2511,7 +2511,7 @@ local M = {
     ['platuml'] = {
         formatters = {},
         linters = {},
-        lsp = { 'platuml_ls' },
+        lsp = { 'plantuml_ls' },
         dap = {},
         bsp = false,
         browser = false,
@@ -3886,7 +3886,7 @@ local M = {
     ['ziggy_schema'] = {
         formatters = {},
         linters = {},
-        lsp = { 'ziggyschema_ls' },
+        lsp = { 'ziggy_schema_ls' },
         dap = {},
         bsp = false,
         browser = false,
