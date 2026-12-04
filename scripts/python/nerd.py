@@ -6,6 +6,10 @@
 # ----------------------------------------
 import requests
 
+def lua_quote(value):
+    # Escape a value for a Lua single-quoted string literal.
+    return value.replace('\\', '\\\\').replace("'", "\\'")
+
 target = open('./lua/config/ui/nerd.lua', 'w')
 lua_str = '-- Generated with `python scripts/generator.py`\nreturn {\n'
 target.write(lua_str)
@@ -20,7 +24,7 @@ for i in data:
     if i != 'METADATA':
         code = str(data[i]['code'])
         char = str(data[i]['char'])
-        target.write(f'{indent}{{ name = "{i}", code = "{code}", char = "{char}" }},\n')
+        target.write(f"{indent}{{ name = '{lua_quote(i)}', code = '{lua_quote(code)}', char = '{lua_quote(char)}' }},\n")
 
 target.write("}")
 target.close()
