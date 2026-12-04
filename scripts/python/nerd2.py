@@ -13,7 +13,7 @@ def lua_quote(value):
     return value.replace("\\", "\\\\").replace("'", "\\'")
 
 script_dir = Path(__file__).parent
-config_root = script_dir.parent  # Go up one level from scripts/ to nvim/
+config_root = script_dir.parent.parent  # Go up two levels from scripts/python/ to the repo root
 target_path = config_root / "lua" / "config" / "ui" / "nerd.lua"
 
 with open(target_path, "w") as target:
