@@ -2,7 +2,7 @@
 -- dumps the FULL trigger-fetch item list so the Phase 1 gates can replay the
 -- banked Phase 0 traces against real items.
 -- Run on primo, one server per process:
---   P1_SERVER=lua_ls|rust|wgsl P1_OUT=<path>.json \
+--   P1_SERVER=lua_ls|rust|wgsl|ts_ls P1_OUT=<path>.json \
 --     nvim --headless -u NONE -l tests/completion/capture_fixtures.lua
 
 local uv = vim.uv
@@ -10,7 +10,16 @@ local SERVER = assert(vim.env.P1_SERVER, 'P1_SERVER required')
 local OUT = assert(vim.env.P1_OUT, 'P1_OUT required')
 local HOME = vim.env.HOME
 
+local CWD = vim.fn.getcwd()
 local JOBS = {
+  ts_ls = {
+    cmd = { 'typescript-language-server', '--stdio' },
+    root = CWD,
+    file = CWD .. '/tests/completion/fixtures/ts_site.ts',
+    filetype = 'typescript',
+    anchor = 'charAt',
+    ready_timeout_s = 120,
+  },
   lua_ls = {
     cmd = { 'lua-language-server' },
     root = HOME .. '/.GH/Qompass/Diver',

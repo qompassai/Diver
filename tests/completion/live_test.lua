@@ -13,8 +13,9 @@
 -- the receiver (rust-analyzer ref). Expected lines are computed by
 -- hand from the fixture data, not by the code under test.
 --
--- Layer 2 (live integration, hard gate): real lua_ls and
--- rust-analyzer at the fixture sites, driven through the engine's
+-- Layer 2 (live integration, hard gate): real lua_ls,
+-- rust-analyzer and typescript-language-server at the fixture
+-- sites, driven through the engine's
 -- completefunc seam in-process: the first serve must fetch through
 -- the real client, land in the cache, and serve the anchor; every
 -- extension keystroke after that must be a refilter (no new fetch);
@@ -22,7 +23,10 @@
 -- own request (same position, triggerKind 1), filtered by an
 -- independent subsequence predicate written in this test -- not the
 -- trigger-character response, which is a different request the
--- server answers with a different (unnarrowed) set.
+-- server answers with a different (unnarrowed) set. Served
+-- candidates' commit_chars are checked against the same raw
+-- response, independently flattened (Option B gate 6): real
+-- values from ts_ls, nil from the two servers that send none.
 --
 -- What this test does NOT do, by established evidence: drive the
 -- real popup with synthetic keystrokes. In this headless build,
@@ -42,6 +46,7 @@
 local root = vim.fn.getcwd()
 package.path = package.path .. ';' .. root .. '/lua/?.lua;' .. root .. '/lua/?/init.lua'
 
+local cache = require('utils.completion.cache')
 local completion = require('utils.completion')
 local context = require('utils.completion.context')
 local lsp_source = require('utils.completion.sources.lsp')
@@ -70,6 +75,22 @@ end
 ---@return table
 local function read_json(path)
     return vim.fn.json_decode(table.concat(vim.fn.readfile(path), '\n'))
+end
+
+--- The gate's own flattening predicate (independent of the code
+--- under test, as in commit_gate.lua section B): first codepoint
+--- of each entry, via strcharpart.
+---@param chars table|nil
+---@return string|nil
+local function flatten_independent(chars)
+    if chars == nil then
+        return nil
+    end
+    local parts = {}
+    for i, ch in ipairs(chars) do
+        parts[i] = vim.fn.strcharpart(ch, 0, 1)
+    end
+    return table.concat(parts)
 end
 
 ---@param entries table[]
@@ -300,6 +321,8 @@ local function main()
             return true
         end
         local raw_words = {}
+        local raw_commit = {}
+        local anchor_word = fixture.anchor
         local got_response = false
         local deadline = vim.uv.hrtime() / 1e6 + timeout_ms
         while vim.uv.hrtime() / 1e6 < deadline and not got_response do
@@ -309,6 +332,10 @@ local function main()
                 local items = result.items or result
                 got_response = #items > 0
                 for _, e in ipairs(lsp_source.normalize(client_id, items)) do
+                    raw_commit[e.word] = flatten_independent(e.item.commitCharacters)
+                    if e.item.label == fixture.anchor then
+                        anchor_word = e.word
+                    end
                     if is_subsequence(prefix, e.text) then
                         raw_words[e.word] = true
                     end
@@ -324,10 +351,10 @@ local function main()
         for _ in pairs(raw_words) do
             raw_count = raw_count + 1
         end
-        check(raw_words[fixture.anchor] == true, 'live ' .. label
+        check(raw_words[anchor_word] == true, 'live ' .. label
             .. ': raw LSP control (same request, independently filtered) serves the anchor ('
             .. raw_count .. ' words)')
-        if raw_words[fixture.anchor] ~= true then
+        if raw_words[anchor_word] ~= true then
             return
         end
         vim.g.diver_completion_engine = true
@@ -345,7 +372,7 @@ local function main()
         deadline = vim.uv.hrtime() / 1e6 + timeout_ms
         while vim.uv.hrtime() / 1e6 < deadline do
             local items = completion.completefunc(0, prefix)
-            if type(items) == 'table' and entry_by_word(items, fixture.anchor) ~= nil then
+            if type(items) == 'table' and entry_by_word(items, anchor_word) ~= nil then
                 served = items
                 break
             end
@@ -372,6 +399,27 @@ local function main()
             end
             check(same, 'live ' .. label
                 .. ': engine served word set == raw response to the same request, independently filtered')
+            -- Commit-character parity against the same raw response:
+            -- every served candidate's commit_chars equals the
+            -- independent flattening of its raw item's field (real
+            -- values for ts_ls, nil for the servers that send none).
+            local commit_same = true
+            for _, item in ipairs(served) do
+                if item.commit_chars ~= raw_commit[item.word] then
+                    commit_same = false
+                end
+            end
+            check(commit_same, 'live ' .. label
+                .. ': served commit_chars == raw items, independently flattened')
+            -- The cache record carries the fetch-time captures: the
+            -- provider's allCommitCharacters and the response's
+            -- itemDefaults.commitCharacters, exactly as received
+            -- (nil for all three servers exercised here).
+            local cached = cache.get(buf, client_id)
+            local provider = client.server_capabilities.completionProvider or {}
+            check(cached ~= nil and vim.deep_equal(cached.all_commit, provider.allCommitCharacters)
+                and cached.item_defaults_commit == nil,
+                'live ' .. label .. ': cache record carries the fetch-time commit captures')
             -- Extension keystrokes: extend the typed text in the
             -- buffer and re-serve; all must be refilters (the fetch
             -- count must not move) and the anchor must survive.
@@ -381,17 +429,22 @@ local function main()
             check(ctx.query == prefix, 'live ' .. label .. ': context query == typed prefix')
             local row = site.line_1based
             local ok_ext = true
+            local ok_commit = true
             for k = #prefix + 1, #fixture.anchor do
                 local q = fixture.anchor:sub(1, k)
                 local at = site.word_col_0based + #q - 1
                 vim.api.nvim_buf_set_text(buf, row - 1, at, row - 1, at, { fixture.anchor:sub(k, k) })
                 vim.api.nvim_win_set_cursor(0, { row, site.word_col_0based + #q })
                 local items = completion.completefunc(0, q)
-                if type(items) ~= 'table' or entry_by_word(items, fixture.anchor) == nil then
+                local anchor_item = type(items) == 'table' and entry_by_word(items, anchor_word) or nil
+                if anchor_item == nil then
                     ok_ext = false
+                elseif anchor_item.commit_chars ~= raw_commit[anchor_word] then
+                    ok_commit = false
                 end
             end
             check(ok_ext, 'live ' .. label .. ': anchor survives every extension keystroke')
+            check(ok_commit, 'live ' .. label .. ': anchor commit_chars survive every extension keystroke')
             local stats1 = completion.stats(buf)
             check(
                 stats1 ~= nil and stats1.fetches == fetches0,
@@ -419,6 +472,32 @@ local function main()
         layer2('rust', rust_fixture, rust_client_id, 'unwr', 120000)
     else
         print('LIVE-SKIP rust: rust-analyzer did not initialize')
+    end
+    -- ts_ls: the one real server on this box whose items carry
+    -- commitCharacters (52/52 at the banked site). Skips clean when
+    -- the binary is absent.
+    if vim.fn.executable('typescript-language-server') == 1 then
+        local ts_fixture = read_json(root .. '/tests/completion/fixtures/ts_ls.json')
+        local ts_cfg = dofile(root .. '/lsp/ts_ls.lua')
+        local ts_buf = vim.api.nvim_create_buf(false, true)
+        local ts_client_id = start_client({
+            cmd = ts_cfg.cmd,
+            name = 'ts_ls',
+            root_dir = root,
+        }, ts_buf)
+        if ts_client_id ~= nil then
+            -- The site buffer must carry the typescript filetype
+            -- before the client attaches (its languageId), or the
+            -- server answers nothing at the site.
+            local site_buf = vim.fn.bufadd(ts_fixture.file)
+            vim.fn.bufload(site_buf)
+            vim.bo[site_buf].filetype = 'typescript'
+            layer2('ts_ls', ts_fixture, ts_client_id, 'char', 60000)
+        else
+            print('LIVE-SKIP ts_ls: typescript-language-server did not initialize')
+        end
+    else
+        print('LIVE-SKIP ts_ls: typescript-language-server not on PATH')
     end
 
     print(string.format('LIVE TEST RESULT: %s (%d hard failures)', failures == 0 and 'PASS' or 'FAIL', failures))
