@@ -10,9 +10,8 @@ return {
 	filetypes = { ---@type string[]
 		'smarty',
 	},
-	room_markers = { ---@type string[]
-		'composer.json',
-		'.git',
+	init_options = {
+		storageDir = vim.NIL,
 	},
 	settings = {
 		smarty = {
@@ -22,7 +21,8 @@ return {
 			validate = true, ---@type boolean
 		},
 	},
-	init_options = {
-		storageDir = vim.NIL,
+	room_markers = { ---@type string[]
+		'composer.json',
+		'.git',
 	},
 }

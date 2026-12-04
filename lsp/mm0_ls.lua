@@ -8,10 +8,10 @@ return ---@type vim.lsp.Config
 		'mm0-rs',
 		'server',
 	},
-	root_markers = { ---@type string[]
-		'.git',
-	},
 	filetypes = { ---@type string[]
 		'metamath-zero',
+	},
+	root_markers = { ---@type string[]
+		'.git',
 	},
 }

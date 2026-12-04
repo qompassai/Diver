@@ -8,13 +8,6 @@ return {
 		'rpm_lsp_server',
 		'--stdio',
 	},
-	docs = { ---@type table
-		description = [[
-  https://github.com/dcermak/rpm-spec-language-server
-
-  Language server protocol (LSP) support for RPM Spec files.
-  ]],
-	},
 	filetypes = { ---@type string[]
 		'spec',
 	},
@@ -22,5 +15,12 @@ return {
 		'.git',
 	},
 	settings = { ---@type string[]
+	},
+	docs = { ---@type table
+		description = [[
+  https://github.com/dcermak/rpm-spec-language-server
+
+  Language server protocol (LSP) support for RPM Spec files.
+  ]],
 	},
 }

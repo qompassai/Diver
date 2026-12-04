@@ -62,7 +62,6 @@ return ---@type vim.lsp.Config
 	root_markers = { ---@type string[]
 		'.zk',
 	},
-	workspace_required = true, ---@type boolean
 	---@param client vim.lsp.Client
 	on_attach = function(client, bufnr) ---@param bufnr integer
 		vim.api.nvim_buf_create_user_command(bufnr, 'LspZkIndex', function()
@@ -116,4 +115,5 @@ return ---@type vim.lsp.Config
 			nargs = '*',
 		})
 	end,
+	workspace_required = true, ---@type boolean
 }

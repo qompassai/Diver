@@ -11,13 +11,13 @@ return {
 	filetypes = { ---@type string[]
 		'prisma',
 	},
+	root_markers = { ---@type string[]
+		'.git',
+		'package.json',
+	},
 	settings = {
 		prisma = {
 			prismaFmtBinPath = '',
 		},
-	},
-	root_markers = { ---@type string[]
-		'.git',
-		'package.json',
 	},
 }

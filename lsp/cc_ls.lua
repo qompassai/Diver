@@ -72,9 +72,12 @@ return {
 		'objc',
 		'objcpp',
 	},
-	flags = {
-		allow_incremental_sync = true,
-		debounce_text_changes = 150,
+	root_markers = {
+		{
+			'compile_commands.json',
+			'.ccls',
+		},
+		'.git',
 	},
 	init_options = {
 		compilationDatabaseDirectory = 'build',
@@ -150,7 +153,6 @@ return {
 			maxNum = 2000,
 		},
 	},
-	offset_encoding = 'utf-32',
 	on_attach = function(client, bufnr)
 		require('config.core.lsp').on_attach(client, bufnr)
 		api.nvim_buf_create_user_command(bufnr, 'LspCclsSwitchSourceHeader', function()
@@ -160,12 +162,10 @@ return {
 			force = true,
 		})
 	end,
-	root_markers = {
-		{
-			'compile_commands.json',
-			'.ccls',
-		},
-		'.git',
+	flags = {
+		allow_incremental_sync = true,
+		debounce_text_changes = 150,
 	},
+	offset_encoding = 'utf-32',
 	workspace_required = true,
 }

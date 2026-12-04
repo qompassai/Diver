@@ -28,6 +28,10 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'html',
 	},
+	root_markers = {
+		'.git',
+		'package.json',
+	},
 	init_options = {
 		provideFormatter = true,
 		embeddedLanguages = {
@@ -39,10 +43,6 @@ return ---@type vim.lsp.Config
 			'html',
 			'javascript',
 		},
-	},
-	root_markers = {
-		'.git',
-		'package.json',
 	},
 	-- Every key below is a real html.* / css.* contribution point with its
 	-- upstream default, verified against

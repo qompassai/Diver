@@ -9,13 +9,13 @@ return {
 	filetypes = { ---@type string[]
 		'cds',
 	},
-	init_options = {
-		provideFormatter = true,
-	},
 	root_markers = {
 		'db',
 		'package.json',
 		'srv',
+	},
+	init_options = {
+		provideFormatter = true,
 	},
 	settings = {
 		cds = {

@@ -63,24 +63,24 @@ return ---@type vim.lsp.Config
 	cmd = {
 		TOOLING.executable,
 	},
+	filetypes = {
+		'yara',
+	},
+	root_markers = vim.deepcopy(ROOT_MARKERS),
+	init_options = vim.deepcopy(SERVER_OPTIONS),
+	settings = {
+		YARA = vim.deepcopy(SERVER_OPTIONS),
+	},
 	cmd_env = {
 		NO_COLOR = '1',
 		RUST_BACKTRACE = '0',
 	},
 	exit_timeout = TOOLING.exit_timeout_ms,
-	filetypes = {
-		'yara',
-	},
 	flags = {
 		allow_incremental_sync = false,
 		debounce_text_changes = TOOLING.debounce_text_changes_ms,
 	},
-	init_options = vim.deepcopy(SERVER_OPTIONS),
 	name = 'yara_ls',
-	root_markers = vim.deepcopy(ROOT_MARKERS),
-	settings = {
-		YARA = vim.deepcopy(SERVER_OPTIONS),
-	},
 	single_file_support = true,
 	trace = 'off',
 	workspace_required = false,

@@ -59,17 +59,17 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'mdx',
 	},
+	root_markers = { ---@type string[]
+		'package.json',
+		'package.jsonc',
+	},
+	root_dir = vim.fn.getcwd,
 	init_options = {
 		typescript = {
 			enabled = true,
 			tsdk = ' /usr/lib/node_modules/typescript/lib',
 		},
 		locale = 'en',
-	},
-	root_dir = vim.fn.getcwd,
-	root_markers = { ---@type string[]
-		'package.json',
-		'package.jsonc',
 	},
 	settings = {
 		mdx = {

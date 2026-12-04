@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lsp/kconfig_ls.lua
 -- Qompass AI Diver KConfig LSP Spec
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'kconfig-language-server',

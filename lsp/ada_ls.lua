@@ -2,6 +2,7 @@
 -- Qompass AI Diver Ada LSP Config
 -- Copyright (C) 2025 Qompass AI, All rights reserved
 -- --------------------------------------------------
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'ada_language_server',

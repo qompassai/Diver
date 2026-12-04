@@ -11,6 +11,18 @@ return {
 		'elixir',
 		'surface',
 	},
+	settings = {
+		elixirLS = {
+			dialyzerEnabled = true,
+			dialyzerFormat = 'dialyxir',
+			fetchDeps = true,
+			enableTestLenses = true,
+			mixEnv = 'test',
+			suggestSpecs = true,
+			enableProjectDiagnostics = true,
+			enableWarningsAsDiagnostics = true,
+		},
+	},
 	codeActionProvider = {
 		codeActionKinds = {
 			'',
@@ -63,18 +75,6 @@ return {
 			},
 		},
 		range = true,
-	},
-	settings = {
-		elixirLS = {
-			dialyzerEnabled = true,
-			dialyzerFormat = 'dialyxir',
-			fetchDeps = true,
-			enableTestLenses = true,
-			mixEnv = 'test',
-			suggestSpecs = true,
-			enableProjectDiagnostics = true,
-			enableWarningsAsDiagnostics = true,
-		},
 	},
 	single_file_support = true,
 }

@@ -8,20 +8,6 @@ local LANGUAGE_IDS = {
 
 return ---@type vim.lsp.Config
 {
-	capabilities = {
-		textDocument = {
-			diagnostic = {
-				dynamicRegistration = true,
-				relatedDocumentSupport = true,
-			},
-		},
-
-		workspace = {
-			didChangeWatchedFiles = {
-				dynamicRegistration = true,
-			},
-		},
-	},
 
 	cmd = {
 		'sourcekit-lsp',
@@ -34,10 +20,6 @@ return ---@type vim.lsp.Config
 		'objcpp',
 		'swift',
 	},
-
-	get_language_id = function(_, filetype)
-		return LANGUAGE_IDS[filetype] or filetype
-	end,
 
 	root_markers = {
 		'buildServer.json',
@@ -54,4 +36,22 @@ return ---@type vim.lsp.Config
 
 		'.git',
 	},
+	capabilities = {
+		textDocument = {
+			diagnostic = {
+				dynamicRegistration = true,
+				relatedDocumentSupport = true,
+			},
+		},
+
+		workspace = {
+			didChangeWatchedFiles = {
+				dynamicRegistration = true,
+			},
+		},
+	},
+
+	get_language_id = function(_, filetype)
+		return LANGUAGE_IDS[filetype] or filetype
+	end,
 }

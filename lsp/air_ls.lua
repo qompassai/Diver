@@ -2,6 +2,7 @@
 -- Qompass AI Air (R) LSP Config
 -- Copyright (C) 2025 Qompass AI, All rights reserved
 -- ----------------------------------------
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'air',

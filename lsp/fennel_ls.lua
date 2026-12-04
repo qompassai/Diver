@@ -253,17 +253,17 @@ return {
 
 	root_markers = ROOT_MARKERS,
 
-	single_file_support = true,
-
-	capabilities = capabilities,
-
-	flags = {
-		debounce_text_changes = 150,
-	},
+	settings = {},
 
 	handlers = {
 		['textDocument/publishDiagnostics'] = diagnostics_handler,
 	},
 
-	settings = {},
+	capabilities = capabilities,
+
+	single_file_support = true,
+
+	flags = {
+		debounce_text_changes = 150,
+	},
 }

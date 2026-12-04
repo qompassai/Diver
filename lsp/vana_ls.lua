@@ -10,10 +10,10 @@ return ---@type vim.lsp.Config
 		'vsh',
 		'vv',
 	},
-	init_options = {},
 	root_markers = {
 		'v.mod',
 		'.git',
 	},
+	init_options = {},
 	settings = {},
 }

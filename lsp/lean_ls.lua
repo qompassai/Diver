@@ -15,9 +15,9 @@ return {
 	filetypes = { ---@type string[]
 		'lean3',
 	},
-	offset_encoding = 'utf-32', ---@type string
 	root_markers = {
 		'leanpkg.toml',
 		'leanpkg.path',
 	},
+	offset_encoding = 'utf-32', ---@type string
 }

@@ -8,6 +8,9 @@ return {
 	filetypes = { ---@type string[]
 		'elm',
 	},
+	root_markers = { ---@type string[]
+		'elm.json',
+	},
 	init_options = {
 		elmReviewDiagnostics = 'warning',
 		skipInstallPackageConfirmation = false,
@@ -19,8 +22,5 @@ return {
 			'utf-8',
 			'utf-16',
 		},
-	},
-	root_markers = { ---@type string[]
-		'elm.json',
 	},
 }

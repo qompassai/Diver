@@ -2,6 +2,7 @@
 -- Qompass AI Mint LSP Spec
 --https://www.mint-lang.com
 -- git clone https://github.com/mint-lang/mint.gitt && cd mint && shards install && make && mv /bin/mint ~/.local/bin
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'mint',

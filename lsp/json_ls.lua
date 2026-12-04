@@ -21,6 +21,13 @@ return ---@type vim.lsp.Config
 		'jsonc',
 		'json5',
 	},
+	root_markers = {
+		'build.gradle',
+		'build.gradle.kts',
+		'package.json',
+		'tsconfig.json',
+		'.git',
+	},
 	init_options = {
 		customCapabilities = {
 			rangeFormatting = {
@@ -33,13 +40,6 @@ return ---@type vim.lsp.Config
 			'https',
 		},
 		provideFormatter = true,
-	},
-	root_markers = {
-		'build.gradle',
-		'build.gradle.kts',
-		'package.json',
-		'tsconfig.json',
-		'.git',
 	},
 	settings = {
 		http = {

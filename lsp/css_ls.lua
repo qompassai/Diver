@@ -11,12 +11,12 @@ return {
 		'scss',
 		'less',
 	},
-	init_options = { ---@type table
-		provideFormatter = true,
-	},
 	root_markers = { ---@type string[]
 		'.git',
 		'package.json',
+	},
+	init_options = { ---@type table
+		provideFormatter = true,
 	},
 	settings = { ---@type table
 		css = {

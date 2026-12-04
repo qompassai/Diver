@@ -4,28 +4,16 @@
 -- cargo install --git https://github.com/wgsl-analyzer/wgsl-analyzer wgsl-analyzer
 ---@type vim.lsp.Config
 return {
-	capabilities = vim.tbl_deep_extend('force', vim.lsp.protocol.make_client_capabilities(), {
-		experimental = {
-			snippetTextEdit = true,
-			codeActionGroup = true,
-			localDocs = true,
-			serverStatusNotification = true,
-			hoverActions = true,
-			hoverRange = true,
-			moveItem = true,
-			workspaceSymbolScopeKindFiltering = true,
-			commands = {
-				commands = {},
-			},
-			colorDiagnosticOutput = true,
-		},
-	}),
 	cmd = {
 		'wgsl-analyzer',
 	},
 	filetypes = {
 		'wesl',
 		'wgsl',
+	},
+	root_markers = {
+		'.git',
+		'wesl.toml',
 	},
 	init_options = {
 		['wgsl-analyzer'] = {
@@ -39,10 +27,6 @@ return {
 				},
 			},
 		},
-	},
-	root_markers = {
-		'.git',
-		'wesl.toml',
 	},
 	settings = {
 		diagnostics = {
@@ -70,4 +54,20 @@ return {
 			typeHints = true,
 		},
 	},
+	capabilities = vim.tbl_deep_extend('force', vim.lsp.protocol.make_client_capabilities(), {
+		experimental = {
+			snippetTextEdit = true,
+			codeActionGroup = true,
+			localDocs = true,
+			serverStatusNotification = true,
+			hoverActions = true,
+			hoverRange = true,
+			moveItem = true,
+			workspaceSymbolScopeKindFiltering = true,
+			commands = {
+				commands = {},
+			},
+			colorDiagnosticOutput = true,
+		},
+	}),
 }

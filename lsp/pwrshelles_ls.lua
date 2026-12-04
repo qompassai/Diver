@@ -126,27 +126,6 @@ return ---@type vim.lsp.Config
 		'.editorconfig',
 		'.git',
 	},
-	on_attach = function(client, bufnr)
-		require('config.core.lsp').on_attach(client, bufnr)
-
-		if client.server_capabilities and client.server_capabilities.documentFormattingProvider then
-			local group = vim.api.nvim_create_augroup('PowerShell', { clear = false })
-			vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
-			vim.api.nvim_create_autocmd('BufWritePre', {
-				group = group,
-				buffer = bufnr,
-				callback = function()
-					vim.lsp.buf.format({
-						bufnr = bufnr,
-						async = false,
-						filter = function(c)
-							return c.name == client.name
-						end,
-					})
-				end,
-			})
-		end
-	end,
 	settings = {
 		powershell = {
 			codeFormatting = {
@@ -173,4 +152,25 @@ return ---@type vim.lsp.Config
 			},
 		},
 	},
+	on_attach = function(client, bufnr)
+		require('config.core.lsp').on_attach(client, bufnr)
+
+		if client.server_capabilities and client.server_capabilities.documentFormattingProvider then
+			local group = vim.api.nvim_create_augroup('PowerShell', { clear = false })
+			vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
+			vim.api.nvim_create_autocmd('BufWritePre', {
+				group = group,
+				buffer = bufnr,
+				callback = function()
+					vim.lsp.buf.format({
+						bufnr = bufnr,
+						async = false,
+						filter = function(c)
+							return c.name == client.name
+						end,
+					})
+				end,
+			})
+		end
+	end,
 }

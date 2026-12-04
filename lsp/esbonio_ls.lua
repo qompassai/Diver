@@ -7,6 +7,11 @@ return ---@type vim.lsp.Config
 	cmd = {
 		'esbonio',
 	},
+	filetypes = {
+		'rst',
+		'rest',
+		'restructuredtext',
+	},
 	settings = {
 		esbonio = {
 			server = {
@@ -36,10 +41,5 @@ return ---@type vim.lsp.Config
 				enabled = true,
 			},
 		},
-	},
-	filetypes = {
-		'rst',
-		'rest',
-		'restructuredtext',
 	},
 }

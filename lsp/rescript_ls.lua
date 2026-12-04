@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lsp/rescript_ls.lua
 -- Qompass AI Rescript LSP Spec
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'rescript-language-server',

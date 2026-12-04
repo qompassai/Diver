@@ -2,17 +2,6 @@
 -- Qompass AI TailwindCSS LSP Spec
 return ---@type vim.lsp.Config
 {
-	before_init = function(_, config) ---@class lsp.LSPObject.editor
-		if not config.settings then
-			config.settings = {}
-		end
-		if not config.settings.editor then
-			config.settings.editor = {}
-		end
-		if not config.settings.editor.tabSize then
-			config.settings.editor.tabSize = vim.lsp.util.get_effective_tabstop()
-		end
-	end,
 	cmd = {
 		'tailwindcss-language-server',
 	},
@@ -70,13 +59,6 @@ return ---@type vim.lsp.Config
 		'svelte',
 		'vue',
 	},
-	capabilities = {
-		workspace = {
-			didChangeWatchedFiles = {
-				dynamicRegistration = true,
-			},
-		},
-	},
 	root_markers = {
 		'tailwind.config.js',
 		'tailwind.config.cjs',
@@ -122,4 +104,22 @@ return ---@type vim.lsp.Config
 			validate = true,
 		},
 	},
+	capabilities = {
+		workspace = {
+			didChangeWatchedFiles = {
+				dynamicRegistration = true,
+			},
+		},
+	},
+	before_init = function(_, config) ---@class lsp.LSPObject.editor
+		if not config.settings then
+			config.settings = {}
+		end
+		if not config.settings.editor then
+			config.settings.editor = {}
+		end
+		if not config.settings.editor.tabSize then
+			config.settings.editor.tabSize = vim.lsp.util.get_effective_tabstop()
+		end
+	end,
 }

@@ -210,10 +210,6 @@ return {
 	filetypes = {
 		'python',
 	},
-	init_options = {
-		pythonPath = default_python_path(),
-	},
-	on_attach = on_attach,
 	root_markers = {
 		'.git',
 		'mypy.ini',
@@ -222,6 +218,9 @@ return {
 		'requirements.txt',
 		'setup.cfg',
 		'setup.py',
+	},
+	init_options = {
+		pythonPath = default_python_path(),
 	},
 	settings = {
 		python = {
@@ -261,6 +260,7 @@ return {
 			},
 		},
 	},
+	on_attach = on_attach,
 	on_exit = function(code, _, _)
 		vim.notify('Closing Pyrefly LSP exited with code: ' .. code, vim.log.levels.INFO)
 	end,

@@ -2,7 +2,6 @@
 -- Qompass AI Diver HyprLS LSP Spec
 return ---@type vim.lsp.Config
 {
-	capabilities = require('config.core.lsp').capabilities,
 	cmd = {
 		'hyprls',
 	},
@@ -10,7 +9,6 @@ return ---@type vim.lsp.Config
 		'hyprlang',
 		'hypr',
 	},
-	on_attach = require('config.core.lsp').on_attach,
 	settings = {
 		hyprls = {
 			colorProvider = {
@@ -32,4 +30,6 @@ return ---@type vim.lsp.Config
 			},
 		},
 	},
+	on_attach = require('config.core.lsp').on_attach,
+	capabilities = require('config.core.lsp').capabilities,
 }

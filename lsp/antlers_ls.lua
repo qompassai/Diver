@@ -11,6 +11,12 @@ return ---@type vim.lsp.Config
 		'html.antlers',
 		'antlers.html',
 	},
+	root_markers = {
+		'.git',
+		'composer.json',
+		'package.json',
+		'antlers.config.js',
+	},
 	init_options = {
 		settings = {
 			antlers = {
@@ -19,12 +25,6 @@ return ---@type vim.lsp.Config
 				},
 			},
 		},
-	},
-	root_markers = {
-		'.git',
-		'composer.json',
-		'package.json',
-		'antlers.config.js',
 	},
 	settings = {
 		antlers = {

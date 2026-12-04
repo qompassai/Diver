@@ -16,7 +16,6 @@ return {
 		'package.json',
 		'package.json5',
 	},
-	settings = {},
 	init_options = {
 		provideFormatter = true,
 		embeddedLanguages = {
@@ -29,4 +28,5 @@ return {
 			'javascript',
 		},
 	},
+	settings = {},
 }

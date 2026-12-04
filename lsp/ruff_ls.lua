@@ -28,6 +28,11 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'python',
 	},
+	root_markers = {
+		'.git',
+		'pyproject.toml',
+		'ruff.toml',
+	},
 	init_options = {
 		settings = {
 			codeAction = {
@@ -126,9 +131,4 @@ return ---@type vim.lsp.Config
 			end,
 		})
 	end,
-	root_markers = {
-		'.git',
-		'pyproject.toml',
-		'ruff.toml',
-	},
 }

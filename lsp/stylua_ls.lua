@@ -18,16 +18,6 @@ return ---@type vim.lsp.Config
 		'lua',
 		'luau',
 	},
-	on_attach = function(client)
-		client.server_capabilities.codeActionProvider = false
-		client.server_capabilities.documentFormattingProvider = true
-		client.server_capabilities.documentRangeFormattingProvider = true
-		client.server_capabilities.completionProvider = nil
-		client.server_capabilities.hoverProvider = false
-		client.server_capabilities.definitionProvider = false
-		client.server_capabilities.referencesProvider = false
-		client.server_capabilities.renameProvider = false
-	end,
 	root_markers = {
 		'.editorconfig',
 		'.git',
@@ -50,4 +40,14 @@ return ---@type vim.lsp.Config
 			syntax = 'All',
 		},
 	},
+	on_attach = function(client)
+		client.server_capabilities.codeActionProvider = false
+		client.server_capabilities.documentFormattingProvider = true
+		client.server_capabilities.documentRangeFormattingProvider = true
+		client.server_capabilities.completionProvider = nil
+		client.server_capabilities.hoverProvider = false
+		client.server_capabilities.definitionProvider = false
+		client.server_capabilities.referencesProvider = false
+		client.server_capabilities.renameProvider = false
+	end,
 }

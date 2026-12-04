@@ -2,6 +2,7 @@
 -- Qompass AI PureScript LSP Spec
 --Reference: https://github.com/nwolverson/purescript-language-server
 --pnpm add -g purescript-language-server@latest
+---@type vim.lsp.Config
 return {
 	cmd = { ---@type string[]
 		'purescript-language-server',

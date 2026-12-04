@@ -126,9 +126,9 @@ return {
 		'opencl',
 	},
 
-	root_dir = root_dir,
-
 	root_markers = ROOT_MARKERS,
+
+	root_dir = root_dir,
 
 	single_file_support = false,
 }

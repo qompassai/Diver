@@ -12,15 +12,6 @@ return ---@type vim.lsp.Config
 		'.project',
 		'.b-language',
 	},
-	---@diagnostic disable-next-line: assign-type-mismatch
-	get_root_dir = function(fname)
-		return vim.fs.root(fname, { '.git', '.project' }) or vim.loop.cwd()
-	end,
-	on_new_config = function(config, root_dir)
-		config.host = '127.0.0.1'
-		config.port = 55555
-		config.root_dir = root_dir
-	end,
 	settings = {
 		bLanguageServer = {
 			debugMode = false,
@@ -30,4 +21,13 @@ return ---@type vim.lsp.Config
 			wdChecks = true,
 		},
 	},
+	---@diagnostic disable-next-line: assign-type-mismatch
+	get_root_dir = function(fname)
+		return vim.fs.root(fname, { '.git', '.project' }) or vim.loop.cwd()
+	end,
+	on_new_config = function(config, root_dir)
+		config.host = '127.0.0.1'
+		config.port = 55555
+		config.root_dir = root_dir
+	end,
 }

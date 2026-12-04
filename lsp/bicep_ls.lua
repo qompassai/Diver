@@ -11,8 +11,8 @@ return {
 		'bicep',
 		'bicep-params',
 	},
-	init_options = {},
 	root_markers = {
 		'.git',
 	},
+	init_options = {},
 }

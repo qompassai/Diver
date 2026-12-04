@@ -165,20 +165,6 @@ end
 
 return ---@type vim.lsp.Config
 {
-	before_init = before_init,
-
-	--
-	-- Only capabilities specific to Deno belong here.
-	--
-	-- Shared client capabilities are supplied globally by:
-	--
-	--   vim.lsp.config('*', ...)
-	--
-	capabilities = {
-		experimental = {
-			testingApi = true,
-		},
-	},
 
 	cmd = {
 		'deno',
@@ -192,6 +178,11 @@ return ---@type vim.lsp.Config
 		'tsx',
 		'typescript',
 		'typescriptreact',
+	},
+
+	root_markers = {
+		'deno.json',
+		'deno.jsonc',
 	},
 
 	init_options = {
@@ -225,13 +216,6 @@ return ---@type vim.lsp.Config
 		unstable = unstable_features,
 
 		unsafelyIgnoreCertificateErrors = {},
-	},
-
-	on_attach = on_attach,
-
-	root_markers = {
-		'deno.json',
-		'deno.jsonc',
 	},
 
 	settings = {
@@ -556,4 +540,20 @@ return ---@type vim.lsp.Config
 			},
 		},
 	},
+
+	on_attach = on_attach,
+
+	--
+	-- Only capabilities specific to Deno belong here.
+	--
+	-- Shared client capabilities are supplied globally by:
+	--
+	--   vim.lsp.config('*', ...)
+	--
+	capabilities = {
+		experimental = {
+			testingApi = true,
+		},
+	},
+	before_init = before_init,
 }

@@ -106,38 +106,6 @@ if formatters.get_stage('biome_write_actions') == nil then
 end
 return ---@type vim.lsp.Config
 {
-	before_init = function(_, config)
-		local fname = vim.api.nvim_buf_get_name(0)
-		if fname == '' then
-			return
-		end
-
-		if vim.fs.root(fname, {
-			'deno.json',
-			'deno.jsonc',
-			'deno.lock',
-		}) then
-			return
-		end
-
-		local project_root = vim.fs.root(fname, {
-			'biome.json',
-			'biome.jsonc',
-			'bun.lock',
-			'bun.lockb',
-			'package-lock.json',
-			'pnpm-lock.yaml',
-			'yarn.lock',
-			'.git',
-		}) or vim.fn.getcwd()
-		local local_cmd = project_root .. '/node_modules/.bin/biome'
-		if vim.fn.executable(local_cmd) == 1 then
-			config.cmd = {
-				local_cmd,
-				'lsp-proxy',
-			}
-		end
-	end,
 	cmd = {
 		'biome',
 		'lsp-proxy',
@@ -158,60 +126,6 @@ return ---@type vim.lsp.Config
 		'typescriptreact',
 		'vue',
 	},
-	on_attach = function(client, bufnr)
-		local group = vim.api.nvim_create_augroup('BiomeWriteActions', {
-			clear = false,
-		})
-		vim.api.nvim_clear_autocmds({
-			buffer = bufnr,
-			group = group,
-		})
-		vim.api.nvim_create_autocmd('BufWritePre', {
-			buffer = bufnr,
-			callback = function()
-				local range_params = vim.lsp.util.make_range_params(0, client.offset_encoding)
-				local text_document = vim.lsp.util.make_text_document_params(bufnr)
-				---@type lsp.CodeActionParams
-				local params = {
-					context = {
-						diagnostics = {},
-						only = {
-							'quickfix',
-							'source.fixAll',
-							'source.organizeImports',
-						},
-					},
-					range = range_params.range,
-					textDocument = text_document,
-				}
-				local responses = vim.lsp.buf_request_sync(bufnr, 'textDocument/codeAction', params, 3000)
-				for _, response in pairs(responses or {}) do
-					for _, action in ipairs(response.result or {}) do
-						if action.edit then
-							vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
-						end
-						local command = action.command or action
-						if command.command then
-							client:exec_cmd(command, {
-								bufnr = bufnr,
-							})
-						end
-					end
-				end
-				if client.server_capabilities.documentFormattingProvider then
-					vim.lsp.buf.format({
-						async = false,
-						bufnr = bufnr,
-						filter = function(candidate)
-							return candidate.id == client.id
-						end,
-						timeout_ms = 3000,
-					})
-				end
-			end,
-			group = group,
-		})
-	end,
 	root_markers = {
 		'biome.json',
 		'biome.jsonc',
@@ -553,5 +467,91 @@ return ---@type vim.lsp.Config
 			require_configuration = false,
 		},
 	},
+	on_attach = function(client, bufnr)
+		local group = vim.api.nvim_create_augroup('BiomeWriteActions', {
+			clear = false,
+		})
+		vim.api.nvim_clear_autocmds({
+			buffer = bufnr,
+			group = group,
+		})
+		vim.api.nvim_create_autocmd('BufWritePre', {
+			buffer = bufnr,
+			callback = function()
+				local range_params = vim.lsp.util.make_range_params(0, client.offset_encoding)
+				local text_document = vim.lsp.util.make_text_document_params(bufnr)
+				---@type lsp.CodeActionParams
+				local params = {
+					context = {
+						diagnostics = {},
+						only = {
+							'quickfix',
+							'source.fixAll',
+							'source.organizeImports',
+						},
+					},
+					range = range_params.range,
+					textDocument = text_document,
+				}
+				local responses = vim.lsp.buf_request_sync(bufnr, 'textDocument/codeAction', params, 3000)
+				for _, response in pairs(responses or {}) do
+					for _, action in ipairs(response.result or {}) do
+						if action.edit then
+							vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
+						end
+						local command = action.command or action
+						if command.command then
+							client:exec_cmd(command, {
+								bufnr = bufnr,
+							})
+						end
+					end
+				end
+				if client.server_capabilities.documentFormattingProvider then
+					vim.lsp.buf.format({
+						async = false,
+						bufnr = bufnr,
+						filter = function(candidate)
+							return candidate.id == client.id
+						end,
+						timeout_ms = 3000,
+					})
+				end
+			end,
+			group = group,
+		})
+	end,
+	before_init = function(_, config)
+		local fname = vim.api.nvim_buf_get_name(0)
+		if fname == '' then
+			return
+		end
+
+		if vim.fs.root(fname, {
+			'deno.json',
+			'deno.jsonc',
+			'deno.lock',
+		}) then
+			return
+		end
+
+		local project_root = vim.fs.root(fname, {
+			'biome.json',
+			'biome.jsonc',
+			'bun.lock',
+			'bun.lockb',
+			'package-lock.json',
+			'pnpm-lock.yaml',
+			'yarn.lock',
+			'.git',
+		}) or vim.fn.getcwd()
+		local local_cmd = project_root .. '/node_modules/.bin/biome'
+		if vim.fn.executable(local_cmd) == 1 then
+			config.cmd = {
+				local_cmd,
+				'lsp-proxy',
+			}
+		end
+	end,
 	workspace_required = false,
 }

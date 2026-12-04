@@ -67,15 +67,14 @@ return {
 	filetypes = {
 		'python',
 	},
-	init_options = {
-		logFile = '/tmp/ty-lsp.log',
-		logLevel = 'info',
-	},
-	on_attach = on_attach,
 	root_markers = {
 		'ty.toml',
 		'pyproject.toml',
 		'.git',
+	},
+	init_options = {
+		logFile = '/tmp/ty-lsp.log',
+		logLevel = 'info',
 	},
 	settings = {
 		ty = {
@@ -170,4 +169,5 @@ return {
 			},
 		},
 	},
+	on_attach = on_attach,
 }

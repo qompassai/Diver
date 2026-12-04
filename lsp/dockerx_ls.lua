@@ -11,13 +11,6 @@ return ---@type vim.lsp.Config
 		'dockerfile',
 		'yaml.docker-compose',
 	},
-	get_language_id = function(_, ftype)
-		if ftype == 'yaml.docker-compose' or ftype:lower():find('ya?ml') then
-			return 'dockercompose'
-		else
-			return ftype
-		end
-	end,
 	root_markers = {
 		'Dockerfile',
 		'docker-compose.yaml',
@@ -30,4 +23,11 @@ return ---@type vim.lsp.Config
 		'docker-bake.override.hcl',
 	},
 	settings = {},
+	get_language_id = function(_, ftype)
+		if ftype == 'yaml.docker-compose' or ftype:lower():find('ya?ml') then
+			return 'dockercompose'
+		else
+			return ftype
+		end
+	end,
 }

@@ -40,16 +40,6 @@ return ---@type vim.lsp.Config
 		'rust-project.json',
 		'.git',
 	},
-	capabilities = {
-		experimental = {
-			serverStatusNotification = true,
-			commands = {
-				commands = {
-					'rust-analyzer.runSingle',
-				},
-			},
-		},
-	},
 	settings = {
 		['rust-analyzer'] = {
 			assist = {
@@ -589,6 +579,16 @@ return ---@type vim.lsp.Config
 						limit = 128,
 						scope = 'workspace',
 					},
+				},
+			},
+		},
+	},
+	capabilities = {
+		experimental = {
+			serverStatusNotification = true,
+			commands = {
+				commands = {
+					'rust-analyzer.runSingle',
 				},
 			},
 		},

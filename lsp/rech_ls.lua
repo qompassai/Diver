@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lsp/rech_ls.lua
 -- Qompass AI Diver Rech LSP Spec
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'node',

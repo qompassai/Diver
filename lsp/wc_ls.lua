@@ -22,9 +22,6 @@ return ---@type vim.lsp.Config
 		'typescriptreact',
 		'vue',
 	},
-	init_options = {
-		hostInfo = 'neovim',
-	},
 	root_markers = {
 		'.git',
 		'custom-elements.json',
@@ -33,6 +30,9 @@ return ---@type vim.lsp.Config
 		'wc.config.js',
 		'wc.config.mjs',
 		'wc.config.ts',
+	},
+	init_options = {
+		hostInfo = 'neovim',
 	},
 	settings = {
 		wc_ls = {

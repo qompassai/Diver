@@ -11,6 +11,6 @@ return {
 		'nix',
 	},
 	root_markers = { 'flake.nix' },
-	settings = {},
 	init_options = {},
+	settings = {},
 }

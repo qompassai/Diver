@@ -20,73 +20,6 @@ return ---@type vim.lsp.Config
 		'lua',
 		'luau',
 	},
-	init_options = {},
-	on_attach = function(client, bufnr)
-		require('config.core.lsp').on_attach(client, bufnr)
-
-		-- lua_ls's "mark as global" (undefined-global) and diagnostic-specific
-		-- fixes (missing-parameter, undefined-field, assign-type-mismatch, etc.)
-		-- are server-native: they fire automatically whenever their underlying
-		-- diagnostic is enabled and a textDocument/codeAction request reaches
-		-- the cursor position. Nothing else toggles them on; this keymap was
-		-- the only piece missing -- without it, nothing ever requests them.
-		vim.keymap.set({ 'n', 'v' }, '<LocalLeader>la', vim.lsp.buf.code_action, {
-			buffer = bufnr,
-			desc = 'Lua: code actions for diagnostic under cursor/selection',
-		})
-
-		vim.api.nvim_buf_create_user_command(bufnr, 'AlignAnno', function(cmd_opts)
-			local col = tonumber(cmd_opts.fargs[1]) or 60
-			local width = col - 1
-			local fmt = '%-' .. width .. 's %s'
-			local pattern = [[^\(\s*---@\S\+\s\+\S\+\)\s\+\(.*\)$]]
-			local repl = ([[\=printf('%s', submatch(1), submatch(2))]]):format(fmt)
-			vim.cmd(('%d,%ds/%s/%s/'):format(cmd_opts.line1, cmd_opts.line2, pattern, repl))
-		end, {
-			nargs = 1,
-			range = true,
-			desc = 'Align trailing text after a ---@ annotation to a target column',
-		})
-
-		local root = client.root_dir or ''
-		if not (root:match('/hypr') or root:match('/Hyprland') or root:match('/hyprland')) then
-			return
-		end
-		local hypr_settings = {
-			Lua = {
-				runtime = {
-					version = 'Lua 5.4',
-				},
-				diagnostics = {
-					globals = {
-						'hl',
-					},
-					-- Align with ~/.config/hypr/.luarc.jsonc: typo'd option
-					-- keys and dispatcher names (undefined-field) are the
-					-- highest-value check for config files, so evaluate
-					-- them for unopened files too, at Warning severity.
-					neededFileStatus = {
-						['undefined-field'] = 'Any',
-					},
-					severity = {
-						['undefined-field'] = 'Warning',
-					},
-				},
-				workspace = {
-					library = {
-						'/usr/share/hypr/stubs',
-						-- Hand-written overlay narrowing the generated
-						-- stub's remaining fun(...): any signatures
-						-- (animation / curve / dsp argument tables).
-						'/home/phaedrus/.config/hypr/stubs',
-					},
-				},
-			},
-		}
-		vim.lsp.buf_notify(bufnr, 'workspace/didChangeConfiguration', {
-			settings = hypr_settings,
-		})
-	end,
 	root_markers = {
 		'.emmyrc.json',
 		'.emmyrc.jsonc',
@@ -105,6 +38,7 @@ return ---@type vim.lsp.Config
 		'.stylua.toml',
 		'stylua.toml',
 	},
+	init_options = {},
 	settings = {
 		Lua = {
 			addonManager = {
@@ -792,4 +726,70 @@ return ---@type vim.lsp.Config
 			},
 		},
 	},
+	on_attach = function(client, bufnr)
+		require('config.core.lsp').on_attach(client, bufnr)
+
+		-- lua_ls's "mark as global" (undefined-global) and diagnostic-specific
+		-- fixes (missing-parameter, undefined-field, assign-type-mismatch, etc.)
+		-- are server-native: they fire automatically whenever their underlying
+		-- diagnostic is enabled and a textDocument/codeAction request reaches
+		-- the cursor position. Nothing else toggles them on; this keymap was
+		-- the only piece missing -- without it, nothing ever requests them.
+		vim.keymap.set({ 'n', 'v' }, '<LocalLeader>la', vim.lsp.buf.code_action, {
+			buffer = bufnr,
+			desc = 'Lua: code actions for diagnostic under cursor/selection',
+		})
+
+		vim.api.nvim_buf_create_user_command(bufnr, 'AlignAnno', function(cmd_opts)
+			local col = tonumber(cmd_opts.fargs[1]) or 60
+			local width = col - 1
+			local fmt = '%-' .. width .. 's %s'
+			local pattern = [[^\(\s*---@\S\+\s\+\S\+\)\s\+\(.*\)$]]
+			local repl = ([[\=printf('%s', submatch(1), submatch(2))]]):format(fmt)
+			vim.cmd(('%d,%ds/%s/%s/'):format(cmd_opts.line1, cmd_opts.line2, pattern, repl))
+		end, {
+			nargs = 1,
+			range = true,
+			desc = 'Align trailing text after a ---@ annotation to a target column',
+		})
+
+		local root = client.root_dir or ''
+		if not (root:match('/hypr') or root:match('/Hyprland') or root:match('/hyprland')) then
+			return
+		end
+		local hypr_settings = {
+			Lua = {
+				runtime = {
+					version = 'Lua 5.4',
+				},
+				diagnostics = {
+					globals = {
+						'hl',
+					},
+					-- Align with ~/.config/hypr/.luarc.jsonc: typo'd option
+					-- keys and dispatcher names (undefined-field) are the
+					-- highest-value check for config files, so evaluate
+					-- them for unopened files too, at Warning severity.
+					neededFileStatus = {
+						['undefined-field'] = 'Any',
+					},
+					severity = {
+						['undefined-field'] = 'Warning',
+					},
+				},
+				workspace = {
+					library = {
+						'/usr/share/hypr/stubs',
+						-- Hand-written overlay narrowing the generated
+						-- stub's remaining fun(...): any signatures
+						-- (animation / curve / dsp argument tables).
+						'/home/phaedrus/.config/hypr/stubs',
+					},
+				},
+			},
+		}
+		vim.lsp.buf_notify(bufnr, 'workspace/didChangeConfiguration', {
+			settings = hypr_settings,
+		})
+	end,
 }

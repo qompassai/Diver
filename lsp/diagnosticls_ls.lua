@@ -20,6 +20,9 @@ return ---@type vim.lsp.Config
 		'typescriptreact',
 		'yaml',
 	},
+	root_markers = {
+		'.git',
+	},
 	init_options = {
 		filetypes = {
 			email = 'languagetool',
@@ -242,8 +245,5 @@ return ---@type vim.lsp.Config
 				sourceName = 'shellcheck',
 			},
 		},
-	},
-	root_markers = {
-		'.git',
 	},
 }

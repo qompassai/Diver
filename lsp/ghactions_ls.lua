@@ -2,13 +2,6 @@
 -- Qompass AI Github Actions LSP Config
 return ---@type vim.lsp.Config
 {
-	capabilities = {
-		workspace = {
-			didChangeWorkspaceFolders = {
-				dynamicRegistration = true,
-			},
-		},
-	},
 	cmd = {
 		'gh-actions-language-server',
 		'--stdio',
@@ -16,6 +9,21 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'yaml',
 	},
+	root_markers = {
+		'.forgejo/workflows',
+		'.gitea/workflows',
+		'.github/workflows',
+	},
+	init_options = {
+		experimentalFeatures = {
+			blockScalarChompingWarning = true,
+			missingInputsQuickfix = true,
+		},
+		logLevel = 'info',
+		repos = {},
+		sessionToken = {},
+	},
+	settings = {},
 	handlers = {
 		['actions/readFile'] = function(_, result)
 			if type(result.path) ~= 'string' then
@@ -31,19 +39,11 @@ return ---@type vim.lsp.Config
 			return nil, nil
 		end,
 	},
-	init_options = {
-		experimentalFeatures = {
-			blockScalarChompingWarning = true,
-			missingInputsQuickfix = true,
+	capabilities = {
+		workspace = {
+			didChangeWorkspaceFolders = {
+				dynamicRegistration = true,
+			},
 		},
-		logLevel = 'info',
-		repos = {},
-		sessionToken = {},
 	},
-	root_markers = {
-		'.forgejo/workflows',
-		'.gitea/workflows',
-		'.github/workflows',
-	},
-	settings = {},
 }

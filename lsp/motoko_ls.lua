@@ -6,15 +6,15 @@ return {
 		'motoko-lsp',
 		'--stdio',
 	},
-	init_options = {
-		formatter = 'auto',
-	},
 	filetypes = {
 		'motoko',
 	},
 	root_markers = {
 		'dfx.json',
 		'.git',
+	},
+	init_options = {
+		formatter = 'auto',
 	},
 	settings = {},
 }

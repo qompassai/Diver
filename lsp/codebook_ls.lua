@@ -30,16 +30,16 @@ return ---@type vim.lsp.Config
 		'typescriptreact',
 		'zig',
 	},
+	root_markers = {
+		'.git',
+		'codebook.toml',
+		'.codebook.toml',
+	},
 	init_options = {
 		checkWhileTyping = true,
 		diagnosticSeverity = 'information',
 		--globalConfigPath = '$XDG_CONFIG_HOME/codebook/codebook.toml',
 		logLevel = 'info',
-	},
-	root_markers = {
-		'.git',
-		'codebook.toml',
-		'.codebook.toml',
 	},
 	settings = {
 		codebook = {

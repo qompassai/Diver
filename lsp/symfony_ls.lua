@@ -18,14 +18,6 @@ return {
 		'composer.json',
 		'.git',
 	},
-	workspace_required = true,
-	capabilities = {
-		workspace = {
-			didChangeWatchedFiles = {
-				dynamicRegistration = true,
-			},
-		},
-	},
 	init_options = {
 		phpCommand = {
 			'php',
@@ -50,6 +42,14 @@ return {
 			translationDiagnostics = false,
 		},
 	},
+	capabilities = {
+		workspace = {
+			didChangeWatchedFiles = {
+				dynamicRegistration = true,
+			},
+		},
+	},
+	workspace_required = true,
 	commands = {
 		['editor.action.showReferences'] = function(command, ctx)
 			local client = assert(vim.lsp.get_client_by_id(ctx.client_id))

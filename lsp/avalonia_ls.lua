@@ -13,6 +13,26 @@ return ---@type vim.lsp.Config
 		'xml',
 		'xaml',
 	},
+	root_markers = {
+		'*.csproj',
+		'Directory.Packages.props',
+		'.git',
+		'global.json',
+		'nuget.config',
+		'*.sln',
+	},
+	settings = {
+		avalonia = {
+			previewer = {
+				enabled = true,
+			},
+			xaml = {
+				stylist = {
+					executable = 'xaml-styler', ---dotnet tool install --global XamlStyler.Console
+				},
+			},
+		},
+	},
 	on_attach = function(client, bufnr)
 		-- client.server_capabilities.inlineCompletionProvider = true
 		--client.server_capabilities.inlayHintProvider = true ---method not provided
@@ -55,24 +75,4 @@ return ---@type vim.lsp.Config
 			desc = 'Format current XAML buffer with XamlStyler',
 		})
 	end,
-	root_markers = {
-		'*.csproj',
-		'Directory.Packages.props',
-		'.git',
-		'global.json',
-		'nuget.config',
-		'*.sln',
-	},
-	settings = {
-		avalonia = {
-			previewer = {
-				enabled = true,
-			},
-			xaml = {
-				stylist = {
-					executable = 'xaml-styler', ---dotnet tool install --global XamlStyler.Console
-				},
-			},
-		},
-	},
 }

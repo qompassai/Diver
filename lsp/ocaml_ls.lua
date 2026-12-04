@@ -82,7 +82,6 @@ return ---@type vim.lsp.Config
 		'package.json',
 		'package.jsonc',
 	},
-	get_language_id = get_language_id,
 	on_attach = function(client, bufnr)
 		vim.api.nvim_buf_create_user_command(bufnr, 'LspOcamllspSwitchImplIntf', function()
 			switch_impl_intf(bufnr, client)
@@ -90,4 +89,5 @@ return ---@type vim.lsp.Config
 			desc = 'Switch between implementation/interface',
 		})
 	end,
+	get_language_id = get_language_id,
 }

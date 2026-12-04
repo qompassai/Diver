@@ -140,9 +140,6 @@ end
 
 return ---@type vim.lsp.Config
 {
-	apex_jar_path = default_jar_path(),
-	apex_java_home = nil,
-	apex_jvm_max_heap = '2048M',
 	cmd = apex_cmd,
 	filetypes = {
 		'apex',
@@ -151,7 +148,6 @@ return ---@type vim.lsp.Config
 		'sfdx-project.json',
 		'.git',
 	},
-	single_file_support = false,
 	init_options = {
 		enableEmbeddedSoqlCompletion = true,
 		enableErrorToTelemetry = false,
@@ -190,4 +186,8 @@ return ---@type vim.lsp.Config
 			buf = bufnr,
 		})
 	end,
+	apex_jar_path = default_jar_path(),
+	apex_java_home = nil,
+	apex_jvm_max_heap = '2048M',
+	single_file_support = false,
 }

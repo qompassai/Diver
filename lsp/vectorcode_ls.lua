@@ -46,10 +46,10 @@ return {
 	cmd = {
 		'vectorcode-server',
 	},
-	on_attach = require('config.core.lsp').on_attach,
 	root_markers = {
 		'.vectorcode',
 		'.git',
 	},
 	settings = {},
+	on_attach = require('config.core.lsp').on_attach,
 }

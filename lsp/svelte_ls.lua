@@ -11,6 +11,15 @@ return {
 	filetypes = {
 		'svelte',
 	},
+	root_markers = {
+		'bun.lock',
+		'bun.lockb',
+		'deno.lock',
+		'.git',
+		'package-lock.json',
+		'pnpm-lock.yaml',
+		'yarn.lock',
+	},
 	root_dir = function(bufnr, on_dir)
 		local fname = vim.api.nvim_buf_get_name(bufnr)
 		if vim.uv.fs_stat(fname) ~= nil then
@@ -28,15 +37,52 @@ return {
 			on_dir(project_root)
 		end
 	end,
-	root_markers = {
-		'bun.lock',
-		'bun.lockb',
-		'deno.lock',
-		'.git',
-		'package-lock.json',
-		'pnpm-lock.yaml',
-		'yarn.lock',
+	settings = {
+		typescript = {
+			inlayHints = {
+				parameterNames = {
+					enabled = 'literals',
+					suppressWhenArgumentMatchesName = true,
+				},
+				parameterTypes = {
+					enabled = true,
+				},
+				variableTypes = {
+					enabled = true,
+				},
+				propertyDeclarationTypes = { enabled = true },
+				functionLikeReturnTypes = { enabled = true },
+				enumMemberValues = { enabled = true },
+			},
+		},
 	},
+	on_attach = function(Client, bufnr)
+		local group = vim.api.nvim_create_augroup('lspconfig.svelte', {
+			clear = false,
+		})
+		vim.api.nvim_create_autocmd('BufWritePost', {
+			pattern = {
+				'*.js',
+				'*.ts',
+			},
+			group = group,
+			callback = function(ctx)
+				---@diagnostic disable-next-line: param-type-mismatch
+				Client:notify('$/onDidChangeTsOrJsFile', {
+					uri = ctx.match,
+				})
+			end,
+		})
+		vim.api.nvim_buf_create_user_command(bufnr, 'LspMigrateToSvelte5', function()
+			Client:exec_cmd({
+				title = 'Migrate Component to Svelte 5 Syntax',
+				command = 'migrate_to_svelte_5',
+				arguments = { vim.uri_from_bufnr(bufnr) },
+			})
+		end, {
+			desc = 'Migrate Component to Svelte 5 Syntax',
+		})
+	end,
 	initializationOptions = {
 		configuration = {
 			svelte = {
@@ -169,50 +215,4 @@ return {
 			css = {},
 		},
 	},
-	settings = {
-		typescript = {
-			inlayHints = {
-				parameterNames = {
-					enabled = 'literals',
-					suppressWhenArgumentMatchesName = true,
-				},
-				parameterTypes = {
-					enabled = true,
-				},
-				variableTypes = {
-					enabled = true,
-				},
-				propertyDeclarationTypes = { enabled = true },
-				functionLikeReturnTypes = { enabled = true },
-				enumMemberValues = { enabled = true },
-			},
-		},
-	},
-	on_attach = function(Client, bufnr)
-		local group = vim.api.nvim_create_augroup('lspconfig.svelte', {
-			clear = false,
-		})
-		vim.api.nvim_create_autocmd('BufWritePost', {
-			pattern = {
-				'*.js',
-				'*.ts',
-			},
-			group = group,
-			callback = function(ctx)
-				---@diagnostic disable-next-line: param-type-mismatch
-				Client:notify('$/onDidChangeTsOrJsFile', {
-					uri = ctx.match,
-				})
-			end,
-		})
-		vim.api.nvim_buf_create_user_command(bufnr, 'LspMigrateToSvelte5', function()
-			Client:exec_cmd({
-				title = 'Migrate Component to Svelte 5 Syntax',
-				command = 'migrate_to_svelte_5',
-				arguments = { vim.uri_from_bufnr(bufnr) },
-			})
-		end, {
-			desc = 'Migrate Component to Svelte 5 Syntax',
-		})
-	end,
 }

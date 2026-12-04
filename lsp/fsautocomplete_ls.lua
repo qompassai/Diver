@@ -9,13 +9,13 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'fsharp',
 	},
-	init_options = {
-		AutomaticWorkspaceInit = true,
-	},
 	root_markers = {
 		'*.fsproj',
 		'.git',
 		'*.sln',
+	},
+	init_options = {
+		AutomaticWorkspaceInit = true,
 	},
 	settings = {
 		FSharp = {

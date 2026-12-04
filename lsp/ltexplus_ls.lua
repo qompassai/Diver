@@ -50,7 +50,6 @@ return ---@type vim.lsp.Config
 	root_markers = {
 		'.git',
 	},
-	get_language_id = get_language_id,
 	settings = {
 		ltex = {
 			additionalRules = {
@@ -169,4 +168,5 @@ return ---@type vim.lsp.Config
 			server = 'verbose',
 		},
 	},
+	get_language_id = get_language_id,
 }

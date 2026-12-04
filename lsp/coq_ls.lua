@@ -15,6 +15,9 @@ return {
 		'.coq-lsp',
 		'.git',
 	},
+	settings = {
+		['coq-lsp'] = {},
+	},
 	codeActionProvider = {
 		codeActionKinds = {
 			'',
@@ -50,8 +53,5 @@ return {
 			},
 		},
 		range = true,
-	},
-	settings = {
-		['coq-lsp'] = {},
 	},
 }

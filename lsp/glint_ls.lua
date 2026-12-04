@@ -8,11 +8,6 @@ return {
 	cmd = { ---@type string[]
 		'glint-language-server',
 	},
-	init_options = {
-		glint = {
-			useGlobal = true,
-		},
-	},
 	filetypes = {
 		'html.handlebars',
 		'handlebars',
@@ -28,6 +23,11 @@ return {
 		'.glintrc.js',
 		'glint.config.js',
 		'package.json',
+	},
+	init_options = {
+		glint = {
+			useGlobal = true,
+		},
 	},
 	workspace_required = true, ---@type boolean
 }

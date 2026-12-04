@@ -8,9 +8,6 @@ return ---@type vim.lsp.Config
 		'/C',
 		'--node-ipc',
 	},
-	init_options = {
-		hostInfo = 'neovim',
-	},
 	filetypes = {
 		'cairo',
 	},
@@ -18,5 +15,8 @@ return ---@type vim.lsp.Config
 		'Scarb.toml',
 		'cairo_project.toml',
 		'.git',
+	},
+	init_options = {
+		hostInfo = 'neovim',
 	},
 }

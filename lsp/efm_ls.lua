@@ -8,6 +8,11 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'alsaconf',
 	},
+	root_markers = {
+		'.git',
+		'.hg',
+		'.svn',
+	},
 	init_options = {
 		documentFormatting = true,
 		hover = true,
@@ -15,11 +20,6 @@ return ---@type vim.lsp.Config
 		lintOnChange = true,
 		lintOnSave = true,
 		completion = true,
-	},
-	root_markers = {
-		'.git',
-		'.hg',
-		'.svn',
 	},
 	settings = {
 		languages = {

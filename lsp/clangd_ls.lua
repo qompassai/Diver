@@ -158,22 +158,6 @@ return {
 		'zephyr/module.yml',
 	},
 
-	capabilities = {
-		textDocument = {
-			completion = {
-				editsNearCursor = true,
-			},
-			references = {
-				container = true,
-			},
-		},
-
-		offsetEncoding = {
-			'utf-8',
-			'utf-16',
-		},
-	},
-
 	-- Intentionally empty for this test.
 	--
 	-- fallbackFlags is an initialization option, not a clangd workspace
@@ -200,4 +184,20 @@ return {
 			desc = 'Request clangd inlay hints',
 		})
 	end,
+
+	capabilities = {
+		textDocument = {
+			completion = {
+				editsNearCursor = true,
+			},
+			references = {
+				container = true,
+			},
+		},
+
+		offsetEncoding = {
+			'utf-8',
+			'utf-16',
+		},
+	},
 }

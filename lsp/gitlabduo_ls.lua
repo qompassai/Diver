@@ -1027,6 +1027,9 @@ return {
 		'vue',
 		'yaml',
 	},
+	root_markers = {
+		'.git',
+	},
 	init_options = {
 		editorInfo = {
 			name = 'Neovim',
@@ -1046,16 +1049,6 @@ return {
 			version = tostring(vim.version()),
 		},
 	},
-	on_attach = function(client, bufnr)
-		create_buffer_commands(client, bufnr)
-	end,
-	on_init = function(client)
-		configure_handlers(client)
-		configure_initial_token(client)
-	end,
-	root_markers = {
-		'.git',
-	},
 	settings = {
 		baseUrl = config.gitlab_url,
 		codeCompletion = {
@@ -1069,4 +1062,11 @@ return {
 			enabled = false,
 		},
 	},
+	on_attach = function(client, bufnr)
+		create_buffer_commands(client, bufnr)
+	end,
+	on_init = function(client)
+		configure_handlers(client)
+		configure_initial_token(client)
+	end,
 }

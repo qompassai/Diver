@@ -2,11 +2,6 @@
 -- Qompass AI OmniSharp Roslyn LSP Spec
 return ---@type vim.lsp.Config
 {
-	capabilities = {
-		workspace = {
-			workspaceFolders = false,
-		},
-	},
 	cmd = {
 		'omnisharp',
 		'-z',
@@ -21,7 +16,6 @@ return ---@type vim.lsp.Config
 		'cs',
 		'vb',
 	},
-	init_options = {},
 	root_markers = { ---@type string[]
 		'*.sln',
 		'*.csproj',
@@ -30,6 +24,7 @@ return ---@type vim.lsp.Config
 		'function.json',
 		'function.jsonc',
 	},
+	init_options = {},
 	settings = {
 		FormattingOptions = {
 			EnableEditorConfigSupport = true,
@@ -51,6 +46,11 @@ return ---@type vim.lsp.Config
 		},
 		Sdk = {
 			IncludePrereleases = true,
+		},
+	},
+	capabilities = {
+		workspace = {
+			workspaceFolders = false,
 		},
 	},
 }

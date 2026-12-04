@@ -11,12 +11,12 @@ return {
 		'typescript',
 		'typescriptreact',
 	},
-	init_options = { ---@type string[]
-		camelCase = 'dashes',
-	},
 	root_markers = { ---@type string[]
 		'package.json',
 	}, ---@param client vim.lsp.Client
+	init_options = { ---@type string[]
+		camelCase = 'dashes',
+	},
 	on_attach = function(client, bufnr) ---@param bufnr integer
 		client.server_capabilities.definitionProvider = false ---@type boolean
 		vim.api.nvim_create_autocmd('BufWritePre', {

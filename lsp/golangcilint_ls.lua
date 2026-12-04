@@ -13,6 +13,15 @@ return {
 		'go',
 		'gomod',
 	},
+	root_markers = {
+		'.golangci.yml',
+		'.golangci.yaml',
+		'.golangci.toml',
+		'.golangci.json',
+		'go.work',
+		'go.mod',
+		'.git',
+	},
 	init_options = {
 		command = {
 			'golangci-lint',
@@ -38,15 +47,6 @@ return {
 			vim.diagnostic.setloclist({ bufnr = bufnr })
 		end, { buffer = bufnr, desc = 'GolangCI diagnostics' })
 	end,
-	root_markers = {
-		'.golangci.yml',
-		'.golangci.yaml',
-		'.golangci.toml',
-		'.golangci.json',
-		'go.work',
-		'go.mod',
-		'.git',
-	},
 	before_init = function(_, config)
 		local v1, v2 = false, false
 		if vim.fn.executable('go') == 1 and vim.fn.executable('golangci-lint') == 1 then

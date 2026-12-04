@@ -14,14 +14,6 @@ return ---@type vim.lsp.Config
 		'typescript.tsx',
 		'typescriptreact',
 	},
-	init_options = {
-		completionDisableFilterText = false,
-		disableAutomaticTypingAcquisition = false,
-		hostInfo = 'neovim',
-		includeCompletionsWithSnippetText = true,
-		locale = 'en',
-		maxTsServerMemory = 0,
-	},
 	root_markers = {
 		'bun.lockb',
 		'bun.lock',
@@ -41,6 +33,14 @@ return ---@type vim.lsp.Config
 		'yarn.lock',
 		'.yo-rc.json',
 		'.yo-rc.jsonc',
+	},
+	init_options = {
+		completionDisableFilterText = false,
+		disableAutomaticTypingAcquisition = false,
+		hostInfo = 'neovim',
+		includeCompletionsWithSnippetText = true,
+		locale = 'en',
+		maxTsServerMemory = 0,
 	},
 	settings = {
 		completions = {
@@ -257,43 +257,6 @@ return ---@type vim.lsp.Config
 			},
 		},
 	},
-	handlers = {
-		['_typescript.rename'] = function(_, result, ctx)
-			local Client = assert(vim.lsp.get_client_by_id(ctx.client_id))
-			vim.lsp.util.show_document({
-				uri = result.textDocument.uri,
-				range = {
-					start = result.position,
-					['end'] = result.position,
-				},
-			}, Client.offset_encoding)
-			vim.lsp.buf.rename()
-			return vim.NIL
-		end,
-	},
-	commands = {
-		['editor.action.showReferences'] = function(command, ctx)
-			local Client = assert(vim.lsp.get_client_by_id(ctx.client_id))
-			local file_uri, position, references = unpack(command.arguments)
-			local quickfix_items = vim.lsp.util.locations_to_items(references --[[@as any]], Client.offset_encoding)
-			vim.fn.setqflist({}, ' ', {
-				title = command.title,
-				items = quickfix_items,
-				context = {
-					command = command,
-					bufnr = ctx.bufnr,
-				},
-			})
-			vim.lsp.util.show_document({
-				uri = file_uri --[[@as string]],
-				range = {
-					start = position --[[@as lsp.Position]],
-					['end'] = position --[[@as lsp.Position]],
-				},
-			}, Client.offset_encoding)
-			vim.cmd('botright copen')
-		end,
-	},
 	on_attach = function(Client, bufnr)
 		vim.api.nvim_buf_create_user_command(bufnr, 'LspTypescriptSourceAction', function()
 			local source_actions = vim.tbl_filter(function(action)
@@ -335,4 +298,41 @@ return ---@type vim.lsp.Config
 			desc = 'Go to source definition',
 		})
 	end,
+	handlers = {
+		['_typescript.rename'] = function(_, result, ctx)
+			local Client = assert(vim.lsp.get_client_by_id(ctx.client_id))
+			vim.lsp.util.show_document({
+				uri = result.textDocument.uri,
+				range = {
+					start = result.position,
+					['end'] = result.position,
+				},
+			}, Client.offset_encoding)
+			vim.lsp.buf.rename()
+			return vim.NIL
+		end,
+	},
+	commands = {
+		['editor.action.showReferences'] = function(command, ctx)
+			local Client = assert(vim.lsp.get_client_by_id(ctx.client_id))
+			local file_uri, position, references = unpack(command.arguments)
+			local quickfix_items = vim.lsp.util.locations_to_items(references --[[@as any]], Client.offset_encoding)
+			vim.fn.setqflist({}, ' ', {
+				title = command.title,
+				items = quickfix_items,
+				context = {
+					command = command,
+					bufnr = ctx.bufnr,
+				},
+			})
+			vim.lsp.util.show_document({
+				uri = file_uri --[[@as string]],
+				range = {
+					start = position --[[@as lsp.Position]],
+					['end'] = position --[[@as lsp.Position]],
+				},
+			}, Client.offset_encoding)
+			vim.cmd('botright copen')
+		end,
+	},
 }

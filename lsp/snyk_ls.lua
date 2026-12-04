@@ -28,6 +28,9 @@ return ---@type vim.lsp.Config
 		'scala',
 		'swift',
 	},
+	root_markers = {
+		'.git',
+	},
 	init_options = {
 		hoverVerbosity = 3,
 		outputFormat = 'md',
@@ -262,9 +265,6 @@ return ---@type vim.lsp.Config
 				value = {},
 			},
 		},
-	},
-	root_markers = {
-		'.git',
 	},
 	workspace_required = true,
 }

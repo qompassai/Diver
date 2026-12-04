@@ -85,7 +85,6 @@ local function roslyn_handlers()
 end
 return ---@type vim.lsp.Config
 {
-	offset_encoding = 'utf-8',
 	cmd = {
 		'Microsoft.CodeAnalysis.LanguageServer',
 		'--logLevel',
@@ -95,73 +94,6 @@ return ---@type vim.lsp.Config
 	},
 	filetypes = {
 		'cs',
-	},
-	handlers = roslyn_handlers(),
-	capabilities = {
-		textDocument = {
-			diagnostic = {
-				dynamicRegistration = true,
-			},
-		},
-	},
-	commands = { ---@param command lsp.Command
-		['roslyn.client.completionComplexEdit'] = function(command, ctx) ---@param ctx lsp.HandlerContext
-			local client = assert(vim.lsp.get_client_by_id(ctx.client_id))
-			local args = command.arguments or {}
-			local uri, edit = args[1], args[2]
-			---@diagnostic disable: undefined-field
-			if uri and edit and edit.newText and edit.range then
-				local workspace_edit = {
-					changes = {
-						[uri.uri] = {
-							{
-								range = edit.range,
-								newText = edit.newText,
-							},
-						},
-					},
-				}
-				vim.lsp.util.apply_workspace_edit(workspace_edit, client.offset_encoding)
-			else
-				vim.notify(
-					'roslyn_ls: completionComplexEdit args not understood: ' .. vim.inspect(args),
-					vim.log.levels.WARN
-				)
-			end
-			---@diagnostic enable: undefined-field
-		end,
-	},
-	---@param client vim.lsp.Client
-	on_attach = function(client, bufnr) ---@param bufnr integer
-		if vim.api.nvim_get_autocmds({ buffer = bufnr, group = group })[1] then
-			return
-		end
-		vim.api.nvim_create_autocmd({
-			'BufWritePost',
-			'InsertLeave',
-		}, {
-			group = group,
-			buffer = bufnr,
-			callback = function()
-				refresh_diagnostics(client)
-			end,
-			desc = 'roslyn_ls: refresh diagnostics',
-		})
-	end,
-	on_init = {
-		function(client)
-			for entry, type in vim.fs(client.config.root_dir, '.git') do
-				if type == 'file' and (vim.endswith(entry, '.sln') or vim.endswith(entry, '.slnx')) then
-					on_init_sln(client, vim.fs.joinpath(client.config.root_dir, entry))
-					return
-				end
-			end
-			for entry, type in vim.fs(client.config.root_dir, 'git') do
-				if type == 'file' and vim.endswith(entry, '.csproj') then
-					on_init_project(client, { vim.fs.joinpath(client.config.root_dir, entry) })
-				end
-			end
-		end,
 	},
 	---@param bufnr integer
 	root_dir = function(bufnr, cb) ---@param cb fun(root: string)
@@ -210,5 +142,73 @@ return ---@type vim.lsp.Config
 		['csharp|code_lens'] = {
 			dotnet_enable_references_code_lens = true,
 		},
+	},
+	---@param client vim.lsp.Client
+	on_attach = function(client, bufnr) ---@param bufnr integer
+		if vim.api.nvim_get_autocmds({ buffer = bufnr, group = group })[1] then
+			return
+		end
+		vim.api.nvim_create_autocmd({
+			'BufWritePost',
+			'InsertLeave',
+		}, {
+			group = group,
+			buffer = bufnr,
+			callback = function()
+				refresh_diagnostics(client)
+			end,
+			desc = 'roslyn_ls: refresh diagnostics',
+		})
+	end,
+	on_init = {
+		function(client)
+			for entry, type in vim.fs(client.config.root_dir, '.git') do
+				if type == 'file' and (vim.endswith(entry, '.sln') or vim.endswith(entry, '.slnx')) then
+					on_init_sln(client, vim.fs.joinpath(client.config.root_dir, entry))
+					return
+				end
+			end
+			for entry, type in vim.fs(client.config.root_dir, 'git') do
+				if type == 'file' and vim.endswith(entry, '.csproj') then
+					on_init_project(client, { vim.fs.joinpath(client.config.root_dir, entry) })
+				end
+			end
+		end,
+	},
+	handlers = roslyn_handlers(),
+	capabilities = {
+		textDocument = {
+			diagnostic = {
+				dynamicRegistration = true,
+			},
+		},
+	},
+	offset_encoding = 'utf-8',
+	commands = { ---@param command lsp.Command
+		['roslyn.client.completionComplexEdit'] = function(command, ctx) ---@param ctx lsp.HandlerContext
+			local client = assert(vim.lsp.get_client_by_id(ctx.client_id))
+			local args = command.arguments or {}
+			local uri, edit = args[1], args[2]
+			---@diagnostic disable: undefined-field
+			if uri and edit and edit.newText and edit.range then
+				local workspace_edit = {
+					changes = {
+						[uri.uri] = {
+							{
+								range = edit.range,
+								newText = edit.newText,
+							},
+						},
+					},
+				}
+				vim.lsp.util.apply_workspace_edit(workspace_edit, client.offset_encoding)
+			else
+				vim.notify(
+					'roslyn_ls: completionComplexEdit args not understood: ' .. vim.inspect(args),
+					vim.log.levels.WARN
+				)
+			end
+			---@diagnostic enable: undefined-field
+		end,
 	},
 }

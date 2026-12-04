@@ -12,6 +12,11 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'toml',
 	},
+	root_markers = {
+		'.taplo.toml',
+		'taplo.toml',
+		'.git',
+	},
 	root_dir = function(bufnr, on_dir)
 		local root = vim.fs.root(bufnr, { '.taplo.toml', 'taplo.toml', '.git' })
 		if root == nil then
@@ -24,10 +29,5 @@ return ---@type vim.lsp.Config
 			on_dir(root)
 		end
 	end,
-	root_markers = {
-		'.taplo.toml',
-		'taplo.toml',
-		'.git',
-	},
 	settings = {},
 }

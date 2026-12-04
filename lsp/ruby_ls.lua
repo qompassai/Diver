@@ -30,6 +30,12 @@ return ---@type vim.lsp.Config
 		'eruby',
 		'ruby',
 	},
+	root_markers = { ---@type string[]
+		'.git',
+		'.ruby-version',
+		'Gemfile',
+		'Gemfile.lock',
+	},
 	init_options = {
 		enabledFeatures = {
 			codeActions = true,
@@ -94,11 +100,5 @@ return ---@type vim.lsp.Config
 	on_attach = function(client, bufnr)
 		add_ruby_deps_command(client, bufnr)
 	end,
-	root_markers = { ---@type string[]
-		'.git',
-		'.ruby-version',
-		'Gemfile',
-		'Gemfile.lock',
-	},
 	single_file_support = true,
 }

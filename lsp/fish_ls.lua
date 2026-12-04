@@ -360,8 +360,6 @@ return ---@type vim.lsp.Config
 		'fish',
 	},
 
-	on_attach = on_attach,
-
 	root_markers = {
 		'config.fish',
 		'.git',
@@ -447,4 +445,6 @@ return ---@type vim.lsp.Config
 			fish_lsp_tree_sitter_wasm_path = '',
 		},
 	},
+
+	on_attach = on_attach,
 }

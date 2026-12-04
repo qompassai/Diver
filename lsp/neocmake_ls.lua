@@ -9,6 +9,13 @@ return {
 	filetypes = { ---@type string[]
 		'cmake',
 	},
+	root_markers = { ---@type string[]
+		'.neocmake.toml',
+		'CMakeLists.txt',
+		'CMakeCache.txt',
+		'build',
+		'.git',
+	},
 	init_options = {
 		format = {
 			enable = true,
@@ -17,12 +24,5 @@ return {
 			enable = true,
 		},
 		scan_cmake_in_package = true,
-	},
-	root_markers = { ---@type string[]
-		'.neocmake.toml',
-		'CMakeLists.txt',
-		'CMakeCache.txt',
-		'build',
-		'.git',
 	},
 }

@@ -3,13 +3,33 @@
 vim.cmd([[ autocmd BufRead,BufNewFile *.slint set filetype=slint ]])
 ---@type vim.lsp.Config
 return {
-	capabilities = require('config.core.lsp').capabilities,
 	cmd = { ---@type string[]
 		'slint-lsp',
 	},
 	filetypes = { ---@type string[]
 		'slint',
 	},
+	root_markers = { ---@type string[]
+		'Cargo.toml',
+		'.git',
+	},
+	root_dir = function(bufnr, on_dir)
+		local root = vim.fs.root(bufnr, { 'Cargo.toml', '.git' })
+		if root == nil then
+			local bufname = vim.api.nvim_buf_get_name(bufnr)
+			if bufname ~= '' then
+				root = vim.fs.dirname(bufname)
+			end
+		end
+		if root ~= nil then
+			on_dir(root)
+		end
+	end,
+	-- slint-lsp 1.14.1 documents no workspace settings (upstream:
+	-- "no arguments are required"); import/library paths are
+	-- per-project compiler inputs (CLI -I/-L), not global settings,
+	-- so this stays empty rather than inventing keys.
+	settings = {},
 	on_attach = function(client, bufnr)
 		-- slint-lsp 1.14.1 advertises codeActionProvider as a bare
 		-- `true` (probed 2026-11-26): it publishes no codeActionKinds,
@@ -56,25 +76,5 @@ return {
 			nargs = '?',
 		})
 	end,
-	root_dir = function(bufnr, on_dir)
-		local root = vim.fs.root(bufnr, { 'Cargo.toml', '.git' })
-		if root == nil then
-			local bufname = vim.api.nvim_buf_get_name(bufnr)
-			if bufname ~= '' then
-				root = vim.fs.dirname(bufname)
-			end
-		end
-		if root ~= nil then
-			on_dir(root)
-		end
-	end,
-	root_markers = { ---@type string[]
-		'Cargo.toml',
-		'.git',
-	},
-	-- slint-lsp 1.14.1 documents no workspace settings (upstream:
-	-- "no arguments are required"); import/library paths are
-	-- per-project compiler inputs (CLI -I/-L), not global settings,
-	-- so this stays empty rather than inventing keys.
-	settings = {},
+	capabilities = require('config.core.lsp').capabilities,
 }

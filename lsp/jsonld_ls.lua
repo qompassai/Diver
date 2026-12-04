@@ -11,7 +11,7 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'jsonld',
 	},
-	init_options = {},
 	root_markers = { '.git' },
+	init_options = {},
 	settings = {},
 }

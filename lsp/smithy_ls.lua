@@ -20,7 +20,6 @@ return {
 		'build.gradle.kts',
 		'.git',
 	},
-	message_level = vim.lsp.protocol.MessageType.Log,
 	init_options = {
 		statusBarProvider = 'show-message',
 		isHttpEnabled = true,
@@ -28,4 +27,5 @@ return {
 			snippetAutoIndent = true,
 		},
 	},
+	message_level = vim.lsp.protocol.MessageType.Log,
 }

@@ -346,7 +346,6 @@ return ---@type vim.lsp.Config
 		'html',
 		'xml',
 	},
-	root_dir = lwc_root_dir,
 	root_markers = {
 		'sfdx-project.json',
 		'sfdx-project.jsonc',
@@ -354,6 +353,7 @@ return ---@type vim.lsp.Config
 		'package.json',
 		'.git',
 	},
+	root_dir = lwc_root_dir,
 	init_options = {
 		workspaceType = 'SFDX',
 		embeddedLanguages = {

@@ -15,16 +15,6 @@ return ---@type vim.lsp.Config
 		'tesc',
 		'tese',
 	},
-	codeActionProvider = {
-		codeActionKinds = {
-			'',
-			'quickfix',
-			'refactor',
-		},
-		resolveProvider = true,
-	},
-	colorProvider = false,
-	semanticTokensProvider = nil,
 	settings = {
 		glsl = {
 			cmd = {
@@ -47,4 +37,14 @@ return ---@type vim.lsp.Config
 			},
 		},
 	},
+	codeActionProvider = {
+		codeActionKinds = {
+			'',
+			'quickfix',
+			'refactor',
+		},
+		resolveProvider = true,
+	},
+	colorProvider = false,
+	semanticTokensProvider = nil,
 }

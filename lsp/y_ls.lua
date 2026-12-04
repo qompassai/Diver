@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lsp/y_ls.lua
 -- Qompass AI Diver Yara LSP Spec
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'yls',

@@ -44,6 +44,7 @@ vim.api.nvim_create_autocmd('FileType', {
 		})
 	end,
 })
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'qmlls6',
@@ -61,13 +62,6 @@ return {
 		'--log-file',
 		'/tmp/qmlls.log',
 	},
-	cmd_env = {
-		QMLLS_BUILD_DIRS = vim.fn.getcwd() .. '/build',
-		QML_IMPORT_PATH = qs_imports,
-		QMLLS_NO_CMAKE_CALLS = '1',
-		QMLLS_CMAKE_JOBS = 'max',
-		QMLLS_MAX_FILES_TO_SEARCH = '20000',
-	},
 	filetypes = {
 		'qml',
 		'qmljs',
@@ -81,4 +75,11 @@ return {
 		'.git',
 	},
 	settings = {},
+	cmd_env = {
+		QMLLS_BUILD_DIRS = vim.fn.getcwd() .. '/build',
+		QML_IMPORT_PATH = qs_imports,
+		QMLLS_NO_CMAKE_CALLS = '1',
+		QMLLS_CMAKE_JOBS = 'max',
+		QMLLS_MAX_FILES_TO_SEARCH = '20000',
+	},
 }

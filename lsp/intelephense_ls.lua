@@ -12,6 +12,7 @@
 -- Reference: https://intelephense.com
 -- https://github.com/bmewburn/intelephense-docs/blob/master/installation.md#initialisation-options
 -- pnpm add -g intelephense@latest
+---@type vim.lsp.Config
 return {
 	cmd = { ---@type string[]
 		'intelephense',
@@ -20,15 +21,15 @@ return {
 	filetypes = { ---@type string[]
 		'php',
 	},
+	root_markers = { ---@type string[]
+		'.git',
+		'composer.json',
+	},
 	init_options = {
 		storagePath = {},
 		globalStoragePath = {},
 		licenceKey = {},
 		clearCache = {},
-	},
-	root_markers = { ---@type string[]
-		'.git',
-		'composer.json',
 	},
 	settings = {
 		intelephense = {

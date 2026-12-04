@@ -12,6 +12,7 @@
 ------------------------------------------------------
 -- References: https://github.com/SilasMarvin/lsp-ai/wiki/Configuration
 -- cargo install lsp-ai -F llama_cpp -F cuda
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'lsp-ai',

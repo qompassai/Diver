@@ -7,20 +7,17 @@ return ---@type vim.lsp.Config
 	cmd = {
 		'typos-lsp',
 	},
-	cmd_env = {
-		RUST_LOG = 'error',
-	},
 	filetypes = {},
-	init_options = {
-		--config = '$XDG_CONFIG_HOME/typos-lsp/.typos.toml',
-		diagnosticSeverity = 'Info',
-	},
 	root_markers = {
 		'Cargo.toml',
 		'pyproject.toml',
 		'typos.toml',
 		'_typos.toml',
 		'.typos.toml',
+	},
+	init_options = {
+		--config = '$XDG_CONFIG_HOME/typos-lsp/.typos.toml',
+		diagnosticSeverity = 'Info',
 	},
 	settings = {
 		typos = {
@@ -41,5 +38,8 @@ return ---@type vim.lsp.Config
 				['ignore_vcs'] = true,
 			},
 		},
+	},
+	cmd_env = {
+		RUST_LOG = 'error',
 	},
 }

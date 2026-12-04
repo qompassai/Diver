@@ -10,13 +10,13 @@ return {
 		'html',
 		'eruby',
 	},
+	root_markers = { ---@type string[]
+		'Gemfile',
+		'.git',
+	},
 	init_options = { ---@type table
 		linter = {
 			enabled = true,
 		},
-	},
-	root_markers = { ---@type string[]
-		'Gemfile',
-		'.git',
 	},
 }

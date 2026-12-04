@@ -11,17 +11,17 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'rust',
 	},
-	init_options = {
-		cargo = {
-			updateOnInsert = true, ---@source https://github.com/crisidev/bacon-ls#live-diagnostics-as-you-type-cargo-backend-only
-		},
-	},
 	root_markers = {
 		'.bacon-locations',
 		'bacon.toml',
 		'Cargo.lock',
 		'Cargo.toml',
 		'.git',
+	},
+	init_options = {
+		cargo = {
+			updateOnInsert = true, ---@source https://github.com/crisidev/bacon-ls#live-diagnostics-as-you-type-cargo-backend-only
+		},
 	},
 	settings = {
 		bacon_ls = {

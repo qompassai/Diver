@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lsp/cssvariable_ls.lua
 -- Qompass AI CSS Variable LSP Spec
+---@type vim.lsp.Config
 return {
 	cmd = {
 		'css-variables-language-server',

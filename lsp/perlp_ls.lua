@@ -8,7 +8,6 @@ return ---@type vim.lsp.Config
 	filetypes = {
 		'perl',
 	},
-	init_options = {},
 	root_markers = {
 		'.git',
 		'Makefile',
@@ -16,6 +15,7 @@ return ---@type vim.lsp.Config
 		'cpanfile',
 		'dist.ini',
 	},
+	init_options = {},
 	settings = {
 		pls = {
 			perltidy = {

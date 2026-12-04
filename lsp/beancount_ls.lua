@@ -15,6 +15,11 @@ return {
 	filetypes = {
 		'beancount',
 	},
+	root_markers = {
+		'main.bean',
+		'beancount.conf',
+		'.git',
+	},
 	init_options = {
 		journal_file = '',
 		formatting = {
@@ -22,10 +27,5 @@ return {
 			currency_column = 60,
 			number_currency_spacing = 1,
 		},
-	},
-	root_markers = {
-		'main.bean',
-		'beancount.conf',
-		'.git',
 	},
 }

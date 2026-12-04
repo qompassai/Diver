@@ -12,6 +12,9 @@ return ---@type vim.lsp.Config
 		'hlsl',
 		'shaderslang',
 	},
+	root_markers = {
+		'.git',
+	},
 	init_options = {
 		slang = {
 			additionalSearchPaths = {},
@@ -30,9 +33,6 @@ return ---@type vim.lsp.Config
 			deducedTypes = true,
 			parameterNames = true,
 		},
-	},
-	root_markers = {
-		'.git',
 	},
 	settings = {},
 }

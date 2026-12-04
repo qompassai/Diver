@@ -11,6 +11,11 @@ return ---@type vim.lsp.Config
 		'typescript',
 		'typescriptreact',
 	},
+	root_markers = {
+		'.fallowrc.json',
+		'.git',
+		'package.json',
+	},
 	init_options = {
 		allowRemoteExtends = false,
 		duplication = {
@@ -64,10 +69,5 @@ return ---@type vim.lsp.Config
 			['unused-types'] = true,
 		},
 		mutedCategories = {},
-	},
-	root_markers = {
-		'.fallowrc.json',
-		'.git',
-		'package.json',
 	},
 }

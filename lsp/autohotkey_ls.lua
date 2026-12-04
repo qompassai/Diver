@@ -12,10 +12,6 @@ return {
 	root_markers = {
 		'package.json',
 	},
-	---@diagnostic disable-next-line: missing-fields
-	flags = {
-		debounce_text_changes = 500,
-	},
 	init_options = {
 		locale = 'en-us',
 		AutoLibInclude = 'All',
@@ -43,5 +39,9 @@ return {
 			space_in_paren = false,
 			wrap_line_length = 0,
 		},
+	},
+	---@diagnostic disable-next-line: missing-fields
+	flags = {
+		debounce_text_changes = 500,
 	},
 }
