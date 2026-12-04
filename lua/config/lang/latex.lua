@@ -72,7 +72,7 @@ end
 
 autocmd('BufNewFile', {
 	pattern = { '*.tex' },
-	group = vim.api.nvim_create_augroup('qompass_latex_header', {
+	group = vim.api.nvim_create_augroup('DiverLatexHeader', {
 		clear = true,
 	}),
 	callback = function()

@@ -1821,7 +1821,7 @@ function M.setup(opts)
 		})
 	end
 
-	local group = api.nvim_create_augroup('native_linters', {
+	local group = api.nvim_create_augroup('DiverNativeLinters', {
 		clear = true,
 	})
 	api.nvim_create_autocmd(M.options.events, {

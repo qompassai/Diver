@@ -47,7 +47,7 @@ local filetype_modules = {
 
 local loaded = {}
 
-local group = vim.api.nvim_create_augroup('diver_lang_lazy', { clear = true })
+local group = vim.api.nvim_create_augroup('DiverLangLazy', { clear = true })
 
 vim.api.nvim_create_autocmd('FileType', {
 	group = group,

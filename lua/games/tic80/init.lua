@@ -54,7 +54,7 @@ function M.setup(opts)
 		vim.api.nvim_del_augroup_by_id(watch_group)
 		watch_group = nil
 	end
-	watch_group = vim.api.nvim_create_augroup('games.tic80', { clear = true })
+	watch_group = vim.api.nvim_create_augroup('DiverGamesTic80', { clear = true })
 
 	if #config.current.dirs > 0 then
 		vim.api.nvim_create_autocmd('BufWritePost', {

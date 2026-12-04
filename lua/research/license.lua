@@ -2,7 +2,7 @@
 -- Qompass AI License
 ---@module 'research.license'
 local M = {}
-local group_name = 'license'
+local group_name = 'DiverLicense'
 ---@class license.Config
 ---@field org string
 ---@field spdx string

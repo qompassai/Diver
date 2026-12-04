@@ -1215,10 +1215,10 @@ end
 ---@return nil
 --- Buffer/process ownership: this module creates no buffers and spawns no
 --- processes of its own — debug sessions are owned by the DAP backend — so
---- no BufWipeout cleanup is required. Re-running setup clears the `dap.lldb`
+--- no BufWipeout cleanup is required. Re-running setup clears the `DiverDapLldb`
 --- augroup (`clear = true`) before re-creating its autocmds.
 function M.setup()
-	local group = api.nvim_create_augroup('dap.lldb', {
+	local group = api.nvim_create_augroup('DiverDapLldb', {
 		clear = true,
 	})
 

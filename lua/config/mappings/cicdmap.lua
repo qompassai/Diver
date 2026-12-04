@@ -54,7 +54,7 @@ function M.setup()
 			desc = 'Toggle vertical terminal',
 		},
 	})
-	group = api.nvim_create_augroup('NativeMappings_terminal_lifecycle', { clear = true })
+	group = api.nvim_create_augroup('DiverNativeMappingsTerminalLifecycle', { clear = true })
 	api.nvim_create_autocmd('BufWipeout', {
 		group = group,
 		callback = function(event)

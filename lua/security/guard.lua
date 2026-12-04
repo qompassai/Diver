@@ -60,7 +60,7 @@ M.patterns = {
 	'*/.ssh/*',
 }
 
-local AUGROUP = 'diver_security_guard'
+local AUGROUP = 'DiverSecurityGuard'
 local setup_done = false
 
 ---@param path string absolute file path

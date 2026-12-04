@@ -1070,7 +1070,7 @@ function M.setup(options)
 	assert(type(options) == 'table')
 	configure_runtime(options)
 
-	local group = api.nvim_create_augroup('npm_groovy_lint_format', {
+	local group = api.nvim_create_augroup('DiverNpmGroovyLintFormat', {
 		clear = true,
 	})
 

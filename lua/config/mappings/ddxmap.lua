@@ -185,7 +185,7 @@ function M.setup(opts)
 	-- by cicdmap's terminal toggle and any <M-h>? second key is a strict-prefix
 	-- conflict. The config-health verbs now live on lintmap's <M-x>c/o/w.
 	core.watch(OWNER, attach, { 'BufEnter', 'FileType' })
-	group = api.nvim_create_augroup('NativeMappings_debug_lifecycle', { clear = true })
+	group = api.nvim_create_augroup('DiverNativeMappingsDebugLifecycle', { clear = true })
 	api.nvim_create_autocmd('User', {
 		group = group,
 		pattern = { 'TermdebugStartPost', 'TermdebugStopPost' },

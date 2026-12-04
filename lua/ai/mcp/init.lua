@@ -36,7 +36,7 @@ function M.setup()
 	end
 	setup_done = true
 	require('ai.mcp.commands')
-	local group = vim.api.nvim_create_augroup('diver-mcp', { clear = true })
+	local group = vim.api.nvim_create_augroup('DiverMcp', { clear = true })
 	vim.api.nvim_create_autocmd('VimLeavePre', {
 		group = group,
 		callback = function()

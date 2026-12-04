@@ -1167,7 +1167,7 @@ end
 --
 -- Single-owner doctrine: after the pipeline unification, the ONLY
 -- legitimate BufWritePre autocmd is the pipeline's own (group
--- 'native_formatters', created by M.setup). Any other live BufWritePre at
+-- 'DiverNativeFormatters', created by M.setup). Any other live BufWritePre at
 -- the moment a stage registers means a lang file — or something else —
 -- went back to owning save-time behavior directly, so register_stage
 -- trips loudly. Deliberately a notification, not an error: bricking
@@ -1178,10 +1178,10 @@ end
 --
 -- Known exceptions live in M.ownership_runtime_allowlist with a one-line
 -- rationale each, mirroring the linter field allowlist precedent:
---   * 'native_formatters' — the pipeline itself.
+--   * 'DiverNativeFormatters' — the pipeline itself.
 --   * groupless + descless — lazy.nvim's LazyFile one-shot loader trigger
 --     (lua/config/lazy.lua): self-deletes on first fire, never mutates.
---   * 'npm_groovy_lint_format' — KNOWN EXCEPTION, do not "fix": the
+--   * 'DiverNpmGroovyLintFormat' — KNOWN EXCEPTION, do not "fix": the
 --     conditional Groovy formatter in lua/linters/npm_groovy_lint.lua,
 --     gated by its own runtime.format_on_save; outside the scan paths.
 -- #################################################################
@@ -1196,7 +1196,7 @@ end
 ---@type OwnershipRuntimeEntry[]
 M.ownership_runtime_allowlist = {
 	{
-		group_name = 'native_formatters',
+		group_name = 'DiverNativeFormatters',
 		rationale = 'The pipeline itself: the single BufWritePre owner ' .. 'created by M.setup.',
 	},
 	{
@@ -1207,7 +1207,7 @@ M.ownership_runtime_allowlist = {
 			.. 'performs no buffer mutation.',
 	},
 	{
-		group_name = 'npm_groovy_lint_format',
+		group_name = 'DiverNpmGroovyLintFormat',
 		rationale = 'KNOWN EXCEPTION (do not fix): conditional Groovy '
 			.. 'formatter in lua/linters/npm_groovy_lint.lua, gated by '
 			.. 'its own runtime.format_on_save.',
@@ -2046,7 +2046,7 @@ function M.setup(opts)
 	}) do
 		assert(positive(M.options[key]), 'Invalid formatter option: ' .. key)
 	end
-	local group = api.nvim_create_augroup('native_formatters', {
+	local group = api.nvim_create_augroup('DiverNativeFormatters', {
 		clear = true,
 	})
 	-- The tripwire compares live BufWritePre owners against this id.

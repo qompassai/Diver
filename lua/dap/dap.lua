@@ -1514,7 +1514,7 @@ end
 
 api.nvim_create_autocmd('ExitPre', {
 	pattern = '*',
-	group = api.nvim_create_augroup('dap.exit', { clear = true }),
+	group = api.nvim_create_augroup('DiverDapExit', { clear = true }),
 	callback = function()
 		---@param s dap.Session
 		local function close_session(s)

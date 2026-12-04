@@ -15,7 +15,7 @@ local create_augroup = api.nvim_create_augroup
 local create_autocmd = api.nvim_create_autocmd
 local fn = vim.fn
 local formatters = require('formatters')
-local group = create_augroup('lua_config', {
+local group = create_augroup('DiverLuaConfig', {
 	clear = true,
 })
 local header = require('research.docs')

@@ -808,7 +808,7 @@ function M.setup(config)
 		{ nargs = '?', desc = 'Pull (mirrors gitpull; branch arg does the checkout dance)' }
 	)
 	api.nvim_create_user_command('Gpush', cmd_push, { desc = 'Push current branch to origin (mirrors gitpush)' })
-	local group = api.nvim_create_augroup('diver_git_signs', { clear = true })
+	local group = api.nvim_create_augroup('DiverGitSigns', { clear = true })
 	api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost' }, {
 		group = group,
 		callback = function(args)

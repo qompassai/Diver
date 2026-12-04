@@ -27,7 +27,7 @@ local toolchain = require('dev.vulkan.toolchain')
 
 local M = {}
 
-local AUGROUP = 'diver-vulkan-compile'
+local AUGROUP = 'DiverVulkanCompile'
 local SOURCE = 'vulkan-compile'
 
 -- Bounds: one compile per save, 30s cap; compiler output is small

@@ -181,7 +181,7 @@ local function markdown_pdf(infile)
 end
 --]]
 function M.setup()
-	local group = api.nvim_create_augroup('docs', {
+	local group = api.nvim_create_augroup('DiverDocs', {
 		clear = true,
 	})
 

@@ -22,7 +22,7 @@ local fn = vim.fn
 ---@type table<integer, boolean>
 local masked = {}
 
-local AUGROUP = 'diver_secret_mask'
+local AUGROUP = 'DiverSecretMask'
 local MASK_TEXT = '********'
 local NS = api.nvim_create_namespace('diver_secret_mask')
 local setup_done = false

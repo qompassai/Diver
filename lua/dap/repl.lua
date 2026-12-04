@@ -106,7 +106,7 @@ local function new_buf()
 			vim.cmd(string.format('normal! %dG', vim.v.count))
 		end, { silent = true, buffer = buf })
 		api.nvim_create_autocmd({ 'InsertEnter', 'CursorMoved' }, {
-			group = api.nvim_create_augroup('dap-repl-au', { clear = true }),
+			group = api.nvim_create_augroup('DiverDapReplAu', { clear = true }),
 			buffer = buf,
 			callback = function()
 				local active_buf = api.nvim_win_get_buf(0)

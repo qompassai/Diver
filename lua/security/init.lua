@@ -40,7 +40,7 @@ M.red = red
 M.supplychain = supplychain
 M.zombie = zombie
 
-local AUGROUP_NAME = 'diver_security'
+local AUGROUP_NAME = 'DiverSecurity'
 local COMMAND_NAME = 'SecurityAudit'
 
 local setup_done = false
