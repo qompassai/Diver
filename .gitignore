@@ -15,3 +15,16 @@ docs/book/.last-build
 
 # WS3 sidecar build artifacts
 /mcp-server/target/
+
+# Generated LuaRocks distribution — produced by scripts/gen_rocks.py
+# from lua/ + tests/ at publish time; never edit or commit the output.
+/luarocks/ai/
+/luarocks/comms/
+/luarocks/config/
+/luarocks/dap/
+/luarocks/dev/
+/luarocks/games/
+/luarocks/lintfmt/
+/luarocks/research/
+/luarocks/security/
+/luarocks/utils/

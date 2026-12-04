@@ -7,7 +7,7 @@
 ---
 --- Typical setup: build sprites and music in TIC-80's editors, save the
 --- cart as `game.tic`, and reduce its built-in code to one shim line:
---- `dofile('/home/phaedrus/tic80/game.lua')`. Edit `game.lua` in Neovim;
+--- `dofile('~/tic80/game.lua')`. Edit `game.lua` in Neovim;
 --- each save restarts the cart, the shim re-executes, and the fresh code
 --- loads. Resources stay in the `.tic`, code stays in plain Lua files.
 --- `:Tic80NewCart` scaffolds exactly this layout.
