@@ -26,29 +26,35 @@ vim.opt.packpath = vim.opt.runtimepath:get()
 -- are silently ignored by vim.pack.add. Per-plugin setup lives in the
 -- `plugin_setup` table below (keyed by spec src), keymaps are created with
 -- vim.keymap.set, and branch pins are expressed with `version`.
+-- Specs sort by src string, case-insensitively (S-14).
 local plugins = {
 	{
 		src = gh('EdenEast/nightfox.nvim'),
-		version = 'main',
-		data = nil,
-	},
-	{
-		src = gh('MunifTanjim/nui.nvim'),
-		version = 'main',
-		data = nil,
-	},
-	{
-		src = gh('nvim-treesitter/nvim-treesitter'),
-		version = 'main',
-		data = nil,
-	},
-	{
-		src = gh('nvim-treesitter/nvim-treesitter-textobjects'),
+		name = 'nightfox.nvim',
 		version = 'main',
 		data = nil,
 	},
 	{
 		src = gh('folke/which-key.nvim'),
+		name = 'which-key.nvim',
+		version = 'main',
+		data = nil,
+	},
+	{
+		src = gh('MunifTanjim/nui.nvim'),
+		name = 'nui.nvim',
+		version = 'main',
+		data = nil,
+	},
+	{
+		src = gh('nvim-treesitter/nvim-treesitter'),
+		name = 'nvim-treesitter',
+		version = 'main',
+		data = nil,
+	},
+	{
+		src = gh('nvim-treesitter/nvim-treesitter-textobjects'),
+		name = 'nvim-treesitter-textobjects',
 		version = 'main',
 		data = nil,
 	},
@@ -58,6 +64,7 @@ local plugins = {
 local lazy_plugins = {
 	{
 		src = gh('vyfor/cord.nvim'),
+		name = 'cord.nvim',
 		version = 'master',
 		data = {
 			event = 'BufEnter',
@@ -163,7 +170,7 @@ function M.specs()
 end
 
 --- Validate every spec in `plugins` and `lazy_plugins` against the real
---- vim.pack.Spec contract: src (required https URL), name (optional string),
+--- vim.pack.Spec contract: src (required https URL), name (required string, S-14),
 --- version (optional string or vim.VersionRange), data (anything).
 --- @return boolean ok
 --- @return string[] errors
@@ -183,8 +190,8 @@ function M.validate_specs()
 		elseif not spec.src:match('^https://') then
 			errors[#errors + 1] = ('%s[%d].src is not a URL: %s'):format(label, i, spec.src)
 		end
-		if spec.name ~= nil and type(spec.name) ~= 'string' then
-			errors[#errors + 1] = ('%s[%d].name must be a string'):format(label, i)
+		if type(spec.name) ~= 'string' or spec.name == '' then
+			errors[#errors + 1] = ('%s[%d].name must be an explicit non-empty string (S-14)'):format(label, i)
 		end
 		if spec.version ~= nil and type(spec.version) ~= 'string' and type(spec.version) ~= 'table' then
 			errors[#errors + 1] = ('%s[%d].version has invalid type'):format(label, i)
