@@ -3,16 +3,34 @@
 -- Run from this bundle: nvim --headless -i NONE -u tests/startup.lua
 local bundle = vim.fn.getcwd()
 vim.opt.runtimepath:prepend(bundle)
+-- Stubbed top-level packages: init.lua calls setup() on these.
+for _, name in ipairs({
+    'ai',
+    'comms',
+    'dap',
+    'dev',
+    'formatters',
+    'perf',
+    'security',
+    'tools',
+    'utils',
+}) do
+    package.preload[name] = function()
+        return {
+            setup = function() end,
+        }
+    end
+end
+-- Stubbed top-level packages: init.lua only requires these.
 for _, name in ipairs({
     'bsp',
-    'dap',
-    'formatters',
+    'config.mappings',
     'linters',
     'mappings',
     'plugin',
+    'research',
     'scip',
     'types',
-    'utils',
 }) do
     package.preload[name] = function()
         return {}
