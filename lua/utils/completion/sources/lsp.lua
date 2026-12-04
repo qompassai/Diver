@@ -8,9 +8,16 @@
 -- CompleteDone follow-through: the item's textEdit is applied against
 -- the request-time document state, additionalTextEdits land with it,
 -- snippet bodies expand through vim.snippet, and a resolve round-trip
--- may add late additionalTextEdits. Commit characters are NOT handled:
--- no item in the Phase 0/1 fixture matrix carries any, so that part of
--- the baseline's behaviour is a named gap, not silently absent.
+-- may add late additionalTextEdits. Commit characters ARE handled
+-- (Option B; COMMIT-CHARS-RECORD.md): the effective set is resolved
+-- at fetch time -- per-item commitCharacters over the response's
+-- itemDefaults (Replace/Merge per the response's applyKind) over the
+-- provider's allCommitCharacters, gated on the client's declared
+-- commitCharactersSupport exactly as the runtime's own candidate
+-- conversion composes them -- flattened to core's commit_chars
+-- string and served on every candidate. Core accepts first and
+-- inserts the character afterwards (pty-probed on this build), so
+-- the follow-through's accept-state contract below is unchanged.
 ---@module 'utils.completion.sources.lsp'
 
 local limits = require('utils.completion.limits')
@@ -21,6 +28,7 @@ local M = {}
 ---@class DiverCompletionEntry
 ---@field abbr string display label (the server's label, unmodified)
 ---@field client_id integer
+---@field commit_chars string|nil core commit_chars for the item (nil = serve none)
 ---@field item table the raw LSP CompletionItem
 ---@field kind string complete-item kind name, '' when unknown
 ---@field lower string text:lower(), the matcher's fast path
@@ -98,13 +106,76 @@ local function to_character(line, byte_col, encoding)
     return vim.str_utfindex(line:sub(1, byte_col), encoding)
 end
 
+--- Flatten a commitCharacters array to core's commit_chars string:
+--- the first codepoint of each entry, whole characters only (mirrors
+--- the runtime's commit_chars_str in vim/lsp/completion.lua).
+---@param chars table|nil
+---@return string
+local function commit_chars_str(chars)
+    if type(chars) ~= 'table' then
+        return ''
+    end
+    local result = {}
+    for _, ch in ipairs(chars) do
+        local b = type(ch) == 'string' and ch:byte(1)
+        if b and b ~= 0 then
+            local n = vim.str_utf_end(ch, 1)
+            if b < 0x80 or n > 0 then
+                result[#result + 1] = ch:sub(1, 1 + n)
+            end
+        end
+    end
+    return table.concat(result)
+end
+
+--- The effective commit_chars string for one item under the fetch
+--- context `ctx` (nil ctx = no commit sources were captured: nothing
+--- is served). Mirrors the runtime's composition in
+--- vim/lsp/completion.lua: the response's itemDefaults are merged
+--- into the item first (Replace unless the response's applyKind says
+--- Merge for commitCharacters; an explicit empty per-item list
+--- suppresses the default under Replace), then the per-item value
+--- wins when the client declared commitCharactersSupport, and the
+--- provider's allCommitCharacters is the fallback in both cases.
+---@param item table LSP CompletionItem
+---@param ctx table|nil { all, apply_kind, defaults, support }
+---@return string|nil
+local function commit_chars_for(item, ctx)
+    if ctx == nil then
+        return nil
+    end
+    local merged = item.commitCharacters
+    if ctx.defaults ~= nil then
+        if ctx.apply_kind ~= nil and ctx.apply_kind.commitCharacters == 2 then
+            merged = {}
+            for _, ch in ipairs(item.commitCharacters or {}) do
+                merged[#merged + 1] = ch
+            end
+            for _, ch in ipairs(ctx.defaults) do
+                merged[#merged + 1] = ch
+            end
+        elseif merged == nil then
+            merged = ctx.defaults
+        end
+    end
+    if ctx.support and merged ~= nil then
+        return commit_chars_str(merged)
+    end
+    if ctx.all ~= nil then
+        return commit_chars_str(ctx.all)
+    end
+    return nil
+end
+
 --- Normalise one client's items into engine entries, bounded by
 --- limits.MAX_ITEMS_PER_SOURCE (beyond it, server order is trusted
 --- and the tail is dropped).
 ---@param client_id integer
 ---@param items table[] LSP CompletionItem[]
+---@param commit_ctx table|nil fetch-time commit-character context
+--- (see commit_chars_for); nil serves no commit characters
 ---@return DiverCompletionEntry[]
-function M.normalize(client_id, items)
+function M.normalize(client_id, items, commit_ctx)
     local entries = {}
     local n = math.min(#items, limits.MAX_ITEMS_PER_SOURCE)
     for i = 1, n do
@@ -132,6 +203,7 @@ function M.normalize(client_id, items)
         entries[#entries + 1] = {
             abbr = label,
             client_id = client_id,
+            commit_chars = commit_chars_for(item, commit_ctx),
             item = item,
             kind = kind_name(item.kind),
             lower = lowered,
@@ -146,7 +218,9 @@ function M.normalize(client_id, items)
 end
 
 --- Fetch one client's completion list at `ctx`. The callback fires
---- exactly once: with (entries, nil, incomplete) or (nil, error).
+--- exactly once: with (entries, nil, incomplete, meta) or
+--- (nil, error). meta carries the fetch-time commit-character
+--- captures (all_commit, item_defaults_commit) for the cache record.
 ---@param client table vim.lsp client
 ---@param bufnr integer
 ---@param ctx DiverCompletionContext
@@ -157,6 +231,23 @@ function M.fetch_client(client, bufnr, ctx, callback)
         triggerCharacter = ctx.trigger_char,
         triggerKind = ctx.trigger_char ~= nil and 2 or 1,
     }
+    -- Commit-character sources are captured NOW, at fetch time: the
+    -- response-level pair (itemDefaults.commitCharacters, applyKind)
+    -- exists only on this response, and the provider's
+    -- allCommitCharacters is pinned to what this fetch saw, so a
+    -- refilter can never serve values read live from a changed
+    -- server (COMMIT-CHARS-OPTIONS.md section 2.3).
+    local provider = client.server_capabilities ~= nil and client.server_capabilities.completionProvider or nil
+    local commit_ctx = {
+        all = provider ~= nil and provider.allCommitCharacters or nil,
+        support = vim.tbl_get(
+            client.capabilities or {},
+            'textDocument',
+            'completion',
+            'completionItem',
+            'commitCharactersSupport'
+        ) == true,
+    }
     local ok, err = pcall(client.request, client, 'textDocument/completion', params, function(req_err, result)
         if req_err ~= nil or result == nil then
             callback(nil, tostring(req_err or 'empty result'))
@@ -165,10 +256,17 @@ function M.fetch_client(client, bufnr, ctx, callback)
         local items, incomplete
         if result.items ~= nil then
             items, incomplete = result.items, result.isIncomplete == true
+            if result.itemDefaults ~= nil then
+                commit_ctx.defaults = result.itemDefaults.commitCharacters
+            end
+            commit_ctx.apply_kind = result.applyKind
         else
             items, incomplete = result, false
         end
-        callback(M.normalize(client.id, items), nil, incomplete)
+        callback(M.normalize(client.id, items, commit_ctx), nil, incomplete, {
+            all_commit = commit_ctx.all,
+            item_defaults_commit = commit_ctx.defaults,
+        })
     end, bufnr)
     if not ok then
         callback(nil, tostring(err))
@@ -199,6 +297,7 @@ end
 function M.to_complete(entry)
     return {
         abbr = entry.abbr,
+        commit_chars = entry.commit_chars,
         kind = entry.kind,
         menu = entry.menu,
         user_data = { diver_completion = entry },

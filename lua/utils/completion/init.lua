@@ -157,7 +157,7 @@ start_fetch = function(ctx, client_id)
     end
     state.inflight[client_id] = true
     state.stats.fetches = state.stats.fetches + 1
-    lsp_source.fetch_client(client, ctx.bufnr, ctx, function(entries, err, incomplete)
+    lsp_source.fetch_client(client, ctx.bufnr, ctx, function(entries, err, incomplete, meta)
         local st = buffers[ctx.bufnr]
         if st == nil then
             return
@@ -165,10 +165,12 @@ start_fetch = function(ctx, client_id)
         st.inflight[client_id] = nil
         if entries ~= nil and ctx_still_valid(ctx.bufnr, ctx) then
             cache.put(ctx.bufnr, {
+                all_commit = meta ~= nil and meta.all_commit or nil,
                 client_id = client_id,
                 entries = entries,
                 fetched_ms = now_ms(),
                 incomplete = incomplete == true,
+                item_defaults_commit = meta ~= nil and meta.item_defaults_commit or nil,
                 line_nr = ctx.line_nr,
                 line_prefix = ctx.line_prefix,
                 query = ctx.query,

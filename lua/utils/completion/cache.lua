@@ -18,10 +18,15 @@ local limits = require('utils.completion.limits')
 local M = {}
 
 ---@class DiverCompletionCacheEntry
+---@field all_commit table|nil fetch-time capture: the provider's
+--- allCommitCharacters as this fetch saw it (the provenance of the
+--- entries' commit_chars; never read live at serve time)
 ---@field client_id integer
 ---@field entries table[] normalised entries (sources/lsp.lua)
 ---@field fetched_ms number vim.uv.hrtime()/1e6 at fetch time
 ---@field incomplete boolean the response's isIncomplete flag
+---@field item_defaults_commit table|nil fetch-time capture: the
+--- response's itemDefaults.commitCharacters, when it carried one
 ---@field line_nr integer 1-based line of the fetch context
 ---@field line_prefix string line text before the completed word
 ---@field query string query served most recently from this entry
