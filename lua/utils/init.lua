@@ -63,6 +63,33 @@ end, {
     desc = "Games: report every engine's resolved binary/root",
 })
 
+-- ---- kinema -----------------------------------------------------------
+-- :KinemaPlay plays a directory of frames in a floating window (Kitty
+-- graphics protocol, half-block fallback); :KinemaStop ends it. The
+-- stubs delete themselves so the real setup() can register the genuine
+-- commands, then re-dispatch with the original arguments.
+local load_kinema = ensure('kinema', function(k)
+    k.setup()
+end)
+
+api.nvim_create_user_command('KinemaPlay', function(cmd_opts)
+    vim.cmd('delcommand KinemaPlay')
+    load_kinema()
+    vim.cmd('KinemaPlay ' .. cmd_opts.args)
+end, {
+    nargs = '+',
+    complete = 'dir',
+    desc = 'Kinema: play a frame sequence in a floating window',
+})
+
+api.nvim_create_user_command('KinemaStop', function()
+    vim.cmd('delcommand KinemaStop')
+    load_kinema()
+    vim.cmd('KinemaStop')
+end, {
+    desc = 'Kinema: stop playback and close the floating window',
+})
+
 -- ---- tic80 ------------------------------------------------------------
 -- The TIC-80 kit documentation has Matt run :Tic80Run directly, but the
 -- genuine commands only exist after the games suite setup. These stubs
