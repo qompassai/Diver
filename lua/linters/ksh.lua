@@ -33,236 +33,236 @@ local SOURCE = 'ksh'
 ---@param context LintContext
 ---@return string[]
 local function args(context)
-    assert(type(context.filename) == 'string')
-    assert(context.filename ~= '')
-    assert(type(context.root) == 'string')
-    assert(context.root ~= '')
+	assert(type(context.filename) == 'string')
+	assert(context.filename ~= '')
+	assert(type(context.root) == 'string')
+	assert(context.root ~= '')
 
-    return {
-        '-n',
-        '--',
-        context.filename,
-    }
+	return {
+		'-n',
+		'--',
+		context.filename,
+	}
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(type(context.root) == 'string')
-    assert(context.root ~= '')
-    return fs.normalize(context.root)
+	assert(type(context.root) == 'string')
+	assert(context.root ~= '')
+	return fs.normalize(context.root)
 end
 
 ---@param value integer|number|string|nil
 ---@param fallback integer
 ---@return integer
 local function integer(value, fallback)
-    assert(fallback >= 0)
+	assert(fallback >= 0)
 
-    local parsed = tonumber(value)
-    if parsed == nil then
-        return fallback
-    end
+	local parsed = tonumber(value)
+	if parsed == nil then
+		return fallback
+	end
 
-    parsed = floor(parsed)
-    if parsed < 0 then
-        return fallback
-    end
+	parsed = floor(parsed)
+	if parsed < 0 then
+		return fallback
+	end
 
-    return parsed
+	return parsed
 end
 
 ---@param value string
 ---@return string
 local function strip_ansi(value)
-    assert(type(value) == 'string')
-    return (value:gsub('\27%[[%d;?]*[ -/]*[@-~]', ''))
+	assert(type(value) == 'string')
+	return (value:gsub('\27%[[%d;?]*[ -/]*[@-~]', ''))
 end
 
 ---@param value string
 ---@return string
 local function trim(value)
-    assert(type(value) == 'string')
-    return (value:gsub('^%s*(.-)%s*$', '%1'))
+	assert(type(value) == 'string')
+	return (value:gsub('^%s*(.-)%s*$', '%1'))
 end
 
 ---@param value string
 ---@return string
 local function normalize_message(value)
-    assert(type(value) == 'string')
+	assert(type(value) == 'string')
 
-    value = strip_ansi(value)
-    value = value:gsub('\r\n', '\n')
-    value = value:gsub('\r', '\n')
-    value = trim(value)
+	value = strip_ansi(value)
+	value = value:gsub('\r\n', '\n')
+	value = value:gsub('\r', '\n')
+	value = trim(value)
 
-    if #value > MESSAGE_LENGTH_MAX then
-        value = value:sub(1, MESSAGE_LENGTH_MAX) .. '\n[message truncated]'
-    end
+	if #value > MESSAGE_LENGTH_MAX then
+		value = value:sub(1, MESSAGE_LENGTH_MAX) .. '\n[message truncated]'
+	end
 
-    return value
+	return value
 end
 
 ---@param line string
 ---@return KshParsedDiagnostic?
 local function parse_line(line)
-    assert(type(line) == 'string')
+	assert(type(line) == 'string')
 
-    if line == '' or #line > LINE_LENGTH_MAX then
-        return nil
-    end
+	if line == '' or #line > LINE_LENGTH_MAX then
+		return nil
+	end
 
-    line = normalize_message(line)
-    if line == '' then
-        return nil
-    end
+	line = normalize_message(line)
+	if line == '' then
+		return nil
+	end
 
-    local bracket_line, syntax_line, syntax_message =
-        line:match('^.-:%s*.-%[(%d+)%]:%s*syntax error at line (%d+):%s*(.+)$')
+	local bracket_line, syntax_line, syntax_message =
+		line:match('^.-:%s*.-%[(%d+)%]:%s*syntax error at line (%d+):%s*(.+)$')
 
-    if bracket_line ~= nil and syntax_line ~= nil and syntax_message ~= nil then
-        local parsed_line = integer(syntax_line, 0)
-        if parsed_line < 1 then
-            parsed_line = integer(bracket_line, 0)
-        end
+	if bracket_line ~= nil and syntax_line ~= nil and syntax_message ~= nil then
+		local parsed_line = integer(syntax_line, 0)
+		if parsed_line < 1 then
+			parsed_line = integer(bracket_line, 0)
+		end
 
-        local message = normalize_message(syntax_message)
-        if parsed_line < 1 or message == '' then
-            return nil
-        end
+		local message = normalize_message(syntax_message)
+		if parsed_line < 1 or message == '' then
+			return nil
+		end
 
-        return {
-            code = 'syntax',
-            column = 1,
-            line = parsed_line,
-            message = message,
-            severity = ERROR,
-        }
-    end
+		return {
+			code = 'syntax',
+			column = 1,
+			line = parsed_line,
+			message = message,
+			severity = ERROR,
+		}
+	end
 
-    local source_line, generic_message = line:match('^.-:%s*.-:%s*[Ll]ine%s+(%d+):%s*(.+)$')
+	local source_line, generic_message = line:match('^.-:%s*.-:%s*[Ll]ine%s+(%d+):%s*(.+)$')
 
-    if source_line ~= nil and generic_message ~= nil then
-        local parsed_line = integer(source_line, 0)
-        local message = normalize_message(generic_message)
-        if parsed_line < 1 or message == '' then
-            return nil
-        end
+	if source_line ~= nil and generic_message ~= nil then
+		local parsed_line = integer(source_line, 0)
+		local message = normalize_message(generic_message)
+		if parsed_line < 1 or message == '' then
+			return nil
+		end
 
-        return {
-            code = 'syntax',
-            column = 1,
-            line = parsed_line,
-            message = message,
-            severity = ERROR,
-        }
-    end
+		return {
+			code = 'syntax',
+			column = 1,
+			line = parsed_line,
+			message = message,
+			severity = ERROR,
+		}
+	end
 
-    local warning_line, warning_message = line:match('^.-:%s*.-%[(%d+)%]:%s*[Ww]arning:%s*(.+)$')
+	local warning_line, warning_message = line:match('^.-:%s*.-%[(%d+)%]:%s*[Ww]arning:%s*(.+)$')
 
-    if warning_line ~= nil and warning_message ~= nil then
-        local parsed_line = integer(warning_line, 0)
-        local message = normalize_message(warning_message)
-        if parsed_line < 1 or message == '' then
-            return nil
-        end
+	if warning_line ~= nil and warning_message ~= nil then
+		local parsed_line = integer(warning_line, 0)
+		local message = normalize_message(warning_message)
+		if parsed_line < 1 or message == '' then
+			return nil
+		end
 
-        return {
-            code = 'warning',
-            column = 1,
-            line = parsed_line,
-            message = message,
-            severity = WARN,
-        }
-    end
+		return {
+			code = 'warning',
+			column = 1,
+			line = parsed_line,
+			message = message,
+			severity = WARN,
+		}
+	end
 
-    return nil
+	return nil
 end
 
 ---@param output string
 ---@param context LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, context)
-    if output == '' then
-        return {}
-    end
+	if output == '' then
+		return {}
+	end
 
-    assert(type(output) == 'string')
-    assert(type(context) == 'table', 'ksh parser requires a LintContext')
-    ---@cast context LintContext
+	assert(type(output) == 'string')
+	assert(type(context) == 'table', 'ksh parser requires a LintContext')
+	---@cast context LintContext
 
-    assert(type(context.filename) == 'string')
-    assert(context.filename ~= '')
-    assert(type(context.root) == 'string')
-    assert(context.root ~= '')
-    assert(#output <= OUTPUT_LENGTH_MAX, 'ksh output exceeded maximum size')
+	assert(type(context.filename) == 'string')
+	assert(context.filename ~= '')
+	assert(type(context.root) == 'string')
+	assert(context.root ~= '')
+	assert(#output <= OUTPUT_LENGTH_MAX, 'ksh output exceeded maximum size')
 
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    for raw_line in output:gmatch('[^\n]+') do
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
+	for raw_line in output:gmatch('[^\n]+') do
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        local entry = parse_line(raw_line)
-        if entry ~= nil then
-            local lnum = max(entry.line - 1, 0)
-            local col = max(entry.column - 1, 0)
+		local entry = parse_line(raw_line)
+		if entry ~= nil then
+			local lnum = max(entry.line - 1, 0)
+			local col = max(entry.column - 1, 0)
 
-            diagnostics[#diagnostics + 1] = {
-                code = entry.code,
-                col = col,
-                end_col = col + 1,
-                end_lnum = lnum,
-                lnum = lnum,
-                message = entry.message,
-                severity = entry.severity,
-                source = SOURCE,
-                user_data = {
-                    analyzer = 'ksh93-noexec',
-                },
-            }
-        end
-    end
+			diagnostics[#diagnostics + 1] = {
+				code = entry.code,
+				col = col,
+				end_col = col + 1,
+				end_lnum = lnum,
+				lnum = lnum,
+				message = entry.message,
+				severity = entry.severity,
+				source = SOURCE,
+				user_data = {
+					analyzer = 'ksh93-noexec',
+				},
+			}
+		end
+	end
 
-    if #diagnostics == 0 then
-        local message = normalize_message(output)
-        if message ~= '' then
-            diagnostics[1] = {
-                code = 'syntax',
-                col = 0,
-                end_col = 1,
-                end_lnum = 0,
-                lnum = 0,
-                message = message,
-                severity = ERROR,
-                source = SOURCE,
-                user_data = {
-                    analyzer = 'ksh93-noexec',
-                    location = 'unparsed',
-                },
-            }
-        end
-    end
+	if #diagnostics == 0 then
+		local message = normalize_message(output)
+		if message ~= '' then
+			diagnostics[1] = {
+				code = 'syntax',
+				col = 0,
+				end_col = 1,
+				end_lnum = 0,
+				lnum = 0,
+				message = message,
+				severity = ERROR,
+				source = SOURCE,
+				user_data = {
+					analyzer = 'ksh93-noexec',
+					location = 'unparsed',
+				},
+			}
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
-    return diagnostics
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    append_fname = false,
-    args = args,
-    automatic = true,
-    cmd = 'ksh',
-    cwd = cwd,
-    ignore_exitcode = true,
-    parser = parse,
-    root_markers = {
-        '.git',
-    },
-    stdin = false,
-    stream = 'stderr',
-    timeout = TIMEOUT_MS,
+	append_fname = false,
+	args = args,
+	automatic = true,
+	cmd = 'ksh',
+	cwd = cwd,
+	ignore_exitcode = true,
+	parser = parse,
+	root_markers = {
+		'.git',
+	},
+	stdin = false,
+	stream = 'stderr',
+	timeout = TIMEOUT_MS,
 }

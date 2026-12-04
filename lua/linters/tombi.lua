@@ -35,8 +35,8 @@ local type = type
 local SOURCE = 'tombi'
 
 local SEVERITIES = {
-    Error = ERROR,
-    Warning = WARN,
+	Error = ERROR,
+	Warning = WARN,
 }
 
 -- `  Error: expected ']'` / `  Warning: ...`
@@ -49,150 +49,150 @@ local LOCATION_PATTERN = '^%s*at%s+.+:(%d+):(%d+)%s*$'
 ---@param maximum integer
 ---@return integer?
 local function integer_in_range(value, minimum, maximum)
-    assert(minimum >= 0)
-    assert(maximum >= minimum)
+	assert(minimum >= 0)
+	assert(maximum >= minimum)
 
-    local parsed = tonumber(value)
+	local parsed = tonumber(value)
 
-    if parsed == nil or parsed ~= floor(parsed) then
-        return nil
-    end
+	if parsed == nil or parsed ~= floor(parsed) then
+		return nil
+	end
 
-    if parsed < minimum or parsed > maximum then
-        return nil
-    end
+	if parsed < minimum or parsed > maximum then
+		return nil
+	end
 
-    ---@cast parsed integer
-    return parsed
+	---@cast parsed integer
+	return parsed
 end
 
 ---@param value string
 ---@return string?
 local function clean_message(value)
-    assert(type(value) == 'string')
+	assert(type(value) == 'string')
 
-    local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
+	local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    if #message > MESSAGE_LENGTH_MAX then
-        message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
-    end
+	if #message > MESSAGE_LENGTH_MAX then
+		message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
+	end
 
-    return message
+	return message
 end
 
 ---@param output string
 ---@param _ LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, _)
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    if output == '' then
-        return diagnostics
-    end
+	if output == '' then
+		return diagnostics
+	end
 
-    assert(#output <= OUTPUT_BYTES_MAX, 'tombi output exceeded maximum size')
+	assert(#output <= OUTPUT_BYTES_MAX, 'tombi output exceeded maximum size')
 
-    ---@type integer?
-    local severity = nil
-    ---@type string?
-    local message = nil
+	---@type integer?
+	local severity = nil
+	---@type string?
+	local message = nil
 
-    for line in output:gmatch('[^\r\n]+') do
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
+	for line in output:gmatch('[^\r\n]+') do
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        if #line <= LINE_LENGTH_MAX then
-            local kind, text = line:match(MESSAGE_PATTERN)
-            if kind ~= nil then
-                severity = SEVERITIES[kind]
-                message = clean_message(text)
-            else
-                local row, column = line:match(LOCATION_PATTERN)
-                if row ~= nil and severity ~= nil and message ~= nil then
-                    local parsed_row = integer_in_range(row, 1, 2147483647)
-                    local parsed_column = integer_in_range(column, 1, 2147483647)
+		if #line <= LINE_LENGTH_MAX then
+			local kind, text = line:match(MESSAGE_PATTERN)
+			if kind ~= nil then
+				severity = SEVERITIES[kind]
+				message = clean_message(text)
+			else
+				local row, column = line:match(LOCATION_PATTERN)
+				if row ~= nil and severity ~= nil and message ~= nil then
+					local parsed_row = integer_in_range(row, 1, 2147483647)
+					local parsed_column = integer_in_range(column, 1, 2147483647)
 
-                    if parsed_row ~= nil and parsed_column ~= nil then
-                        diagnostics[#diagnostics + 1] = {
-                            lnum = parsed_row - 1,
-                            end_lnum = parsed_row - 1,
-                            col = max(parsed_column - 1, 0),
-                            end_col = parsed_column,
-                            severity = severity,
-                            source = SOURCE,
-                            message = message,
-                        }
-                    end
+					if parsed_row ~= nil and parsed_column ~= nil then
+						diagnostics[#diagnostics + 1] = {
+							lnum = parsed_row - 1,
+							end_lnum = parsed_row - 1,
+							col = max(parsed_column - 1, 0),
+							end_col = parsed_column,
+							severity = severity,
+							source = SOURCE,
+							message = message,
+						}
+					end
 
-                    severity = nil
-                    message = nil
-                end
-            end
-        end
-    end
+					severity = nil
+					message = nil
+				end
+			end
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 ---@param context LintContext
 ---@return string[]
 local function args(context)
-    assert(context.filename ~= '')
+	assert(context.filename ~= '')
 
-    return {
-        'lint',
-        -- Filename to associate with the stdin payload for schema-aware rules.
-        '--stdin-filename',
-        context.filename,
-        -- Read the buffer from stdin.
-        '-',
-    }
+	return {
+		'lint',
+		-- Filename to associate with the stdin payload for schema-aware rules.
+		'--stdin-filename',
+		context.filename,
+		-- Read the buffer from stdin.
+		'-',
+	}
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 return ---@type Linter
 {
 
-    append_fname = false,
+	append_fname = false,
 
-    args = args,
-    automatic = true,
+	args = args,
+	automatic = true,
 
-    cmd = 'tombi',
+	cmd = 'tombi',
 
-    cwd = cwd,
+	cwd = cwd,
 
-    -- Tombi exits 0 when clean and 1 when it found problems.
-    exit_codes = { 0, 1 },
+	-- Tombi exits 0 when clean and 1 when it found problems.
+	exit_codes = { 0, 1 },
 
-    parser = parse,
+	parser = parse,
 
-    root_markers = {
-        'tombi.toml',
-        '.tombi.toml',
-        'pyproject.toml',
-        '.git',
-    },
+	root_markers = {
+		'tombi.toml',
+		'.tombi.toml',
+		'pyproject.toml',
+		'.git',
+	},
 
-    stdin = true,
+	stdin = true,
 
-    -- Tombi reports diagnostics on stderr (verified against v1.5.5).
-    stream = 'stderr',
+	-- Tombi reports diagnostics on stderr (verified against v1.5.5).
+	stream = 'stderr',
 
-    timeout = TIMEOUT_MS,
+	timeout = TIMEOUT_MS,
 }

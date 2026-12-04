@@ -17,46 +17,46 @@ local fs = vim.fs
 ---@param context FormatterContext
 ---@return string[]
 local function arguments(context)
-    assert(type(context) == 'table', 'Gersemi requires a formatter context')
-    assert(type(context.filename) == 'string', 'Gersemi requires a filename string')
-    assert(type(context.cwd) == 'string', 'Gersemi requires a working directory')
+	assert(type(context) == 'table', 'Gersemi requires a formatter context')
+	assert(type(context.filename) == 'string', 'Gersemi requires a filename string')
+	assert(type(context.cwd) == 'string', 'Gersemi requires a working directory')
 
-    if context.filetype ~= 'cmake' then
-        error('Gersemi requires a cmake buffer', 0)
-    end
+	if context.filetype ~= 'cmake' then
+		error('Gersemi requires a cmake buffer', 0)
+	end
 
-    local filename = context.filename
-    if filename == '' then
-        filename = fs.joinpath(context.cwd, 'CMakeLists.txt')
-    end
-    assert(not filename:find('%z'), 'Gersemi filename contains NUL')
+	local filename = context.filename
+	if filename == '' then
+		filename = fs.joinpath(context.cwd, 'CMakeLists.txt')
+	end
+	assert(not filename:find('%z'), 'Gersemi filename contains NUL')
 
-    -- The filename is metadata only: Gersemi reads the unsaved buffer from stdin.
-    -- Preserve .gersemirc style settings; explicitly enable semantic sanity checks.
-    return {
-        '--safe',
-        '--workers',
-        '1',
-        '--stdin-filepath',
-        filename,
-        '-',
-    }
+	-- The filename is metadata only: Gersemi reads the unsaved buffer from stdin.
+	-- Preserve .gersemirc style settings; explicitly enable semantic sanity checks.
+	return {
+		'--safe',
+		'--workers',
+		'1',
+		'--stdin-filepath',
+		filename,
+		'-',
+	}
 end
 
 ---@type FormatterSpec
 local specification = {
-    cmd = 'gersemi',
-    args = arguments,
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { '.gersemirc', '.git', 'CMakeLists.txt' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    cwd = nil,
-    env = {},
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'gersemi',
+	args = arguments,
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { '.gersemirc', '.git', 'CMakeLists.txt' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	cwd = nil,
+	env = {},
+	decode = nil,
+	pre_transform = nil,
 }
 
 return specification

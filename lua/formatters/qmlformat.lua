@@ -13,26 +13,26 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    return {
-        '-w',
-        '4',
-        assert(context.tempfile),
-    }
+	return {
+		'-w',
+		'4',
+		assert(context.tempfile),
+	}
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'qmlformat',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = 'qml',
-    mode = 'tempfile',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { '.qmlformat.ini', '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'qmlformat',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = 'qml',
+	mode = 'tempfile',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { '.qmlformat.ini', '.git' },
 }

@@ -12,28 +12,28 @@
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    if context.filename ~= '' then
-        local directory = vim.fs.dirname(context.filename)
-        if directory then
-            return directory
-        end
-    end
-    return context.root
+	if context.filename ~= '' then
+		local directory = vim.fs.dirname(context.filename)
+		if directory then
+			return directory
+		end
+	end
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    cmd = { 'latexindent', 'latexindent.pl' },
-    args = {},
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = working_directory,
-    env = {},
-    root_markers = { '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = 'tex',
-    decode = nil,
-    pre_transform = nil,
+	cmd = { 'latexindent', 'latexindent.pl' },
+	args = {},
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = working_directory,
+	env = {},
+	root_markers = { '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = 'tex',
+	decode = nil,
+	pre_transform = nil,
 }

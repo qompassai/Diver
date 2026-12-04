@@ -10,62 +10,62 @@ local util = require('dev.apps.android.util')
 ---@param id string Device serial.
 ---@return string name
 local function device_display_name(adb, id)
-    local cmd
+	local cmd
 
-    if id:match('^emulator') then
-        cmd = { adb, '-s', id, 'emu', 'avd', 'name' }
-    else
-        cmd = { adb, '-s', id, 'shell', 'getprop', 'ro.product.model' }
-    end
+	if id:match('^emulator') then
+		cmd = { adb, '-s', id, 'emu', 'avd', 'name' }
+	else
+		cmd = { adb, '-s', id, 'shell', 'getprop', 'ro.product.model' }
+	end
 
-    local ok, obj = pcall(vim.system, cmd, { text = true })
-    if not ok then
-        return id
-    end
-    ---@cast obj vim.SystemObj
+	local ok, obj = pcall(vim.system, cmd, { text = true })
+	if not ok then
+		return id
+	end
+	---@cast obj vim.SystemObj
 
-    local done = obj:wait()
-    if done.code ~= 0 then
-        return id
-    end
+	local done = obj:wait()
+	if done.code ~= 0 then
+		return id
+	end
 
-    local name = util.trim((done.stdout or ''):match('^(.-)\r?\n') or (done.stdout or ''))
-    if name == '' then
-        return id
-    end
+	local name = util.trim((done.stdout or ''):match('^(.-)\r?\n') or (done.stdout or ''))
+	if name == '' then
+		return id
+	end
 
-    return name
+	return name
 end
 
 function M.find_main_activity(adb, device_id, application_id)
-    local sysobj = vim.system({
-        adb,
-        '-s',
-        device_id,
-        'shell',
-        'cmd',
-        'package',
-        'resolve-activity',
-        '--brief',
-        application_id,
-    }, {})
-    ---@cast sysobj vim.SystemObj
-    local obj = sysobj:wait()
+	local sysobj = vim.system({
+		adb,
+		'-s',
+		device_id,
+		'shell',
+		'cmd',
+		'package',
+		'resolve-activity',
+		'--brief',
+		application_id,
+	}, {})
+	---@cast sysobj vim.SystemObj
+	local obj = sysobj:wait()
 
-    if obj.code ~= 0 then
-        return nil
-    end
+	if obj.code ~= 0 then
+		return nil
+	end
 
-    local result = nil
-    for line in (obj.stdout or ''):gmatch('[^\r\n]+') do
-        result = line
-    end
+	local result = nil
+	for line in (obj.stdout or ''):gmatch('[^\r\n]+') do
+		result = line
+	end
 
-    if result == nil then
-        return nil
-    end
+	if result == nil then
+		return nil
+	end
 
-    return util.trim(result)
+	return util.trim(result)
 end
 
 ---List attached devices that are authorized and online.
@@ -76,30 +76,30 @@ end
 ---@param adb string Path to the adb binary.
 ---@return string[] ids Device serials.
 function M.get_adb_devices(adb)
-    vim.validate('adb', adb, 'string')
+	vim.validate('adb', adb, 'string')
 
-    local ids = {}
-    local ok, obj = pcall(vim.system, { adb, 'devices' }, { text = true })
-    if not ok then
-        return ids
-    end
-    ---@cast obj vim.SystemObj
+	local ids = {}
+	local ok, obj = pcall(vim.system, { adb, 'devices' }, { text = true })
+	if not ok then
+		return ids
+	end
+	---@cast obj vim.SystemObj
 
-    local done = obj:wait()
-    local read = done.stdout or ''
+	local done = obj:wait()
+	local read = done.stdout or ''
 
-    for row in read:gmatch('[^\r\n]+') do
-        local items = {}
-        for item in row:gmatch('%S+') do
-            items[#items + 1] = item
-        end
+	for row in read:gmatch('[^\r\n]+') do
+		local items = {}
+		for item in row:gmatch('%S+') do
+			items[#items + 1] = item
+		end
 
-        if items[1] ~= nil and items[1] ~= 'List' and items[2] == 'device' then
-            ids[#ids + 1] = items[1]
-        end
-    end
+		if items[1] ~= nil and items[1] ~= 'List' and items[2] == 'device' then
+			ids[#ids + 1] = items[1]
+		end
+	end
 
-    return ids
+	return ids
 end
 
 ---Look up display names for device serials. The result always aligns with
@@ -109,15 +109,15 @@ end
 ---@param ids string[] Device serials.
 ---@return string[] names One name per id.
 function M.get_device_names(adb, ids)
-    vim.validate('adb', adb, 'string')
-    vim.validate('ids', ids, 'table')
+	vim.validate('adb', adb, 'string')
+	vim.validate('ids', ids, 'table')
 
-    local names = {}
-    for i = 1, #ids do
-        names[#names + 1] = device_display_name(adb, ids[i])
-    end
+	local names = {}
+	for i = 1, #ids do
+		names[#names + 1] = device_display_name(adb, ids[i])
+	end
 
-    return names
+	return names
 end
 
 ---List attached devices with display names. Names always align with ids:
@@ -125,20 +125,20 @@ end
 ---@param adb string Path to the adb binary.
 ---@return { id: string, name: string }[]
 function M.get_running_devices(adb)
-    vim.validate('adb', adb, 'string')
+	vim.validate('adb', adb, 'string')
 
-    local devices = {}
-    local ids = M.get_adb_devices(adb)
+	local devices = {}
+	local ids = M.get_adb_devices(adb)
 
-    for i = 1, #ids do
-        local id = util.trim(ids[i])
-        devices[#devices + 1] = {
-            id = id,
-            name = device_display_name(adb, id),
-        }
-    end
+	for i = 1, #ids do
+		local id = util.trim(ids[i])
+		devices[#devices + 1] = {
+			id = id,
+			name = device_display_name(adb, id),
+		}
+	end
 
-    return devices
+	return devices
 end
 
 ---List AVD names with the official SDK tools.
@@ -149,61 +149,61 @@ end
 ---@return string[]? avds AVD names, or nil when listing failed.
 ---@return string? err Human-readable reason when avds is nil.
 function M.list_avds()
-    local sdk = util.get_android_sdk()
-    if sdk == nil then
-        return nil, 'Android SDK is not defined.'
-    end
+	local sdk = util.get_android_sdk()
+	if sdk == nil then
+		return nil, 'Android SDK is not defined.'
+	end
 
-    local emulator = sdk .. '/emulator/emulator'
-    if vim.fn.executable(emulator) == 1 then
-        local ok, obj = pcall(vim.system, { emulator, '-list-avds' }, { text = true })
-        if ok then
-            ---@cast obj vim.SystemObj
-            local done = obj:wait()
-            if done.code == 0 then
-                local avds = {}
-                for raw_line in (done.stdout or ''):gmatch('[^\r\n]+') do
-                    local line = util.trim(raw_line)
-                    if line ~= '' then
-                        avds[#avds + 1] = line
-                    end
-                end
+	local emulator = sdk .. '/emulator/emulator'
+	if vim.fn.executable(emulator) == 1 then
+		local ok, obj = pcall(vim.system, { emulator, '-list-avds' }, { text = true })
+		if ok then
+			---@cast obj vim.SystemObj
+			local done = obj:wait()
+			if done.code == 0 then
+				local avds = {}
+				for raw_line in (done.stdout or ''):gmatch('[^\r\n]+') do
+					local line = util.trim(raw_line)
+					if line ~= '' then
+						avds[#avds + 1] = line
+					end
+				end
 
-                return avds
-            end
-        end
-    end
+				return avds
+			end
+		end
+	end
 
-    local avdmanager = sdk .. '/cmdline-tools/latest/bin/avdmanager'
-    if vim.fn.executable(avdmanager) == 1 then
-        local ok, obj = pcall(vim.system, { avdmanager, 'list', 'avd' }, { text = true })
-        if ok then
-            ---@cast obj vim.SystemObj
-            local done = obj:wait()
-            if done.code == 0 then
-                local avds = {}
-                for line in (done.stdout or ''):gmatch('[^\r\n]+') do
-                    local name = line:match('^%s*Name:%s*(.-)%s*$')
-                    if name ~= nil and name ~= '' then
-                        avds[#avds + 1] = name
-                    end
-                end
+	local avdmanager = sdk .. '/cmdline-tools/latest/bin/avdmanager'
+	if vim.fn.executable(avdmanager) == 1 then
+		local ok, obj = pcall(vim.system, { avdmanager, 'list', 'avd' }, { text = true })
+		if ok then
+			---@cast obj vim.SystemObj
+			local done = obj:wait()
+			if done.code == 0 then
+				local avds = {}
+				for line in (done.stdout or ''):gmatch('[^\r\n]+') do
+					local name = line:match('^%s*Name:%s*(.-)%s*$')
+					if name ~= nil and name ~= '' then
+						avds[#avds + 1] = name
+					end
+				end
 
-                return avds
-            end
-        end
-    end
+				return avds
+			end
+		end
+	end
 
-    return nil, 'Could not list AVDs: emulator and avdmanager are unavailable.'
+	return nil, 'Could not list AVDs: emulator and avdmanager are unavailable.'
 end
 
 function M.with_adb(callback)
-    local sdk = util.get_android_sdk()
-    if sdk == nil then
-        vim.notify('Android SDK is not defined.', vim.log.levels.ERROR, {})
-        return
-    end
+	local sdk = util.get_android_sdk()
+	if sdk == nil then
+		vim.notify('Android SDK is not defined.', vim.log.levels.ERROR, {})
+		return
+	end
 
-    callback(sdk .. '/platform-tools/adb')
+	callback(sdk .. '/platform-tools/adb')
 end
 return M

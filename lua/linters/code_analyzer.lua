@@ -22,7 +22,7 @@ local M = {}
 ---@param options SalesforceAnalyzerOptions
 ---@return Linter
 function M.new(options)
-    return factory.new(options)
+	return factory.new(options)
 end
 
 return M

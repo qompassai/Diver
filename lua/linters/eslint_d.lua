@@ -20,8 +20,8 @@ local type = type
 local SOURCE = 'eslint_d'
 ---@type table<integer, integer>
 local SEVERITIES = {
-    [1] = WARN,
-    [2] = ERROR,
+	[1] = WARN,
+	[2] = ERROR,
 }
 ---@class EslintDFix
 ---@field range? integer[]
@@ -57,87 +57,87 @@ local SEVERITIES = {
 ---@param context LintContext
 ---@return string[]
 local function args(context)
-    assert(type(context.filename) == 'string' and context.filename ~= '', 'context.filename must be a non-empty string')
+	assert(type(context.filename) == 'string' and context.filename ~= '', 'context.filename must be a non-empty string')
 
-    return {
-        '--stdin',
+	return {
+		'--stdin',
 
-        '--stdin-filename',
-        context.filename,
-        '--format',
-        'json',
-        '--no-color',
-        '--report-unused-disable-directives-severity',
-        'error',
-        '--report-unused-inline-configs',
-        'error',
-        '--no-warn-ignored',
-        '--max-warnings',
-        '0',
-    }
+		'--stdin-filename',
+		context.filename,
+		'--format',
+		'json',
+		'--no-color',
+		'--report-unused-disable-directives-severity',
+		'error',
+		'--report-unused-inline-configs',
+		'error',
+		'--no-warn-ignored',
+		'--max-warnings',
+		'0',
+	}
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(type(context.root) == 'string' and context.root ~= '', 'context.root must be a non-empty string')
+	assert(type(context.root) == 'string' and context.root ~= '', 'context.root must be a non-empty string')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 ---@param entry EslintDMessage
 ---@return string?
 local function diagnostic_code(entry)
-    if type(entry.ruleId) == 'string' and entry.ruleId ~= '' then
-        return entry.ruleId
-    end
+	if type(entry.ruleId) == 'string' and entry.ruleId ~= '' then
+		return entry.ruleId
+	end
 
-    if entry.fatal == true then
-        return 'fatal'
-    end
+	if entry.fatal == true then
+		return 'fatal'
+	end
 
-    if type(entry.messageId) == 'string' and entry.messageId ~= '' then
-        return entry.messageId
-    end
+	if type(entry.messageId) == 'string' and entry.messageId ~= '' then
+		return entry.messageId
+	end
 
-    return nil
+	return nil
 end
 
 ---@param value integer|number|string|nil
 ---@param fallback integer
 ---@return integer
 local function integer(value, fallback)
-    assert(fallback >= 0, 'fallback must be non-negative')
-    local parsed = tonumber(value)
+	assert(fallback >= 0, 'fallback must be non-negative')
+	local parsed = tonumber(value)
 
-    if parsed == nil then
-        return fallback
-    end
+	if parsed == nil then
+		return fallback
+	end
 
-    return floor(parsed)
+	return floor(parsed)
 end
 
 ---@param path string
 ---@param root string
 ---@return string
 local function normalize_path(path, root)
-    assert(path ~= '', 'path must not be empty')
+	assert(path ~= '', 'path must not be empty')
 
-    assert(root ~= '', 'root must not be empty')
+	assert(root ~= '', 'root must not be empty')
 
-    if path:sub(1, 7) == 'file://' then
-        local ok, filename = pcall(vim.uri_to_fname, path)
+	if path:sub(1, 7) == 'file://' then
+		local ok, filename = pcall(vim.uri_to_fname, path)
 
-        if ok and type(filename) == 'string' and filename ~= '' then
-            return fs.normalize(filename)
-        end
-    end
+		if ok and type(filename) == 'string' and filename ~= '' then
+			return fs.normalize(filename)
+		end
+	end
 
-    if path:sub(1, 1) == '/' then
-        return fs.normalize(path)
-    end
+	if path:sub(1, 1) == '/' then
+		return fs.normalize(path)
+	end
 
-    return fs.normalize(fs.joinpath(root, path))
+	return fs.normalize(fs.joinpath(root, path))
 end
 
 ---@param candidate string
@@ -145,115 +145,115 @@ end
 ---@param root string
 ---@return boolean
 local function belongs_to_buffer(candidate, filename, root)
-    assert(candidate ~= '', 'candidate must not be empty')
-    assert(filename ~= '', 'filename must not be empty')
-    assert(root ~= '', 'root must not be empty')
+	assert(candidate ~= '', 'candidate must not be empty')
+	assert(filename ~= '', 'filename must not be empty')
+	assert(root ~= '', 'root must not be empty')
 
-    return normalize_path(candidate, root) == normalize_path(filename, root)
+	return normalize_path(candidate, root) == normalize_path(filename, root)
 end
 
 ---@param value integer|nil
 ---@param fatal boolean|nil
 ---@return integer
 local function severity(value, fatal)
-    if fatal == true then
-        return ERROR
-    end
+	if fatal == true then
+		return ERROR
+	end
 
-    if type(value) ~= 'number' then
-        return ERROR
-    end
+	if type(value) ~= 'number' then
+		return ERROR
+	end
 
-    return SEVERITIES[floor(value)] or ERROR
+	return SEVERITIES[floor(value)] or ERROR
 end
 
 ---@param value string
 ---@return string
 local function trim(value)
-    assert(type(value) == 'string', 'value must be a string')
+	assert(type(value) == 'string', 'value must be a string')
 
-    return (value:gsub('^%s*(.-)%s*$', '%1'))
+	return (value:gsub('^%s*(.-)%s*$', '%1'))
 end
 
 ---@param value string
 ---@return string
 local function normalize_message(value)
-    assert(type(value) == 'string', 'value must be a string')
+	assert(type(value) == 'string', 'value must be a string')
 
-    value = value:gsub('\r\n', '\n')
+	value = value:gsub('\r\n', '\n')
 
-    value = value:gsub('\r', '\n')
+	value = value:gsub('\r', '\n')
 
-    value = trim(value)
+	value = trim(value)
 
-    if #value > MESSAGE_LENGTH_MAX then
-        value = value:sub(1, MESSAGE_LENGTH_MAX) .. '\n[message truncated]'
-    end
+	if #value > MESSAGE_LENGTH_MAX then
+		value = value:sub(1, MESSAGE_LENGTH_MAX) .. '\n[message truncated]'
+	end
 
-    return value
+	return value
 end
 
 ---@param entry EslintDMessage
 ---@param bufnr integer
 ---@return vim.Diagnostic?
 local function diagnostic_from_message(entry, bufnr)
-    local message = entry.message
+	local message = entry.message
 
-    if type(message) ~= 'string' or message == '' then
-        return nil
-    end
+	if type(message) ~= 'string' or message == '' then
+		return nil
+	end
 
-    message = normalize_message(message)
+	message = normalize_message(message)
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    local start_line = max(integer(entry.line, 1), 1)
-    local start_column = max(integer(entry.column, 1), 1)
+	local start_line = max(integer(entry.line, 1), 1)
+	local start_column = max(integer(entry.column, 1), 1)
 
-    local lnum = start_line - 1
+	local lnum = start_line - 1
 
-    local col = start_column - 1
+	local col = start_column - 1
 
-    local end_line = max(integer(entry.endLine, start_line), start_line)
+	local end_line = max(integer(entry.endLine, start_line), start_line)
 
-    local end_lnum = end_line - 1
+	local end_lnum = end_line - 1
 
-    local minimum_end_column = end_lnum == lnum and start_column + 1 or 1
+	local minimum_end_column = end_lnum == lnum and start_column + 1 or 1
 
-    local reported_end_column = max(integer(entry.endColumn, minimum_end_column), minimum_end_column)
+	local reported_end_column = max(integer(entry.endColumn, minimum_end_column), minimum_end_column)
 
-    local end_col = max(reported_end_column - 1, end_lnum == lnum and col + 1 or 0)
+	local end_col = max(reported_end_column - 1, end_lnum == lnum and col + 1 or 0)
 
-    local code = diagnostic_code(entry)
+	local code = diagnostic_code(entry)
 
-    local suggestions = entry.suggestions
-    local suggestion_count = 0
+	local suggestions = entry.suggestions
+	local suggestion_count = 0
 
-    if type(suggestions) == 'table' then
-        suggestion_count = #suggestions
-    end
+	if type(suggestions) == 'table' then
+		suggestion_count = #suggestions
+	end
 
-    return {
-        bufnr = bufnr,
-        code = code,
-        col = col,
-        end_col = end_col,
-        end_lnum = end_lnum,
-        lnum = lnum,
-        message = message,
-        severity = severity(entry.severity, entry.fatal),
-        source = SOURCE,
-        user_data = {
-            fatal = entry.fatal == true,
-            fixable = type(entry.fix) == 'table',
-            message_id = entry.messageId,
-            node_type = entry.nodeType,
-            rule_id = entry.ruleId,
-            suggestion_count = suggestion_count,
-        },
-    }
+	return {
+		bufnr = bufnr,
+		code = code,
+		col = col,
+		end_col = end_col,
+		end_lnum = end_lnum,
+		lnum = lnum,
+		message = message,
+		severity = severity(entry.severity, entry.fatal),
+		source = SOURCE,
+		user_data = {
+			fatal = entry.fatal == true,
+			fixable = type(entry.fix) == 'table',
+			message_id = entry.messageId,
+			node_type = entry.nodeType,
+			rule_id = entry.ruleId,
+			suggestion_count = suggestion_count,
+		},
+	}
 end
 
 ---@param result EslintDResult
@@ -262,122 +262,122 @@ end
 ---@param root string
 ---@param diagnostics vim.Diagnostic.Set[]
 local function parse_result(result, context, filename, root, diagnostics)
-    local result_file = result.filePath
+	local result_file = result.filePath
 
-    if type(result_file) == 'string' and result_file ~= '' and not belongs_to_buffer(result_file, filename, root) then
-        return
-    end
+	if type(result_file) == 'string' and result_file ~= '' and not belongs_to_buffer(result_file, filename, root) then
+		return
+	end
 
-    local messages = result.messages
+	local messages = result.messages
 
-    if type(messages) ~= 'table' then
-        return
-    end
+	if type(messages) ~= 'table' then
+		return
+	end
 
-    local available = DIAGNOSTICS_MAX - #diagnostics
+	local available = DIAGNOSTICS_MAX - #diagnostics
 
-    local count = min(#messages, available)
+	local count = min(#messages, available)
 
-    for index = 1, count do
-        local raw = messages[index]
+	for index = 1, count do
+		local raw = messages[index]
 
-        if type(raw) == 'table' then
-            ---@cast raw EslintDMessage
+		if type(raw) == 'table' then
+			---@cast raw EslintDMessage
 
-            local entry = diagnostic_from_message(raw, context.bufnr)
+			local entry = diagnostic_from_message(raw, context.bufnr)
 
-            if entry ~= nil then
-                diagnostics[#diagnostics + 1] = entry
-            end
-        end
-    end
+			if entry ~= nil then
+				diagnostics[#diagnostics + 1] = entry
+			end
+		end
+	end
 end
 
 ---@param output string
 ---@param context LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, context)
-    if output == '' then
-        return {}
-    end
+	if output == '' then
+		return {}
+	end
 
-    assert(type(context) == 'table', 'eslint_d parser requires a LintContext')
+	assert(type(context) == 'table', 'eslint_d parser requires a LintContext')
 
-    ---@cast context LintContext
+	---@cast context LintContext
 
-    assert(type(context.bufnr) == 'number' and context.bufnr >= 0, 'context.bufnr must be a valid buffer number')
+	assert(type(context.bufnr) == 'number' and context.bufnr >= 0, 'context.bufnr must be a valid buffer number')
 
-    assert(type(context.filename) == 'string' and context.filename ~= '', 'context.filename must be a non-empty string')
+	assert(type(context.filename) == 'string' and context.filename ~= '', 'context.filename must be a non-empty string')
 
-    assert(type(context.root) == 'string' and context.root ~= '', 'context.root must be a non-empty string')
+	assert(type(context.root) == 'string' and context.root ~= '', 'context.root must be a non-empty string')
 
-    assert(#output <= OUTPUT_LENGTH_MAX, 'eslint_d output exceeded maximum size')
+	assert(#output <= OUTPUT_LENGTH_MAX, 'eslint_d output exceeded maximum size')
 
-    local ok, decoded = pcall(json.decode, output)
+	local ok, decoded = pcall(json.decode, output)
 
-    if not ok or type(decoded) ~= 'table' then
-        return {}
-    end
+	if not ok or type(decoded) ~= 'table' then
+		return {}
+	end
 
-    local filename = normalize_path(context.filename, context.root)
+	local filename = normalize_path(context.filename, context.root)
 
-    local root = fs.normalize(context.root)
+	local root = fs.normalize(context.root)
 
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    for index = 1, #decoded do
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
+	for index = 1, #decoded do
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        local raw = decoded[index]
+		local raw = decoded[index]
 
-        if type(raw) == 'table' then
-            ---@cast raw EslintDResult
+		if type(raw) == 'table' then
+			---@cast raw EslintDResult
 
-            parse_result(raw, context, filename, root, diagnostics)
-        end
-    end
+			parse_result(raw, context, filename, root, diagnostics)
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX, 'diagnostic limit exceeded')
+	assert(#diagnostics <= DIAGNOSTICS_MAX, 'diagnostic limit exceeded')
 
-    return diagnostics
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    append_fname = false,
-    args = args,
-    automatic = false,
-    cmd = 'eslint_d',
-    cwd = cwd,
-    ignore_exitcode = true,
-    parser = parse,
-    root_markers = {
-        'eslint.config.js',
-        'eslint.config.mjs',
-        'eslint.config.cjs',
-        'eslint.config.ts',
-        'eslint.config.mts',
-        'eslint.config.cts',
-        '.eslintrc',
-        '.eslintrc.js',
-        '.eslintrc.cjs',
-        '.eslintrc.json',
-        '.eslintrc.yaml',
-        '.eslintrc.yml',
-        'package.json',
-        'pnpm-workspace.yaml',
-        'pnpm-lock.yaml',
-        'package-lock.json',
-        'yarn.lock',
-        'bun.lock',
-        'bun.lockb',
+	append_fname = false,
+	args = args,
+	automatic = false,
+	cmd = 'eslint_d',
+	cwd = cwd,
+	ignore_exitcode = true,
+	parser = parse,
+	root_markers = {
+		'eslint.config.js',
+		'eslint.config.mjs',
+		'eslint.config.cjs',
+		'eslint.config.ts',
+		'eslint.config.mts',
+		'eslint.config.cts',
+		'.eslintrc',
+		'.eslintrc.js',
+		'.eslintrc.cjs',
+		'.eslintrc.json',
+		'.eslintrc.yaml',
+		'.eslintrc.yml',
+		'package.json',
+		'pnpm-workspace.yaml',
+		'pnpm-lock.yaml',
+		'package-lock.json',
+		'yarn.lock',
+		'bun.lock',
+		'bun.lockb',
 
-        '.git',
-    },
-    stdin = true,
-    stream = 'stdout',
-    timeout = 30000,
+		'.git',
+	},
+	stdin = true,
+	stream = 'stdout',
+	timeout = 30000,
 }

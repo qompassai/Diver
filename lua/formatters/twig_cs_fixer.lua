@@ -11,25 +11,25 @@
 -- `--no-cache` keeps repeated runs deterministic.
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = function(context)
-        return {
-            'fix',
-            '--no-cache',
-            assert(context.tempfile),
-        }
-    end,
-    automatic = true,
-    cmd = 'twig-cs-fixer',
-    cwd = nil,
-    decode = nil,
-    description = 'Twig fixer; rewrites a private tempfile in place, runner reads it back',
-    env = {},
-    exit_codes = { 0 },
-    extension = 'twig',
-    filetypes = { 'twig' },
-    mode = 'tempfile',
-    output = 'file',
-    pre_transform = nil,
-    root_markers = {},
+	allow_empty = false,
+	args = function(context)
+		return {
+			'fix',
+			'--no-cache',
+			assert(context.tempfile),
+		}
+	end,
+	automatic = true,
+	cmd = 'twig-cs-fixer',
+	cwd = nil,
+	decode = nil,
+	description = 'Twig fixer; rewrites a private tempfile in place, runner reads it back',
+	env = {},
+	exit_codes = { 0 },
+	extension = 'twig',
+	filetypes = { 'twig' },
+	mode = 'tempfile',
+	output = 'file',
+	pre_transform = nil,
+	root_markers = {},
 }

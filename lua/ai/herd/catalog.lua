@@ -34,15 +34,15 @@ local NAME_LENGTH_MAX = 64
 ---@param cli string
 ---@return HerdCliEntry
 local function make_entry(name, label, cli)
-    assert(type(name) == 'string', 'name must be a string')
-    assert(#name >= 1 and #name <= NAME_LENGTH_MAX, 'name length out of bounds')
-    assert(type(label) == 'string' and #label >= 1, 'label must be non-empty')
-    assert(type(cli) == 'string' and #cli >= 1, 'cli must be non-empty')
-    local entry = { name = name, label = label, cli = cli }
-    entry.launch_argv = function()
-        return { entry.cli }
-    end
-    return entry
+	assert(type(name) == 'string', 'name must be a string')
+	assert(#name >= 1 and #name <= NAME_LENGTH_MAX, 'name length out of bounds')
+	assert(type(label) == 'string' and #label >= 1, 'label must be non-empty')
+	assert(type(cli) == 'string' and #cli >= 1, 'cli must be non-empty')
+	local entry = { name = name, label = label, cli = cli }
+	entry.launch_argv = function()
+		return { entry.cli }
+	end
+	return entry
 end
 
 ---Fixed catalog in deterministic (alphabetical) order. Binary names:
@@ -53,12 +53,12 @@ end
 ---official install ships the Rust artifact renamed as `grok`).
 ---@type HerdCliEntry[]
 M.CATALOG = {
-    make_entry('claude', 'Claude Code', 'claude'),
-    make_entry('codex', 'OpenAI Codex CLI', 'codex'),
-    make_entry('copilot', 'GitHub Copilot CLI', 'copilot'),
-    make_entry('cursor-agent', 'Cursor Agent', 'cursor-agent'),
-    make_entry('grok', 'Grok Build', 'grok'),
-    make_entry('opencode', 'opencode', 'opencode'),
+	make_entry('claude', 'Claude Code', 'claude'),
+	make_entry('codex', 'OpenAI Codex CLI', 'codex'),
+	make_entry('copilot', 'GitHub Copilot CLI', 'copilot'),
+	make_entry('cursor-agent', 'Cursor Agent', 'cursor-agent'),
+	make_entry('grok', 'Grok Build', 'grok'),
+	make_entry('opencode', 'opencode', 'opencode'),
 }
 
 ---Return the entry whose name matches exactly (case-sensitive), or nil
@@ -66,14 +66,14 @@ M.CATALOG = {
 ---@param name string
 ---@return HerdCliEntry?
 function M.get(name)
-    assert(type(name) == 'string', 'name must be a string')
-    assert(#name >= 1, 'name must be non-empty')
-    for _, entry in ipairs(M.CATALOG) do
-        if entry.name == name then
-            return entry
-        end
-    end
-    return nil
+	assert(type(name) == 'string', 'name must be a string')
+	assert(#name >= 1, 'name must be non-empty')
+	for _, entry in ipairs(M.CATALOG) do
+		if entry.name == name then
+			return entry
+		end
+	end
+	return nil
 end
 
 ---List the catalog entries whose binary is executable on PATH, in
@@ -81,17 +81,17 @@ end
 ---other I/O.
 ---@return { name: string, label: string, cli: string }[]
 function M.detect_all()
-    local found = {}
-    for _, entry in ipairs(M.CATALOG) do
-        if vim.fn.executable(entry.cli) == 1 then
-            found[#found + 1] = {
-                name = entry.name,
-                label = entry.label,
-                cli = entry.cli,
-            }
-        end
-    end
-    return found
+	local found = {}
+	for _, entry in ipairs(M.CATALOG) do
+		if vim.fn.executable(entry.cli) == 1 then
+			found[#found + 1] = {
+				name = entry.name,
+				label = entry.label,
+				cli = entry.cli,
+			}
+		end
+	end
+	return found
 end
 
 return M

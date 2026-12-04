@@ -63,9 +63,9 @@ local MIN_PORT = 1
 
 ---@type string[]
 local ROOT_MARKERS = {
-    'DESCRIPTION',
-    '.Rprofile',
-    '.git',
+	'DESCRIPTION',
+	'.Rprofile',
+	'.git',
 }
 
 local SOURCE = 'r'
@@ -74,304 +74,304 @@ local SOURCE = 'r'
 ---@field host string?
 ---@field port integer?
 local state = {
-    host = nil,
-    port = nil,
+	host = nil,
+	port = nil,
 }
 
 ---@param message string
 ---@param level? integer
 local function notify(message, level)
-    vim.notify(('[%s] %s'):format(SOURCE, message), level or levels.INFO)
+	vim.notify(('[%s] %s'):format(SOURCE, message), level or levels.INFO)
 end
 
 ---@param value unknown
 ---@return boolean
 local function nonempty_string(value)
-    return type(value) == 'string' and value ~= ''
+	return type(value) == 'string' and value ~= ''
 end
 
 ---@param bufnr? integer
 ---@return string
 local function buffer_filename(bufnr)
-    bufnr = bufnr or api.nvim_get_current_buf()
+	bufnr = bufnr or api.nvim_get_current_buf()
 
-    if not api.nvim_buf_is_valid(bufnr) then
-        return ''
-    end
+	if not api.nvim_buf_is_valid(bufnr) then
+		return ''
+	end
 
-    local name = api.nvim_buf_get_name(bufnr)
+	local name = api.nvim_buf_get_name(bufnr)
 
-    if name == '' then
-        return ''
-    end
+	if name == '' then
+		return ''
+	end
 
-    return fs.normalize(fn.fnamemodify(name, ':p'))
+	return fs.normalize(fn.fnamemodify(name, ':p'))
 end
 
 ---@param bufnr? integer
 ---@return string
 local function project_root(bufnr)
-    bufnr = bufnr or api.nvim_get_current_buf()
+	bufnr = bufnr or api.nvim_get_current_buf()
 
-    local filename = buffer_filename(bufnr)
+	local filename = buffer_filename(bufnr)
 
-    if filename ~= '' then
-        local detected = fs.root(filename, ROOT_MARKERS)
+	if filename ~= '' then
+		local detected = fs.root(filename, ROOT_MARKERS)
 
-        if type(detected) == 'string' and detected ~= '' then
-            return fs.normalize(detected)
-        end
+		if type(detected) == 'string' and detected ~= '' then
+			return fs.normalize(detected)
+		end
 
-        local parent = fs.dirname(filename)
+		local parent = fs.dirname(filename)
 
-        if type(parent) == 'string' and parent ~= '' then
-            return fs.normalize(parent)
-        end
-    end
+		if type(parent) == 'string' and parent ~= '' then
+			return fs.normalize(parent)
+		end
+	end
 
-    return fs.normalize(fn.getcwd())
+	return fs.normalize(fn.getcwd())
 end
 
 ---@param raw unknown
 ---@return integer
 local function valid_port(raw)
-    local port = tonumber(raw)
+	local port = tonumber(raw)
 
-    if port == nil or port < MIN_PORT or port > MAX_PORT or port % 1 ~= 0 then
-        return DEFAULT_PORT
-    end
+	if port == nil or port < MIN_PORT or port > MAX_PORT or port % 1 ~= 0 then
+		return DEFAULT_PORT
+	end
 
-    return math.floor(port)
+	return math.floor(port)
 end
 
 ---@param raw unknown
 ---@return string
 local function valid_host(raw)
-    if nonempty_string(raw) then
-        return raw
-    end
+	if nonempty_string(raw) then
+		return raw
+	end
 
-    return DEFAULT_HOST
+	return DEFAULT_HOST
 end
 
 ---@return string, integer
 local function resolve_endpoint()
-    local host = state.host
+	local host = state.host
 
-    if not nonempty_string(host) then
-        host = vim.env.NVIM_R_DEBUG_HOST
-    end
+	if not nonempty_string(host) then
+		host = vim.env.NVIM_R_DEBUG_HOST
+	end
 
-    if not nonempty_string(host) then
-        host = vim.g.r_debug_host
-    end
+	if not nonempty_string(host) then
+		host = vim.g.r_debug_host
+	end
 
-    local port = state.port
+	local port = state.port
 
-    if port == nil then
-        port = vim.env.NVIM_R_DEBUG_PORT
-    end
+	if port == nil then
+		port = vim.env.NVIM_R_DEBUG_PORT
+	end
 
-    if port == nil then
-        port = vim.g.r_debug_port
-    end
+	if port == nil then
+		port = vim.g.r_debug_port
+	end
 
-    return valid_host(host), valid_port(port)
+	return valid_host(host), valid_port(port)
 end
 
 ---@param opts? table per-call overrides; honours `opts.host` and `opts.port`
 ---@return string, integer
 local function endpoint_from_opts(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    local host, port = resolve_endpoint()
+	local host, port = resolve_endpoint()
 
-    if nonempty_string(opts.host) then
-        host = opts.host
-    end
+	if nonempty_string(opts.host) then
+		host = opts.host
+	end
 
-    if opts.port ~= nil then
-        local parsed = tonumber(opts.port)
+	if opts.port ~= nil then
+		local parsed = tonumber(opts.port)
 
-        if parsed ~= nil and parsed >= MIN_PORT and parsed <= MAX_PORT and parsed % 1 == 0 then
-            port = math.floor(parsed)
-        end
-    end
+		if parsed ~= nil and parsed >= MIN_PORT and parsed <= MAX_PORT and parsed % 1 == 0 then
+			port = math.floor(parsed)
+		end
+	end
 
-    return host, port
+	return host, port
 end
 
 ---@param opts? table
 ---@return table
 function M.resolve_adapter(opts)
-    local host, port = endpoint_from_opts(opts)
+	local host, port = endpoint_from_opts(opts)
 
-    --
-    -- The documented non-VS-Code route is a TCP server: R's vscDebugger
-    -- package listens for DAP messages after `.vsc.listenForDAP()`.
-    -- There is no adapter binary to spawn.
-    --
-    return {
-        name = SOURCE,
-        type = 'server',
-        host = host,
-        port = port,
-    }
+	--
+	-- The documented non-VS-Code route is a TCP server: R's vscDebugger
+	-- package listens for DAP messages after `.vsc.listenForDAP()`.
+	-- There is no adapter binary to spawn.
+	--
+	return {
+		name = SOURCE,
+		type = 'server',
+		host = host,
+		port = port,
+	}
 end
 
 ---@param opts? table
 ---@return table?, string?
 function M.build_launch(opts)
-    if opts ~= nil and type(opts) ~= 'table' then
-        return nil, 'build_launch requires a table of options'
-    end
+	if opts ~= nil and type(opts) ~= 'table' then
+		return nil, 'build_launch requires a table of options'
+	end
 
-    --
-    -- Launch is VS Code-extension-host-only: the Node adapter runs
-    -- in-process (`vscode.DebugAdapterInlineImplementation`) and imports
-    -- the `vscode` API. No standalone invocation is documented, so no
-    -- launch configuration is fabricated here.
-    --
-    return nil,
-        'R Debugger launch requires the VS Code extension host; '
-            .. 'only attach to a running R session is supported outside VS Code'
+	--
+	-- Launch is VS Code-extension-host-only: the Node adapter runs
+	-- in-process (`vscode.DebugAdapterInlineImplementation`) and imports
+	-- the `vscode` API. No standalone invocation is documented, so no
+	-- launch configuration is fabricated here.
+	--
+	return nil,
+		'R Debugger launch requires the VS Code extension host; '
+			.. 'only attach to a running R session is supported outside VS Code'
 end
 
 ---@param opts? table
 ---@return table?, string?
 function M.build_attach(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    local host, port = endpoint_from_opts(opts)
+	local host, port = endpoint_from_opts(opts)
 
-    return {
-        name = opts.name or ('R: Attach (%s:%d)'):format(host, port),
-        type = SOURCE,
-        request = 'attach',
-        host = host,
-        port = port,
-    }
+	return {
+		name = opts.name or ('R: Attach (%s:%d)'):format(host, port),
+		type = SOURCE,
+		request = 'attach',
+		host = host,
+		port = port,
+	}
 end
 
 ---@type table
 M.adapter = {
-    name = SOURCE,
-    type = 'server',
-    host = DEFAULT_HOST,
-    port = DEFAULT_PORT,
+	name = SOURCE,
+	type = 'server',
+	host = DEFAULT_HOST,
+	port = DEFAULT_PORT,
 }
 
 ---@type table<string, table[]>
 M.configurations = {
-    r = {
-        {
-            name = 'R: Attach to R Session',
-            type = SOURCE,
-            request = 'attach',
-            host = function()
-                local host = fn.input('R DAP host: ', DEFAULT_HOST)
+	r = {
+		{
+			name = 'R: Attach to R Session',
+			type = SOURCE,
+			request = 'attach',
+			host = function()
+				local host = fn.input('R DAP host: ', DEFAULT_HOST)
 
-                return valid_host(host ~= '' and host or nil)
-            end,
-            port = function()
-                local input = fn.input('R DAP port: ', tostring(DEFAULT_PORT))
+				return valid_host(host ~= '' and host or nil)
+			end,
+			port = function()
+				local input = fn.input('R DAP port: ', tostring(DEFAULT_PORT))
 
-                if input == '' then
-                    return DEFAULT_PORT
-                end
+				if input == '' then
+					return DEFAULT_PORT
+				end
 
-                return valid_port(input)
-            end,
-        },
-    },
+				return valid_port(input)
+			end,
+		},
+	},
 }
 
 ---@return boolean
 local function rscript_available()
-    return nonempty_string(fn.exepath('Rscript'))
+	return nonempty_string(fn.exepath('Rscript'))
 end
 
 local function check_health()
-    local host, port = resolve_endpoint()
-    local rscript = fn.exepath('Rscript')
+	local host, port = resolve_endpoint()
+	local rscript = fn.exepath('Rscript')
 
-    local messages = {
-        'R DAP (vscDebugger attach, TCP server)',
-        '',
-        ('endpoint: %s:%d'):format(host, port),
-        ('Rscript: %s'):format(nonempty_string(rscript) and rscript or 'not found'),
-        'project root: ' .. project_root(),
-        '',
-        'attach prerequisites (in a terminal running R):',
-        '  install.packages("vscDebugger",',
-        '      repos = "https://manuelhentschel.r-universe.dev")',
-        '  library(vscDebugger)',
-        '  .vsc.listenForDAP()',
-    }
+	local messages = {
+		'R DAP (vscDebugger attach, TCP server)',
+		'',
+		('endpoint: %s:%d'):format(host, port),
+		('Rscript: %s'):format(nonempty_string(rscript) and rscript or 'not found'),
+		'project root: ' .. project_root(),
+		'',
+		'attach prerequisites (in a terminal running R):',
+		'  install.packages("vscDebugger",',
+		'      repos = "https://manuelhentschel.r-universe.dev")',
+		'  library(vscDebugger)',
+		'  .vsc.listenForDAP()',
+	}
 
-    if not rscript_available() then
-        messages[#messages + 1] = ''
-        messages[#messages + 1] = 'Rscript was not found on PATH;'
-        messages[#messages + 1] = 'install R to run the debuggee side.'
-    end
+	if not rscript_available() then
+		messages[#messages + 1] = ''
+		messages[#messages + 1] = 'Rscript was not found on PATH;'
+		messages[#messages + 1] = 'install R to run the debuggee side.'
+	end
 
-    messages[#messages + 1] = ''
-    messages[#messages + 1] = 'note: there is no standalone R debug adapter'
-    messages[#messages + 1] = 'binary; launch mode needs the VS Code extension host.'
+	messages[#messages + 1] = ''
+	messages[#messages + 1] = 'note: there is no standalone R debug adapter'
+	messages[#messages + 1] = 'binary; launch mode needs the VS Code extension host.'
 
-    notify(table.concat(messages, '\n'), levels.INFO)
+	notify(table.concat(messages, '\n'), levels.INFO)
 end
 
 ---@type table<string, DebugCommand>
 M.commands = {
-    RDebugCheck = {
-        callback = function()
-            check_health()
-        end,
-        desc = 'Check R DAP configuration',
-    },
+	RDebugCheck = {
+		callback = function()
+			check_health()
+		end,
+		desc = 'Check R DAP configuration',
+	},
 }
 
 ---@type table<string, DebugMapping>
 M.mappings = {
-    r_debug_check = {
-        lhs = '<leader>drc',
-        mode = 'n',
-        rhs = function()
-            check_health()
-        end,
-        desc = 'R DAP: Check configuration',
-    },
+	r_debug_check = {
+		lhs = '<leader>drc',
+		mode = 'n',
+		rhs = function()
+			check_health()
+		end,
+		desc = 'R DAP: Check configuration',
+	},
 }
 
 ---@param opts? table user overrides; honours `opts.host` and `opts.port`
 function M.setup(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    if nonempty_string(opts.host) then
-        state.host = opts.host
-    end
+	if nonempty_string(opts.host) then
+		state.host = opts.host
+	end
 
-    if opts.port ~= nil then
-        state.port = valid_port(opts.port)
-    end
+	if opts.port ~= nil then
+		state.port = valid_port(opts.port)
+	end
 
-    --
-    -- Keep the adapter endpoint synchronized with discovery.
-    --
-    local host, port = resolve_endpoint()
-    M.adapter.host = host
-    M.adapter.port = port
+	--
+	-- Keep the adapter endpoint synchronized with discovery.
+	--
+	local host, port = resolve_endpoint()
+	M.adapter.host = host
+	M.adapter.port = port
 end
 
 ---@return string, integer
 function M.endpoint()
-    return resolve_endpoint()
+	return resolve_endpoint()
 end
 
 ---@return boolean
 function M.rscript_found()
-    return rscript_available()
+	return rscript_available()
 end
 
 return M

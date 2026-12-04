@@ -49,9 +49,9 @@ local type = type
 local SOURCE = 'mypy'
 
 local SEVERITIES = {
-    error = ERROR,
-    note = HINT,
-    warning = WARN,
+	error = ERROR,
+	note = HINT,
+	warning = WARN,
 }
 
 -- file:line:col:end_line:end_col: severity: message [code]
@@ -60,27 +60,27 @@ local LINE_PATTERN = '^(.-):(%d+):(%d+):(%d+):(%d+):%s*(%a+):%s*(.-)%s*%[([%w%-]
 ---@param value string
 ---@return string?
 local function clean_message(value)
-    assert(type(value) == 'string')
+	assert(type(value) == 'string')
 
-    local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
+	local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    if #message > MESSAGE_LENGTH_MAX then
-        message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
-    end
+	if #message > MESSAGE_LENGTH_MAX then
+		message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
+	end
 
-    return message
+	return message
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 ---@param value string
@@ -88,125 +88,125 @@ end
 ---@param maximum integer
 ---@return integer?
 local function integer_in_range(value, minimum, maximum)
-    assert(minimum >= 0)
-    assert(maximum >= minimum)
+	assert(minimum >= 0)
+	assert(maximum >= minimum)
 
-    local parsed = tonumber(value)
+	local parsed = tonumber(value)
 
-    if parsed == nil or parsed ~= floor(parsed) then
-        return nil
-    end
+	if parsed == nil or parsed ~= floor(parsed) then
+		return nil
+	end
 
-    if parsed < minimum or parsed > maximum then
-        return nil
-    end
+	if parsed < minimum or parsed > maximum then
+		return nil
+	end
 
-    ---@cast parsed integer
-    return parsed
+	---@cast parsed integer
+	return parsed
 end
 
 ---@param line string
 ---@return vim.Diagnostic.Set?
 local function parse_line(line)
-    assert(type(line) == 'string')
+	assert(type(line) == 'string')
 
-    if line == '' or #line > LINE_LENGTH_MAX then
-        return nil
-    end
+	if line == '' or #line > LINE_LENGTH_MAX then
+		return nil
+	end
 
-    local _, row, column, end_row, end_column, severity_name, message, code = line:match(LINE_PATTERN)
+	local _, row, column, end_row, end_column, severity_name, message, code = line:match(LINE_PATTERN)
 
-    if row == nil then
-        return nil
-    end
+	if row == nil then
+		return nil
+	end
 
-    local parsed_row = integer_in_range(row, 1, 2147483647)
-    local parsed_column = integer_in_range(column, 0, 2147483647)
-    local parsed_end_row = integer_in_range(end_row, 1, 2147483647)
-    local parsed_end_column = integer_in_range(end_column, 0, 2147483647)
-    local cleaned = clean_message(message)
-    local severity = SEVERITIES[severity_name]
+	local parsed_row = integer_in_range(row, 1, 2147483647)
+	local parsed_column = integer_in_range(column, 0, 2147483647)
+	local parsed_end_row = integer_in_range(end_row, 1, 2147483647)
+	local parsed_end_column = integer_in_range(end_column, 0, 2147483647)
+	local cleaned = clean_message(message)
+	local severity = SEVERITIES[severity_name]
 
-    if parsed_row == nil or parsed_column == nil or cleaned == nil or severity == nil then
-        return nil
-    end
+	if parsed_row == nil or parsed_column == nil or cleaned == nil or severity == nil then
+		return nil
+	end
 
-    parsed_end_row = parsed_end_row or parsed_row
-    parsed_end_column = parsed_end_column or parsed_column
-    if parsed_end_row < parsed_row or (parsed_end_row == parsed_row and parsed_end_column < parsed_column) then
-        parsed_end_row = parsed_row
-        parsed_end_column = parsed_column
-    end
+	parsed_end_row = parsed_end_row or parsed_row
+	parsed_end_column = parsed_end_column or parsed_column
+	if parsed_end_row < parsed_row or (parsed_end_row == parsed_row and parsed_end_column < parsed_column) then
+		parsed_end_row = parsed_row
+		parsed_end_column = parsed_column
+	end
 
-    return {
-        code = code,
-        col = max(parsed_column - 1, 0),
-        end_col = max(parsed_end_column - 1, 0),
-        end_lnum = parsed_end_row - 1,
-        lnum = parsed_row - 1,
-        message = cleaned,
-        severity = severity,
-        source = SOURCE,
-    }
+	return {
+		code = code,
+		col = max(parsed_column - 1, 0),
+		end_col = max(parsed_end_column - 1, 0),
+		end_lnum = parsed_end_row - 1,
+		lnum = parsed_row - 1,
+		message = cleaned,
+		severity = severity,
+		source = SOURCE,
+	}
 end
 
 ---@param output string
 ---@param _ LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, _)
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    if output == '' then
-        return diagnostics
-    end
+	if output == '' then
+		return diagnostics
+	end
 
-    assert(#output <= OUTPUT_BYTES_MAX, 'mypy output exceeded maximum size')
+	assert(#output <= OUTPUT_BYTES_MAX, 'mypy output exceeded maximum size')
 
-    for line in output:gmatch('[^\r\n]+') do
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
+	for line in output:gmatch('[^\r\n]+') do
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        local item = parse_line(line)
-        if item ~= nil then
-            diagnostics[#diagnostics + 1] = item
-        end
-    end
+		local item = parse_line(line)
+		if item ~= nil then
+			diagnostics[#diagnostics + 1] = item
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    -- Mypy has no stdin mode; every flag below pins one output detail so the
-    -- parser never depends on a human-friendly default.
-    args = {
-        '--show-column-numbers',
-        '--show-error-end',
-        '--hide-error-context',
-        '--no-color-output',
-        '--no-error-summary',
-        '--no-pretty',
-    },
-    automatic = true,
-    cmd = 'mypy',
-    cwd = cwd,
-    -- Mypy exits 0 when clean, 1 when it found issues, and 2 on crashes.
-    -- A crash must stay visible, so only 0 and 1 are accepted.
-    exit_codes = { 0, 1 },
-    parser = parse,
-    root_markers = {
-        'mypy.ini',
-        '.mypy.ini',
-        'pyproject.toml',
-        'setup.cfg',
-        '.git',
-    },
-    -- Reads the file from disk, so the runner refuses unsaved buffers.
-    stdin = false,
-    stream = 'both',
-    timeout = TIMEOUT_MS,
+	-- Mypy has no stdin mode; every flag below pins one output detail so the
+	-- parser never depends on a human-friendly default.
+	args = {
+		'--show-column-numbers',
+		'--show-error-end',
+		'--hide-error-context',
+		'--no-color-output',
+		'--no-error-summary',
+		'--no-pretty',
+	},
+	automatic = true,
+	cmd = 'mypy',
+	cwd = cwd,
+	-- Mypy exits 0 when clean, 1 when it found issues, and 2 on crashes.
+	-- A crash must stay visible, so only 0 and 1 are accepted.
+	exit_codes = { 0, 1 },
+	parser = parse,
+	root_markers = {
+		'mypy.ini',
+		'.mypy.ini',
+		'pyproject.toml',
+		'setup.cfg',
+		'.git',
+	},
+	-- Reads the file from disk, so the runner refuses unsaved buffers.
+	stdin = false,
+	stream = 'both',
+	timeout = TIMEOUT_MS,
 }

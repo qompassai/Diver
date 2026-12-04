@@ -12,20 +12,20 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filename ~= '' then
-        return { '--stdin-input-file', context.filename }
-    end
-    return {}
+	if context.filename ~= '' then
+		return { '--stdin-input-file', context.filename }
+	end
+	return {}
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'ormolu',
-    exit_codes = { 0 },
-    extension = 'hs',
-    mode = 'stdin',
-    output = 'stdout',
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'ormolu',
+	exit_codes = { 0 },
+	extension = 'hs',
+	mode = 'stdin',
+	output = 'stdout',
 }

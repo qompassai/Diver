@@ -33,25 +33,25 @@ local M = {}
 ---@param label string
 ---@return string
 function M.bare(label)
-    return (label:gsub('%(.*$', ''):gsub('%s+$', ''))
+	return (label:gsub('%(.*$', ''):gsub('%s+$', ''))
 end
 
 ---@param s string
 ---@param i integer byte index into `s`
 ---@return boolean
 local function is_boundary(s, i)
-    if i == 1 then
-        return true
-    end
-    local prev = s:byte(i - 1)
-    local cur = s:byte(i)
-    if prev == 95 or prev == 45 or prev == 46 then -- _ - .
-        return true
-    end
-    if prev >= 97 and prev <= 122 and cur >= 65 and cur <= 90 then -- lower -> upper
-        return true
-    end
-    return false
+	if i == 1 then
+		return true
+	end
+	local prev = s:byte(i - 1)
+	local cur = s:byte(i)
+	if prev == 95 or prev == 45 or prev == 46 then -- _ - .
+		return true
+	end
+	if prev >= 97 and prev <= 122 and cur >= 65 and cur <= 90 then -- lower -> upper
+		return true
+	end
+	return false
 end
 
 --- The find targets for one query byte: the byte itself and, for
@@ -59,13 +59,13 @@ end
 ---@param qb integer query byte
 ---@return string char, string|nil twin
 local function query_chars(qb)
-    if qb >= 65 and qb <= 90 then
-        return string.char(qb), string.char(qb + 32)
-    end
-    if qb >= 97 and qb <= 122 then
-        return string.char(qb), string.char(qb - 32)
-    end
-    return string.char(qb), nil
+	if qb >= 65 and qb <= 90 then
+		return string.char(qb), string.char(qb + 32)
+	end
+	if qb >= 97 and qb <= 122 then
+		return string.char(qb), string.char(qb - 32)
+	end
+	return string.char(qb), nil
 end
 
 --- Score with the query pre-extracted into find targets. The scan
@@ -79,36 +79,36 @@ end
 ---@param text string
 ---@return number|nil score, or nil when the query is not a subsequence
 local function score_chars(qchars, qlen, text)
-    if qlen == 0 then
-        return 0
-    end
-    local score = 0
-    local prev_pos = 0
-    local from = 1
-    for qi = 1, qlen do
-        local target = qchars[qi]
-        local pos = text:find(target.char, from, true)
-        if target.twin ~= nil then
-            local twin_pos = text:find(target.twin, from, true)
-            if twin_pos ~= nil and (pos == nil or twin_pos < pos) then
-                pos = twin_pos
-            end
-        end
-        if pos == nil then
-            return nil
-        end
-        local w = 1
-        if is_boundary(text, pos) then
-            w = 2
-        end
-        if qi > 1 and pos == prev_pos + 1 then
-            w = w + 0.5
-        end
-        score = score + w
-        prev_pos = pos
-        from = pos + 1
-    end
-    return score
+	if qlen == 0 then
+		return 0
+	end
+	local score = 0
+	local prev_pos = 0
+	local from = 1
+	for qi = 1, qlen do
+		local target = qchars[qi]
+		local pos = text:find(target.char, from, true)
+		if target.twin ~= nil then
+			local twin_pos = text:find(target.twin, from, true)
+			if twin_pos ~= nil and (pos == nil or twin_pos < pos) then
+				pos = twin_pos
+			end
+		end
+		if pos == nil then
+			return nil
+		end
+		local w = 1
+		if is_boundary(text, pos) then
+			w = 2
+		end
+		if qi > 1 and pos == prev_pos + 1 then
+			w = w + 0.5
+		end
+		score = score + w
+		prev_pos = pos
+		from = pos + 1
+	end
+	return score
 end
 
 --- Score with the query and text pre-lowered: one plain find per
@@ -122,29 +122,29 @@ end
 ---@param lowered string text:lower()
 ---@return number|nil score, or nil when the query is not a subsequence
 local function score_lowered(lchars, qlen, text, lowered)
-    if qlen == 0 then
-        return 0
-    end
-    local score = 0
-    local prev_pos = 0
-    local from = 1
-    for qi = 1, qlen do
-        local pos = lowered:find(lchars[qi], from, true)
-        if pos == nil then
-            return nil
-        end
-        local w = 1
-        if is_boundary(text, pos) then
-            w = 2
-        end
-        if qi > 1 and pos == prev_pos + 1 then
-            w = w + 0.5
-        end
-        score = score + w
-        prev_pos = pos
-        from = pos + 1
-    end
-    return score
+	if qlen == 0 then
+		return 0
+	end
+	local score = 0
+	local prev_pos = 0
+	local from = 1
+	for qi = 1, qlen do
+		local pos = lowered:find(lchars[qi], from, true)
+		if pos == nil then
+			return nil
+		end
+		local w = 1
+		if is_boundary(text, pos) then
+			w = 2
+		end
+		if qi > 1 and pos == prev_pos + 1 then
+			w = w + 0.5
+		end
+		score = score + w
+		prev_pos = pos
+		from = pos + 1
+	end
+	return score
 end
 
 --- Presence masks over the lowered text: bit sets of the tracked
@@ -155,21 +155,21 @@ end
 ---@return integer mask_lo
 ---@return integer mask_hi
 function M.presence(lowered)
-    local bit = require('bit')
-    local lo, hi = 0, 0
-    for i = 1, #lowered do
-        local b = lowered:byte(i)
-        if b >= 97 and b <= 122 then
-            lo = bit.bor(lo, bit.lshift(1, b - 97))
-        elseif b == 95 then
-            lo = bit.bor(lo, bit.lshift(1, 26))
-        elseif b >= 48 and b <= 51 then
-            lo = bit.bor(lo, bit.lshift(1, 27 + b - 48))
-        elseif b >= 52 and b <= 57 then
-            hi = bit.bor(hi, bit.lshift(1, b - 52))
-        end
-    end
-    return lo, hi
+	local bit = require('bit')
+	local lo, hi = 0, 0
+	for i = 1, #lowered do
+		local b = lowered:byte(i)
+		if b >= 97 and b <= 122 then
+			lo = bit.bor(lo, bit.lshift(1, b - 97))
+		elseif b == 95 then
+			lo = bit.bor(lo, bit.lshift(1, 26))
+		elseif b >= 48 and b <= 51 then
+			lo = bit.bor(lo, bit.lshift(1, 27 + b - 48))
+		elseif b >= 52 and b <= 57 then
+			hi = bit.bor(hi, bit.lshift(1, b - 52))
+		end
+	end
+	return lo, hi
 end
 
 --- Score `query` as a case-insensitive subsequence of `text`.
@@ -177,12 +177,12 @@ end
 ---@param text string
 ---@return number|nil score, or nil when `query` is not a subsequence
 function M.score(query, text)
-    local qchars = {}
-    for i = 1, #query do
-        local char, twin = query_chars(query:byte(i))
-        qchars[i] = { char = char, twin = twin }
-    end
-    return score_chars(qchars, #query, text)
+	local qchars = {}
+	for i = 1, #query do
+		local char, twin = query_chars(query:byte(i))
+		qchars[i] = { char = char, twin = twin }
+	end
+	return score_chars(qchars, #query, text)
 end
 
 --- Rank `entries` against `query`. An empty query serves the entries
@@ -191,67 +191,64 @@ end
 ---@param query string
 ---@return table[] ranked subset of `entries`
 local function rank(entries, query)
-    if query == '' then
-        local out = {}
-        for i, entry in ipairs(entries) do
-            out[i] = entry
-        end
-        return out
-    end
-    local qchars = {}
-    local lchars = {}
-    local lquery = query:lower()
-    for i = 1, #query do
-        local char, twin = query_chars(query:byte(i))
-        qchars[i] = { char = char, twin = twin }
-        lchars[i] = lquery:sub(i, i)
-    end
-    local qlo, qhi = M.presence(lquery)
-    local bit = require('bit')
-    -- Counting sort, not a comparator sort: every per-character
-    -- weight is 1, 2 or +0.5, so score * 2 is an exact integer key
-    -- with at most 5 * #query distinct values. Entries are appended
-    -- to their bucket in incoming order, which makes the sort stable
-    -- by construction -- score descending, ties in server order --
-    -- and removes the comparator-call cost that dominated when a
-    -- short query matched most of a 20k set.
-    local buckets = {}
-    local max_key = 0
-    for _, entry in ipairs(entries) do
-        local sc
-        if
-            entry.mask_lo ~= nil
-            and (bit.band(entry.mask_lo, qlo) ~= qlo or bit.band(entry.mask_hi, qhi) ~= qhi)
-        then
-            sc = nil
-        elseif type(entry.lower) == 'string' then
-            sc = score_lowered(lchars, #query, entry.text, entry.lower)
-        else
-            sc = score_chars(qchars, #query, entry.text)
-        end
-        if sc then
-            local key = math.floor(sc * 2 + 0.5)
-            local bucket = buckets[key]
-            if bucket == nil then
-                bucket = {}
-                buckets[key] = bucket
-            end
-            bucket[#bucket + 1] = entry
-            if key > max_key then
-                max_key = key
-            end
-        end
-    end
-    local out = {}
-    for key = max_key, 0, -1 do
-        local bucket = buckets[key]
-        if bucket ~= nil then
-            for _, entry in ipairs(bucket) do
-                out[#out + 1] = entry
-            end
-        end
-    end
-    return out
+	if query == '' then
+		local out = {}
+		for i, entry in ipairs(entries) do
+			out[i] = entry
+		end
+		return out
+	end
+	local qchars = {}
+	local lchars = {}
+	local lquery = query:lower()
+	for i = 1, #query do
+		local char, twin = query_chars(query:byte(i))
+		qchars[i] = { char = char, twin = twin }
+		lchars[i] = lquery:sub(i, i)
+	end
+	local qlo, qhi = M.presence(lquery)
+	local bit = require('bit')
+	-- Counting sort, not a comparator sort: every per-character
+	-- weight is 1, 2 or +0.5, so score * 2 is an exact integer key
+	-- with at most 5 * #query distinct values. Entries are appended
+	-- to their bucket in incoming order, which makes the sort stable
+	-- by construction -- score descending, ties in server order --
+	-- and removes the comparator-call cost that dominated when a
+	-- short query matched most of a 20k set.
+	local buckets = {}
+	local max_key = 0
+	for _, entry in ipairs(entries) do
+		local sc
+		if entry.mask_lo ~= nil and (bit.band(entry.mask_lo, qlo) ~= qlo or bit.band(entry.mask_hi, qhi) ~= qhi) then
+			sc = nil
+		elseif type(entry.lower) == 'string' then
+			sc = score_lowered(lchars, #query, entry.text, entry.lower)
+		else
+			sc = score_chars(qchars, #query, entry.text)
+		end
+		if sc then
+			local key = math.floor(sc * 2 + 0.5)
+			local bucket = buckets[key]
+			if bucket == nil then
+				bucket = {}
+				buckets[key] = bucket
+			end
+			bucket[#bucket + 1] = entry
+			if key > max_key then
+				max_key = key
+			end
+		end
+	end
+	local out = {}
+	for key = max_key, 0, -1 do
+		local bucket = buckets[key]
+		if bucket ~= nil then
+			for _, entry in ipairs(bucket) do
+				out[#out + 1] = entry
+			end
+		end
+	end
+	return out
 end
 
 --- Full filter: rank a complete candidate set against `query`.
@@ -259,7 +256,7 @@ end
 ---@param query string
 ---@return table[]
 function M.filter(entries, query)
-    return rank(entries, query)
+	return rank(entries, query)
 end
 
 --- Incremental refilter: rank the previous result set against a new
@@ -271,7 +268,7 @@ end
 ---@param query string
 ---@return table[]
 function M.refilter(previous, query)
-    return rank(previous, query)
+	return rank(previous, query)
 end
 
 return M

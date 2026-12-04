@@ -11,25 +11,25 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    return {
-        'fmt',
-        assert(context.tempfile),
-    }
+	return {
+		'fmt',
+		assert(context.tempfile),
+	}
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'kcl',
-    args = build_args,
-    mode = 'tempfile',
-    output = 'file',
-    cwd = nil,
-    env = {},
-    root_markers = { 'kcl.mod', '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = 'kcl',
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'kcl',
+	args = build_args,
+	mode = 'tempfile',
+	output = 'file',
+	cwd = nil,
+	env = {},
+	root_markers = { 'kcl.mod', '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = 'kcl',
+	decode = nil,
+	pre_transform = nil,
 }

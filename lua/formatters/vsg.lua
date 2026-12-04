@@ -12,25 +12,25 @@
 -- so both 0 and 1 are accepted; anything else is a real error.
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = function(context)
-        return {
-            '--fix',
-            '-f',
-            assert(context.tempfile),
-        }
-    end,
-    automatic = true,
-    cmd = 'vsg',
-    cwd = nil,
-    decode = nil,
-    description = 'VHDL style fixer; `--fix -f` rewrites a private tempfile in place',
-    env = {},
-    exit_codes = { 0, 1 },
-    extension = 'vhd',
-    filetypes = { 'vhdl' },
-    mode = 'tempfile',
-    output = 'file',
-    pre_transform = nil,
-    root_markers = {},
+	allow_empty = false,
+	args = function(context)
+		return {
+			'--fix',
+			'-f',
+			assert(context.tempfile),
+		}
+	end,
+	automatic = true,
+	cmd = 'vsg',
+	cwd = nil,
+	decode = nil,
+	description = 'VHDL style fixer; `--fix -f` rewrites a private tempfile in place',
+	env = {},
+	exit_codes = { 0, 1 },
+	extension = 'vhd',
+	filetypes = { 'vhdl' },
+	mode = 'tempfile',
+	output = 'file',
+	pre_transform = nil,
+	root_markers = {},
 }

@@ -20,18 +20,18 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    local stdin_path = context.filename ~= '' and context.filename or 'stdin.php'
-    return { '--stdin-path=' .. stdin_path, '-' }
+	local stdin_path = context.filename ~= '' and context.filename or 'stdin.php'
+	return { '--stdin-path=' .. stdin_path, '-' }
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'phpcbf',
-    exit_codes = { 0, 1 },
-    extension = 'php',
-    mode = 'stdin',
-    output = 'stdout',
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'phpcbf',
+	exit_codes = { 0, 1 },
+	extension = 'php',
+	mode = 'stdin',
+	output = 'stdout',
 }

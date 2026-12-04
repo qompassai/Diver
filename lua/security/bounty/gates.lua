@@ -17,18 +17,18 @@
 local M = {}
 
 local KINDS = {
-    finding = true,
-    scope = true,
-    submission = true,
+	finding = true,
+	scope = true,
+	submission = true,
 }
 
 ---Validate a gate kind and target slug. Slugs are path-safe by construction.
 ---@param kind string One of 'scope', 'finding', 'submission'.
 ---@param target string Program or report slug; must be path-safe.
 local function check_args(kind, target)
-    assert(KINDS[kind], "gates: unknown gate kind '" .. tostring(kind) .. "'")
-    assert(type(target) == 'string' and target ~= '', 'gates: target must be a nonempty string')
-    assert(target:match('^[A-Za-z0-9_%.%-]+$'), 'gates: target must be path-safe (letters, digits, _, ., -)')
+	assert(KINDS[kind], "gates: unknown gate kind '" .. tostring(kind) .. "'")
+	assert(type(target) == 'string' and target ~= '', 'gates: target must be a nonempty string')
+	assert(target:match('^[A-Za-z0-9_%.%-]+$'), 'gates: target must be path-safe (letters, digits, _, ., -)')
 end
 
 ---Full path of the marker file for one gate.
@@ -36,7 +36,7 @@ end
 ---@param target string Program or report slug.
 ---@return string
 local function marker_path(kind, target)
-    return M.root() .. '/' .. target .. '/' .. kind .. '.approved'
+	return M.root() .. '/' .. target .. '/' .. kind .. '.approved'
 end
 
 ---Open a gate. This is the conscious human act -- nothing calls this
@@ -46,18 +46,18 @@ end
 ---@param note? string Why this was approved (recorded in the marker).
 ---@return string path The marker file written.
 function M.approve(kind, target, note)
-    check_args(kind, target)
-    assert(note == nil or type(note) == 'string', 'gates.approve: note must be a string')
-    local path = marker_path(kind, target)
-    vim.fn.mkdir(vim.fn.fnamemodify(path, ':h'), 'p')
-    local lines = {
-        'approved_at=' .. os.date('!%Y-%m-%dT%H:%M:%SZ'),
-        'kind=' .. kind,
-        'target=' .. target,
-        'note=' .. (note or ''),
-    }
-    vim.fn.writefile(lines, path)
-    return path
+	check_args(kind, target)
+	assert(note == nil or type(note) == 'string', 'gates.approve: note must be a string')
+	local path = marker_path(kind, target)
+	vim.fn.mkdir(vim.fn.fnamemodify(path, ':h'), 'p')
+	local lines = {
+		'approved_at=' .. os.date('!%Y-%m-%dT%H:%M:%SZ'),
+		'kind=' .. kind,
+		'target=' .. target,
+		'note=' .. (note or ''),
+	}
+	vim.fn.writefile(lines, path)
+	return path
 end
 
 ---Is this gate currently open?
@@ -65,8 +65,8 @@ end
 ---@param target string Program or report slug.
 ---@return boolean
 function M.is_open(kind, target)
-    check_args(kind, target)
-    return vim.uv.fs_stat(marker_path(kind, target)) ~= nil
+	check_args(kind, target)
+	return vim.uv.fs_stat(marker_path(kind, target)) ~= nil
 end
 
 ---Revoke (close) a gate by deleting its marker file.
@@ -74,31 +74,31 @@ end
 ---@param target string Program or report slug.
 ---@return boolean removed True when a marker existed and was deleted.
 function M.revoke(kind, target)
-    check_args(kind, target)
-    local path = marker_path(kind, target)
-    if vim.uv.fs_stat(path) == nil then
-        return false
-    end
-    vim.fn.delete(path)
-    return true
+	check_args(kind, target)
+	local path = marker_path(kind, target)
+	if vim.uv.fs_stat(path) == nil then
+		return false
+	end
+	vim.fn.delete(path)
+	return true
 end
 
 ---Directory that holds all approval marker files.
 ---@return string
 function M.root()
-    return vim.fn.expand('~/security/bugbounties/gates')
+	return vim.fn.expand('~/security/bugbounties/gates')
 end
 
 ---Report the state of all three gates for one target.
 ---@param target string Program or report slug.
 ---@return { scope: boolean, finding: boolean, submission: boolean }
 function M.status(target)
-    assert(type(target) == 'string' and target ~= '', 'gates.status: target must be a nonempty string')
-    return {
-        scope = M.is_open('scope', target),
-        finding = M.is_open('finding', target),
-        submission = M.is_open('submission', target),
-    }
+	assert(type(target) == 'string' and target ~= '', 'gates.status: target must be a nonempty string')
+	return {
+		scope = M.is_open('scope', target),
+		finding = M.is_open('finding', target),
+		submission = M.is_open('submission', target),
+	}
 end
 
 return M

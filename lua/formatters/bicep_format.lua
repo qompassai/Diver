@@ -14,26 +14,26 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'bicep' then
-        error('bicep_format requires the bicep filetype')
-    end
+	if context.filetype ~= 'bicep' then
+		error('bicep_format requires the bicep filetype')
+	end
 
-    return { 'format', assert(context.tempfile) }
+	return { 'format', assert(context.tempfile) }
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'bicep',
-    args = build_args,
-    mode = 'tempfile',
-    output = 'file',
-    cwd = nil,
-    env = {},
-    root_markers = { '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = nil,
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'bicep',
+	args = build_args,
+	mode = 'tempfile',
+	output = 'file',
+	cwd = nil,
+	env = {},
+	root_markers = { '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = nil,
+	decode = nil,
+	pre_transform = nil,
 }

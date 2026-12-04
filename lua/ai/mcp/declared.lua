@@ -48,112 +48,112 @@ local LANG_MCP_MODULES = { 'elixir', 'go', 'nix', 'sf' }
 ---@param problems McpDeclaredProblem[]
 ---@return McpServerEntry? copy validated copy with declared = true
 local function lang_entry(modname, entry, problems)
-    local source = 'config.lang.' .. modname
-    if type(entry) ~= 'table' then
-        problems[#problems + 1] = { index = 0, err = source .. ': mcp_servers entry must be a table' }
-        return nil
-    end
-    local copy = vim.deepcopy(entry)
-    if type(copy.command) == 'string' and copy.command:sub(1, 1) ~= '/' then
-        if type(vim.fn.exepath) ~= 'function' then
-            -- No resolver in this environment (bare test stubs): the entry
-            -- cannot be collected here; that is not a data problem.
-            return nil
-        end
-        local ok, resolved = pcall(vim.fn.exepath, copy.command)
-        if not ok or resolved == '' then
-            problems[#problems + 1] = {
-                index = 0,
-                err = source .. ': cannot resolve command on PATH: ' .. copy.command,
-            }
-            return nil
-        end
-        copy.command = resolved
-    end
-    local valid, err = registry.validate(copy, { require_executable = false })
-    if not valid then
-        problems[#problems + 1] = { index = 0, err = source .. ': ' .. err }
-        return nil
-    end
-    local sok, serr = secrets.validate_refs(copy.secrets)
-    if not sok then
-        problems[#problems + 1] = { index = 0, err = source .. ': ' .. serr }
-        return nil
-    end
-    copy.declared = true
-    return copy
+	local source = 'config.lang.' .. modname
+	if type(entry) ~= 'table' then
+		problems[#problems + 1] = { index = 0, err = source .. ': mcp_servers entry must be a table' }
+		return nil
+	end
+	local copy = vim.deepcopy(entry)
+	if type(copy.command) == 'string' and copy.command:sub(1, 1) ~= '/' then
+		if type(vim.fn.exepath) ~= 'function' then
+			-- No resolver in this environment (bare test stubs): the entry
+			-- cannot be collected here; that is not a data problem.
+			return nil
+		end
+		local ok, resolved = pcall(vim.fn.exepath, copy.command)
+		if not ok or resolved == '' then
+			problems[#problems + 1] = {
+				index = 0,
+				err = source .. ': cannot resolve command on PATH: ' .. copy.command,
+			}
+			return nil
+		end
+		copy.command = resolved
+	end
+	local valid, err = registry.validate(copy, { require_executable = false })
+	if not valid then
+		problems[#problems + 1] = { index = 0, err = source .. ': ' .. err }
+		return nil
+	end
+	local sok, serr = secrets.validate_refs(copy.secrets)
+	if not sok then
+		problems[#problems + 1] = { index = 0, err = source .. ': ' .. serr }
+		return nil
+	end
+	copy.declared = true
+	return copy
 end
 
 ---@return McpServerEntry[] active enabled and valid, each with declared = true
 ---@return McpDeclaredProblem[] problems
 ---@return McpServerEntry[] all every valid declaration, each with declared = true
 function M.load()
-    local ok, declarations = pcall(require, 'ai.mcp.declared_servers')
-    if not ok then
-        local msg = tostring(declarations):sub(1, 120)
-        return {}, { { index = 0, err = 'cannot load declared_servers: ' .. msg } }, {}
-    end
-    if type(declarations) ~= 'table' then
-        return {}, { { index = 0, err = 'declared_servers must return a table' } }, {}
-    end
-    local active = {}
-    local all = {}
-    local problems = {}
-    local seen = {}
-    local claimed = {}
-    for index, entry in ipairs(declarations) do
-        local valid, err = registry.validate(entry, { require_executable = false })
-        if not valid then
-            problems[#problems + 1] = { index = index, err = err }
-        else
-            local sok, serr = secrets.validate_refs(entry.secrets)
-            if not sok then
-                problems[#problems + 1] = { index = index, err = serr }
-            elseif seen[entry.name] then
-                problems[#problems + 1] = { index = index, err = 'duplicate declared name: ' .. entry.name }
-            else
-                if not claimed[entry.name] then
-                    claimed[entry.name] = true
-                    local declared_copy = vim.deepcopy(entry)
-                    declared_copy.declared = true
-                    all[#all + 1] = declared_copy
-                end
-                if entry.enabled then
-                    seen[entry.name] = true
-                    local copy = vim.deepcopy(entry)
-                    copy.declared = true
-                    active[#active + 1] = copy
-                end
-            end
-        end
-    end
-    for _, modname in ipairs(LANG_MCP_MODULES) do
-        local lok, lang = pcall(require, 'config.lang.' .. modname)
-        if lok and type(lang) == 'table' and type(lang.mcp_servers) == 'table' then
-            for _, entry in ipairs(lang.mcp_servers) do
-                local copy = lang_entry(modname, entry, problems)
-                if copy ~= nil then
-                    if claimed[copy.name] then
-                        problems[#problems + 1] = {
-                            index = 0,
-                            err = 'config.lang.'
-                                .. modname
-                                .. ': duplicate declared name: '
-                                .. copy.name
-                                .. ' (earlier declaration wins)',
-                        }
-                    else
-                        claimed[copy.name] = true
-                        all[#all + 1] = copy
-                        if copy.enabled then
-                            active[#active + 1] = vim.deepcopy(copy)
-                        end
-                    end
-                end
-            end
-        end
-    end
-    return active, problems, all
+	local ok, declarations = pcall(require, 'ai.mcp.declared_servers')
+	if not ok then
+		local msg = tostring(declarations):sub(1, 120)
+		return {}, { { index = 0, err = 'cannot load declared_servers: ' .. msg } }, {}
+	end
+	if type(declarations) ~= 'table' then
+		return {}, { { index = 0, err = 'declared_servers must return a table' } }, {}
+	end
+	local active = {}
+	local all = {}
+	local problems = {}
+	local seen = {}
+	local claimed = {}
+	for index, entry in ipairs(declarations) do
+		local valid, err = registry.validate(entry, { require_executable = false })
+		if not valid then
+			problems[#problems + 1] = { index = index, err = err }
+		else
+			local sok, serr = secrets.validate_refs(entry.secrets)
+			if not sok then
+				problems[#problems + 1] = { index = index, err = serr }
+			elseif seen[entry.name] then
+				problems[#problems + 1] = { index = index, err = 'duplicate declared name: ' .. entry.name }
+			else
+				if not claimed[entry.name] then
+					claimed[entry.name] = true
+					local declared_copy = vim.deepcopy(entry)
+					declared_copy.declared = true
+					all[#all + 1] = declared_copy
+				end
+				if entry.enabled then
+					seen[entry.name] = true
+					local copy = vim.deepcopy(entry)
+					copy.declared = true
+					active[#active + 1] = copy
+				end
+			end
+		end
+	end
+	for _, modname in ipairs(LANG_MCP_MODULES) do
+		local lok, lang = pcall(require, 'config.lang.' .. modname)
+		if lok and type(lang) == 'table' and type(lang.mcp_servers) == 'table' then
+			for _, entry in ipairs(lang.mcp_servers) do
+				local copy = lang_entry(modname, entry, problems)
+				if copy ~= nil then
+					if claimed[copy.name] then
+						problems[#problems + 1] = {
+							index = 0,
+							err = 'config.lang.'
+								.. modname
+								.. ': duplicate declared name: '
+								.. copy.name
+								.. ' (earlier declaration wins)',
+						}
+					else
+						claimed[copy.name] = true
+						all[#all + 1] = copy
+						if copy.enabled then
+							active[#active + 1] = vim.deepcopy(copy)
+						end
+					end
+				end
+			end
+		end
+	end
+	return active, problems, all
 end
 
 return M

@@ -18,53 +18,53 @@ local pipeline = require('ai.builder.pipeline')
 
 ---@param result table Pipeline outcome.
 local function finish_notification(result)
-    assert(type(result) == 'table', 'finish_notification expects a result')
-    if result.status == 'done' then
-        vim.notify('builder: wrote ' .. #result.created .. ' file(s)', vim.log.levels.INFO)
-    elseif result.status == 'aborted' then
-        vim.notify('builder: aborted at stage ' .. tostring(result.stage), vim.log.levels.WARN)
-    else
-        vim.notify('builder: ' .. tostring(result.message), vim.log.levels.ERROR)
-    end
+	assert(type(result) == 'table', 'finish_notification expects a result')
+	if result.status == 'done' then
+		vim.notify('builder: wrote ' .. #result.created .. ' file(s)', vim.log.levels.INFO)
+	elseif result.status == 'aborted' then
+		vim.notify('builder: aborted at stage ' .. tostring(result.stage), vim.log.levels.WARN)
+	else
+		vim.notify('builder: ' .. tostring(result.message), vim.log.levels.ERROR)
+	end
 end
 
 local function resume()
-    local session, load_err = pipeline.load_session()
-    if session == nil then
-        vim.notify('builder: ' .. tostring(load_err), vim.log.levels.WARN)
-        return
-    end
-    pipeline.resume(session, {}, finish_notification)
+	local session, load_err = pipeline.load_session()
+	if session == nil then
+		vim.notify('builder: ' .. tostring(load_err), vim.log.levels.WARN)
+		return
+	end
+	pipeline.resume(session, {}, finish_notification)
 end
 
 local function start()
-    menu.interactive(function(spec, err)
-        if spec == nil then
-            vim.notify('builder: ' .. tostring(err), vim.log.levels.WARN)
-            return
-        end
-        pipeline.run(spec, {}, finish_notification)
-    end)
+	menu.interactive(function(spec, err)
+		if spec == nil then
+			vim.notify('builder: ' .. tostring(err), vim.log.levels.WARN)
+			return
+		end
+		pipeline.run(spec, {}, finish_notification)
+	end)
 end
 
 api.nvim_create_user_command('AiBuild', start, {
-    desc = 'Start an interactive application-builder session',
+	desc = 'Start an interactive application-builder session',
 })
 
 api.nvim_create_user_command('AiBuildResume', resume, {
-    desc = 'Resume the last builder session',
+	desc = 'Resume the last builder session',
 })
 
 ---@param lhs string
 ---@param command string Ex command name, without the leading ':'.
 ---@param desc string
 local function add_keymap(lhs, command, desc)
-    assert(type(lhs) == 'string', 'add_keymap expects a lhs')
-    assert(type(command) == 'string', 'add_keymap expects a command')
-    if vim.fn.maparg(lhs, 'n') ~= '' then
-        return
-    end
-    vim.keymap.set('n', lhs, '<Cmd>' .. command .. '<CR>', { desc = desc, silent = true })
+	assert(type(lhs) == 'string', 'add_keymap expects a lhs')
+	assert(type(command) == 'string', 'add_keymap expects a command')
+	if vim.fn.maparg(lhs, 'n') ~= '' then
+		return
+	end
+	vim.keymap.set('n', lhs, '<Cmd>' .. command .. '<CR>', { desc = desc, silent = true })
 end
 
 add_keymap('<LocalLeader>aB', 'AiBuildResume', 'Builder: resume last session')

@@ -14,30 +14,30 @@ local NIMPRETTY_WIDTH = 100
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'nim' then
-        error('nimpretty requires the nim filetype')
-    end
+	if context.filetype ~= 'nim' then
+		error('nimpretty requires the nim filetype')
+	end
 
-    return {
-        '--stdin',
-        '--indent:' .. tostring(NIMPRETTY_INDENT),
-        '--maxLineLen:' .. tostring(NIMPRETTY_WIDTH),
-    }
+	return {
+		'--stdin',
+		'--indent:' .. tostring(NIMPRETTY_INDENT),
+		'--maxLineLen:' .. tostring(NIMPRETTY_WIDTH),
+	}
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'nimpretty',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = nil,
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'nimpretty',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = nil,
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { '.git' },
 }

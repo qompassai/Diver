@@ -31,43 +31,43 @@ local M = {}
 
 ---@type AiKvPolicy
 local POLICY = {
-    version = 1,
-    source = 'DeepSeek-V4.1-Flash, arXiv:2609.19969, Sec. 2.4.4 (guidelines; not an implementation)',
-    components = {
-        engram = {
-            min_bits = 8,
-            recommended = 'fp8',
-            note = 'Engram memory embeddings/projections stay at 8-bit.',
-        },
-        global_kv = {
-            min_bits = 4,
-            recommended = 'fp4',
-            note = 'Global KV tolerates 4-bit with quantization-aware training.',
-        },
-        indexer_k = {
-            min_bits = 4,
-            recommended = 'fp4',
-            note = 'Indexer keys tolerate 4-bit.',
-        },
-        indexer_q = {
-            min_bits = 4,
-            recommended = 'fp4',
-            note = 'Indexer queries tolerate 4-bit.',
-        },
-        local_kv = {
-            min_bits = 8,
-            recommended = 'fp8',
-            note = 'Local/SWA KV is quantization-sensitive; keep 8-bit or higher.',
-        },
-    },
+	version = 1,
+	source = 'DeepSeek-V4.1-Flash, arXiv:2609.19969, Sec. 2.4.4 (guidelines; not an implementation)',
+	components = {
+		engram = {
+			min_bits = 8,
+			recommended = 'fp8',
+			note = 'Engram memory embeddings/projections stay at 8-bit.',
+		},
+		global_kv = {
+			min_bits = 4,
+			recommended = 'fp4',
+			note = 'Global KV tolerates 4-bit with quantization-aware training.',
+		},
+		indexer_k = {
+			min_bits = 4,
+			recommended = 'fp4',
+			note = 'Indexer keys tolerate 4-bit.',
+		},
+		indexer_q = {
+			min_bits = 4,
+			recommended = 'fp4',
+			note = 'Indexer queries tolerate 4-bit.',
+		},
+		local_kv = {
+			min_bits = 8,
+			recommended = 'fp8',
+			note = 'Local/SWA KV is quantization-sensitive; keep 8-bit or higher.',
+		},
+	},
 }
 
 -- Aliases accepted by M.recommend; canonical names are the keys above.
 local COMPONENT_ALIASES = {
-    index_key = 'indexer_k',
-    index_query = 'indexer_q',
-    sliding_window_kv = 'local_kv',
-    swa_kv = 'local_kv',
+	index_key = 'indexer_k',
+	index_query = 'indexer_q',
+	sliding_window_kv = 'local_kv',
+	swa_kv = 'local_kv',
 }
 
 -- Fixed check order so validate() output is deterministic.
@@ -77,30 +77,30 @@ local COMPONENT_ORDER = { 'global_kv', 'local_kv', 'indexer_q', 'indexer_k', 'en
 -- Which validate() cfg field feeds each component. indexer_q and
 -- indexer_k share the indexer_bits field; both are reported.
 local COMPONENT_FIELDS = {
-    engram = 'engram_bits',
-    global_kv = 'kv_bits',
-    indexer_k = 'indexer_bits',
-    indexer_q = 'indexer_bits',
-    local_kv = 'swa_bits',
+	engram = 'engram_bits',
+	global_kv = 'kv_bits',
+	indexer_k = 'indexer_bits',
+	indexer_q = 'indexer_bits',
+	local_kv = 'swa_bits',
 }
 
 ---Return a deep copy of the policy table. Callers may mutate the
 ---copy; the module's canonical policy never changes.
 ---@return AiKvPolicy
 function M.policy()
-    return vim.deepcopy(POLICY)
+	return vim.deepcopy(POLICY)
 end
 
 ---@param component any
 ---@return string? canonical
 local function canonical_component(component)
-    if type(component) ~= 'string' then
-        return nil
-    end
-    if POLICY.components[component] ~= nil then
-        return component
-    end
-    return COMPONENT_ALIASES[component]
+	if type(component) ~= 'string' then
+		return nil
+	end
+	if POLICY.components[component] ~= nil then
+		return component
+	end
+	return COMPONENT_ALIASES[component]
 end
 
 ---Recommended precision label for a policy component, e.g. 'fp4'.
@@ -109,11 +109,11 @@ end
 ---@return string? precision
 ---@return string? err
 function M.recommend(component)
-    local canonical = canonical_component(component)
-    if canonical == nil then
-        return nil, 'recommend: unknown component ' .. vim.inspect(component)
-    end
-    return POLICY.components[canonical].recommended, nil
+	local canonical = canonical_component(component)
+	if canonical == nil then
+		return nil, 'recommend: unknown component ' .. vim.inspect(component)
+	end
+	return POLICY.components[canonical].recommended, nil
 end
 
 ---@param violations string[]
@@ -121,19 +121,19 @@ end
 ---@param component string
 ---@param bits any
 local function check_bits(violations, field, component, bits)
-    local rule = POLICY.components[component]
-    if type(bits) ~= 'number' or bits % 1 ~= 0 or bits < 1 then
-        violations[#violations + 1] = field .. ': must be a positive integer number of bits'
-        return
-    end
-    if bits < rule.min_bits then
-        violations[#violations + 1] = component
-            .. ': '
-            .. tostring(bits)
-            .. ' bits below policy minimum of '
-            .. tostring(rule.min_bits)
-            .. ' bits'
-    end
+	local rule = POLICY.components[component]
+	if type(bits) ~= 'number' or bits % 1 ~= 0 or bits < 1 then
+		violations[#violations + 1] = field .. ': must be a positive integer number of bits'
+		return
+	end
+	if bits < rule.min_bits then
+		violations[#violations + 1] = component
+			.. ': '
+			.. tostring(bits)
+			.. ' bits below policy minimum of '
+			.. tostring(rule.min_bits)
+			.. ' bits'
+	end
 end
 
 ---Validate an inference setup against the policy. cfg fields are all
@@ -147,25 +147,25 @@ end
 ---@return string[]? violations empty when compliant; deterministic order
 ---@return string? err
 function M.validate(cfg)
-    if type(cfg) ~= 'table' then
-        return nil, 'validate: cfg must be a table'
-    end
-    ---@type string[]
-    local violations = {}
-    for _, component in ipairs(COMPONENT_ORDER) do
-        local field = COMPONENT_FIELDS[component]
-        if cfg[field] ~= nil then
-            check_bits(violations, field, component, cfg[field])
-        end
-    end
-    if cfg.rope_order ~= nil then
-        if cfg.rope_order ~= 'after' then
-            violations[#violations + 1] = 'rope_order: quantizing '
-                .. vim.inspect(cfg.rope_order)
-                .. ' RoPE violates policy (must quantize after RoPE)'
-        end
-    end
-    return violations, nil
+	if type(cfg) ~= 'table' then
+		return nil, 'validate: cfg must be a table'
+	end
+	---@type string[]
+	local violations = {}
+	for _, component in ipairs(COMPONENT_ORDER) do
+		local field = COMPONENT_FIELDS[component]
+		if cfg[field] ~= nil then
+			check_bits(violations, field, component, cfg[field])
+		end
+	end
+	if cfg.rope_order ~= nil then
+		if cfg.rope_order ~= 'after' then
+			violations[#violations + 1] = 'rope_order: quantizing '
+				.. vim.inspect(cfg.rope_order)
+				.. ' RoPE violates policy (must quantize after RoPE)'
+		end
+	end
+	return violations, nil
 end
 
 return M

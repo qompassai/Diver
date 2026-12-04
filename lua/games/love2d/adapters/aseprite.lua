@@ -22,18 +22,18 @@ local MANIFEST_ASSETS_MAX = 256
 local MANIFEST_KINDS = { json = true, ogg = true, png = true, wav = true }
 
 M.asset_interchange = {
-    capabilities = {
-        'sprite sheets from the games/aseprite/import.lua pipeline '
-            .. '(bg removal, nearest-neighbor downscale, palette quantization)',
-        'tagged animations via Aseprite JSON export, consumed by peachy with tags intact',
-        'LuaJIT-compatible PNG dimension probing for frame-size math (no string.unpack)',
-    },
-    limits = {
-        'no runtime interop: Aseprite never runs inside LÖVE; interchange is files only',
-        'the Aseprite CLI path leaves palette quantization manual (Sprite > Color Mode > Indexed)',
-        'peachy reads the exported JSON + sheet, not .ase project files directly',
-    },
-    runtime_interop = false,
+	capabilities = {
+		'sprite sheets from the games/aseprite/import.lua pipeline '
+			.. '(bg removal, nearest-neighbor downscale, palette quantization)',
+		'tagged animations via Aseprite JSON export, consumed by peachy with tags intact',
+		'LuaJIT-compatible PNG dimension probing for frame-size math (no string.unpack)',
+	},
+	limits = {
+		'no runtime interop: Aseprite never runs inside LÖVE; interchange is files only',
+		'the Aseprite CLI path leaves palette quantization manual (Sprite > Color Mode > Indexed)',
+		'peachy reads the exported JSON + sheet, not .ase project files directly',
+	},
+	runtime_interop = false,
 }
 
 M.engine_key = 'aseprite'
@@ -48,15 +48,15 @@ M.love_version_requirement = '11.5'
 
 ---Recommended packaging conventions for Aseprite-sourced assets.
 M.package_config = {
-    asset_dirs = { 'assets', 'sprites' },
-    include_exts = { '.png', '.json', '.ogg', '.wav' },
+	asset_dirs = { 'assets', 'sprites' },
+	include_exts = { '.png', '.json', '.ogg', '.wav' },
 }
 
 ---Recommended conf.lua values for LÖVE projects consuming Aseprite
 ---assets. Convention only; nothing reads or enforces these.
 M.run_config = {
-    identity = 'diver-aseprite-love',
-    window = { height = 720, resizable = true, vsync = 1, width = 1280 },
+	identity = 'diver-aseprite-love',
+	window = { height = 720, resizable = true, vsync = 1, width = 1280 },
 }
 
 ---Locate the Aseprite binary. Returns nil when absent: the adapter
@@ -64,10 +64,10 @@ M.run_config = {
 ---@return string? path
 ---@return string? err
 function M.detect_tooling()
-    if vim.fn.executable('aseprite') == 1 then
-        return 'aseprite', nil
-    end
-    return nil, 'aseprite binary not found on PATH'
+	if vim.fn.executable('aseprite') == 1 then
+		return 'aseprite', nil
+	end
+	return nil, 'aseprite binary not found on PATH'
 end
 
 ---@class AsepriteInterchangeAsset
@@ -84,19 +84,19 @@ end
 ---@param asset any
 ---@return string? err
 local function validate_asset(asset)
-    if type(asset) ~= 'table' then
-        return 'manifest asset must be a table'
-    end
-    if type(asset.path) ~= 'string' or asset.path == '' then
-        return 'manifest asset path must be a non-empty string'
-    end
-    if asset.path:find('..', 1, true) ~= nil then
-        return 'manifest asset path must not contain ..'
-    end
-    if MANIFEST_KINDS[asset.kind] ~= true then
-        return 'manifest asset kind must be one of png, json, ogg, wav'
-    end
-    return nil
+	if type(asset) ~= 'table' then
+		return 'manifest asset must be a table'
+	end
+	if type(asset.path) ~= 'string' or asset.path == '' then
+		return 'manifest asset path must be a non-empty string'
+	end
+	if asset.path:find('..', 1, true) ~= nil then
+		return 'manifest asset path must not contain ..'
+	end
+	if MANIFEST_KINDS[asset.kind] ~= true then
+		return 'manifest asset kind must be one of png, json, ogg, wav'
+	end
+	return nil
 end
 
 ---Validate an interchange manifest for this adapter. Pure: rejects
@@ -105,25 +105,25 @@ end
 ---@return boolean ok
 ---@return string? err
 function M.validate_interchange_manifest(manifest)
-    if type(manifest) ~= 'table' then
-        return false, 'manifest must be a table'
-    end
-    if manifest.engine ~= M.engine_key then
-        return false, 'manifest engine must be ' .. M.engine_key
-    end
-    if type(manifest.assets) ~= 'table' or #manifest.assets == 0 then
-        return false, 'manifest assets must be a non-empty list'
-    end
-    if #manifest.assets > MANIFEST_ASSETS_MAX then
-        return false, 'manifest lists too many assets'
-    end
-    for index, asset in ipairs(manifest.assets) do
-        local err = validate_asset(asset)
-        if err ~= nil then
-            return false, ('manifest asset %d: %s'):format(index, err)
-        end
-    end
-    return true, nil
+	if type(manifest) ~= 'table' then
+		return false, 'manifest must be a table'
+	end
+	if manifest.engine ~= M.engine_key then
+		return false, 'manifest engine must be ' .. M.engine_key
+	end
+	if type(manifest.assets) ~= 'table' or #manifest.assets == 0 then
+		return false, 'manifest assets must be a non-empty list'
+	end
+	if #manifest.assets > MANIFEST_ASSETS_MAX then
+		return false, 'manifest lists too many assets'
+	end
+	for index, asset in ipairs(manifest.assets) do
+		local err = validate_asset(asset)
+		if err ~= nil then
+			return false, ('manifest asset %d: %s'):format(index, err)
+		end
+	end
+	return true, nil
 end
 
 return M

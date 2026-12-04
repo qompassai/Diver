@@ -6,11 +6,11 @@
 local factory = require('games.shared.godot_engine')
 
 return factory.new({
-    binaries = { 'godot4', 'godot', 'Godot', 'Godot_v4' },
-    command_prefix = 'Godot',
-    env_names = { 'NVIM_GODOT_BIN', 'GODOT_BIN', 'GODOT4_BIN' },
-    leader = '<leader>gg',
-    name = 'Godot',
-    output_filetype = 'godot-output',
-    root_markers = { 'project.godot' },
+	binaries = { 'godot4', 'godot', 'Godot', 'Godot_v4' },
+	command_prefix = 'Godot',
+	env_names = { 'NVIM_GODOT_BIN', 'GODOT_BIN', 'GODOT4_BIN' },
+	leader = '<leader>gg',
+	name = 'Godot',
+	output_filetype = 'godot-output',
+	root_markers = { 'project.godot' },
 })

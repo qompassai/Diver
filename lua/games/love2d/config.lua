@@ -27,23 +27,23 @@
 local M = {}
 
 M.binaries = {
-    'love',
+	'love',
 }
 
 M.download_timeout_ms = 120000
 
 M.env_names = {
-    'LOVE_BIN',
-    'NVIM_LOVE_BIN',
+	'LOVE_BIN',
+	'NVIM_LOVE_BIN',
 }
 
 M.group_order = {
-    'Run',
-    'Develop',
-    'Package',
-    'Release',
-    'Library',
-    'Setup',
+	'Run',
+	'Develop',
+	'Package',
+	'Release',
+	'Library',
+	'Setup',
 }
 
 -- Pinned engine release. Bumped deliberately by editing versions.lua's
@@ -72,8 +72,8 @@ M.apidefs_dir = vim.fn.fnamemodify(here, ':h') .. '/apidefs'
 -- the itch user/API key are the operator's own `butler login` session and
 -- are never stored here.
 M.butler = {
-    binary = 'butler',
-    default_channel = 'linux',
+	binary = 'butler',
+	default_channel = 'linux',
 }
 
 ---@type Love2dConfig

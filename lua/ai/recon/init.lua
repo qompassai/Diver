@@ -20,18 +20,18 @@ local did_setup = false
 ---Idempotent setup.
 ---@param opts? ReconSetupOpts
 function M.setup(opts)
-    opts = opts or {}
-    require('ai.recon.gate').setup({ auto_authorize = opts.auto_authorize })
-    require('ai.mcp.skills').setup({ skills_dir = opts.skills_dir })
-    local loaded, errors = require('ai.mcp.skills').scan()
-    for _, err in ipairs(errors) do
-        vim.notify('[recon] skill load warning: ' .. err, vim.log.levels.WARN)
-    end
-    if not did_setup then
-        require('ai.recon.commands').register()
-        did_setup = true
-    end
-    return { skills = loaded, errors = #errors }
+	opts = opts or {}
+	require('ai.recon.gate').setup({ auto_authorize = opts.auto_authorize })
+	require('ai.mcp.skills').setup({ skills_dir = opts.skills_dir })
+	local loaded, errors = require('ai.mcp.skills').scan()
+	for _, err in ipairs(errors) do
+		vim.notify('[recon] skill load warning: ' .. err, vim.log.levels.WARN)
+	end
+	if not did_setup then
+		require('ai.recon.commands').register()
+		did_setup = true
+	end
+	return { skills = loaded, errors = #errors }
 end
 
 return M

@@ -38,55 +38,55 @@ local VALIDATION_LAYER = 'VK_LAYER_KHRONOS_validation'
 ---@param value unknown
 ---@return boolean
 local function nonempty_string(value)
-    return type(value) == 'string' and value ~= ''
+	return type(value) == 'string' and value ~= ''
 end
 
 ---@param value string
 ---@return boolean
 local function has_nul(value)
-    return value:find('%z') ~= nil
+	return value:find('%z') ~= nil
 end
 
 ---@param path string
 ---@return boolean
 local function is_dir(path)
-    local stat = uv.fs_stat(path)
-    return stat ~= nil and stat.type == 'directory'
+	local stat = uv.fs_stat(path)
+	return stat ~= nil and stat.type == 'directory'
 end
 
 ---@param argv string[]
 ---@return string?, string?
 local function system_text(argv)
-    assert(type(argv) == 'table' and #argv > 0, 'argv must be a non-empty table')
+	assert(type(argv) == 'table' and #argv > 0, 'argv must be a non-empty table')
 
-    local ok, result = pcall(vim.system, argv, {
-        text = true,
-        timeout = SYSTEM_TIMEOUT_MS,
-    }, nil)
+	local ok, result = pcall(vim.system, argv, {
+		text = true,
+		timeout = SYSTEM_TIMEOUT_MS,
+	}, nil)
 
-    if not ok then
-        return nil, 'failed to run ' .. argv[1] .. ': ' .. tostring(result)
-    end
+	if not ok then
+		return nil, 'failed to run ' .. argv[1] .. ': ' .. tostring(result)
+	end
 
-    if type(result) ~= 'table' then
-        return nil, argv[1] .. ' returned no result'
-    end
+	if type(result) ~= 'table' then
+		return nil, argv[1] .. ' returned no result'
+	end
 
-    if result.code ~= 0 then
-        return nil, ('%s exited with code %d'):format(argv[1], result.code)
-    end
+	if result.code ~= 0 then
+		return nil, ('%s exited with code %d'):format(argv[1], result.code)
+	end
 
-    local stdout = result.stdout
+	local stdout = result.stdout
 
-    if type(stdout) ~= 'string' then
-        return nil, argv[1] .. ' produced no stdout'
-    end
+	if type(stdout) ~= 'string' then
+		return nil, argv[1] .. ' produced no stdout'
+	end
 
-    if #stdout > OUTPUT_BYTES_MAX then
-        return nil, ('%s output exceeded %d bytes'):format(argv[1], OUTPUT_BYTES_MAX)
-    end
+	if #stdout > OUTPUT_BYTES_MAX then
+		return nil, ('%s output exceeded %d bytes'):format(argv[1], OUTPUT_BYTES_MAX)
+	end
 
-    return stdout
+	return stdout
 end
 
 --- Render a status report as human-readable lines for a scratch
@@ -94,69 +94,69 @@ end
 ---@param report VulkanSdkStatus
 ---@return string[]
 function M.format_status(report)
-    assert(type(report) == 'table', 'format_status requires a status table')
+	assert(type(report) == 'table', 'format_status requires a status table')
 
-    ---@type string[]
-    local lines = {
-        'Vulkan SDK status',
-        '=================',
-        'SDK root: ' .. (report.sdk_root or ('not found (' .. (report.sdk_error or '?') .. ')')),
-        'vulkaninfo: ' .. (report.vulkaninfo and 'present' or 'MISSING'),
-        'Instance version: ' .. (report.instance_version or ('unknown (' .. (report.instance_error or '?') .. ')')),
-        ('Instance layers: %d (validation layer %s)'):format(
-            report.layer_count,
-            report.validation_layer and 'present' or 'MISSING'
-        ),
-        'vkconfig: ' .. (report.vkconfig and 'present' or 'not installed'),
-    }
+	---@type string[]
+	local lines = {
+		'Vulkan SDK status',
+		'=================',
+		'SDK root: ' .. (report.sdk_root or ('not found (' .. (report.sdk_error or '?') .. ')')),
+		'vulkaninfo: ' .. (report.vulkaninfo and 'present' or 'MISSING'),
+		'Instance version: ' .. (report.instance_version or ('unknown (' .. (report.instance_error or '?') .. ')')),
+		('Instance layers: %d (validation layer %s)'):format(
+			report.layer_count,
+			report.validation_layer and 'present' or 'MISSING'
+		),
+		'vkconfig: ' .. (report.vkconfig and 'present' or 'not installed'),
+	}
 
-    if #report.vk_layer_path > 0 then
-        lines[#lines + 1] = 'VK_LAYER_PATH:'
+	if #report.vk_layer_path > 0 then
+		lines[#lines + 1] = 'VK_LAYER_PATH:'
 
-        for _, dir in ipairs(report.vk_layer_path) do
-            lines[#lines + 1] = '  ' .. dir
-        end
-    else
-        lines[#lines + 1] = 'VK_LAYER_PATH: (unset)'
-    end
+		for _, dir in ipairs(report.vk_layer_path) do
+			lines[#lines + 1] = '  ' .. dir
+		end
+	else
+		lines[#lines + 1] = 'VK_LAYER_PATH: (unset)'
+	end
 
-    return lines
+	return lines
 end
 
 ---@return string?, string?
 function M.instance_version()
-    if not M.vulkaninfo_available() then
-        return nil, 'vulkaninfo is not installed or not in PATH'
-    end
+	if not M.vulkaninfo_available() then
+		return nil, 'vulkaninfo is not installed or not in PATH'
+	end
 
-    local output, output_err = system_text({ 'vulkaninfo', '--summary' })
+	local output, output_err = system_text({ 'vulkaninfo', '--summary' })
 
-    if output == nil then
-        return nil, output_err
-    end
+	if output == nil then
+		return nil, output_err
+	end
 
-    local version = M.parse_instance_version(output)
+	local version = M.parse_instance_version(output)
 
-    if version == nil then
-        return nil, 'could not parse Vulkan instance version from vulkaninfo output'
-    end
+	if version == nil then
+		return nil, 'could not parse Vulkan instance version from vulkaninfo output'
+	end
 
-    return version
+	return version
 end
 
 ---@return string[]?, string?
 function M.layers()
-    if not M.vulkaninfo_available() then
-        return nil, 'vulkaninfo is not installed or not in PATH'
-    end
+	if not M.vulkaninfo_available() then
+		return nil, 'vulkaninfo is not installed or not in PATH'
+	end
 
-    local output, output_err = system_text({ 'vulkaninfo', '--summary' })
+	local output, output_err = system_text({ 'vulkaninfo', '--summary' })
 
-    if output == nil then
-        return nil, output_err
-    end
+	if output == nil then
+		return nil, output_err
+	end
 
-    return M.parse_layers(output)
+	return M.parse_layers(output)
 end
 
 --- Parse the "Vulkan Instance Version: 1.4.357" line out of
@@ -164,17 +164,17 @@ end
 ---@param text string
 ---@return string?
 function M.parse_instance_version(text)
-    if type(text) ~= 'string' or text == '' then
-        return nil
-    end
+	if type(text) ~= 'string' or text == '' then
+		return nil
+	end
 
-    local version = text:match('Vulkan Instance Version:%s*(%S+)')
+	local version = text:match('Vulkan Instance Version:%s*(%S+)')
 
-    if version == nil or #version > VERSION_BYTES_MAX then
-        return nil
-    end
+	if version == nil or #version > VERSION_BYTES_MAX then
+		return nil
+	end
 
-    return version
+	return version
 end
 
 --- Parse the "Instance Layers" section of `vulkaninfo --summary`.
@@ -183,59 +183,59 @@ end
 ---@param text string
 ---@return string[]
 function M.parse_layers(text)
-    ---@type string[]
-    local layers = {}
+	---@type string[]
+	local layers = {}
 
-    if type(text) ~= 'string' or text == '' then
-        return layers
-    end
+	if type(text) ~= 'string' or text == '' then
+		return layers
+	end
 
-    local in_section = false
+	local in_section = false
 
-    for line in text:gmatch('[^\r\n]+') do
-        if not in_section then
-            if line:match('^Instance Layers:') ~= nil then
-                in_section = true
-            end
-        else
-            if line:match('^%s*$') ~= nil or line:match('^[A-Z][%a ]+:') ~= nil then
-                break
-            end
+	for line in text:gmatch('[^\r\n]+') do
+		if not in_section then
+			if line:match('^Instance Layers:') ~= nil then
+				in_section = true
+			end
+		else
+			if line:match('^%s*$') ~= nil or line:match('^[A-Z][%a ]+:') ~= nil then
+				break
+			end
 
-            local name = line:match('^%s*(VK_LAYER_[%w_]+)')
+			local name = line:match('^%s*(VK_LAYER_[%w_]+)')
 
-            if name ~= nil and #layers < LAYERS_MAX then
-                layers[#layers + 1] = name
-            end
-        end
-    end
+			if name ~= nil and #layers < LAYERS_MAX then
+				layers[#layers + 1] = name
+			end
+		end
+	end
 
-    return layers
+	return layers
 end
 
 --- Locate the Vulkan SDK root. VULKAN_SDK wins when it names an
 --- existing directory; otherwise well-known paths are probed.
 ---@return string?, string?
 function M.sdk_root()
-    local configured = env.VULKAN_SDK
+	local configured = env.VULKAN_SDK
 
-    if nonempty_string(configured) and not has_nul(configured) then
-        ---@cast configured string
-        local normalized = fs.normalize(configured)
+	if nonempty_string(configured) and not has_nul(configured) then
+		---@cast configured string
+		local normalized = fs.normalize(configured)
 
-        if is_dir(normalized) then
-            return normalized
-        end
-        -- A stale VULKAN_SDK is not fatal: fall through to probing.
-    end
+		if is_dir(normalized) then
+			return normalized
+		end
+		-- A stale VULKAN_SDK is not fatal: fall through to probing.
+	end
 
-    for _, root in ipairs(M.well_known_roots()) do
-        if is_dir(root) then
-            return root
-        end
-    end
+	for _, root in ipairs(M.well_known_roots()) do
+		if is_dir(root) then
+			return root
+		end
+	end
 
-    return nil, 'no Vulkan SDK root found (VULKAN_SDK unset and no well-known path exists)'
+	return nil, 'no Vulkan SDK root found (VULKAN_SDK unset and no well-known path exists)'
 end
 
 ---@class VulkanSdkStatus
@@ -253,78 +253,78 @@ end
 --- reported as missing, never guessed.
 ---@return VulkanSdkStatus
 function M.status()
-    local root, root_err = M.sdk_root()
-    local version, version_err = M.instance_version()
-    local layer_list = {}
+	local root, root_err = M.sdk_root()
+	local version, version_err = M.instance_version()
+	local layer_list = {}
 
-    if M.vulkaninfo_available() then
-        local found = M.layers()
-        if found ~= nil then
-            layer_list = found
-        end
-    end
+	if M.vulkaninfo_available() then
+		local found = M.layers()
+		if found ~= nil then
+			layer_list = found
+		end
+	end
 
-    return {
-        instance_error = version_err,
-        instance_version = version,
-        layer_count = #layer_list,
-        sdk_error = root_err,
-        sdk_root = root,
-        validation_layer = M.validation_layer_available(layer_list),
-        vk_layer_path = M.vk_layer_path_dirs(),
-        vkconfig = M.vkconfig_available(),
-        vulkaninfo = M.vulkaninfo_available(),
-    }
+	return {
+		instance_error = version_err,
+		instance_version = version,
+		layer_count = #layer_list,
+		sdk_error = root_err,
+		sdk_root = root,
+		validation_layer = M.validation_layer_available(layer_list),
+		vk_layer_path = M.vk_layer_path_dirs(),
+		vkconfig = M.vkconfig_available(),
+		vulkaninfo = M.vulkaninfo_available(),
+	}
 end
 
 ---@param layers string[]
 ---@return boolean
 function M.validation_layer_available(layers)
-    if type(layers) ~= 'table' then
-        return false
-    end
+	if type(layers) ~= 'table' then
+		return false
+	end
 
-    for _, name in ipairs(layers) do
-        if name == VALIDATION_LAYER then
-            return true
-        end
-    end
+	for _, name in ipairs(layers) do
+		if name == VALIDATION_LAYER then
+			return true
+		end
+	end
 
-    return false
+	return false
 end
 
 --- Directories the Vulkan loader searches for layer manifests,
 --- from VK_LAYER_PATH (colon-separated). Empty entries are dropped.
 ---@return string[]
 function M.vk_layer_path_dirs()
-    ---@type string[]
-    local dirs = {}
-    local raw = env.VK_LAYER_PATH
+	---@type string[]
+	local dirs = {}
+	local raw = env.VK_LAYER_PATH
 
-    if not nonempty_string(raw) or has_nul(raw) then
-        return dirs
-    end
+	if not nonempty_string(raw) or has_nul(raw) then
+		return dirs
+	end
 
-    ---@cast raw string
-    for entry in raw:gmatch('[^:]+') do
-        local trimmed = vim.trim(entry)
+	---@cast raw string
+	for entry in raw:gmatch('[^:]+') do
+		local trimmed = vim.trim(entry)
 
-        if trimmed ~= '' then
-            dirs[#dirs + 1] = trimmed
-        end
-    end
+		if trimmed ~= '' then
+			dirs[#dirs + 1] = trimmed
+		end
+	end
 
-    return dirs
+	return dirs
 end
 
 ---@return boolean
 function M.vkconfig_available()
-    return fn.executable('vkconfig') == 1
+	return fn.executable('vkconfig') == 1
 end
 
 ---@return boolean
 function M.vulkaninfo_available()
-    return fn.executable('vulkaninfo') == 1
+	return fn.executable('vulkaninfo') == 1
 end
 
 --- Well-known Vulkan SDK install locations, checked in order after
@@ -333,21 +333,21 @@ end
 --- short rather than speculative.
 ---@return string[]
 function M.well_known_roots()
-    local home = env.HOME or ''
+	local home = env.HOME or ''
 
-    ---@type string[]
-    local roots = {
-        '/usr/share/vulkan',
-        '/usr/local/share/vulkan',
-        '/etc/vulkan',
-        '/opt/vulkan',
-    }
+	---@type string[]
+	local roots = {
+		'/usr/share/vulkan',
+		'/usr/local/share/vulkan',
+		'/etc/vulkan',
+		'/opt/vulkan',
+	}
 
-    if home ~= '' then
-        roots[#roots + 1] = fs.joinpath(home, '.local', 'share', 'vulkan')
-    end
+	if home ~= '' then
+		roots[#roots + 1] = fs.joinpath(home, '.local', 'share', 'vulkan')
+	end
 
-    return roots
+	return roots
 end
 
 return M

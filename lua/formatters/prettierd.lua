@@ -12,20 +12,20 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filename == '' then
-        error('prettierd: needs a filename to infer the parser')
-    end
-    return { context.filename }
+	if context.filename == '' then
+		error('prettierd: needs a filename to infer the parser')
+	end
+	return { context.filename }
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'prettierd',
-    exit_codes = { 0 },
-    extension = 'js',
-    mode = 'stdin',
-    output = 'stdout',
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'prettierd',
+	exit_codes = { 0 },
+	extension = 'js',
+	mode = 'stdin',
+	output = 'stdout',
 }

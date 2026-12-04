@@ -13,17 +13,17 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    return { 'fmt', context.tempfile }
+	return { 'fmt', context.tempfile }
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'muon',
-    exit_codes = { 0 },
-    extension = 'meson',
-    mode = 'tempfile',
-    output = 'stdout',
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'muon',
+	exit_codes = { 0 },
+	extension = 'meson',
+	mode = 'tempfile',
+	output = 'stdout',
 }

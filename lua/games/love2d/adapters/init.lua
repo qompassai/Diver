@@ -34,82 +34,82 @@ local THIN_INTEGRATION_HINTS = { 'godot', 'unity', 'unreal' }
 ---@param value any
 ---@return boolean
 local function is_nonempty_string(value)
-    return type(value) == 'string' and value ~= ''
+	return type(value) == 'string' and value ~= ''
 end
 
 ---@param value any
 ---@return boolean
 local function is_string_list(value)
-    if type(value) ~= 'table' then
-        return false
-    end
-    for _, item in ipairs(value) do
-        if not is_nonempty_string(item) then
-            return false
-        end
-    end
-    return true
+	if type(value) ~= 'table' then
+		return false
+	end
+	for _, item in ipairs(value) do
+		if not is_nonempty_string(item) then
+			return false
+		end
+	end
+	return true
 end
 
 ---@param mod table adapter module under test
 ---@return boolean ok
 ---@return string[] errors (empty when ok)
 function M.validate_adapter(mod)
-    local errors = {}
-    local function fail(msg)
-        errors[#errors + 1] = msg
-    end
-    if type(mod) ~= 'table' then
-        return false, { 'adapter must be a table' }
-    end
-    if not is_nonempty_string(mod.engine_key) or not mod.engine_key:match('^[%w_%-]+$') then
-        fail('engine_key must be a non-empty [%w_%-]+ string')
-    end
-    if not is_nonempty_string(mod.label) then
-        fail('label must be a non-empty string')
-    end
-    if not is_nonempty_string(mod.love_version_requirement) then
-        fail('love_version_requirement must be a non-empty string')
-    end
-    if type(mod.libraries) ~= 'table' then
-        fail('libraries must be a table of catalog keys')
-    else
-        for _, key in ipairs(mod.libraries) do
-            if not is_nonempty_string(key) then
-                fail('libraries entries must be non-empty strings')
-            elseif libs.get(key) == nil then
-                fail('unknown library in libraries: ' .. key)
-            end
-        end
-    end
-    if mod.run_args ~= nil and not is_string_list(mod.run_args) then
-        fail('run_args must be a list of strings when present')
-    end
-    local interchange = mod.asset_interchange
-    if type(interchange) ~= 'table' then
-        fail('asset_interchange must be a table')
-    else
-        if not is_string_list(interchange.capabilities) or #interchange.capabilities == 0 then
-            fail('asset_interchange.capabilities must be a non-empty string list')
-        end
-        if not is_string_list(interchange.limits) or #interchange.limits == 0 then
-            fail('asset_interchange.limits must name at least one limitation')
-        end
-        if type(interchange.runtime_interop) ~= 'boolean' then
-            fail('asset_interchange.runtime_interop must be a boolean')
-        end
-        local label = type(mod.label) == 'string' and mod.label:lower() or ''
-        local key = type(mod.engine_key) == 'string' and mod.engine_key:lower() or ''
-        for _, hint in ipairs(THIN_INTEGRATION_HINTS) do
-            if label:find(hint, 1, true) ~= nil or key:find(hint, 1, true) ~= nil then
-                if interchange.runtime_interop ~= false then
-                    fail(hint .. ' thin integration must declare runtime_interop=false (asset interchange only)')
-                end
-                break
-            end
-        end
-    end
-    return #errors == 0, errors
+	local errors = {}
+	local function fail(msg)
+		errors[#errors + 1] = msg
+	end
+	if type(mod) ~= 'table' then
+		return false, { 'adapter must be a table' }
+	end
+	if not is_nonempty_string(mod.engine_key) or not mod.engine_key:match('^[%w_%-]+$') then
+		fail('engine_key must be a non-empty [%w_%-]+ string')
+	end
+	if not is_nonempty_string(mod.label) then
+		fail('label must be a non-empty string')
+	end
+	if not is_nonempty_string(mod.love_version_requirement) then
+		fail('love_version_requirement must be a non-empty string')
+	end
+	if type(mod.libraries) ~= 'table' then
+		fail('libraries must be a table of catalog keys')
+	else
+		for _, key in ipairs(mod.libraries) do
+			if not is_nonempty_string(key) then
+				fail('libraries entries must be non-empty strings')
+			elseif libs.get(key) == nil then
+				fail('unknown library in libraries: ' .. key)
+			end
+		end
+	end
+	if mod.run_args ~= nil and not is_string_list(mod.run_args) then
+		fail('run_args must be a list of strings when present')
+	end
+	local interchange = mod.asset_interchange
+	if type(interchange) ~= 'table' then
+		fail('asset_interchange must be a table')
+	else
+		if not is_string_list(interchange.capabilities) or #interchange.capabilities == 0 then
+			fail('asset_interchange.capabilities must be a non-empty string list')
+		end
+		if not is_string_list(interchange.limits) or #interchange.limits == 0 then
+			fail('asset_interchange.limits must name at least one limitation')
+		end
+		if type(interchange.runtime_interop) ~= 'boolean' then
+			fail('asset_interchange.runtime_interop must be a boolean')
+		end
+		local label = type(mod.label) == 'string' and mod.label:lower() or ''
+		local key = type(mod.engine_key) == 'string' and mod.engine_key:lower() or ''
+		for _, hint in ipairs(THIN_INTEGRATION_HINTS) do
+			if label:find(hint, 1, true) ~= nil or key:find(hint, 1, true) ~= nil then
+				if interchange.runtime_interop ~= false then
+					fail(hint .. ' thin integration must declare runtime_interop=false (asset interchange only)')
+				end
+				break
+			end
+		end
+	end
+	return #errors == 0, errors
 end
 
 return M

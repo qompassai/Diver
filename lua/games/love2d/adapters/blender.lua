@@ -24,20 +24,20 @@ local M = {}
 local sprites_ok, sprites = pcall(require, 'games.blender.sprites')
 
 M.asset_interchange = {
-    capabilities = {
-        'sprite-sheet baking from .blend scenes via games/blender/sprites.lua '
-            .. '(hand-rolled PNG writer; no host image tooling beyond Blender)',
-        'still and turntable-orbit renders for cutscene/reference art via games/blender/render.lua',
-        'baked-strip manifest validated by games/blender/sprites.validate_manifest (format diver-blender-sprites)',
-    },
-    limits = {
-        'glTF/GLB is NOT a LÖVE runtime format: the glb/fbx exporters in games/blender/export.lua '
-            .. 'are interchange-only; Blender meshes reach LÖVE as baked sprite strips',
-        'g3d loads .obj only; no LÖVE loader exists for .glb/.fbx',
-        'no runtime interop: Blender never runs inside LÖVE; interchange is files only',
-        'fails closed when the Blender binary is absent',
-    },
-    runtime_interop = false,
+	capabilities = {
+		'sprite-sheet baking from .blend scenes via games/blender/sprites.lua '
+			.. '(hand-rolled PNG writer; no host image tooling beyond Blender)',
+		'still and turntable-orbit renders for cutscene/reference art via games/blender/render.lua',
+		'baked-strip manifest validated by games/blender/sprites.validate_manifest (format diver-blender-sprites)',
+	},
+	limits = {
+		'glTF/GLB is NOT a LÖVE runtime format: the glb/fbx exporters in games/blender/export.lua '
+			.. 'are interchange-only; Blender meshes reach LÖVE as baked sprite strips',
+		'g3d loads .obj only; no LÖVE loader exists for .glb/.fbx',
+		'no runtime interop: Blender never runs inside LÖVE; interchange is files only',
+		'fails closed when the Blender binary is absent',
+	},
+	runtime_interop = false,
 }
 M.engine_key = 'blender'
 M.label = 'Blender'
@@ -51,15 +51,15 @@ M.love_version_requirement = '11.5'
 
 ---Recommended packaging conventions for Blender-baked assets.
 M.package_config = {
-    asset_dirs = { 'assets', 'renders', 'sprites' },
-    include_exts = { '.png', '.json', '.ogg', '.wav' },
+	asset_dirs = { 'assets', 'renders', 'sprites' },
+	include_exts = { '.png', '.json', '.ogg', '.wav' },
 }
 
 ---Recommended conf.lua values for LÖVE projects consuming baked
 ---Blender assets. Convention only; nothing reads or enforces these.
 M.run_config = {
-    identity = 'diver-blender-love',
-    window = { height = 720, resizable = true, vsync = 1, width = 1280 },
+	identity = 'diver-blender-love',
+	window = { height = 720, resizable = true, vsync = 1, width = 1280 },
 }
 
 ---Locate the Blender binary. Returns nil when absent: the adapter
@@ -67,10 +67,10 @@ M.run_config = {
 ---@return string? path
 ---@return string? err
 function M.detect_tooling()
-    if vim.fn.executable('blender') == 1 then
-        return 'blender', nil
-    end
-    return nil, 'blender binary not found on PATH'
+	if vim.fn.executable('blender') == 1 then
+		return 'blender', nil
+	end
+	return nil, 'blender binary not found on PATH'
 end
 
 ---Validate a baked-sprite manifest against the real Blender sprite
@@ -81,10 +81,10 @@ end
 ---@return boolean ok
 ---@return string? err
 function M.validate_interchange_manifest(manifest)
-    if not sprites_ok or type(sprites) ~= 'table' or type(sprites.validate_manifest) ~= 'function' then
-        return false, 'blender sprite pipeline unavailable (games.blender.sprites not loaded)'
-    end
-    return sprites.validate_manifest(manifest)
+	if not sprites_ok or type(sprites) ~= 'table' or type(sprites.validate_manifest) ~= 'function' then
+		return false, 'blender sprite pipeline unavailable (games.blender.sprites not loaded)'
+	end
+	return sprites.validate_manifest(manifest)
 end
 
 return M

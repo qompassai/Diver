@@ -33,24 +33,24 @@ local SYMBOL_NAME_MAX = 256
 ---@param kind integer LSP SymbolKind number.
 ---@return string name
 local function kind_name(kind)
-    local names = {
-        [1] = 'file',
-        [2] = 'module',
-        [3] = 'namespace',
-        [4] = 'package',
-        [5] = 'class',
-        [6] = 'method',
-        [7] = 'property',
-        [8] = 'field',
-        [9] = 'constructor',
-        [10] = 'enum',
-        [11] = 'interface',
-        [12] = 'function',
-        [13] = 'variable',
-        [14] = 'constant',
-    }
+	local names = {
+		[1] = 'file',
+		[2] = 'module',
+		[3] = 'namespace',
+		[4] = 'package',
+		[5] = 'class',
+		[6] = 'method',
+		[7] = 'property',
+		[8] = 'field',
+		[9] = 'constructor',
+		[10] = 'enum',
+		[11] = 'interface',
+		[12] = 'function',
+		[13] = 'variable',
+		[14] = 'constant',
+	}
 
-    return names[kind] or 'unknown'
+	return names[kind] or 'unknown'
 end
 
 ---Collect workspace symbols for a task language, asynchronously.
@@ -61,91 +61,91 @@ end
 ---@param callback fun(err: string?, candidates: AiScipCandidate[]?)
 ---@return nil
 function M.symbols(query, opts, callback)
-    vim.validate('callback', callback, 'function')
-    opts = opts or {}
+	vim.validate('callback', callback, 'function')
+	opts = opts or {}
 
-    if type(query) ~= 'string' or query == '' then
-        vim.schedule(function()
-            callback('query must be a non-empty string', nil)
-        end)
-        return
-    end
+	if type(query) ~= 'string' or query == '' then
+		vim.schedule(function()
+			callback('query must be a non-empty string', nil)
+		end)
+		return
+	end
 
-    local ok_lang, scip_lang = pcall(require, 'scip.lang')
+	local ok_lang, scip_lang = pcall(require, 'scip.lang')
 
-    if not ok_lang then
-        vim.schedule(function()
-            callback('scip.lang unavailable', nil)
-        end)
-        return
-    end
+	if not ok_lang then
+		vim.schedule(function()
+			callback('scip.lang unavailable', nil)
+		end)
+		return
+	end
 
-    local match, match_error
+	local match, match_error
 
-    if opts.language ~= nil and opts.language ~= '' then
-        match, match_error = scip_lang.for_language(opts.language)
-    else
-        match, match_error = scip_lang.for_buffer(opts.bufnr)
-    end
+	if opts.language ~= nil and opts.language ~= '' then
+		match, match_error = scip_lang.for_language(opts.language)
+	else
+		match, match_error = scip_lang.for_buffer(opts.bufnr)
+	end
 
-    if match == nil then
-        vim.schedule(function()
-            callback(match_error or 'no SCIP indexer for task language', nil)
-        end)
-        return
-    end
+	if match == nil then
+		vim.schedule(function()
+			callback(match_error or 'no SCIP indexer for task language', nil)
+		end)
+		return
+	end
 
-    local params = { query = query }
+	local params = { query = query }
 
-    vim.lsp.buf_request_all(opts.bufnr or 0, 'workspace/symbol', params, function(responses)
-        ---@type AiScipCandidate[]
-        local candidates = {}
-        local count = 0
+	vim.lsp.buf_request_all(opts.bufnr or 0, 'workspace/symbol', params, function(responses)
+		---@type AiScipCandidate[]
+		local candidates = {}
+		local count = 0
 
-        for _, response in pairs(responses or {}) do
-            local result = response.result
+		for _, response in pairs(responses or {}) do
+			local result = response.result
 
-            if type(result) == 'table' then
-                for _, symbol in ipairs(result) do
-                    if count >= SYMBOL_COUNT_MAX then
-                        break
-                    end
+			if type(result) == 'table' then
+				for _, symbol in ipairs(result) do
+					if count >= SYMBOL_COUNT_MAX then
+						break
+					end
 
-                    if type(symbol) == 'table' and type(symbol.name) == 'string' then
-                        count = count + 1
-                        candidates[#candidates + 1] = {
-                            indexer = match.indexer,
-                            kind = kind_name(symbol.kind),
-                            language = match.language,
-                            location = symbol.location,
-                            name = symbol.name:sub(1, SYMBOL_NAME_MAX),
-                        }
-                    end
-                end
-            end
+					if type(symbol) == 'table' and type(symbol.name) == 'string' then
+						count = count + 1
+						candidates[#candidates + 1] = {
+							indexer = match.indexer,
+							kind = kind_name(symbol.kind),
+							language = match.language,
+							location = symbol.location,
+							name = symbol.name:sub(1, SYMBOL_NAME_MAX),
+						}
+					end
+				end
+			end
 
-            if count >= SYMBOL_COUNT_MAX then
-                break
-            end
-        end
+			if count >= SYMBOL_COUNT_MAX then
+				break
+			end
+		end
 
-        callback(nil, candidates)
-    end)
+		callback(nil, candidates)
+	end)
 end
 
 ---Adapter for the two-stage ranker: `text_of` over SCIP candidates.
 ---@param candidate AiScipCandidate
 ---@return string
 function M.text_of(candidate)
-    if type(candidate) ~= 'table' then
-        return ''
-    end
+	if type(candidate) ~= 'table' then
+		return ''
+	end
 
-    return ('%s %s %s'):format(
-        tostring(candidate.kind or ''),
-        tostring(candidate.name or ''),
-        tostring(candidate.language or '')
-    )
+	return ('%s %s %s'):format(
+		tostring(candidate.kind or ''),
+		tostring(candidate.name or ''),
+		tostring(candidate.language or '')
+	)
 end
 
 return M

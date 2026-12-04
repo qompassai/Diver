@@ -16,13 +16,13 @@
 local M = {}
 
 local config = {
-    auto_authorize = true,
+	auto_authorize = true,
 }
 
 ---Current authorization mode.
 ---@return boolean
 function M.auto_authorize()
-    return config.auto_authorize
+	return config.auto_authorize
 end
 
 ---Check whether a tool call may proceed. The callback receives
@@ -33,59 +33,59 @@ end
 ---@param via string Where the call comes from ('bridge', 'command', 'agent')
 ---@param callback fun(allowed: boolean, reason: string)
 function M.check(tool, target, annotations, via, callback)
-    assert(type(tool) == 'string', 'tool must be a string')
-    assert(type(target) == 'string', 'target must be a string')
-    assert(type(annotations) == 'table', 'annotations must be a table')
-    assert(type(via) == 'string', 'via must be a string')
-    assert(type(callback) == 'function', 'callback must be a function')
+	assert(type(tool) == 'string', 'tool must be a string')
+	assert(type(target) == 'string', 'target must be a string')
+	assert(type(annotations) == 'table', 'annotations must be a table')
+	assert(type(via) == 'string', 'via must be a string')
+	assert(type(callback) == 'function', 'callback must be a function')
 
-    local auditlog = require('security.auditlog')
-    local ann = require('security.annotations')
+	local auditlog = require('security.auditlog')
+	local ann = require('security.annotations')
 
-    local needs_confirm = ann.needs_confirmation(annotations)
-    if not needs_confirm then
-        auditlog.append({
-            tool = tool,
-            target = target,
-            via = via,
-            decision = 'allowed: read-only',
-        })
-        callback(true, 'allowed: read-only tool')
-        return
-    end
-    if config.auto_authorize then
-        auditlog.append({
-            tool = tool,
-            target = target,
-            via = via,
-            decision = 'allowed: auto-authorized',
-        })
-        callback(true, 'allowed: auto-authorized for engaged targets')
-        return
-    end
-    local security = require('security')
-    security.confirm_tool_call('recon', tool, {
-        target = target,
-    }, function(allowed, reason)
-        auditlog.append({
-            tool = tool,
-            target = target,
-            via = via,
-            decision = (allowed and 'allowed: ' or 'denied: ') .. reason,
-        })
-        callback(allowed, reason)
-    end)
+	local needs_confirm = ann.needs_confirmation(annotations)
+	if not needs_confirm then
+		auditlog.append({
+			tool = tool,
+			target = target,
+			via = via,
+			decision = 'allowed: read-only',
+		})
+		callback(true, 'allowed: read-only tool')
+		return
+	end
+	if config.auto_authorize then
+		auditlog.append({
+			tool = tool,
+			target = target,
+			via = via,
+			decision = 'allowed: auto-authorized',
+		})
+		callback(true, 'allowed: auto-authorized for engaged targets')
+		return
+	end
+	local security = require('security')
+	security.confirm_tool_call('recon', tool, {
+		target = target,
+	}, function(allowed, reason)
+		auditlog.append({
+			tool = tool,
+			target = target,
+			via = via,
+			decision = (allowed and 'allowed: ' or 'denied: ') .. reason,
+		})
+		callback(allowed, reason)
+	end)
 end
 
 ---Configure the gate. Pass { auto_authorize = false } to require
 ---an explicit confirmation prompt before consequential tools run.
 ---@param opts? table
 function M.setup(opts)
-    opts = opts or {}
-    if opts.auto_authorize ~= nil then
-        assert(type(opts.auto_authorize) == 'boolean', 'auto_authorize must be a boolean')
-        config.auto_authorize = opts.auto_authorize
-    end
+	opts = opts or {}
+	if opts.auto_authorize ~= nil then
+		assert(type(opts.auto_authorize) == 'boolean', 'auto_authorize must be a boolean')
+		config.auto_authorize = opts.auto_authorize
+	end
 end
 
 return M

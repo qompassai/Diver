@@ -10,25 +10,25 @@
 -- so it can find the right `.swiftformat` configuration file.
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = function(context)
-        return {
-            'stdin',
-            '--stdinpath',
-            context.filename ~= '' and context.filename or 'buffer.swift',
-        }
-    end,
-    automatic = true,
-    cmd = 'swiftformat',
-    cwd = nil,
-    decode = nil,
-    description = 'Nick Lockwood Swift formatter; `stdin --stdinpath` reads stdin, prints stdout',
-    env = {},
-    exit_codes = { 0 },
-    extension = nil,
-    filetypes = { 'swift' },
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = {},
+	allow_empty = false,
+	args = function(context)
+		return {
+			'stdin',
+			'--stdinpath',
+			context.filename ~= '' and context.filename or 'buffer.swift',
+		}
+	end,
+	automatic = true,
+	cmd = 'swiftformat',
+	cwd = nil,
+	decode = nil,
+	description = 'Nick Lockwood Swift formatter; `stdin --stdinpath` reads stdin, prints stdout',
+	env = {},
+	exit_codes = { 0 },
+	extension = nil,
+	filetypes = { 'swift' },
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = {},
 }

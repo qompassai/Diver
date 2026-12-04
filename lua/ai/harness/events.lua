@@ -38,82 +38,82 @@ local SINK_EVENTS_MAX = 100000
 ---@return AiHarnessEvent? event
 ---@return string? err
 function M.make_envelope(run_id, kind, payload, opts)
-    if type(run_id) ~= 'string' or run_id == '' then
-        return nil, 'event run_id must be a non-empty string'
-    end
-    if not types.is_valid_event_kind(kind) then
-        return nil, 'unknown event kind: ' .. tostring(kind)
-    end
-    opts = opts or {}
-    if type(opts) ~= 'table' then
-        return nil, 'event opts must be a table when given'
-    end
-    payload = payload or {}
-    if type(payload) ~= 'table' then
-        return nil, 'event payload must be a table when given'
-    end
-    local event = {
-        schema_version = types.SCHEMA_VERSION,
-        run_id = run_id,
-        parent_id = opts.parent_id,
-        seq = opts.seq or 0,
-        ts_ns = opts.ts_ns or types.now_ns(),
-        source = opts.source or 'harness',
-        kind = kind,
-        payload = payload,
-        redacted = opts.redacted == true,
-    }
-    return event
+	if type(run_id) ~= 'string' or run_id == '' then
+		return nil, 'event run_id must be a non-empty string'
+	end
+	if not types.is_valid_event_kind(kind) then
+		return nil, 'unknown event kind: ' .. tostring(kind)
+	end
+	opts = opts or {}
+	if type(opts) ~= 'table' then
+		return nil, 'event opts must be a table when given'
+	end
+	payload = payload or {}
+	if type(payload) ~= 'table' then
+		return nil, 'event payload must be a table when given'
+	end
+	local event = {
+		schema_version = types.SCHEMA_VERSION,
+		run_id = run_id,
+		parent_id = opts.parent_id,
+		seq = opts.seq or 0,
+		ts_ns = opts.ts_ns or types.now_ns(),
+		source = opts.source or 'harness',
+		kind = kind,
+		payload = payload,
+		redacted = opts.redacted == true,
+	}
+	return event
 end
 
 ---Create an append-only in-memory sink.
 ---@return AiHarnessSink
 function M.new_sink()
-    local stored = {} ---@type AiHarnessEvent[]
-    local seq = 0
+	local stored = {} ---@type AiHarnessEvent[]
+	local seq = 0
 
-    local sink = {}
+	local sink = {}
 
-    ---@param run_id string
-    ---@param kind string
-    ---@param payload? table
-    ---@param opts? table
-    ---@return AiHarnessEvent? event
-    ---@return string? err
-    function sink:append(run_id, kind, payload, opts)
-        if #stored >= SINK_EVENTS_MAX then
-            return nil, 'event sink is full'
-        end
-        seq = (seq + 1) % SEQ_MAX
-        opts = opts or {}
-        opts.seq = seq
-        local event, err = M.make_envelope(run_id, kind, payload, opts)
-        if event == nil then
-            return nil, err
-        end
-        stored[#stored + 1] = event
-        return event
-    end
+	---@param run_id string
+	---@param kind string
+	---@param payload? table
+	---@param opts? table
+	---@return AiHarnessEvent? event
+	---@return string? err
+	function sink:append(run_id, kind, payload, opts)
+		if #stored >= SINK_EVENTS_MAX then
+			return nil, 'event sink is full'
+		end
+		seq = (seq + 1) % SEQ_MAX
+		opts = opts or {}
+		opts.seq = seq
+		local event, err = M.make_envelope(run_id, kind, payload, opts)
+		if event == nil then
+			return nil, err
+		end
+		stored[#stored + 1] = event
+		return event
+	end
 
-    ---Return a copy of stored events, optionally filtered by run.
-    ---@param run_id? string
-    ---@return AiHarnessEvent[]
-    function sink:events(run_id)
-        local out = {}
-        for _, event in ipairs(stored) do
-            if run_id == nil or event.run_id == run_id then
-                out[#out + 1] = event
-            end
-        end
-        return out
-    end
+	---Return a copy of stored events, optionally filtered by run.
+	---@param run_id? string
+	---@return AiHarnessEvent[]
+	function sink:events(run_id)
+		local out = {}
+		for _, event in ipairs(stored) do
+			if run_id == nil or event.run_id == run_id then
+				out[#out + 1] = event
+			end
+		end
+		return out
+	end
 
-    ---@return integer
-    function sink:count()
-        return #stored
-    end
+	---@return integer
+	function sink:count()
+		return #stored
+	end
 
-    return sink
+	return sink
 end
 
 return M

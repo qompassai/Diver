@@ -15,22 +15,22 @@ local group
 
 ---@param opts? table Reserved for future options; currently unused.
 function M.setup(opts)
-    assert(opts == nil or type(opts) == 'table', 'a2a.setup expects a table or nil')
+	assert(opts == nil or type(opts) == 'table', 'a2a.setup expects a table or nil')
 
-    require('ai.a2a.commands')
-    require('ai.a2a.sdks').setup()
+	require('ai.a2a.commands')
+	require('ai.a2a.sdks').setup()
 
-    if group then
-        return
-    end
-    group = api.nvim_create_augroup('A2aLifecycle', { clear = true })
-    api.nvim_create_autocmd('VimLeavePre', {
-        group = group,
-        callback = function()
-            require('ai.a2a.tasks').cancel_all()
-        end,
-        desc = 'Cancel all A2A agent tasks on exit',
-    })
+	if group then
+		return
+	end
+	group = api.nvim_create_augroup('A2aLifecycle', { clear = true })
+	api.nvim_create_autocmd('VimLeavePre', {
+		group = group,
+		callback = function()
+			require('ai.a2a.tasks').cancel_all()
+		end,
+		desc = 'Cancel all A2A agent tasks on exit',
+	})
 end
 
 return M

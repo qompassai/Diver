@@ -46,46 +46,46 @@ local SOURCE = 'eslint'
 ---@param context LintContext
 ---@return string[]
 local function args(context)
-    assert(context.filename ~= '')
+	assert(context.filename ~= '')
 
-    return {
-        -- Machine-readable output; the default `stylish` format is not parsed.
-        '--format',
-        'json',
-        -- Read the buffer from stdin.
-        '--stdin',
-        -- Lets ESLint resolve config as if it read this file.
-        '--stdin-filename',
-        context.filename,
-    }
+	return {
+		-- Machine-readable output; the default `stylish` format is not parsed.
+		'--format',
+		'json',
+		-- Read the buffer from stdin.
+		'--stdin',
+		-- Lets ESLint resolve config as if it read this file.
+		'--stdin-filename',
+		context.filename,
+	}
 end
 
 ---@param value any
 ---@return string?
 local function clean_message(value)
-    if type(value) ~= 'string' or value == '' then
-        return nil
-    end
+	if type(value) ~= 'string' or value == '' then
+		return nil
+	end
 
-    local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
+	local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    if #message > MESSAGE_LENGTH_MAX then
-        message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
-    end
+	if #message > MESSAGE_LENGTH_MAX then
+		message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
+	end
 
-    return message
+	return message
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 ---@param value any
@@ -93,126 +93,126 @@ end
 ---@param maximum integer
 ---@return integer?
 local function integer_in_range(value, minimum, maximum)
-    assert(minimum >= 0)
-    assert(maximum >= minimum)
+	assert(minimum >= 0)
+	assert(maximum >= minimum)
 
-    if type(value) ~= 'number' or value ~= floor(value) then
-        return nil
-    end
+	if type(value) ~= 'number' or value ~= floor(value) then
+		return nil
+	end
 
-    if value < minimum or value > maximum then
-        return nil
-    end
+	if value < minimum or value > maximum then
+		return nil
+	end
 
-    ---@cast value integer
-    return value
+	---@cast value integer
+	return value
 end
 
 ---@param message EslintMessage
 ---@param diagnostics vim.Diagnostic.Set[]
 local function append_message(message, diagnostics)
-    if type(message) ~= 'table' then
-        return
-    end
+	if type(message) ~= 'table' then
+		return
+	end
 
-    local text = clean_message(message.message)
-    if text == nil then
-        return
-    end
+	local text = clean_message(message.message)
+	if text == nil then
+		return
+	end
 
-    local row = integer_in_range(message.line, 1, 2147483647) or 1
-    local column = integer_in_range(message.column, 1, 2147483647) or 1
-    local end_row = integer_in_range(message.endLine, 1, 2147483647)
-    local end_column = integer_in_range(message.endColumn, 1, 2147483647)
-    local severity = message.severity == 2 and ERROR or WARN
-    local rule = type(message.ruleId) == 'string' and message.ruleId or nil
+	local row = integer_in_range(message.line, 1, 2147483647) or 1
+	local column = integer_in_range(message.column, 1, 2147483647) or 1
+	local end_row = integer_in_range(message.endLine, 1, 2147483647)
+	local end_column = integer_in_range(message.endColumn, 1, 2147483647)
+	local severity = message.severity == 2 and ERROR or WARN
+	local rule = type(message.ruleId) == 'string' and message.ruleId or nil
 
-    if end_row ~= nil and end_column ~= nil then
-        if end_row < row or (end_row == row and end_column < column) then
-            end_row = nil
-            end_column = nil
-        end
-    end
+	if end_row ~= nil and end_column ~= nil then
+		if end_row < row or (end_row == row and end_column < column) then
+			end_row = nil
+			end_column = nil
+		end
+	end
 
-    diagnostics[#diagnostics + 1] = {
-        code = rule,
-        col = max(column - 1, 0),
-        end_col = end_column ~= nil and max(end_column - 1, 0) or nil,
-        end_lnum = end_row ~= nil and (end_row - 1) or (row - 1),
-        lnum = row - 1,
-        message = text,
-        severity = severity,
-        source = SOURCE,
-    }
+	diagnostics[#diagnostics + 1] = {
+		code = rule,
+		col = max(column - 1, 0),
+		end_col = end_column ~= nil and max(end_column - 1, 0) or nil,
+		end_lnum = end_row ~= nil and (end_row - 1) or (row - 1),
+		lnum = row - 1,
+		message = text,
+		severity = severity,
+		source = SOURCE,
+	}
 end
 
 ---@param output string
 ---@param _ LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, _)
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    local trimmed = vim.trim(output)
-    if trimmed == '' then
-        return diagnostics
-    end
+	local trimmed = vim.trim(output)
+	if trimmed == '' then
+		return diagnostics
+	end
 
-    -- No config for this file: ESLint explains itself on stdout; that is a
-    -- setup problem, not a buffer diagnostic.
-    if trimmed:find('No ESLint configuration found', 1, true) ~= nil then
-        return diagnostics
-    end
+	-- No config for this file: ESLint explains itself on stdout; that is a
+	-- setup problem, not a buffer diagnostic.
+	if trimmed:find('No ESLint configuration found', 1, true) ~= nil then
+		return diagnostics
+	end
 
-    assert(#output <= OUTPUT_BYTES_MAX, 'eslint output exceeded maximum size')
+	assert(#output <= OUTPUT_BYTES_MAX, 'eslint output exceeded maximum size')
 
-    local ok, decoded = pcall(vim.json.decode, output)
-    if not ok or not vim.islist(decoded) then
-        return diagnostics
-    end
+	local ok, decoded = pcall(vim.json.decode, output)
+	if not ok or not vim.islist(decoded) then
+		return diagnostics
+	end
 
-    for _, result in ipairs(decoded) do
-        if type(result) == 'table' and vim.islist(result.messages) then
-            for _, message in ipairs(result.messages) do
-                if #diagnostics >= DIAGNOSTICS_MAX then
-                    break
-                end
-                append_message(message, diagnostics)
-            end
-        end
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
-    end
+	for _, result in ipairs(decoded) do
+		if type(result) == 'table' and vim.islist(result.messages) then
+			for _, message in ipairs(result.messages) do
+				if #diagnostics >= DIAGNOSTICS_MAX then
+					break
+				end
+				append_message(message, diagnostics)
+			end
+		end
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    append_fname = false,
-    args = args,
-    automatic = true,
-    cmd = 'eslint',
-    cwd = cwd,
-    -- ESLint exits 0 when clean, 1 when it found problems, 2 on config
-    -- errors. A config error must stay visible, so only 0 and 1 pass.
-    exit_codes = { 0, 1 },
-    parser = parse,
-    root_markers = {
-        'eslint.config.js',
-        'eslint.config.mjs',
-        'eslint.config.cjs',
-        'eslint.config.ts',
-        '.eslintrc',
-        '.eslintrc.js',
-        '.eslintrc.json',
-        'package.json',
-        '.git',
-    },
-    stdin = true,
-    stream = 'stdout',
-    timeout = TIMEOUT_MS,
+	append_fname = false,
+	args = args,
+	automatic = true,
+	cmd = 'eslint',
+	cwd = cwd,
+	-- ESLint exits 0 when clean, 1 when it found problems, 2 on config
+	-- errors. A config error must stay visible, so only 0 and 1 pass.
+	exit_codes = { 0, 1 },
+	parser = parse,
+	root_markers = {
+		'eslint.config.js',
+		'eslint.config.mjs',
+		'eslint.config.cjs',
+		'eslint.config.ts',
+		'.eslintrc',
+		'.eslintrc.js',
+		'.eslintrc.json',
+		'package.json',
+		'.git',
+	},
+	stdin = true,
+	stream = 'stdout',
+	timeout = TIMEOUT_MS,
 }

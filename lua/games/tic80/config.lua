@@ -49,35 +49,35 @@ M.binaries = { 'tic80' }
 ---Source: wiki/export. `alone=1` is PRO-only and is never passed.
 ---@type string[]
 M.build_formats = {
-    'html',
-    'binary',
-    'win',
-    'winxp',
-    'linux',
-    'rpi',
-    'mac',
+	'html',
+	'binary',
+	'win',
+	'winxp',
+	'linux',
+	'rpi',
+	'mac',
 }
 
 ---@type games.tic80.ResolvedOptions
 M.current = {
-    auto_restart = true,
-    bin = 'tic80',
-    dirs = {},
-    extra_args = { '--skip' },
+	auto_restart = true,
+	bin = 'tic80',
+	dirs = {},
+	extra_args = { '--skip' },
 }
 
 M.env_names = {
-    'NVIM_TIC80_BIN',
-    'TIC80_BIN',
+	'NVIM_TIC80_BIN',
+	'TIC80_BIN',
 }
 
 M.group_order = {
-    'Run',
-    'Cart',
-    'Export',
-    'Import',
-    'Editors',
-    'Music',
+	'Run',
+	'Cart',
+	'Export',
+	'Import',
+	'Editors',
+	'Music',
 }
 
 ---Targets accepted by `import <kind> <file>`.
@@ -86,11 +86,11 @@ M.group_order = {
 ---sfx/music import target: music only moves cart-to-cart via `load`.
 ---@type string[]
 M.import_kinds = {
-    'sprites',
-    'tiles',
-    'map',
-    'code',
-    'screen',
+	'sprites',
+	'tiles',
+	'map',
+	'code',
+	'screen',
 }
 
 ---@class games.tic80.MediaTarget
@@ -103,14 +103,14 @@ M.import_kinds = {
 ---or music track.
 ---@type games.tic80.MediaTarget[]
 M.media_targets = {
-    { kind = 'sprites', extension = '.png', needs_id = false },
-    { kind = 'tiles', extension = '.png', needs_id = false },
-    { kind = 'mapimg', extension = '.png', needs_id = false },
-    { kind = 'map', extension = '.map', needs_id = false },
-    { kind = 'screen', extension = '.png', needs_id = false },
-    { kind = 'sfx', extension = '.wav', needs_id = true },
-    { kind = 'music', extension = '.wav', needs_id = true },
-    { kind = 'help', extension = '.md', needs_id = false },
+	{ kind = 'sprites', extension = '.png', needs_id = false },
+	{ kind = 'tiles', extension = '.png', needs_id = false },
+	{ kind = 'mapimg', extension = '.png', needs_id = false },
+	{ kind = 'map', extension = '.map', needs_id = false },
+	{ kind = 'screen', extension = '.png', needs_id = false },
+	{ kind = 'sfx', extension = '.wav', needs_id = true },
+	{ kind = 'music', extension = '.wav', needs_id = true },
+	{ kind = 'help', extension = '.md', needs_id = false },
 }
 
 M.output_filetype = 'tic80-output'
@@ -118,33 +118,33 @@ M.output_filetype = 'tic80-output'
 ---@param opts games.tic80.Options?
 ---@return games.tic80.ResolvedOptions
 function M.resolve(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    ---@type string[]
-    local dirs = {}
-    for _, dir in ipairs(opts.dirs or { '~/tic80' }) do
-        dirs[#dirs + 1] = vim.fs.normalize(vim.fn.expand(dir))
-    end
+	---@type string[]
+	local dirs = {}
+	for _, dir in ipairs(opts.dirs or { '~/tic80' }) do
+		dirs[#dirs + 1] = vim.fs.normalize(vim.fn.expand(dir))
+	end
 
-    ---@type string[]
-    local extra_args = {}
-    for _, arg in ipairs(opts.extra_args or { '--skip' }) do
-        extra_args[#extra_args + 1] = arg
-    end
+	---@type string[]
+	local extra_args = {}
+	for _, arg in ipairs(opts.extra_args or { '--skip' }) do
+		extra_args[#extra_args + 1] = arg
+	end
 
-    local auto_restart = true
-    local auto_restart_opt = opts.auto_restart
-    if auto_restart_opt ~= nil then
-        auto_restart = auto_restart_opt
-    end
+	local auto_restart = true
+	local auto_restart_opt = opts.auto_restart
+	if auto_restart_opt ~= nil then
+		auto_restart = auto_restart_opt
+	end
 
-    M.current = {
-        auto_restart = auto_restart,
-        bin = opts.bin or 'tic80',
-        dirs = dirs,
-        extra_args = extra_args,
-    }
-    return M.current
+	M.current = {
+		auto_restart = auto_restart,
+		bin = opts.bin or 'tic80',
+		dirs = dirs,
+		extra_args = extra_args,
+	}
+	return M.current
 end
 
 return M

@@ -17,56 +17,56 @@ local util = require('dev.bsp.servers.util')
 local M = {}
 
 local ROOT_MARKERS = {
-    'pants.toml',
-    'bsp-groups.toml',
+	'pants.toml',
+	'bsp-groups.toml',
 }
 
 ---@param root string
 ---@param preferred_name? string
 ---@return QompassBspConnection|nil, string|nil
 function M.connection(root, preferred_name)
-    local ok, groups_error = M.has_bsp_groups(root)
-    if not ok then
-        return nil, groups_error
-    end
+	local ok, groups_error = M.has_bsp_groups(root)
+	if not ok then
+		return nil, groups_error
+	end
 
-    return util.find_connection(root, preferred_name)
+	return util.find_connection(root, preferred_name)
 end
 
 ---@param connection QompassBspConnection
 ---@return boolean, string|nil
 function M.executable(connection)
-    if type(connection) ~= 'table' or type(connection.argv) ~= 'table' then
-        return false, 'The BSP connection is malformed'
-    end
+	if type(connection) ~= 'table' or type(connection.argv) ~= 'table' then
+		return false, 'The BSP connection is malformed'
+	end
 
-    return util.executable_from_argv(connection.argv)
+	return util.executable_from_argv(connection.argv)
 end
 
 ---@param root string
 ---@return boolean, string|nil
 function M.has_bsp_groups(root)
-    if type(root) ~= 'string' or root == '' then
-        return false, 'Invalid root'
-    end
+	if type(root) ~= 'string' or root == '' then
+		return false, 'Invalid root'
+	end
 
-    local stat = vim.uv.fs_stat(vim.fs.joinpath(root, 'bsp-groups.toml'))
-    if not stat or stat.type ~= 'file' then
-        return false, 'Pants BSP needs a bsp-groups.toml at the repo root (see pants experimental-bsp docs)'
-    end
+	local stat = vim.uv.fs_stat(vim.fs.joinpath(root, 'bsp-groups.toml'))
+	if not stat or stat.type ~= 'file' then
+		return false, 'Pants BSP needs a bsp-groups.toml at the repo root (see pants experimental-bsp docs)'
+	end
 
-    return true, nil
+	return true, nil
 end
 
 ---@return string[]
 function M.markers()
-    return vim.deepcopy(ROOT_MARKERS)
+	return vim.deepcopy(ROOT_MARKERS)
 end
 
 ---@param bufnr? integer
 ---@return string|nil
 function M.root(bufnr)
-    return util.root_from_markers(bufnr, ROOT_MARKERS)
+	return util.root_from_markers(bufnr, ROOT_MARKERS)
 end
 
 return M

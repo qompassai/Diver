@@ -19,42 +19,42 @@
 ---@param context FormatterContext
 ---@return string[]
 local function arguments(context)
-    local tempfile = context.tempfile
-    if not tempfile or tempfile == '' then
-        error('pint requires a private tempfile from the native formatter runner')
-    end
+	local tempfile = context.tempfile
+	if not tempfile or tempfile == '' then
+		error('pint requires a private tempfile from the native formatter runner')
+	end
 
-    local args = {}
-    args[#args + 1] = '--'
-    args[#args + 1] = tempfile
-    return args
+	local args = {}
+	args[#args + 1] = '--'
+	args[#args + 1] = tempfile
+	return args
 end
 
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    return context.root
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = arguments,
-    automatic = true,
-    cmd = 'pint',
-    cwd = working_directory,
-    decode = nil,
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    extension = 'php',
-    mode = 'tempfile',
-    output = 'file',
-    pre_transform = nil,
-    root_markers = {
-        'pint.json',
-        'composer.json',
-        '.git',
-    },
+	allow_empty = false,
+	args = arguments,
+	automatic = true,
+	cmd = 'pint',
+	cwd = working_directory,
+	decode = nil,
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	extension = 'php',
+	mode = 'tempfile',
+	output = 'file',
+	pre_transform = nil,
+	root_markers = {
+		'pint.json',
+		'composer.json',
+		'.git',
+	},
 }

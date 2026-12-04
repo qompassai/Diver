@@ -45,107 +45,107 @@ local setup_done = false
 ---@param desc string
 ---@param opts? vim.api.keyset.user_command
 local function add_command(command, callback, desc, opts)
-    local spec = vim.tbl_extend('force', { desc = desc }, opts or {})
+	local spec = vim.tbl_extend('force', { desc = desc }, opts or {})
 
-    api.nvim_create_user_command(command, callback, spec)
+	api.nvim_create_user_command(command, callback, spec)
 end
 
 ---@param message string
 ---@param level? integer
 local function notify(message, level)
-    vim.notify(('[vulkan] %s'):format(message), level or levels.INFO)
+	vim.notify(('[vulkan] %s'):format(message), level or levels.INFO)
 end
 
 ---@param template string
 local function rose_ask_template(template)
-    local ok, rose = pcall(require, 'ai.rose')
+	local ok, rose = pcall(require, 'ai.rose')
 
-    if not ok or type(rose) ~= 'table' or type(rose.ask) ~= 'function' then
-        notify('ai.rose is not available', levels.ERROR)
+	if not ok or type(rose) ~= 'table' or type(rose.ask) ~= 'function' then
+		notify('ai.rose is not available', levels.ERROR)
 
-        return
-    end
+		return
+	end
 
-    rose.ask(template)
+	rose.ask(template)
 end
 
 local function rose_explain()
-    local error_text = vim.fn.input('Validation-layer error> ')
+	local error_text = vim.fn.input('Validation-layer error> ')
 
-    if error_text == '' then
-        return
-    end
+	if error_text == '' then
+		return
+	end
 
-    local prompt, prompt_err = M.prompts.build('validation_error', { error_text = error_text })
+	local prompt, prompt_err = M.prompts.build('validation_error', { error_text = error_text })
 
-    if prompt == nil then
-        notify(prompt_err or 'could not build prompt', levels.ERROR)
+	if prompt == nil then
+		notify(prompt_err or 'could not build prompt', levels.ERROR)
 
-        return
-    end
+		return
+	end
 
-    rose_ask_template(prompt)
+	rose_ask_template(prompt)
 end
 
 local function rose_pipeline()
-    local pipeline_desc = vim.fn.input('Pipeline/render-pass description> ')
+	local pipeline_desc = vim.fn.input('Pipeline/render-pass description> ')
 
-    if pipeline_desc == '' then
-        return
-    end
+	if pipeline_desc == '' then
+		return
+	end
 
-    local prompt, prompt_err = M.prompts.build('pipeline_debug', { pipeline_desc = pipeline_desc })
+	local prompt, prompt_err = M.prompts.build('pipeline_debug', { pipeline_desc = pipeline_desc })
 
-    if prompt == nil then
-        notify(prompt_err or 'could not build prompt', levels.ERROR)
+	if prompt == nil then
+		notify(prompt_err or 'could not build prompt', levels.ERROR)
 
-        return
-    end
+		return
+	end
 
-    rose_ask_template(prompt)
+	rose_ask_template(prompt)
 end
 
 local function rose_review()
-    local bufnr = api.nvim_get_current_buf()
-    local file = api.nvim_buf_get_name(bufnr)
-    local text = table.concat(api.nvim_buf_get_lines(bufnr, 0, -1, false), '\n')
+	local bufnr = api.nvim_get_current_buf()
+	local file = api.nvim_buf_get_name(bufnr)
+	local text = table.concat(api.nvim_buf_get_lines(bufnr, 0, -1, false), '\n')
 
-    local prompt, prompt_err = M.prompts.build('shader_review', {
-        file = file ~= '' and file or nil,
-        source_text = text,
-    })
+	local prompt, prompt_err = M.prompts.build('shader_review', {
+		file = file ~= '' and file or nil,
+		source_text = text,
+	})
 
-    if prompt == nil then
-        notify(prompt_err or 'could not build prompt', levels.ERROR)
+	if prompt == nil then
+		notify(prompt_err or 'could not build prompt', levels.ERROR)
 
-        return
-    end
+		return
+	end
 
-    rose_ask_template(prompt)
+	rose_ask_template(prompt)
 end
 
 ---@param title string
 ---@param lines string[]
 local function show_scratch(title, lines)
-    local bufnr = api.nvim_create_buf(false, true)
+	local bufnr = api.nvim_create_buf(false, true)
 
-    api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
-    api.nvim_set_option_value('bufhidden', 'wipe', { buf = bufnr })
-    api.nvim_set_option_value('filetype', 'markdown', { buf = bufnr })
+	api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
+	api.nvim_set_option_value('bufhidden', 'wipe', { buf = bufnr })
+	api.nvim_set_option_value('filetype', 'markdown', { buf = bufnr })
 
-    local width = math.min(100, math.max(60, api.nvim_get_option_value('columns', {}) - 20))
-    local height = math.min(30, #lines + 2)
+	local width = math.min(100, math.max(60, api.nvim_get_option_value('columns', {}) - 20))
+	local height = math.min(30, #lines + 2)
 
-    api.nvim_open_win(bufnr, true, {
-        relative = 'editor',
-        width = width,
-        height = height,
-        col = math.floor((api.nvim_get_option_value('columns', {}) - width) / 2),
-        row = math.floor((api.nvim_get_option_value('lines', {}) - height) / 2),
-        style = 'minimal',
-        border = 'rounded',
-        title = ' ' .. title .. ' ',
-    })
+	api.nvim_open_win(bufnr, true, {
+		relative = 'editor',
+		width = width,
+		height = height,
+		col = math.floor((api.nvim_get_option_value('columns', {}) - width) / 2),
+		row = math.floor((api.nvim_get_option_value('lines', {}) - height) / 2),
+		style = 'minimal',
+		border = 'rounded',
+		title = ' ' .. title .. ' ',
+	})
 end
 
 ---@class VulkanSetupOptions
@@ -154,107 +154,107 @@ end
 
 ---@param opts? VulkanSetupOptions
 function M.setup(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    if setup_done then
-        return
-    end
+	if setup_done then
+		return
+	end
 
-    setup_done = true
+	setup_done = true
 
-    M.compile.setup(opts.compile)
-    M.preview.setup(opts.preview)
+	M.compile.setup(opts.compile)
+	M.preview.setup(opts.preview)
 
-    add_command('ShaderPreview', function()
-        local ok, preview_err = M.preview.preview_buffer(api.nvim_get_current_buf())
+	add_command('ShaderPreview', function()
+		local ok, preview_err = M.preview.preview_buffer(api.nvim_get_current_buf())
 
-        if not ok then
-            notify(preview_err or 'shader preview failed', levels.ERROR)
-        end
-    end, 'Render a still of the current shader and show its frame hash')
+		if not ok then
+			notify(preview_err or 'shader preview failed', levels.ERROR)
+		end
+	end, 'Render a still of the current shader and show its frame hash')
 
-    add_command('SpvDis', function()
-        local ok, spirv_err = M.spirv.disassemble_buffer(api.nvim_get_current_buf())
+	add_command('SpvDis', function()
+		local ok, spirv_err = M.spirv.disassemble_buffer(api.nvim_get_current_buf())
 
-        if not ok then
-            notify(spirv_err or 'SPIR-V disassembly failed', levels.ERROR)
-        end
-    end, 'Disassemble the SPIR-V artefact for the current buffer')
+		if not ok then
+			notify(spirv_err or 'SPIR-V disassembly failed', levels.ERROR)
+		end
+	end, 'Disassemble the SPIR-V artefact for the current buffer')
 
-    add_command('SpvReflect', function()
-        local ok, spirv_err = M.spirv.reflect_buffer(api.nvim_get_current_buf())
+	add_command('SpvReflect', function()
+		local ok, spirv_err = M.spirv.reflect_buffer(api.nvim_get_current_buf())
 
-        if not ok then
-            notify(spirv_err or 'SPIR-V reflection failed', levels.ERROR)
-        end
-    end, 'Show the SPIR-V reflection JSON for the current buffer')
+		if not ok then
+			notify(spirv_err or 'SPIR-V reflection failed', levels.ERROR)
+		end
+	end, 'Show the SPIR-V reflection JSON for the current buffer')
 
-    add_command('VulkanCompile', function()
-        local ok, compile_err = M.compile.compile_buffer(api.nvim_get_current_buf())
+	add_command('VulkanCompile', function()
+		local ok, compile_err = M.compile.compile_buffer(api.nvim_get_current_buf())
 
-        if not ok then
-            notify(compile_err or 'compile failed', levels.ERROR)
-        end
-    end, 'Compile the current shader buffer to SPIR-V now')
+		if not ok then
+			notify(compile_err or 'compile failed', levels.ERROR)
+		end
+	end, 'Compile the current shader buffer to SPIR-V now')
 
-    add_command('VulkanLayers', function()
-        local layers, layers_err = M.sdk.layers()
+	add_command('VulkanLayers', function()
+		local layers, layers_err = M.sdk.layers()
 
-        if layers == nil then
-            notify(layers_err or 'could not list layers', levels.ERROR)
+		if layers == nil then
+			notify(layers_err or 'could not list layers', levels.ERROR)
 
-            return
-        end
+			return
+		end
 
-        ---@type string[]
-        local lines = { ('Vulkan instance layers (%d)'):format(#layers), '' }
+		---@type string[]
+		local lines = { ('Vulkan instance layers (%d)'):format(#layers), '' }
 
-        for _, name in ipairs(layers) do
-            lines[#lines + 1] = (name == 'VK_LAYER_KHRONOS_validation' and '* ' or '  ') .. name
-        end
+		for _, name in ipairs(layers) do
+			lines[#lines + 1] = (name == 'VK_LAYER_KHRONOS_validation' and '* ' or '  ') .. name
+		end
 
-        lines[#lines + 1] = ''
-        lines[#lines + 1] = '* = validation layer'
+		lines[#lines + 1] = ''
+		lines[#lines + 1] = '* = validation layer'
 
-        show_scratch('Vulkan layers', lines)
-    end, 'List Vulkan instance layers')
+		show_scratch('Vulkan layers', lines)
+	end, 'List Vulkan instance layers')
 
-    add_command('VulkanLsp', function()
-        show_scratch('Vulkan language servers', M.lsp.format_report(M.lsp.check()))
-    end, 'Show glsl_analyzer / clangd status')
+	add_command('VulkanLsp', function()
+		show_scratch('Vulkan language servers', M.lsp.format_report(M.lsp.check()))
+	end, 'Show glsl_analyzer / clangd status')
 
-    add_command('VulkanRoseExplain', rose_explain, 'Ask Rose to explain a validation-layer error')
+	add_command('VulkanRoseExplain', rose_explain, 'Ask Rose to explain a validation-layer error')
 
-    add_command('VulkanRosePipeline', rose_pipeline, 'Ask Rose to debug a pipeline setup')
+	add_command('VulkanRosePipeline', rose_pipeline, 'Ask Rose to debug a pipeline setup')
 
-    add_command('VulkanRoseReview', rose_review, 'Ask Rose to review the current shader')
+	add_command('VulkanRoseReview', rose_review, 'Ask Rose to review the current shader')
 
-    add_command('VulkanStatus', function()
-        show_scratch('Vulkan SDK status', M.sdk.format_status(M.sdk.status()))
-    end, 'Show Vulkan SDK / vulkaninfo / layer status')
+	add_command('VulkanStatus', function()
+		show_scratch('Vulkan SDK status', M.sdk.format_status(M.sdk.status()))
+	end, 'Show Vulkan SDK / vulkaninfo / layer status')
 
-    add_command('VulkanToolchain', function()
-        ---@type string[]
-        local lines = { 'Vulkan shader toolchain', '=======================', '' }
+	add_command('VulkanToolchain', function()
+		---@type string[]
+		local lines = { 'Vulkan shader toolchain', '=======================', '' }
 
-        for _, name in ipairs(M.toolchain.tool_names()) do
-            local probe, probe_err = M.toolchain.probe(name)
+		for _, name in ipairs(M.toolchain.tool_names()) do
+			local probe, probe_err = M.toolchain.probe(name)
 
-            if probe == nil then
-                lines[#lines + 1] = name .. ': error: ' .. (probe_err or '?')
-            elseif not probe.found then
-                lines[#lines + 1] = name .. ': MISSING (not in PATH)'
-            else
-                lines[#lines + 1] = ('%s: %s%s'):format(
-                    name,
-                    probe.version or 'installed, version unknown',
-                    probe.path and ('\n    ' .. probe.path) or ''
-                )
-            end
-        end
+			if probe == nil then
+				lines[#lines + 1] = name .. ': error: ' .. (probe_err or '?')
+			elseif not probe.found then
+				lines[#lines + 1] = name .. ': MISSING (not in PATH)'
+			else
+				lines[#lines + 1] = ('%s: %s%s'):format(
+					name,
+					probe.version or 'installed, version unknown',
+					probe.path and ('\n    ' .. probe.path) or ''
+				)
+			end
+		end
 
-        show_scratch('Vulkan toolchain', lines)
-    end, 'Show shader compiler probe report')
+		show_scratch('Vulkan toolchain', lines)
+	end, 'Show shader compiler probe report')
 end
 
 return M

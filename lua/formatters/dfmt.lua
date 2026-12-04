@@ -10,14 +10,14 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'dfmt',
-    args = {},
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'd',
+	cmd = 'dfmt',
+	args = {},
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'd',
 }

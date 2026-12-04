@@ -30,7 +30,7 @@ local M = {}
 ---the backend that owns it.
 ---@return dap.Session|nil
 local function get_session()
-    return require('dap.dap').session()
+	return require('dap.dap').session()
 end
 
 ---Ensure a scope's or variable's children are loaded, then call cb.
@@ -38,28 +38,25 @@ end
 ---@param item table DAP scope or variable carrying variablesReference
 ---@param cb fun() called once children are available (possibly immediately)
 local function fetch_variables(item, cb)
-    assert(cb, 'fetch_variables requires a callback')
-    if item.variables then
-        cb()
-        return
-    end
-    local ref = item.variablesReference or 0
-    local session = get_session()
-    if ref == 0 or not session then
-        cb()
-        return
-    end
-    session:request('variables', { variablesReference = ref }, function(err, resp)
-        if not err and resp and resp.variables then
-            item.variables = resp.variables
-        else
-            vim.notify(
-                '[dap] variables request failed: ' .. tostring(err),
-                vim.log.levels.WARN
-            )
-        end
-        cb()
-    end)
+	assert(cb, 'fetch_variables requires a callback')
+	if item.variables then
+		cb()
+		return
+	end
+	local ref = item.variablesReference or 0
+	local session = get_session()
+	if ref == 0 or not session then
+		cb()
+		return
+	end
+	session:request('variables', { variablesReference = ref }, function(err, resp)
+		if not err and resp and resp.variables then
+			item.variables = resp.variables
+		else
+			vim.notify('[dap] variables request failed: ' .. tostring(err), vim.log.levels.WARN)
+		end
+		cb()
+	end)
 end
 
 -- ---------------------------------------------------------------------------
@@ -72,16 +69,16 @@ M.frames = {}
 ---@param frame dap.StackFrame
 ---@return string
 function M.frames.render_item(frame)
-    local name = frame.name or '?'
-    local src = frame.source and frame.source.name or nil
-    if src and frame.line then
-        return string.format('  %s (%s:%d)', name, src, frame.line)
-    elseif frame.line then
-        return string.format('  %s (line %d)', name, frame.line)
-    elseif src then
-        return string.format('  %s (%s)', name, src)
-    end
-    return '  ' .. name
+	local name = frame.name or '?'
+	local src = frame.source and frame.source.name or nil
+	if src and frame.line then
+		return string.format('  %s (%s:%d)', name, src, frame.line)
+	elseif frame.line then
+		return string.format('  %s (line %d)', name, frame.line)
+	elseif src then
+		return string.format('  %s (%s)', name, src)
+	end
+	return '  ' .. name
 end
 
 -- ---------------------------------------------------------------------------
@@ -91,40 +88,40 @@ end
 ---@param var dap.Variable
 ---@return string
 local function render_variable(var)
-    local text = (var.name or '?') .. ' = ' .. (var.value or '')
-    if var.type and var.type ~= '' then
-        text = text .. ' (' .. var.type .. ')'
-    end
-    return text
+	local text = (var.name or '?') .. ' = ' .. (var.value or '')
+	if var.type and var.type ~= '' then
+		text = text .. ' (' .. var.type .. ')'
+	end
+	return text
 end
 
 ---@param var dap.Variable
 ---@return boolean
 local function variable_has_children(var)
-    return (var.variablesReference or 0) > 0
+	return (var.variablesReference or 0) > 0
 end
 
 ---@param var dap.Variable
 ---@return table[]
 local function variable_get_children(var)
-    return var.variables or {}
+	return var.variables or {}
 end
 
 ---@param var dap.Variable
 ---@return string
 local function variable_get_key(var)
-    return var.name or '?'
+	return var.name or '?'
 end
 
 M.variable = {
-    ---@type dap.entity.TreeSpec
-    tree_spec = {
-        render_parent = render_variable,
-        get_children = variable_get_children,
-        has_children = variable_has_children,
-        fetch_children = fetch_variables,
-        get_key = variable_get_key,
-    },
+	---@type dap.entity.TreeSpec
+	tree_spec = {
+		render_parent = render_variable,
+		get_children = variable_get_children,
+		has_children = variable_has_children,
+		fetch_children = fetch_variables,
+		get_key = variable_get_key,
+	},
 }
 
 -- ---------------------------------------------------------------------------
@@ -134,36 +131,36 @@ M.variable = {
 ---@param scope dap.Scope
 ---@return string
 local function render_scope(scope)
-    return scope.name or '?'
+	return scope.name or '?'
 end
 
 ---@param scope dap.Scope
 ---@return boolean
 local function scope_has_children(scope)
-    return (scope.variablesReference or 0) > 0
+	return (scope.variablesReference or 0) > 0
 end
 
 ---@param scope dap.Scope
 ---@return table[]
 local function scope_get_children(scope)
-    return scope.variables or {}
+	return scope.variables or {}
 end
 
 ---@param scope dap.Scope
 ---@return string
 local function scope_get_key(scope)
-    return scope.name or '?'
+	return scope.name or '?'
 end
 
 M.scope = {
-    ---@type dap.entity.TreeSpec
-    tree_spec = {
-        render_parent = render_scope,
-        get_children = scope_get_children,
-        has_children = scope_has_children,
-        fetch_children = fetch_variables,
-        get_key = scope_get_key,
-    },
+	---@type dap.entity.TreeSpec
+	tree_spec = {
+		render_parent = render_scope,
+		get_children = scope_get_children,
+		has_children = scope_has_children,
+		fetch_children = fetch_variables,
+		get_key = scope_get_key,
+	},
 }
 
 -- ---------------------------------------------------------------------------
@@ -173,44 +170,44 @@ M.scope = {
 ---@param thread dap.Thread
 ---@return string
 local function render_thread(thread)
-    if thread.name and thread.name ~= '' then
-        return thread.name
-    end
-    return 'thread ' .. tostring(thread.id)
+	if thread.name and thread.name ~= '' then
+		return thread.name
+	end
+	return 'thread ' .. tostring(thread.id)
 end
 
 ---@param thread dap.Thread
 ---@return table[]
 local function thread_get_children(thread)
-    return thread.frames or {}
+	return thread.frames or {}
 end
 
 ---@param thread dap.Thread
 ---@return boolean
 local function thread_has_children(thread)
-    return #(thread.frames or {}) > 0
+	return #(thread.frames or {}) > 0
 end
 
 ---@param thread dap.Thread
 ---@return number|string
 local function thread_get_key(thread)
-    return thread.id
+	return thread.id
 end
 
 M.threads = {
-    ---@type dap.entity.TreeSpec
-    tree_spec = {
-        -- Frames ride on the thread object (populated on stop events); nothing
-        -- to fetch. Explicit so the spec stays directly callable like the
-        -- variable/scope specs instead of relying on new_tree's default.
-        fetch_children = function(_, cb)
-            cb()
-        end,
-        render_parent = render_thread,
-        get_children = thread_get_children,
-        has_children = thread_has_children,
-        get_key = thread_get_key,
-    },
+	---@type dap.entity.TreeSpec
+	tree_spec = {
+		-- Frames ride on the thread object (populated on stop events); nothing
+		-- to fetch. Explicit so the spec stays directly callable like the
+		-- variable/scope specs instead of relying on new_tree's default.
+		fetch_children = function(_, cb)
+			cb()
+		end,
+		render_parent = render_thread,
+		get_children = thread_get_children,
+		has_children = thread_has_children,
+		get_key = thread_get_key,
+	},
 }
 
 return M

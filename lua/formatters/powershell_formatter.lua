@@ -14,12 +14,12 @@
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = {},
-    automatic = true,
-    cmd = 'psfmt',
-    exit_codes = { 0, 4 },
-    extension = 'ps1',
-    mode = 'stdin',
-    output = 'stdout',
+	allow_empty = false,
+	args = {},
+	automatic = true,
+	cmd = 'psfmt',
+	exit_codes = { 0, 4 },
+	extension = 'ps1',
+	mode = 'stdin',
+	output = 'stdout',
 }

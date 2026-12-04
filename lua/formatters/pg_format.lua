@@ -23,9 +23,9 @@ local PG_FORMAT_WIDTH = 100
 
 ---@type PgFormatConfig
 local CONFIG = {
-    width = PG_FORMAT_WIDTH,
-    indent = PG_FORMAT_INDENT,
-    no_rcfile = true,
+	width = PG_FORMAT_WIDTH,
+	indent = PG_FORMAT_INDENT,
+	no_rcfile = true,
 }
 
 assert(CONFIG.width > 0 and CONFIG.width <= 1000, 'pg_format: width must be within 1..1000 columns')
@@ -34,40 +34,40 @@ assert(CONFIG.indent > 0 and CONFIG.indent <= 16, 'pg_format: indent must be wit
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'sql' then
-        error('pg_format requires the sql filetype')
-    end
+	if context.filetype ~= 'sql' then
+		error('pg_format requires the sql filetype')
+	end
 
-    local args = {
-        '--spaces',
-        tostring(CONFIG.indent),
-        '--wrap-limit',
-        tostring(CONFIG.width),
-    }
+	local args = {
+		'--spaces',
+		tostring(CONFIG.indent),
+		'--wrap-limit',
+		tostring(CONFIG.width),
+	}
 
-    if CONFIG.no_rcfile then
-        args[#args + 1] = '--no-rcfile'
-    end
+	if CONFIG.no_rcfile then
+		args[#args + 1] = '--no-rcfile'
+	end
 
-    -- `-` selects stdin, matching upstream usage examples.
-    args[#args + 1] = '-'
+	-- `-` selects stdin, matching upstream usage examples.
+	args[#args + 1] = '-'
 
-    return args
+	return args
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'pg_format',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = nil,
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'pg_format',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = nil,
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { '.git' },
 }

@@ -44,53 +44,53 @@ M.binaries = { 'w4' }
 ---Bundle targets accepted by `w4 bundle <cart> --<format> <out>`.
 ---@type string[]
 M.bundle_formats = {
-    'html',
-    'linux',
-    'mac',
-    'windows',
+	'html',
+	'linux',
+	'mac',
+	'windows',
 }
 
 ---@type games.wasm4.ResolvedOptions
 M.current = {
-    bin = 'w4',
-    bundle_format = 'html',
-    default_language = 'rust',
-    projects_dir = '~/wasm4',
-    run_mode = 'auto',
+	bin = 'w4',
+	bundle_format = 'html',
+	default_language = 'rust',
+	projects_dir = '~/wasm4',
+	run_mode = 'auto',
 }
 
 M.env_names = {
-    'NVIM_WASM4_BIN',
-    'WASM4_BIN',
+	'NVIM_WASM4_BIN',
+	'WASM4_BIN',
 }
 
 M.group_order = {
-    'Run',
-    'Build',
-    'Media',
-    'Project',
+	'Run',
+	'Build',
+	'Media',
+	'Project',
 }
 
 ---Languages accepted by `w4 new --lang` / `w4 png2src --lang` (v2.7.1).
 ---@type string[]
 M.languages = {
-    'assemblyscript',
-    'c',
-    'c3',
-    'cpp',
-    'd',
-    'go',
-    'grain',
-    'nelua',
-    'nim',
-    'odin',
-    'penne',
-    'porth',
-    'roc',
-    'roland',
-    'rust',
-    'wat',
-    'zig',
+	'assemblyscript',
+	'c',
+	'c3',
+	'cpp',
+	'd',
+	'go',
+	'grain',
+	'nelua',
+	'nim',
+	'odin',
+	'penne',
+	'porth',
+	'roc',
+	'roland',
+	'rust',
+	'wat',
+	'zig',
 }
 
 M.output_filetype = 'wasm4-output'
@@ -99,13 +99,13 @@ M.output_filetype = 'wasm4-output'
 ---an entry fall back to M.output_filetype.
 ---@type table<string, string>
 M.png2src_filetypes = {
-    assemblyscript = 'typescript',
-    c = 'c',
-    cpp = 'cpp',
-    go = 'go',
-    rust = 'rust',
-    wat = 'wat',
-    zig = 'zig',
+	assemblyscript = 'typescript',
+	c = 'c',
+	cpp = 'cpp',
+	go = 'go',
+	rust = 'rust',
+	wat = 'wat',
+	zig = 'zig',
 }
 
 ---Project kinds in detection order: the most specific template marker
@@ -113,49 +113,49 @@ M.png2src_filetypes = {
 ---weakest signal and is checked last).
 ---@type string[]
 M.project_kind_order = {
-    'rust',
-    'wat',
-    'go',
-    'assemblyscript',
+	'rust',
+	'wat',
+	'go',
+	'assemblyscript',
 }
 
 ---@type table<string, games.wasm4.ProjectKind>
 M.project_kinds = {
-    assemblyscript = {
-        build_argv = { 'npm', 'run', 'build' },
-        cart = 'build/cart.wasm',
-        marker = 'package.json',
-    },
-    go = {
-        build_argv = { 'make' },
-        cart = 'build/cart.wasm',
-        marker = 'go.mod',
-    },
-    rust = {
-        build_argv = { 'cargo', 'build', '--release' },
-        cart = 'target/wasm32-unknown-unknown/release/cart.wasm',
-        marker = 'Cargo.toml',
-    },
-    wat = {
-        build_argv = { 'make' },
-        cart = 'build/cart.wasm',
-        marker = 'main.wat',
-    },
+	assemblyscript = {
+		build_argv = { 'npm', 'run', 'build' },
+		cart = 'build/cart.wasm',
+		marker = 'package.json',
+	},
+	go = {
+		build_argv = { 'make' },
+		cart = 'build/cart.wasm',
+		marker = 'go.mod',
+	},
+	rust = {
+		build_argv = { 'cargo', 'build', '--release' },
+		cart = 'target/wasm32-unknown-unknown/release/cart.wasm',
+		marker = 'Cargo.toml',
+	},
+	wat = {
+		build_argv = { 'make' },
+		cart = 'build/cart.wasm',
+		marker = 'main.wat',
+	},
 }
 
 ---@param opts games.wasm4.Options?
 ---@return games.wasm4.ResolvedOptions
 function M.resolve(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    M.current = {
-        bin = opts.bin or 'w4',
-        bundle_format = opts.bundle_format or 'html',
-        default_language = opts.default_language or 'rust',
-        projects_dir = vim.fs.normalize(vim.fn.expand(opts.projects_dir or '~/wasm4')),
-        run_mode = opts.run_mode or 'auto',
-    }
-    return M.current
+	M.current = {
+		bin = opts.bin or 'w4',
+		bundle_format = opts.bundle_format or 'html',
+		default_language = opts.default_language or 'rust',
+		projects_dir = vim.fs.normalize(vim.fn.expand(opts.projects_dir or '~/wasm4')),
+		run_mode = opts.run_mode or 'auto',
+	}
+	return M.current
 end
 
 return M

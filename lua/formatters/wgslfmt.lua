@@ -14,16 +14,16 @@
 -- @wasm-fmt/wgslfmt is a JS/WASM library, not a command named wgslfmt.
 local fs = vim.fs
 local CONFIG = {
-    trailing_commas = 'ignore', -- 'ignore' | 'insert' | 'remove'
-    indent_symbol = '    ', -- Four spaces; use '\t' or '  ' if desired.
+	trailing_commas = 'ignore', -- 'ignore' | 'insert' | 'remove'
+	indent_symbol = '    ', -- Four spaces; use '\t' or '  ' if desired.
 }
 local TOOLING = {
-    node = 'node',
-    package_version = '0.1.0',
-    directory = fs.joinpath(vim.fn.stdpath('data'), 'formatters', 'wgslfmt'),
-    max_input_bytes = 2 * 1024 * 1024,
-    max_output_bytes = 4 * 1024 * 1024,
-    js_heap_mib = 256, -- JS old-space setting, not a total process/WASM memory cap.
+	node = 'node',
+	package_version = '0.1.0',
+	directory = fs.joinpath(vim.fn.stdpath('data'), 'formatters', 'wgslfmt'),
+	max_input_bytes = 2 * 1024 * 1024,
+	max_output_bytes = 4 * 1024 * 1024,
+	js_heap_mib = 256, -- JS old-space setting, not a total process/WASM memory cap.
 }
 
 -- Static script with configuration supplied as argv, never interpolated as code.
@@ -136,46 +136,46 @@ try {
 ---@param context FormatterContext
 ---@return string[]
 local function arguments(context)
-    local filetype = context.filetype
-    assert(filetype == 'wgsl' or filetype == 'wgsl_bevy', 'wgslfmt requires a WGSL buffer')
-    local pkgdir = fs.joinpath(TOOLING.directory, 'node_modules', '@wasm-fmt', 'wgslfmt')
-    local manifest = fs.joinpath(pkgdir, 'package.json')
-    local readable = vim.fn.filereadable(manifest) == 1
-    assert(readable, 'Install @wasm-fmt/wgslfmt@0.1.0 in ' .. TOOLING.directory)
-    return {
-        '--max-old-space-size=' .. tostring(TOOLING.js_heap_mib),
-        '--input-type=module',
-        '--eval',
-        WRAPPER,
-        '--',
-        TOOLING.directory,
-        TOOLING.package_version,
-        vim.json.encode(CONFIG),
-        tostring(TOOLING.max_input_bytes),
-        tostring(TOOLING.max_output_bytes),
-    }
+	local filetype = context.filetype
+	assert(filetype == 'wgsl' or filetype == 'wgsl_bevy', 'wgslfmt requires a WGSL buffer')
+	local pkgdir = fs.joinpath(TOOLING.directory, 'node_modules', '@wasm-fmt', 'wgslfmt')
+	local manifest = fs.joinpath(pkgdir, 'package.json')
+	local readable = vim.fn.filereadable(manifest) == 1
+	assert(readable, 'Install @wasm-fmt/wgslfmt@0.1.0 in ' .. TOOLING.directory)
+	return {
+		'--max-old-space-size=' .. tostring(TOOLING.js_heap_mib),
+		'--input-type=module',
+		'--eval',
+		WRAPPER,
+		'--',
+		TOOLING.directory,
+		TOOLING.package_version,
+		vim.json.encode(CONFIG),
+		tostring(TOOLING.max_input_bytes),
+		tostring(TOOLING.max_output_bytes),
+	}
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = arguments,
-    automatic = true,
-    cmd = TOOLING.node,
-    cwd = nil,
-    decode = nil,
-    env = {
-        NODE_OPTIONS = '',
-        NODE_PATH = '',
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = {
-        'Cargo.toml',
-        'package.json',
-        '.git',
-    },
+	allow_empty = false,
+	args = arguments,
+	automatic = true,
+	cmd = TOOLING.node,
+	cwd = nil,
+	decode = nil,
+	env = {
+		NODE_OPTIONS = '',
+		NODE_PATH = '',
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = {
+		'Cargo.toml',
+		'package.json',
+		'.git',
+	},
 }

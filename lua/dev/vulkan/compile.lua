@@ -40,63 +40,63 @@ local OUTPUT_BYTES_MAX = 1024 * 1024
 
 ---@type string[]
 local SHADER_PATTERNS = {
-    '*.comp',
-    '*.frag',
-    '*.geom',
-    '*.glsl',
-    '*.hlsl',
-    '*.mesh',
-    '*.rahit',
-    '*.rcall',
-    '*.rchit',
-    '*.rgen',
-    '*.rint',
-    '*.rmiss',
-    '*.slang',
-    '*.task',
-    '*.tesc',
-    '*.tese',
-    '*.vert',
+	'*.comp',
+	'*.frag',
+	'*.geom',
+	'*.glsl',
+	'*.hlsl',
+	'*.mesh',
+	'*.rahit',
+	'*.rcall',
+	'*.rchit',
+	'*.rgen',
+	'*.rint',
+	'*.rmiss',
+	'*.slang',
+	'*.task',
+	'*.tesc',
+	'*.tese',
+	'*.vert',
 }
 
 ---@type table<string, string>
 local TOOL_FOR_EXT = {
-    ['.hlsl'] = 'dxc',
-    ['.slang'] = 'slangc',
+	['.hlsl'] = 'dxc',
+	['.slang'] = 'slangc',
 }
 
 ---@param severity string
 ---@return integer
 local function diagnostic_severity(severity)
-    if severity == 'error' then
-        return diagnostic.severity.ERROR
-    end
+	if severity == 'error' then
+		return diagnostic.severity.ERROR
+	end
 
-    if severity == 'warning' then
-        return diagnostic.severity.WARN
-    end
+	if severity == 'warning' then
+		return diagnostic.severity.WARN
+	end
 
-    return diagnostic.severity.INFO
+	return diagnostic.severity.INFO
 end
 
 ---@param ext string
 ---@return string?, string?
 local function dxc_profile_for_ext(ext)
-    -- Reuse the same suffix table the native dxc linter uses; a bare
-    -- .hlsl falls back to a library profile.
-    local suffix_map = {
-        ['.comp.hlsl'] = 'cs_6_8',
-        ['.frag.hlsl'] = 'ps_6_8',
-        ['.vert.hlsl'] = 'vs_6_8',
-    }
+	-- Reuse the same suffix table the native dxc linter uses; a bare
+	-- .hlsl falls back to a library profile.
+	local suffix_map = {
+		['.comp.hlsl'] = 'cs_6_8',
+		['.frag.hlsl'] = 'ps_6_8',
+		['.vert.hlsl'] = 'vs_6_8',
+	}
 
-    return suffix_map[ext:lower()], 'cannot infer an HLSL profile for ' .. ext
+	return suffix_map[ext:lower()], 'cannot infer an HLSL profile for ' .. ext
 end
 
 ---@param message string
 ---@param level? integer
 local function notify(message, level)
-    vim.notify(('[%s] %s'):format(SOURCE, message), level or levels.INFO)
+	vim.notify(('[%s] %s'):format(SOURCE, message), level or levels.INFO)
 end
 
 ---@class VulkanFinding
@@ -109,43 +109,43 @@ end
 ---@param line string
 ---@return VulkanFinding?
 local function parse_finding(line)
-    if line == '' or #line > LINE_BYTES_MAX or line:find('%z') ~= nil then
-        return nil
-    end
+	if line == '' or #line > LINE_BYTES_MAX or line:find('%z') ~= nil then
+		return nil
+	end
 
-    -- glslang/glslc/dxc style: file:line:col: error: message
-    local file, line_number, column, level, message = line:match('^(.+):(%d+):(%d+):%s*(%a+)%s*:%s*(.+)$')
+	-- glslang/glslc/dxc style: file:line:col: error: message
+	local file, line_number, column, level, message = line:match('^(.+):(%d+):(%d+):%s*(%a+)%s*:%s*(.+)$')
 
-    if file == nil then
-        -- Column-less variant: file:line: error: message
-        file, line_number, level, message = line:match('^(.+):(%d+):%s*(%a+)%s*:%s*(.+)$')
-        column = '1'
-    end
+	if file == nil then
+		-- Column-less variant: file:line: error: message
+		file, line_number, level, message = line:match('^(.+):(%d+):%s*(%a+)%s*:%s*(.+)$')
+		column = '1'
+	end
 
-    if file == nil or line_number == nil or level == nil or message == nil then
-        return nil
-    end
+	if file == nil or line_number == nil or level == nil or message == nil then
+		return nil
+	end
 
-    local normalized = level:lower()
-    local severity = 'info'
+	local normalized = level:lower()
+	local severity = 'info'
 
-    if normalized == 'error' or normalized == 'fatal error' then
-        severity = 'error'
-    elseif normalized == 'warning' or normalized == 'warn' then
-        severity = 'warning'
-    end
+	if normalized == 'error' or normalized == 'fatal error' then
+		severity = 'error'
+	elseif normalized == 'warning' or normalized == 'warn' then
+		severity = 'warning'
+	end
 
-    if #message > MESSAGE_BYTES_MAX then
-        message = message:sub(1, MESSAGE_BYTES_MAX - 3) .. '...'
-    end
+	if #message > MESSAGE_BYTES_MAX then
+		message = message:sub(1, MESSAGE_BYTES_MAX - 3) .. '...'
+	end
 
-    return {
-        col = math.max(1, math.floor(tonumber(column) or 1)),
-        file = vim.trim(file),
-        line = math.max(1, math.floor(tonumber(line_number) or 1)),
-        message = vim.trim(message),
-        severity = severity,
-    }
+	return {
+		col = math.max(1, math.floor(tonumber(column) or 1)),
+		file = vim.trim(file),
+		line = math.max(1, math.floor(tonumber(line_number) or 1)),
+		message = vim.trim(message),
+		severity = severity,
+	}
 end
 
 local setup_done = false
@@ -161,135 +161,135 @@ local setup_done = false
 ---@param opts VulkanCompileOptions?
 ---@return boolean, string?
 function M.compile_buffer(bufnr, opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    if not api.nvim_buf_is_valid(bufnr) then
-        return false, 'buffer is not valid'
-    end
+	if not api.nvim_buf_is_valid(bufnr) then
+		return false, 'buffer is not valid'
+	end
 
-    local file = api.nvim_buf_get_name(bufnr)
+	local file = api.nvim_buf_get_name(bufnr)
 
-    if file == '' then
-        return false, 'buffer has no file name'
-    end
+	if file == '' then
+		return false, 'buffer has no file name'
+	end
 
-    local ext = fs.normalize(file):match('(%.[^%.%/\\]+)$')
+	local ext = fs.normalize(file):match('(%.[^%.%/\\]+)$')
 
-    if ext == nil then
-        return false, 'cannot determine a shader extension for ' .. file
-    end
+	if ext == nil then
+		return false, 'cannot determine a shader extension for ' .. file
+	end
 
-    local tool = opts.tool or M.tool_for_ext(ext)
+	local tool = opts.tool or M.tool_for_ext(ext)
 
-    if tool == nil then
-        return false, 'no shader compiler mapped for extension ' .. ext
-    end
+	if tool == nil then
+		return false, 'no shader compiler mapped for extension ' .. ext
+	end
 
-    local probe = toolchain.probe(tool)
+	local probe = toolchain.probe(tool)
 
-    if probe == nil or not probe.found then
-        return false, tool .. ' is not installed or not in PATH'
-    end
+	if probe == nil or not probe.found then
+		return false, tool .. ' is not installed or not in PATH'
+	end
 
-    local stage = opts.stage
+	local stage = opts.stage
 
-    if tool ~= 'dxc' then
-        if type(stage) ~= 'string' or stage == '' then
-            local inferred, infer_err = toolchain.stage_for_ext(ext)
+	if tool ~= 'dxc' then
+		if type(stage) ~= 'string' or stage == '' then
+			local inferred, infer_err = toolchain.stage_for_ext(ext)
 
-            if inferred == nil then
-                return false, infer_err
-            end
+			if inferred == nil then
+				return false, infer_err
+			end
 
-            stage = inferred
-        end
-    end
+			stage = inferred
+		end
+	end
 
-    local output_dir = opts.output_dir
+	local output_dir = opts.output_dir
 
-    if type(output_dir) ~= 'string' or output_dir == '' then
-        output_dir = fs.dirname(file)
-    end
+	if type(output_dir) ~= 'string' or output_dir == '' then
+		output_dir = fs.dirname(file)
+	end
 
-    local output = fs.joinpath(output_dir, fn.fnamemodify(file, ':t') .. '.spv')
-    local changedtick = api.nvim_buf_get_changedtick(bufnr)
+	local output = fs.joinpath(output_dir, fn.fnamemodify(file, ':t') .. '.spv')
+	local changedtick = api.nvim_buf_get_changedtick(bufnr)
 
-    ---@type VulkanCompileArgs
-    local compile_opts = {
-        entry = opts.entry,
-        output = output,
-        source = file,
-        stage = stage,
-    }
+	---@type VulkanCompileArgs
+	local compile_opts = {
+		entry = opts.entry,
+		output = output,
+		source = file,
+		stage = stage,
+	}
 
-    if tool == 'dxc' then
-        if type(opts.profile) == 'string' and opts.profile ~= '' then
-            compile_opts.profile = opts.profile
-        else
-            local profile, profile_err = dxc_profile_for_ext(ext)
+	if tool == 'dxc' then
+		if type(opts.profile) == 'string' and opts.profile ~= '' then
+			compile_opts.profile = opts.profile
+		else
+			local profile, profile_err = dxc_profile_for_ext(ext)
 
-            if profile == nil then
-                return false, profile_err
-            end
+			if profile == nil then
+				return false, profile_err
+			end
 
-            compile_opts.profile = profile
-        end
-    end
+			compile_opts.profile = profile
+		end
+	end
 
-    local argv, argv_err = toolchain.build_argv(tool, compile_opts)
+	local argv, argv_err = toolchain.build_argv(tool, compile_opts)
 
-    if argv == nil then
-        return false, argv_err
-    end
+	if argv == nil then
+		return false, argv_err
+	end
 
-    local ok, spawn_err = pcall(vim.system, argv, {
-        text = true,
-        timeout = COMPILE_TIMEOUT_MS,
-    }, function(result)
-        vim.schedule(function()
-            -- Stale-result guard: the buffer may have been closed or
-            -- edited while the compiler ran.
-            if not api.nvim_buf_is_valid(bufnr) then
-                return
-            end
+	local ok, spawn_err = pcall(vim.system, argv, {
+		text = true,
+		timeout = COMPILE_TIMEOUT_MS,
+	}, function(result)
+		vim.schedule(function()
+			-- Stale-result guard: the buffer may have been closed or
+			-- edited while the compiler ran.
+			if not api.nvim_buf_is_valid(bufnr) then
+				return
+			end
 
-            if api.nvim_buf_get_changedtick(bufnr) ~= changedtick then
-                return
-            end
+			if api.nvim_buf_get_changedtick(bufnr) ~= changedtick then
+				return
+			end
 
-            local text = (type(result.stdout) == 'string' and result.stdout or '')
-                .. (type(result.stderr) == 'string' and result.stderr or '')
-            local findings = M.parse_findings(text)
+			local text = (type(result.stdout) == 'string' and result.stdout or '')
+				.. (type(result.stderr) == 'string' and result.stderr or '')
+			local findings = M.parse_findings(text)
 
-            if result.code == 0 then
-                local errors = 0
+			if result.code == 0 then
+				local errors = 0
 
-                for _, finding in ipairs(findings) do
-                    if finding.severity == 'error' then
-                        errors = errors + 1
-                    end
-                end
+				for _, finding in ipairs(findings) do
+					if finding.severity == 'error' then
+						errors = errors + 1
+					end
+				end
 
-                if errors == 0 then
-                    notify(('compiled %s -> %s'):format(fn.fnamemodify(file, ':t'), output))
-                else
-                    notify(('compiled with %d error(s)'):format(errors), levels.WARN)
-                end
-            else
-                if #findings == 0 then
-                    notify(('compile failed (exit %d) with no parseable diagnostics'):format(result.code), levels.ERROR)
-                else
-                    notify(('compile failed (exit %d): %d diagnostic(s)'):format(result.code, #findings), levels.ERROR)
-                end
-            end
-        end)
-    end)
+				if errors == 0 then
+					notify(('compiled %s -> %s'):format(fn.fnamemodify(file, ':t'), output))
+				else
+					notify(('compiled with %d error(s)'):format(errors), levels.WARN)
+				end
+			else
+				if #findings == 0 then
+					notify(('compile failed (exit %d) with no parseable diagnostics'):format(result.code), levels.ERROR)
+				else
+					notify(('compile failed (exit %d): %d diagnostic(s)'):format(result.code, #findings), levels.ERROR)
+				end
+			end
+		end)
+	end)
 
-    if not ok then
-        return false, 'failed to start ' .. tool .. ': ' .. tostring(spawn_err)
-    end
+	if not ok then
+		return false, 'failed to start ' .. tool .. ': ' .. tostring(spawn_err)
+	end
 
-    return true
+	return true
 end
 
 --- Parse compiler stderr/stdout into findings. Pure: no vim calls
@@ -297,67 +297,67 @@ end
 ---@param text string combined compiler output
 ---@return VulkanFinding[]
 function M.parse_findings(text)
-    ---@type VulkanFinding[]
-    local findings = {}
+	---@type VulkanFinding[]
+	local findings = {}
 
-    if type(text) ~= 'string' or text == '' then
-        return findings
-    end
+	if type(text) ~= 'string' or text == '' then
+		return findings
+	end
 
-    if #text > OUTPUT_BYTES_MAX then
-        text = text:sub(1, OUTPUT_BYTES_MAX)
-    end
+	if #text > OUTPUT_BYTES_MAX then
+		text = text:sub(1, OUTPUT_BYTES_MAX)
+	end
 
-    for raw_line in text:gmatch('[^\r\n]+') do
-        if #findings >= FINDINGS_MAX then
-            break
-        end
+	for raw_line in text:gmatch('[^\r\n]+') do
+		if #findings >= FINDINGS_MAX then
+			break
+		end
 
-        local finding = parse_finding(vim.trim(raw_line))
+		local finding = parse_finding(vim.trim(raw_line))
 
-        if finding ~= nil then
-            findings[#findings + 1] = finding
-        end
-    end
+		if finding ~= nil then
+			findings[#findings + 1] = finding
+		end
+	end
 
-    return findings
+	return findings
 end
 
 ---@param opts? VulkanCompileOptions options applied to every save-compile
 function M.setup(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    if setup_done then
-        return
-    end
+	if setup_done then
+		return
+	end
 
-    setup_done = true
+	setup_done = true
 
-    local group = api.nvim_create_augroup(AUGROUP, { clear = true })
+	local group = api.nvim_create_augroup(AUGROUP, { clear = true })
 
-    api.nvim_create_autocmd('BufWritePost', {
-        callback = function(event)
-            local ok, compile_err = M.compile_buffer(event.buf, opts)
+	api.nvim_create_autocmd('BufWritePost', {
+		callback = function(event)
+			local ok, compile_err = M.compile_buffer(event.buf, opts)
 
-            if not ok then
-                notify(compile_err or 'compile failed', levels.WARN)
-            end
-        end,
-        desc = 'Compile shader to SPIR-V on save (artifact only; glsld owns diagnostics)',
-        group = group,
-        pattern = SHADER_PATTERNS,
-    })
+			if not ok then
+				notify(compile_err or 'compile failed', levels.WARN)
+			end
+		end,
+		desc = 'Compile shader to SPIR-V on save (artifact only; glsld owns diagnostics)',
+		group = group,
+		pattern = SHADER_PATTERNS,
+	})
 end
 
 ---@return string[]
 function M.shader_patterns()
-    local copy = {}
+	local copy = {}
 
-    for _, pattern in ipairs(SHADER_PATTERNS) do
-        copy[#copy + 1] = pattern
-    end
+	for _, pattern in ipairs(SHADER_PATTERNS) do
+		copy[#copy + 1] = pattern
+	end
 
-    return copy
+	return copy
 end
 
 --- Convert findings to vim.Diagnostic entries for a buffer. A finding
@@ -369,36 +369,36 @@ end
 ---@param source_file string normalized path of the compiled file
 ---@return vim.Diagnostic[]
 function M.to_diagnostics(findings, bufnr, source_file)
-    assert(type(findings) == 'table', 'findings must be a table')
-    assert(type(bufnr) == 'number', 'bufnr must be a number')
+	assert(type(findings) == 'table', 'findings must be a table')
+	assert(type(bufnr) == 'number', 'bufnr must be a number')
 
-    ---@type vim.Diagnostic[]
-    local diagnostics = {}
+	---@type vim.Diagnostic[]
+	local diagnostics = {}
 
-    for _, finding in ipairs(findings) do
-        local lnum = finding.line - 1
-        local col = finding.col - 1
-        local message = finding.message
+	for _, finding in ipairs(findings) do
+		local lnum = finding.line - 1
+		local col = finding.col - 1
+		local message = finding.message
 
-        if finding.file ~= '' and fs.normalize(finding.file) ~= fs.normalize(source_file) then
-            message = finding.file .. ': ' .. message
-            lnum = 0
-            col = 0
-        end
+		if finding.file ~= '' and fs.normalize(finding.file) ~= fs.normalize(source_file) then
+			message = finding.file .. ': ' .. message
+			lnum = 0
+			col = 0
+		end
 
-        diagnostics[#diagnostics + 1] = {
-            bufnr = bufnr,
-            col = col,
-            end_col = col,
-            end_lnum = lnum,
-            lnum = lnum,
-            message = message,
-            severity = diagnostic_severity(finding.severity),
-            source = SOURCE,
-        }
-    end
+		diagnostics[#diagnostics + 1] = {
+			bufnr = bufnr,
+			col = col,
+			end_col = col,
+			end_lnum = lnum,
+			lnum = lnum,
+			message = message,
+			severity = diagnostic_severity(finding.severity),
+			source = SOURCE,
+		}
+	end
 
-    return diagnostics
+	return diagnostics
 end
 
 --- Pick the default compiler for a file extension. Returns nil for
@@ -406,23 +406,23 @@ end
 ---@param ext string file extension including the dot
 ---@return string?
 function M.tool_for_ext(ext)
-    if type(ext) ~= 'string' or ext == '' then
-        return nil
-    end
+	if type(ext) ~= 'string' or ext == '' then
+		return nil
+	end
 
-    local forced = TOOL_FOR_EXT[ext:lower()]
+	local forced = TOOL_FOR_EXT[ext:lower()]
 
-    if forced ~= nil then
-        return forced
-    end
+	if forced ~= nil then
+		return forced
+	end
 
-    local stage, _ = toolchain.stage_for_ext(ext)
+	local stage, _ = toolchain.stage_for_ext(ext)
 
-    if stage ~= nil then
-        return 'glslangValidator'
-    end
+	if stage ~= nil then
+		return 'glslangValidator'
+	end
 
-    return nil
+	return nil
 end
 
 return M

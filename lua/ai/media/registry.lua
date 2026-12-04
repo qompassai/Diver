@@ -42,62 +42,62 @@ local order = {}
 -- becomes `available = false` with the error text as the reason.
 ---@return AiMediaDetection[]
 function M.detect_all()
-    local detections = {}
-    for index = 1, #order do
-        local name = order[index]
-        local backend = backends[name]
-        assert(backend ~= nil, 'registry order out of sync')
-        local ok, available, reason = pcall(backend.detect)
-        if not ok then
-            available, reason = false, 'detect() raised: ' .. tostring(available)
-        end
-        if type(available) ~= 'boolean' then
-            available, reason = false, 'detect() did not return a boolean'
-        end
-        if type(reason) ~= 'string' or reason == '' then
-            reason = 'no reason given'
-        end
-        detections[#detections + 1] = {
-            name = name,
-            kind = backend.kind,
-            available = available,
-            reason = reason,
-        }
-    end
-    return detections
+	local detections = {}
+	for index = 1, #order do
+		local name = order[index]
+		local backend = backends[name]
+		assert(backend ~= nil, 'registry order out of sync')
+		local ok, available, reason = pcall(backend.detect)
+		if not ok then
+			available, reason = false, 'detect() raised: ' .. tostring(available)
+		end
+		if type(available) ~= 'boolean' then
+			available, reason = false, 'detect() did not return a boolean'
+		end
+		if type(reason) ~= 'string' or reason == '' then
+			reason = 'no reason given'
+		end
+		detections[#detections + 1] = {
+			name = name,
+			kind = backend.kind,
+			available = available,
+			reason = reason,
+		}
+	end
+	return detections
 end
 
 ---@param name string
 ---@return AiMediaBackend|nil
 function M.get(name)
-    assert(type(name) == 'string', 'backend name must be a string')
-    return backends[name]
+	assert(type(name) == 'string', 'backend name must be a string')
+	return backends[name]
 end
 
 ---@return string[] names in registration order.
 function M.names()
-    local names = {}
-    for index = 1, #order do
-        names[index] = order[index]
-    end
-    return names
+	local names = {}
+	for index = 1, #order do
+		names[index] = order[index]
+	end
+	return names
 end
 
 ---@param name string Registry name, e.g. 'tts-local'.
 ---@param backend AiMediaBackend
 function M.register(name, backend)
-    assert(type(name) == 'string', 'backend name must be a string')
-    assert(name ~= '', 'backend name must not be empty')
-    assert(type(backend) == 'table', 'backend must be a table')
-    assert(
-        backend.kind == 'audio' or backend.kind == 'image' or backend.kind == 'video',
-        'backend.kind must be audio, image or video'
-    )
-    assert(type(backend.detect) == 'function', 'backend.detect must be a function')
-    assert(type(backend.generate) == 'function', 'backend.generate must be a function')
-    assert(backends[name] == nil, 'backend already registered: ' .. name)
-    backends[name] = backend
-    order[#order + 1] = name
+	assert(type(name) == 'string', 'backend name must be a string')
+	assert(name ~= '', 'backend name must not be empty')
+	assert(type(backend) == 'table', 'backend must be a table')
+	assert(
+		backend.kind == 'audio' or backend.kind == 'image' or backend.kind == 'video',
+		'backend.kind must be audio, image or video'
+	)
+	assert(type(backend.detect) == 'function', 'backend.detect must be a function')
+	assert(type(backend.generate) == 'function', 'backend.generate must be a function')
+	assert(backends[name] == nil, 'backend already registered: ' .. name)
+	backends[name] = backend
+	order[#order + 1] = name
 end
 
 return M

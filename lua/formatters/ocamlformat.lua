@@ -13,23 +13,23 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filename:match('%.mli$') then
-        return { '--intf' }
-    end
-    if context.filename:match('%.ml$') then
-        return { '--impl' }
-    end
-    error('ocamlformat: needs a .ml (--impl) or .mli (--intf) filename')
+	if context.filename:match('%.mli$') then
+		return { '--intf' }
+	end
+	if context.filename:match('%.ml$') then
+		return { '--impl' }
+	end
+	error('ocamlformat: needs a .ml (--impl) or .mli (--intf) filename')
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'ocamlformat',
-    exit_codes = { 0 },
-    extension = 'ml',
-    mode = 'stdin',
-    output = 'stdout',
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'ocamlformat',
+	exit_codes = { 0 },
+	extension = 'ml',
+	mode = 'stdin',
+	output = 'stdout',
 }

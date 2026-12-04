@@ -15,37 +15,37 @@ local DART_WIDTH = 100
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'dart' then
-        error('dart_format requires the dart filetype')
-    end
+	if context.filetype ~= 'dart' then
+		error('dart_format requires the dart filetype')
+	end
 
-    local name = vim.fs.basename(context.filename)
-    if name == '' then
-        name = 'stdin.dart'
-    end
+	local name = vim.fs.basename(context.filename)
+	if name == '' then
+		name = 'stdin.dart'
+	end
 
-    return {
-        'format',
-        '--line-length',
-        tostring(DART_WIDTH),
-        '--stdin-name',
-        name,
-    }
+	return {
+		'format',
+		'--line-length',
+		tostring(DART_WIDTH),
+		'--stdin-name',
+		name,
+	}
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'dart',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = nil,
-    env = {},
-    root_markers = { 'pubspec.yaml', '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = nil,
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'dart',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = nil,
+	env = {},
+	root_markers = { 'pubspec.yaml', '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = nil,
+	decode = nil,
+	pre_transform = nil,
 }

@@ -25,34 +25,34 @@ local M = {}
 
 ---Tags that mark a skill as actively touching the target.
 local ACTIVE_TAGS = {
-    attack = true,
-    bypass = true,
-    exploitation = true,
-    injection = true,
-    privesc = true,
-    takeover = true,
+	attack = true,
+	bypass = true,
+	exploitation = true,
+	injection = true,
+	privesc = true,
+	takeover = true,
 }
 
 ---Categories whose tools always count as consequential.
 local CONSEQUENTIAL_CATEGORIES = {
-    auth = true,
-    chains = true,
-    infra = true,
-    redteam = true,
+	auth = true,
+	chains = true,
+	infra = true,
+	redteam = true,
 }
 
 ---Tags that mark a recon skill as purely passive observation.
 local PASSIVE_TAGS = {
-    enumeration = true,
-    fingerprinting = true,
-    osint = true,
-    passive = true,
+	enumeration = true,
+	fingerprinting = true,
+	osint = true,
+	passive = true,
 }
 
 ---Skill categories that only observe. Everything else is consequential
 ---until proven otherwise: default-deny beats default-allow.
 local READ_ONLY_CATEGORIES = {
-    meta = true,
+	meta = true,
 }
 
 ---@class ToolAnnotations
@@ -64,29 +64,29 @@ local READ_ONLY_CATEGORIES = {
 ---Blank annotations: no hints set.
 ---@return ToolAnnotations
 function M.blank()
-    return {
-        consequentialHint = false,
-        debugging = false,
-        readOnlyHint = false,
-        untrustedContentHint = false,
-    }
+	return {
+		consequentialHint = false,
+		debugging = false,
+		readOnlyHint = false,
+		untrustedContentHint = false,
+	}
 end
 
 ---Annotate a bridge endpoint by its effect kind.
 ---@param kind string 'read' | 'write' | 'execute'
 ---@return ToolAnnotations
 function M.for_endpoint(kind)
-    assert(kind == 'read' or kind == 'write' or kind == 'execute', 'kind must be read, write, or execute')
-    local ann = M.blank()
-    if kind == 'read' then
-        ann.readOnlyHint = true
-        return ann
-    end
-    ann.consequentialHint = true
-    if kind == 'execute' then
-        ann.untrustedContentHint = true
-    end
-    return ann
+	assert(kind == 'read' or kind == 'write' or kind == 'execute', 'kind must be read, write, or execute')
+	local ann = M.blank()
+	if kind == 'read' then
+		ann.readOnlyHint = true
+		return ann
+	end
+	ann.consequentialHint = true
+	if kind == 'execute' then
+		ann.untrustedContentHint = true
+	end
+	return ann
 end
 
 ---Classify a recon skill into WebMCP annotations.
@@ -94,43 +94,43 @@ end
 ---@param skill table
 ---@return ToolAnnotations
 function M.for_skill(skill)
-    assert(type(skill) == 'table', 'skill must be a table')
-    assert(type(skill.name) == 'string', 'skill.name must be a string')
-    local ann = M.blank()
-    local category = skill.category or ''
-    local tags = skill.tags or {}
+	assert(type(skill) == 'table', 'skill must be a table')
+	assert(type(skill.name) == 'string', 'skill.name must be a string')
+	local ann = M.blank()
+	local category = skill.category or ''
+	local tags = skill.tags or {}
 
-    if CONSEQUENTIAL_CATEGORIES[category] then
-        ann.consequentialHint = true
-        return ann
-    end
+	if CONSEQUENTIAL_CATEGORIES[category] then
+		ann.consequentialHint = true
+		return ann
+	end
 
-    local passive = READ_ONLY_CATEGORIES[category] == true
-    local active = false
-    for _, tag in ipairs(tags) do
-        local t = tostring(tag):lower()
-        if PASSIVE_TAGS[t] then
-            passive = true
-        end
-        if ACTIVE_TAGS[t] then
-            active = true
-        end
-    end
+	local passive = READ_ONLY_CATEGORIES[category] == true
+	local active = false
+	for _, tag in ipairs(tags) do
+		local t = tostring(tag):lower()
+		if PASSIVE_TAGS[t] then
+			passive = true
+		end
+		if ACTIVE_TAGS[t] then
+			active = true
+		end
+	end
 
-    if active then
-        ann.consequentialHint = true
-        return ann
-    end
-    if passive or category == 'recon' then
-        ann.readOnlyHint = true
-        -- Recon output comes from live hosts: treat it as untrusted
-        -- content before the agent acts on it.
-        ann.untrustedContentHint = true
-        return ann
-    end
-    -- Unknown category: consequential until classified.
-    ann.consequentialHint = true
-    return ann
+	if active then
+		ann.consequentialHint = true
+		return ann
+	end
+	if passive or category == 'recon' then
+		ann.readOnlyHint = true
+		-- Recon output comes from live hosts: treat it as untrusted
+		-- content before the agent acts on it.
+		ann.untrustedContentHint = true
+		return ann
+	end
+	-- Unknown category: consequential until classified.
+	ann.consequentialHint = true
+	return ann
 end
 
 ---True when the annotations require an explicit confirmation before
@@ -138,8 +138,8 @@ end
 ---@param ann ToolAnnotations
 ---@return boolean
 function M.needs_confirmation(ann)
-    assert(type(ann) == 'table', 'ann must be a table')
-    return ann.consequentialHint == true
+	assert(type(ann) == 'table', 'ann must be a table')
+	return ann.consequentialHint == true
 end
 
 return M

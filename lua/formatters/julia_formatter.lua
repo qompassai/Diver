@@ -12,36 +12,36 @@
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    if context.filename ~= '' then
-        local directory = vim.fs.dirname(context.filename)
-        if directory then
-            return directory
-        end
-    end
-    return context.root
+	if context.filename ~= '' then
+		local directory = vim.fs.dirname(context.filename)
+		if directory then
+			return directory
+		end
+	end
+	return context.root
 end
 
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    return {
-        '--config-dir=' .. working_directory(context),
-    }
+	return {
+		'--config-dir=' .. working_directory(context),
+	}
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'jlfmt',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = working_directory,
-    env = {},
-    root_markers = { '.JuliaFormatter.toml', '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = 'jl',
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'jlfmt',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = working_directory,
+	env = {},
+	root_markers = { '.JuliaFormatter.toml', '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = 'jl',
+	decode = nil,
+	pre_transform = nil,
 }

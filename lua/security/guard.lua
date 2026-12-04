@@ -44,20 +44,20 @@ M.enabled = true
 ---costs a leaked secret.
 ---@type string[]
 M.patterns = {
-    '*.env',
-    '*.env.*',
-    '*.key',
-    '*.p12',
-    '*.pem',
-    '*.pfx',
-    '*credential*',
-    '*secret*',
-    '*token*',
-    '*/.aws/*',
-    '*/.azure/*',
-    '*/.config/gcloud/*',
-    '*/.gnupg/*',
-    '*/.ssh/*',
+	'*.env',
+	'*.env.*',
+	'*.key',
+	'*.p12',
+	'*.pem',
+	'*.pfx',
+	'*credential*',
+	'*secret*',
+	'*token*',
+	'*/.aws/*',
+	'*/.azure/*',
+	'*/.config/gcloud/*',
+	'*/.gnupg/*',
+	'*/.ssh/*',
 }
 
 local AUGROUP = 'diver_security_guard'
@@ -67,83 +67,83 @@ local setup_done = false
 ---@return boolean true when the path matches a sensitive pattern
 ---@nodiscard
 function M.is_sensitive(path)
-    assert(type(path) == 'string', 'security.guard.is_sensitive: path must be a string')
-    if path == '' then
-        return false
-    end
-    for _, pattern in ipairs(M.patterns) do
-        if fn.match(path, fn.glob2regpat(pattern)) >= 0 then
-            return true
-        end
-    end
-    return false
+	assert(type(path) == 'string', 'security.guard.is_sensitive: path must be a string')
+	if path == '' then
+		return false
+	end
+	for _, pattern in ipairs(M.patterns) do
+		if fn.match(path, fn.glob2regpat(pattern)) >= 0 then
+			return true
+		end
+	end
+	return false
 end
 
 ---Wire up the guard. Idempotent.
 function M.setup()
-    if setup_done then
-        return M
-    end
-    setup_done = true
+	if setup_done then
+		return M
+	end
+	setup_done = true
 
-    -- Buffers marked sensitive during BufReadPre. Vim forbids deleting a
-    -- buffer inside *ReadPre (E201), so we mark there and wipe in
-    -- BufReadPost — which still fires before FileType, so no filetype
-    -- detection, LSP, AI tool, or session snapshot ever sees the content.
-    ---@type table<integer, string>
-    local pending_wipe = {}
+	-- Buffers marked sensitive during BufReadPre. Vim forbids deleting a
+	-- buffer inside *ReadPre (E201), so we mark there and wipe in
+	-- BufReadPost — which still fires before FileType, so no filetype
+	-- detection, LSP, AI tool, or session snapshot ever sees the content.
+	---@type table<integer, string>
+	local pending_wipe = {}
 
-    api.nvim_create_augroup(AUGROUP, { clear = true })
-    api.nvim_create_autocmd('BufReadPost', {
-        callback = function(args)
-            local path = pending_wipe[args.buf]
-            if path == nil then
-                return
-            end
-            pending_wipe[args.buf] = nil
-            if api.nvim_buf_is_valid(args.buf) then
-                api.nvim_buf_delete(args.buf, { force = true })
-            end
-            vim.notify(
-                ('[guard] Refused sensitive file: %s\nOpen with `nvim -u NONE` if intentional.'):format(
-                    fn.fnamemodify(path, ':~')
-                ),
-                vim.log.levels.WARN
-            )
-        end,
-        desc = 'Wipe marked sensitive buffers before FileType/LSP runs',
-        group = AUGROUP,
-    })
-    api.nvim_create_autocmd('BufReadPre', {
-        callback = function(args)
-            if not M.enabled then
-                return
-            end
-            local path = fn.fnamemodify(args.file, ':p')
-            if M.is_sensitive(path) then
-                pending_wipe[args.buf] = path
-            end
-        end,
-        desc = 'Mark sensitive files for wipe before plugins/LSP/AI see them',
-        group = AUGROUP,
-    })
-    api.nvim_create_autocmd('BufWipeout', {
-        callback = function(args)
-            pending_wipe[args.buf] = nil
-        end,
-        desc = 'Drop pending guard marks with the buffer',
-        group = AUGROUP,
-    })
+	api.nvim_create_augroup(AUGROUP, { clear = true })
+	api.nvim_create_autocmd('BufReadPost', {
+		callback = function(args)
+			local path = pending_wipe[args.buf]
+			if path == nil then
+				return
+			end
+			pending_wipe[args.buf] = nil
+			if api.nvim_buf_is_valid(args.buf) then
+				api.nvim_buf_delete(args.buf, { force = true })
+			end
+			vim.notify(
+				('[guard] Refused sensitive file: %s\nOpen with `nvim -u NONE` if intentional.'):format(
+					fn.fnamemodify(path, ':~')
+				),
+				vim.log.levels.WARN
+			)
+		end,
+		desc = 'Wipe marked sensitive buffers before FileType/LSP runs',
+		group = AUGROUP,
+	})
+	api.nvim_create_autocmd('BufReadPre', {
+		callback = function(args)
+			if not M.enabled then
+				return
+			end
+			local path = fn.fnamemodify(args.file, ':p')
+			if M.is_sensitive(path) then
+				pending_wipe[args.buf] = path
+			end
+		end,
+		desc = 'Mark sensitive files for wipe before plugins/LSP/AI see them',
+		group = AUGROUP,
+	})
+	api.nvim_create_autocmd('BufWipeout', {
+		callback = function(args)
+			pending_wipe[args.buf] = nil
+		end,
+		desc = 'Drop pending guard marks with the buffer',
+		group = AUGROUP,
+	})
 
-    api.nvim_create_user_command('GuardToggle', function()
-        M.enabled = not M.enabled
-        vim.notify(
-            ('[guard] %s'):format(M.enabled and 'enabled' or 'DISABLED — sensitive files will open'),
-            M.enabled and vim.log.levels.INFO or vim.log.levels.WARN
-        )
-    end, { desc = 'Toggle the sensitive-file guard' })
+	api.nvim_create_user_command('GuardToggle', function()
+		M.enabled = not M.enabled
+		vim.notify(
+			('[guard] %s'):format(M.enabled and 'enabled' or 'DISABLED — sensitive files will open'),
+			M.enabled and vim.log.levels.INFO or vim.log.levels.WARN
+		)
+	end, { desc = 'Toggle the sensitive-file guard' })
 
-    return M
+	return M
 end
 
 return M

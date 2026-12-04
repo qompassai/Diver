@@ -36,49 +36,49 @@
 ---@type BlenderConfig
 local M = {
 
-    batch = {
-        blend_max = 32,
-        timeout_ms_default = 300000,
-        timeout_ms_max = 1800000,
-    },
-    binaries = {
-        'blender',
-    },
+	batch = {
+		blend_max = 32,
+		timeout_ms_default = 300000,
+		timeout_ms_max = 1800000,
+	},
+	binaries = {
+		'blender',
+	},
 
-    env_names = {
-        'BLENDER_BIN',
-        'NVIM_BLENDER_BIN',
-    },
+	env_names = {
+		'BLENDER_BIN',
+		'NVIM_BLENDER_BIN',
+	},
 
-    group_order = {
-        'Render',
-        'Export',
-        'Sprites',
-        'Batch',
-        'Scripting',
-    },
+	group_order = {
+		'Render',
+		'Export',
+		'Sprites',
+		'Batch',
+		'Scripting',
+	},
 
-    manifest_version = 1,
-    min_version = '4.0.0',
+	manifest_version = 1,
+	min_version = '4.0.0',
 
-    output_filetype = 'blender-output',
+	output_filetype = 'blender-output',
 
-    -- Pinned to the release validated by track C (2026-09-27).
-    pinned_version = '5.2.2',
+	-- Pinned to the release validated by track C (2026-09-27).
+	pinned_version = '5.2.2',
 
-    render = {
-        height_max = 4096,
-        samples_default = 32,
-        samples_max = 256,
-        timeout_ms_default = 300000,
-        timeout_ms_max = 1800000,
-        turntable_frames_default = 8,
-        turntable_frames_max = 64,
-        width_max = 4096,
-    },
+	render = {
+		height_max = 4096,
+		samples_default = 32,
+		samples_max = 256,
+		timeout_ms_default = 300000,
+		timeout_ms_max = 1800000,
+		turntable_frames_default = 8,
+		turntable_frames_max = 64,
+		width_max = 4096,
+	},
 
-    -- Managed install root (~/workspace/tools/blender).
-    tools_dir = vim.fn.expand('~/workspace/tools/blender'),
+	-- Managed install root (~/workspace/tools/blender).
+	tools_dir = vim.fn.expand('~/workspace/tools/blender'),
 }
 
 return M

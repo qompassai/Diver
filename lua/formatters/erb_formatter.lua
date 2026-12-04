@@ -10,14 +10,14 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'erb-format',
-    args = { '--stdin' },
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'erb',
+	cmd = 'erb-format',
+	args = { '--stdin' },
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'erb',
 }

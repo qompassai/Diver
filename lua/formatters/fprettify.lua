@@ -11,14 +11,14 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'fprettify',
-    args = { '--silent' },
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'f90',
+	cmd = 'fprettify',
+	args = { '--silent' },
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'f90',
 }

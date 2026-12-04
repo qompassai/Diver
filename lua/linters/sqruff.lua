@@ -42,162 +42,162 @@ local SOURCE = 'sqruff'
 ---@param maximum integer
 ---@return integer?
 local function integer_in_range(value, minimum, maximum)
-    assert(minimum >= 0)
-    assert(maximum >= minimum)
+	assert(minimum >= 0)
+	assert(maximum >= minimum)
 
-    if type(value) ~= 'number' or value ~= floor(value) then
-        return nil
-    end
+	if type(value) ~= 'number' or value ~= floor(value) then
+		return nil
+	end
 
-    if value < minimum or value > maximum then
-        return nil
-    end
+	if value < minimum or value > maximum then
+		return nil
+	end
 
-    ---@cast value integer
-    return value
+	---@cast value integer
+	return value
 end
 
 ---@param value any
 ---@return string?
 local function clean_message(value)
-    if type(value) ~= 'string' or value == '' then
-        return nil
-    end
+	if type(value) ~= 'string' or value == '' then
+		return nil
+	end
 
-    local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
+	local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    if #message > MESSAGE_LENGTH_MAX then
-        message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
-    end
+	if #message > MESSAGE_LENGTH_MAX then
+		message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
+	end
 
-    return message
+	return message
 end
 
 ---@param violation SqruffViolation
 ---@return vim.Diagnostic.Set?
 local function diagnostic_from_violation(violation)
-    if type(violation) ~= 'table' then
-        return nil
-    end
+	if type(violation) ~= 'table' then
+		return nil
+	end
 
-    local message = clean_message(violation.description)
-    local start_row = integer_in_range(violation.start_line, 1, 2147483647)
-    local start_column = integer_in_range(violation.start_column, 1, 2147483647)
+	local message = clean_message(violation.description)
+	local start_row = integer_in_range(violation.start_line, 1, 2147483647)
+	local start_column = integer_in_range(violation.start_column, 1, 2147483647)
 
-    if message == nil or start_row == nil or start_column == nil then
-        return nil
-    end
+	if message == nil or start_row == nil or start_column == nil then
+		return nil
+	end
 
-    local end_row = integer_in_range(violation.end_line, 1, 2147483647) or start_row
-    local end_column = integer_in_range(violation.end_column, 1, 2147483647) or start_column
+	local end_row = integer_in_range(violation.end_line, 1, 2147483647) or start_row
+	local end_column = integer_in_range(violation.end_column, 1, 2147483647) or start_column
 
-    if end_row < start_row or (end_row == start_row and end_column < start_column) then
-        end_row = start_row
-        end_column = start_column
-    end
+	if end_row < start_row or (end_row == start_row and end_column < start_column) then
+		end_row = start_row
+		end_column = start_column
+	end
 
-    local code = type(violation.code) == 'string' and violation.code ~= '' and violation.code or nil
+	local code = type(violation.code) == 'string' and violation.code ~= '' and violation.code or nil
 
-    return {
-        lnum = start_row - 1,
-        end_lnum = end_row - 1,
-        col = start_column - 1,
-        end_col = max(end_column - 1, start_column - 1),
-        severity = WARN,
-        source = SOURCE,
-        code = code,
-        message = message,
-    }
+	return {
+		lnum = start_row - 1,
+		end_lnum = end_row - 1,
+		col = start_column - 1,
+		end_col = max(end_column - 1, start_column - 1),
+		severity = WARN,
+		source = SOURCE,
+		code = code,
+		message = message,
+	}
 end
 
 ---@param output string
 ---@param _ LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, _)
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    if output == '' then
-        return diagnostics
-    end
+	if output == '' then
+		return diagnostics
+	end
 
-    assert(#output <= OUTPUT_BYTES_MAX, 'sqruff output exceeded maximum size')
+	assert(#output <= OUTPUT_BYTES_MAX, 'sqruff output exceeded maximum size')
 
-    local ok, decoded = pcall(vim.json.decode, output)
-    if not ok or type(decoded) ~= 'table' then
-        return diagnostics
-    end
+	local ok, decoded = pcall(vim.json.decode, output)
+	if not ok or type(decoded) ~= 'table' then
+		return diagnostics
+	end
 
-    for _, violations in pairs(decoded) do
-        if vim.islist(violations) then
-            for _, violation in ipairs(violations) do
-                if #diagnostics >= DIAGNOSTICS_MAX then
-                    break
-                end
+	for _, violations in pairs(decoded) do
+		if vim.islist(violations) then
+			for _, violation in ipairs(violations) do
+				if #diagnostics >= DIAGNOSTICS_MAX then
+					break
+				end
 
-                local item = diagnostic_from_violation(violation)
-                if item ~= nil then
-                    diagnostics[#diagnostics + 1] = item
-                end
-            end
-        end
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
-    end
+				local item = diagnostic_from_violation(violation)
+				if item ~= nil then
+					diagnostics[#diagnostics + 1] = item
+				end
+			end
+		end
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 return ---@type Linter
 {
 
-    append_fname = false,
+	append_fname = false,
 
-    args = {
-        'lint',
-        -- Machine-readable output; the default human format is not parsed.
-        '--format',
-        'json',
-        -- Lint even without a `.sqruff` config file.
-        '--force',
-        -- Read the buffer from stdin.
-        '-',
-    },
-    automatic = true,
+	args = {
+		'lint',
+		-- Machine-readable output; the default human format is not parsed.
+		'--format',
+		'json',
+		-- Lint even without a `.sqruff` config file.
+		'--force',
+		-- Read the buffer from stdin.
+		'-',
+	},
+	automatic = true,
 
-    cmd = 'sqruff',
+	cmd = 'sqruff',
 
-    cwd = cwd,
+	cwd = cwd,
 
-    -- sqruff exits 0 when clean and 65 (EX_DATAERR) when it found
-    -- violations.
-    exit_codes = { 0, 65 },
+	-- sqruff exits 0 when clean and 65 (EX_DATAERR) when it found
+	-- violations.
+	exit_codes = { 0, 65 },
 
-    parser = parse,
+	parser = parse,
 
-    root_markers = {
-        '.sqruff',
-        '.git',
-    },
+	root_markers = {
+		'.sqruff',
+		'.git',
+	},
 
-    stdin = true,
+	stdin = true,
 
-    stream = 'stdout',
+	stream = 'stdout',
 
-    timeout = TIMEOUT_MS,
+	timeout = TIMEOUT_MS,
 }

@@ -26,12 +26,12 @@ local STATE_ORDER = { 'known', 'discovered', 'compatible', 'negotiated', 'valida
 ---@param state dap.ReadinessState
 ---@return integer position in STATE_ORDER, 0 when unknown
 local function state_index(state)
-    for i, name in ipairs(STATE_ORDER) do
-        if name == state then
-            return i
-        end
-    end
-    return 0
+	for i, name in ipairs(STATE_ORDER) do
+		if name == state then
+			return i
+		end
+	end
+	return 0
 end
 
 ---@class dap.RegistryDescriptor
@@ -59,21 +59,21 @@ local states = {}
 ---@param descriptor any
 ---@return boolean, string?
 local function valid_descriptor(descriptor)
-    if type(descriptor) ~= 'table' then
-        return false, 'descriptor must be a table'
-    end
-    if type(descriptor.id) ~= 'string' or descriptor.id == '' then
-        return false, 'descriptor.id must be a non-empty string'
-    end
-    if descriptor.filetypes ~= nil and type(descriptor.filetypes) ~= 'table' then
-        return false, 'descriptor.filetypes must be a list of strings'
-    end
-    local has_discovery = type(descriptor.discovery) == 'function'
-    local has_executable = type(descriptor.executable) == 'string' or type(descriptor.executable) == 'table'
-    if not has_discovery and not has_executable then
-        return false, 'descriptor needs discovery() or executable'
-    end
-    return true
+	if type(descriptor) ~= 'table' then
+		return false, 'descriptor must be a table'
+	end
+	if type(descriptor.id) ~= 'string' or descriptor.id == '' then
+		return false, 'descriptor.id must be a non-empty string'
+	end
+	if descriptor.filetypes ~= nil and type(descriptor.filetypes) ~= 'table' then
+		return false, 'descriptor.filetypes must be a list of strings'
+	end
+	local has_discovery = type(descriptor.discovery) == 'function'
+	local has_executable = type(descriptor.executable) == 'string' or type(descriptor.executable) == 'table'
+	if not has_discovery and not has_executable then
+		return false, 'descriptor needs discovery() or executable'
+	end
+	return true
 end
 
 --- Move an adapter exactly one readiness step forward. Skipping steps,
@@ -82,20 +82,20 @@ end
 ---@param to dap.ReadinessState
 ---@return boolean ok, string? err
 function M.advance(id, to)
-    local from = states[id]
-    if from == nil then
-        return false, 'unknown adapter id: ' .. tostring(id)
-    end
-    local from_i = state_index(from)
-    local to_i = state_index(to)
-    if to_i == 0 then
-        return false, 'unknown readiness state: ' .. tostring(to)
-    end
-    if to_i ~= from_i + 1 then
-        return false, string.format('refusing readiness jump %s -> %s for %s', from, tostring(to), id)
-    end
-    states[id] = to
-    return true
+	local from = states[id]
+	if from == nil then
+		return false, 'unknown adapter id: ' .. tostring(id)
+	end
+	local from_i = state_index(from)
+	local to_i = state_index(to)
+	if to_i == 0 then
+		return false, 'unknown readiness state: ' .. tostring(to)
+	end
+	if to_i ~= from_i + 1 then
+		return false, string.format('refusing readiness jump %s -> %s for %s', from, tostring(to), id)
+	end
+	states[id] = to
+	return true
 end
 
 ---@class dap.RegistryEntry
@@ -106,45 +106,45 @@ end
 ---@param id string
 ---@return dap.RegistryDescriptor?
 function M.get(id)
-    return descriptors[id]
+	return descriptors[id]
 end
 
 --- Sorted snapshot of registered adapters and their readiness states.
 ---@return dap.RegistryEntry[]
 function M.list()
-    local entries = {}
-    for id, state in pairs(states) do
-        entries[#entries + 1] = { id = id, state = state }
-    end
-    table.sort(entries, function(a, b)
-        return a.id < b.id
-    end)
-    return entries
+	local entries = {}
+	for id, state in pairs(states) do
+		entries[#entries + 1] = { id = id, state = state }
+	end
+	table.sort(entries, function(a, b)
+		return a.id < b.id
+	end)
+	return entries
 end
 --- Register (or re-register) an adapter descriptor. Starts at 'known'.
 ---@param descriptor dap.RegistryDescriptor
 ---@return boolean ok, string? err
 function M.register(descriptor)
-    local ok, err = valid_descriptor(descriptor)
-    if not ok then
-        return false, err
-    end
-    if descriptors[descriptor.id] == nil then
-        if descriptor_count >= MAX_DESCRIPTORS then
-            return false, 'adapter registry is full'
-        end
-        descriptor_count = descriptor_count + 1
-    end
-    descriptors[descriptor.id] = descriptor
-    states[descriptor.id] = 'known'
-    return true
+	local ok, err = valid_descriptor(descriptor)
+	if not ok then
+		return false, err
+	end
+	if descriptors[descriptor.id] == nil then
+		if descriptor_count >= MAX_DESCRIPTORS then
+			return false, 'adapter registry is full'
+		end
+		descriptor_count = descriptor_count + 1
+	end
+	descriptors[descriptor.id] = descriptor
+	states[descriptor.id] = 'known'
+	return true
 end
 
 --- Current readiness state for an adapter id, or nil when unknown.
 ---@param id string
 ---@return dap.ReadinessState?
 function M.state(id)
-    return states[id]
+	return states[id]
 end
 
 return M

@@ -13,20 +13,20 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filename == '' then
-        error('prettier: --stdin-filepath needs a filename to infer the parser')
-    end
-    return { '--stdin-filepath', context.filename }
+	if context.filename == '' then
+		error('prettier: --stdin-filepath needs a filename to infer the parser')
+	end
+	return { '--stdin-filepath', context.filename }
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'prettier',
-    exit_codes = { 0 },
-    extension = 'js',
-    mode = 'stdin',
-    output = 'stdout',
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'prettier',
+	exit_codes = { 0 },
+	extension = 'js',
+	mode = 'stdin',
+	output = 'stdout',
 }

@@ -13,24 +13,24 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    local args = { '-', '--reformat' }
-    if context.filename ~= '' then
-        args[#args + 1] = '--stdin-filename'
-        args[#args + 1] = context.filename
-    end
-    return args
+	local args = { '-', '--reformat' }
+	if context.filename ~= '' then
+		args[#args + 1] = '--stdin-filename'
+		args[#args + 1] = context.filename
+	end
+	return args
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'djlint',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'html',
+	cmd = 'djlint',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'html',
 }

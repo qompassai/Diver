@@ -11,19 +11,19 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'grain',
-    args = function(context)
-        return { 'format', context.tempfile }
-    end,
-    mode = 'tempfile',
-    output = 'stdout',
-    cwd = nil,
-    env = {},
-    root_markers = {},
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = 'gr',
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'grain',
+	args = function(context)
+		return { 'format', context.tempfile }
+	end,
+	mode = 'tempfile',
+	output = 'stdout',
+	cwd = nil,
+	env = {},
+	root_markers = {},
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = 'gr',
+	decode = nil,
+	pre_transform = nil,
 }

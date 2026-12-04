@@ -20,8 +20,8 @@ local M = {}
 local EXTENSION_BYTES_MAX = 16
 
 local FILE_EXTENSIONS = {
-    duckdb = { db = true, ddb = true, duckdb = true },
-    sqlite = { db = true, sqlite = true, sqlite3 = true },
+	duckdb = { db = true, ddb = true, duckdb = true },
+	sqlite = { db = true, sqlite = true, sqlite3 = true },
 }
 
 -- Characters that are meaningless in a legitimate database path but
@@ -34,25 +34,25 @@ local PATH_BYTES_MAX = 4096
 ---@param value any
 ---@return boolean
 local function is_clean_string(value)
-    return type(value) == 'string' and value ~= '' and value:find('%z') == nil
+	return type(value) == 'string' and value ~= '' and value:find('%z') == nil
 end
 
 ---@param path string Assumed non-empty, NUL-free.
 ---@return boolean
 local function has_dotdot_segment(path)
-    for segment in path:gmatch('[^/]+') do
-        if segment == '..' then
-            return true
-        end
-    end
-    return false
+	for segment in path:gmatch('[^/]+') do
+		if segment == '..' then
+			return true
+		end
+	end
+	return false
 end
 
 ---@param path string Assumed validated.
 ---@return string extension Lowercased, without the dot.
 local function extension_of(path)
-    local ext = path:match('%.([^%.%/]+)$') or ''
-    return ext:lower()
+	local ext = path:match('%.([^%.%/]+)$') or ''
+	return ext:lower()
 end
 
 ---Validate a database file path for a file-backed adapter. Rejects
@@ -63,31 +63,31 @@ end
 ---@return boolean ok
 ---@return string? err
 function M.validate_db_path(adapter_name, path)
-    assert(type(adapter_name) == 'string', 'adapter_name must be a string')
-    local known = FILE_EXTENSIONS[adapter_name]
-    if known == nil then
-        return false, 'not a file-backed adapter: ' .. adapter_name
-    end
-    if not is_clean_string(path) then
-        return false, 'path must be a non-empty string without NUL bytes'
-    end
-    if #path > PATH_BYTES_MAX then
-        return false, 'path exceeds ' .. PATH_BYTES_MAX .. ' bytes'
-    end
-    if path:sub(1, 1) ~= '/' then
-        return false, 'path must be absolute'
-    end
-    if has_dotdot_segment(path) then
-        return false, 'path must not contain ".." segments'
-    end
-    if path:find(META_PATTERN) ~= nil then
-        return false, 'path contains rejected metacharacters'
-    end
-    local ext = extension_of(path)
-    if #ext > EXTENSION_BYTES_MAX or not known[ext] then
-        return false, 'extension .' .. ext .. ' is not a ' .. adapter_name .. ' database'
-    end
-    return true, nil
+	assert(type(adapter_name) == 'string', 'adapter_name must be a string')
+	local known = FILE_EXTENSIONS[adapter_name]
+	if known == nil then
+		return false, 'not a file-backed adapter: ' .. adapter_name
+	end
+	if not is_clean_string(path) then
+		return false, 'path must be a non-empty string without NUL bytes'
+	end
+	if #path > PATH_BYTES_MAX then
+		return false, 'path exceeds ' .. PATH_BYTES_MAX .. ' bytes'
+	end
+	if path:sub(1, 1) ~= '/' then
+		return false, 'path must be absolute'
+	end
+	if has_dotdot_segment(path) then
+		return false, 'path must not contain ".." segments'
+	end
+	if path:find(META_PATTERN) ~= nil then
+		return false, 'path contains rejected metacharacters'
+	end
+	local ext = extension_of(path)
+	if #ext > EXTENSION_BYTES_MAX or not known[ext] then
+		return false, 'extension .' .. ext .. ' is not a ' .. adapter_name .. ' database'
+	end
+	return true, nil
 end
 
 ---Validate a credential file (mysql defaults_file, psql passfile).
@@ -97,35 +97,35 @@ end
 ---@return boolean ok
 ---@return string? err
 function M.validate_credential_file(path)
-    if not is_clean_string(path) then
-        return false, 'credential file path must be a non-empty string without NUL bytes'
-    end
-    if #path > PATH_BYTES_MAX then
-        return false, 'credential file path exceeds ' .. PATH_BYTES_MAX .. ' bytes'
-    end
-    if path:sub(1, 1) ~= '/' then
-        return false, 'credential file path must be absolute'
-    end
-    if has_dotdot_segment(path) then
-        return false, 'credential file path must not contain ".." segments'
-    end
-    if path:find(META_PATTERN) ~= nil then
-        return false, 'credential file path contains rejected metacharacters'
-    end
-    local stat = vim.uv.fs_stat(path)
-    if stat == nil then
-        return false, 'credential file does not exist: ' .. path
-    end
-    if stat.type ~= 'file' then
-        return false, 'credential file is not a regular file: ' .. path
-    end
-    local mode = stat.mode or 0
-    -- 0o777 & mode keeps only the permission bits; 0o077 masks the
-    -- group/other bits, which must all be zero (0600 or 0400 pass).
-    if bit.band(mode, 63) ~= 0 then
-        return false, 'credential file must not be readable by group or others: ' .. path
-    end
-    return true, nil
+	if not is_clean_string(path) then
+		return false, 'credential file path must be a non-empty string without NUL bytes'
+	end
+	if #path > PATH_BYTES_MAX then
+		return false, 'credential file path exceeds ' .. PATH_BYTES_MAX .. ' bytes'
+	end
+	if path:sub(1, 1) ~= '/' then
+		return false, 'credential file path must be absolute'
+	end
+	if has_dotdot_segment(path) then
+		return false, 'credential file path must not contain ".." segments'
+	end
+	if path:find(META_PATTERN) ~= nil then
+		return false, 'credential file path contains rejected metacharacters'
+	end
+	local stat = vim.uv.fs_stat(path)
+	if stat == nil then
+		return false, 'credential file does not exist: ' .. path
+	end
+	if stat.type ~= 'file' then
+		return false, 'credential file is not a regular file: ' .. path
+	end
+	local mode = stat.mode or 0
+	-- 0o777 & mode keeps only the permission bits; 0o077 masks the
+	-- group/other bits, which must all be zero (0600 or 0400 pass).
+	if bit.band(mode, 63) ~= 0 then
+		return false, 'credential file must not be readable by group or others: ' .. path
+	end
+	return true, nil
 end
 
 return M

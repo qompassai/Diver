@@ -12,15 +12,15 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'clfmt',
-    args = {},
-    mode = 'stdin',
-    output = 'stdout',
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'lisp',
+	cmd = 'clfmt',
+	args = {},
+	mode = 'stdin',
+	output = 'stdout',
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'lisp',
 }

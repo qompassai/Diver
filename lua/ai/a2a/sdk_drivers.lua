@@ -34,8 +34,8 @@ local M = {}
 
 -- .NET ----------------------------------------------------------------------
 local function dotnet_files()
-    return {
-        ['A2aDriver.csproj'] = [[
+	return {
+		['A2aDriver.csproj'] = [[
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -47,7 +47,7 @@ local function dotnet_files()
   </ItemGroup>
 </Project>
 ]],
-        ['Program.cs'] = [[
+		['Program.cs'] = [[
 using System;
 using A2A;
 
@@ -105,22 +105,22 @@ else
     throw new ArgumentException("unknown op: " + op);
 }
 ]],
-    }
+	}
 end
 
 M.dotnet = {
-    kind = 'project',
-    argv = { 'dotnet', 'run', '--' },
-    ext = '.cs',
-    args_via = 'argv',
-    build = dotnet_files,
+	kind = 'project',
+	argv = { 'dotnet', 'run', '--' },
+	ext = '.cs',
+	args_via = 'argv',
+	build = dotnet_files,
 }
 
 -- Go ----------------------------------------------------------------------
 local function go_files()
-    return {
-        ['go.mod'] = 'module a2adriver\n\ngo 1.26.0\n',
-        ['main.go'] = [[
+	return {
+		['go.mod'] = 'module a2adriver\n\ngo 1.26.0\n',
+		['main.go'] = [[
 package main
 
 import (
@@ -203,27 +203,27 @@ func main() {
 	}
 }
 ]],
-    }
+	}
 end
 
 M.go = {
-    kind = 'project',
-    argv = { 'go', 'run', '.' },
-    ext = '.go',
-    args_via = 'argv',
-    build = go_files,
-    -- go mod tidy resolves the imports in main.go and writes a
-    -- complete go.sum; a bare `go get <module>` leaves go.sum
-    -- short of the transitive build deps.
-    init_argv = { 'go', 'mod', 'tidy' },
-    -- go.mod/go.sum are package-manager-owned after init.
-    managed = { 'go.mod', 'go.sum' },
+	kind = 'project',
+	argv = { 'go', 'run', '.' },
+	ext = '.go',
+	args_via = 'argv',
+	build = go_files,
+	-- go mod tidy resolves the imports in main.go and writes a
+	-- complete go.sum; a bare `go get <module>` leaves go.sum
+	-- short of the transitive build deps.
+	init_argv = { 'go', 'mod', 'tidy' },
+	-- go.mod/go.sum are package-manager-owned after init.
+	managed = { 'go.mod', 'go.sum' },
 }
 
 -- Java ----------------------------------------------------------------------
 local function java_files()
-    return {
-        ['pom.xml'] = [[
+	return {
+		['pom.xml'] = [[
 <project>
   <modelVersion>4.0.0</modelVersion>
   <groupId>ai.qompass</groupId>
@@ -257,7 +257,7 @@ local function java_files()
   </build>
 </project>
 ]],
-        ['src/main/java/A2aDriver.java'] = [[
+		['src/main/java/A2aDriver.java'] = [[
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -318,20 +318,20 @@ public class A2aDriver {
     }
 }
 ]],
-    }
+	}
 end
 
 M.java = {
-    kind = 'project',
-    argv = { 'mvn', '-q', 'compile', 'exec:java', '-Dexec.mainClass=A2aDriver' },
-    ext = '.java',
-    args_via = 'file',
-    build = java_files,
+	kind = 'project',
+	argv = { 'mvn', '-q', 'compile', 'exec:java', '-Dexec.mainClass=A2aDriver' },
+	ext = '.java',
+	args_via = 'file',
+	build = java_files,
 }
 
 -- Python -----------------------------------------------------------------
 local function python_source()
-    return [[
+	return [[
 import asyncio
 import sys
 
@@ -418,18 +418,18 @@ asyncio.run(_main())
 end
 
 M.python = {
-    kind = 'script',
-    argv = { 'python3' },
-    ext = '.py',
-    args_via = 'argv',
-    build = python_source,
+	kind = 'script',
+	argv = { 'python3' },
+	ext = '.py',
+	args_via = 'argv',
+	build = python_source,
 }
 
 -- TypeScript --------------------------------------------------------------
 -- Runs under plain node from Neovim's cwd so a project-local
 -- `npm install @a2a-js/sdk` resolves.
 local function typescript_source()
-    return [[
+	return [[
 // op: card | send | stream | get | cancel
 import { ClientFactory, ClientFactoryOptions } from '@a2a-js/sdk/client';
 import { Role } from '@a2a-js/sdk';
@@ -475,12 +475,12 @@ if (op === 'card') {
 end
 
 M.typescript = {
-    kind = 'script',
-    argv = { 'node' },
-    ext = '.mjs',
-    args_via = 'argv',
-    build = typescript_source,
-    cwd = 'nvim',
+	kind = 'script',
+	argv = { 'node' },
+	ext = '.mjs',
+	args_via = 'argv',
+	build = typescript_source,
+	cwd = 'nvim',
 }
 
 return M

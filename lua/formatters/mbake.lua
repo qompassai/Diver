@@ -11,25 +11,25 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    return {
-        'format',
-        assert(context.tempfile),
-    }
+	return {
+		'format',
+		assert(context.tempfile),
+	}
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'mbake',
-    args = build_args,
-    mode = 'tempfile',
-    output = 'file',
-    cwd = nil,
-    env = {},
-    root_markers = { 'Makefile', 'makefile', 'GNUmakefile', '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = 'makefile',
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'mbake',
+	args = build_args,
+	mode = 'tempfile',
+	output = 'file',
+	cwd = nil,
+	env = {},
+	root_markers = { 'Makefile', 'makefile', 'GNUmakefile', '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = 'makefile',
+	decode = nil,
+	pre_transform = nil,
 }

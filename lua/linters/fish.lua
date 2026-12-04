@@ -35,119 +35,119 @@ local MESSAGE_PATTERN = '^fish:%s*(.+)$'
 ---@param value string
 ---@return string?
 local function clean_message(value)
-    assert(type(value) == 'string')
+	assert(type(value) == 'string')
 
-    local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
+	local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    if #message > MESSAGE_LENGTH_MAX then
-        message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
-    end
+	if #message > MESSAGE_LENGTH_MAX then
+		message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
+	end
 
-    return message
+	return message
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 ---@param output string
 ---@param _ LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, _)
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    if output == '' then
-        return diagnostics
-    end
+	if output == '' then
+		return diagnostics
+	end
 
-    assert(#output <= OUTPUT_BYTES_MAX, 'fish output exceeded maximum size')
+	assert(#output <= OUTPUT_BYTES_MAX, 'fish output exceeded maximum size')
 
-    -- Buffer the lines so a diagnostic can look at its neighbours.
-    ---@type string[]
-    local lines = {}
-    for line in output:gmatch('[^\r\n]+') do
-        if #line <= LINE_LENGTH_MAX then
-            lines[#lines + 1] = line
-        end
-        if #lines > DIAGNOSTICS_MAX * 4 then
-            break
-        end
-    end
+	-- Buffer the lines so a diagnostic can look at its neighbours.
+	---@type string[]
+	local lines = {}
+	for line in output:gmatch('[^\r\n]+') do
+		if #line <= LINE_LENGTH_MAX then
+			lines[#lines + 1] = line
+		end
+		if #lines > DIAGNOSTICS_MAX * 4 then
+			break
+		end
+	end
 
-    local index = 1
-    while index <= #lines and #diagnostics < DIAGNOSTICS_MAX do
-        local message = lines[index]:match(MESSAGE_PATTERN)
+	local index = 1
+	while index <= #lines and #diagnostics < DIAGNOSTICS_MAX do
+		local message = lines[index]:match(MESSAGE_PATTERN)
 
-        if message ~= nil then
-            local cleaned = clean_message(message)
+		if message ~= nil then
+			local cleaned = clean_message(message)
 
-            if cleaned ~= nil then
-                -- fish prints the offending source line and a caret line
-                -- after the message; use the caret to narrow the column.
-                local column = 0
-                local end_column = 1
-                local caret = index + 2 <= #lines and lines[index + 2] or nil
-                if caret ~= nil then
-                    local caret_start = caret:find('%^')
-                    if caret_start ~= nil then
-                        column = caret_start - 1
-                        local tilde_end = caret:find('~+$')
-                        end_column = tilde_end ~= nil and (tilde_end + 1) or (caret_start + 1)
-                    end
-                end
+			if cleaned ~= nil then
+				-- fish prints the offending source line and a caret line
+				-- after the message; use the caret to narrow the column.
+				local column = 0
+				local end_column = 1
+				local caret = index + 2 <= #lines and lines[index + 2] or nil
+				if caret ~= nil then
+					local caret_start = caret:find('%^')
+					if caret_start ~= nil then
+						column = caret_start - 1
+						local tilde_end = caret:find('~+$')
+						end_column = tilde_end ~= nil and (tilde_end + 1) or (caret_start + 1)
+					end
+				end
 
-                diagnostics[#diagnostics + 1] = {
-                    code = 'syntax',
-                    col = column,
-                    end_col = end_column,
-                    end_lnum = 0,
-                    -- fish does not report a line number with `--no-execute`
-                    -- on stdin; do not invent one.
-                    lnum = 0,
-                    message = cleaned,
-                    severity = ERROR,
-                    source = SOURCE,
-                }
-            end
-        end
+				diagnostics[#diagnostics + 1] = {
+					code = 'syntax',
+					col = column,
+					end_col = end_column,
+					end_lnum = 0,
+					-- fish does not report a line number with `--no-execute`
+					-- on stdin; do not invent one.
+					lnum = 0,
+					message = cleaned,
+					severity = ERROR,
+					source = SOURCE,
+				}
+			end
+		end
 
-        index = index + 1
-    end
+		index = index + 1
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    append_fname = false,
-    args = {
-        -- Parse the script but execute nothing.
-        '--no-execute',
-        -- Read the buffer from stdin.
-        '-',
-    },
-    automatic = true,
-    cmd = 'fish',
-    cwd = cwd,
-    -- A syntax error exits nonzero; that is the normal diagnostic path.
-    ignore_exitcode = true,
-    parser = parse,
-    root_markers = {
-        '.git',
-    },
-    stdin = true,
-    -- fish writes syntax errors to stderr.
-    stream = 'stderr',
-    timeout = TIMEOUT_MS,
+	append_fname = false,
+	args = {
+		-- Parse the script but execute nothing.
+		'--no-execute',
+		-- Read the buffer from stdin.
+		'-',
+	},
+	automatic = true,
+	cmd = 'fish',
+	cwd = cwd,
+	-- A syntax error exits nonzero; that is the normal diagnostic path.
+	ignore_exitcode = true,
+	parser = parse,
+	root_markers = {
+		'.git',
+	},
+	stdin = true,
+	-- fish writes syntax errors to stderr.
+	stream = 'stderr',
+	timeout = TIMEOUT_MS,
 }

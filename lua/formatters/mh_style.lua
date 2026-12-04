@@ -13,25 +13,25 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    return {
-        '--fix',
-        assert(context.tempfile),
-    }
+	return {
+		'--fix',
+		assert(context.tempfile),
+	}
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'mh_style',
-    args = build_args,
-    mode = 'tempfile',
-    output = 'file',
-    cwd = nil,
-    env = {},
-    root_markers = { '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = 'm',
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'mh_style',
+	args = build_args,
+	mode = 'tempfile',
+	output = 'file',
+	cwd = nil,
+	env = {},
+	root_markers = { '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = 'm',
+	decode = nil,
+	pre_transform = nil,
 }

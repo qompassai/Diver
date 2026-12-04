@@ -37,95 +37,95 @@ local directory = {}
 ---@param base_url string Agent origin, e.g. http://127.0.0.1:8100
 ---@param callback fun(ok: boolean, card: A2aAgentCard?, err: string?)
 function M.fetch(base_url, callback)
-    assert(type(base_url) == 'string', 'base_url must be a string')
-    assert(type(callback) == 'function', 'callback must be a function')
-    local url_ok, url_err = client.check_url(base_url)
-    if not url_ok then
-        callback(false, nil, url_err)
-        return
-    end
-    local url = base_url:gsub('/+$', '') .. WELL_KNOWN_PATH
-    client.get(url, {
-        timeout_ms = FETCH_TIMEOUT_MS,
-        max_bytes = CARD_MAX_BYTES,
-    }, function(ok, result, err)
-        if not ok then
-            callback(false, nil, err)
-            return
-        end
-        local valid, verr = M.validate(result)
-        if not valid then
-            callback(false, nil, 'fetched card invalid: ' .. tostring(verr))
-            return
-        end
-        callback(true, result, nil)
-    end)
+	assert(type(base_url) == 'string', 'base_url must be a string')
+	assert(type(callback) == 'function', 'callback must be a function')
+	local url_ok, url_err = client.check_url(base_url)
+	if not url_ok then
+		callback(false, nil, url_err)
+		return
+	end
+	local url = base_url:gsub('/+$', '') .. WELL_KNOWN_PATH
+	client.get(url, {
+		timeout_ms = FETCH_TIMEOUT_MS,
+		max_bytes = CARD_MAX_BYTES,
+	}, function(ok, result, err)
+		if not ok then
+			callback(false, nil, err)
+			return
+		end
+		local valid, verr = M.validate(result)
+		if not valid then
+			callback(false, nil, 'fetched card invalid: ' .. tostring(verr))
+			return
+		end
+		callback(true, result, nil)
+	end)
 end
 
 ---@param name string
 ---@return A2aAgentCard?
 function M.get(name)
-    return directory[name]
+	return directory[name]
 end
 
 ---@return string[] Sorted directory names.
 function M.list()
-    local names = {}
-    for name in pairs(directory) do
-        names[#names + 1] = name
-    end
-    table.sort(names)
-    return names
+	local names = {}
+	for name in pairs(directory) do
+		names[#names + 1] = name
+	end
+	table.sort(names)
+	return names
 end
 
 ---@param name string
 ---@param card A2aAgentCard
 ---@return boolean, string?
 function M.register(name, card)
-    if type(name) ~= 'string' or name == '' then
-        return false, 'name must be a nonempty string'
-    end
-    local ok, err = M.validate(card)
-    if not ok then
-        return false, err
-    end
-    directory[name] = card
-    return true
+	if type(name) ~= 'string' or name == '' then
+		return false, 'name must be a nonempty string'
+	end
+	local ok, err = M.validate(card)
+	if not ok then
+		return false, err
+	end
+	directory[name] = card
+	return true
 end
 
 ---@param card table
 ---@return boolean, string?
 function M.validate(card)
-    if type(card) ~= 'table' then
-        return false, 'card must be a table'
-    end
-    if type(card.name) ~= 'string' or card.name == '' then
-        return false, 'card.name must be a nonempty string'
-    end
-    -- v0.3 cards carry card.url; v1.0 cards carry
-    -- card.supportedInterfaces[]. card_endpoint accepts either.
-    local _, url_err = client.card_endpoint(card)
-    if url_err then
-        return false, 'card endpoint: ' .. tostring(url_err)
-    end
-    if type(card.version) ~= 'string' or card.version == '' then
-        return false, 'card.version must be a nonempty string'
-    end
-    if card.skills ~= nil then
-        if type(card.skills) ~= 'table' then
-            return false, 'card.skills must be a list'
-        end
-        for i, skill in ipairs(card.skills) do
-            if type(skill) ~= 'table' then
-                return false, 'card.skills[' .. i .. '] must be a table'
-            end
-            if type(skill.id) ~= 'string' or type(skill.name) ~= 'string' then
-                local where = 'card.skills[' .. i .. ']'
-                return false, where .. ' needs string id and name'
-            end
-        end
-    end
-    return true
+	if type(card) ~= 'table' then
+		return false, 'card must be a table'
+	end
+	if type(card.name) ~= 'string' or card.name == '' then
+		return false, 'card.name must be a nonempty string'
+	end
+	-- v0.3 cards carry card.url; v1.0 cards carry
+	-- card.supportedInterfaces[]. card_endpoint accepts either.
+	local _, url_err = client.card_endpoint(card)
+	if url_err then
+		return false, 'card endpoint: ' .. tostring(url_err)
+	end
+	if type(card.version) ~= 'string' or card.version == '' then
+		return false, 'card.version must be a nonempty string'
+	end
+	if card.skills ~= nil then
+		if type(card.skills) ~= 'table' then
+			return false, 'card.skills must be a list'
+		end
+		for i, skill in ipairs(card.skills) do
+			if type(skill) ~= 'table' then
+				return false, 'card.skills[' .. i .. '] must be a table'
+			end
+			if type(skill.id) ~= 'string' or type(skill.name) ~= 'string' then
+				local where = 'card.skills[' .. i .. ']'
+				return false, where .. ' needs string id and name'
+			end
+		end
+	end
+	return true
 end
 
 return M

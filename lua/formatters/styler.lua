@@ -12,22 +12,22 @@
 
 -- One R expression, passed to Rscript as a single -e argument.
 local r_expression = "con <- file('stdin'); "
-    .. 'out <- styler::style_text(readLines(con)); '
-    .. "cat(paste(out, collapse = '\\n'), '\\n', sep = '')"
+	.. 'out <- styler::style_text(readLines(con)); '
+	.. "cat(paste(out, collapse = '\\n'), '\\n', sep = '')"
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = { '--vanilla', '-e', r_expression },
-    automatic = true,
-    cmd = 'Rscript',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = 'R',
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { 'DESCRIPTION', '.git' },
+	allow_empty = false,
+	args = { '--vanilla', '-e', r_expression },
+	automatic = true,
+	cmd = 'Rscript',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = 'R',
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { 'DESCRIPTION', '.git' },
 }

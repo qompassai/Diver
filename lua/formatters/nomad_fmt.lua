@@ -12,12 +12,12 @@
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = { 'fmt', '-' },
-    automatic = true,
-    cmd = 'nomad',
-    exit_codes = { 0 },
-    extension = 'nomad',
-    mode = 'stdin',
-    output = 'stdout',
+	allow_empty = false,
+	args = { 'fmt', '-' },
+	automatic = true,
+	cmd = 'nomad',
+	exit_codes = { 0 },
+	extension = 'nomad',
+	mode = 'stdin',
+	output = 'stdout',
 }

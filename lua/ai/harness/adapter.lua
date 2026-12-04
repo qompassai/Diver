@@ -40,21 +40,21 @@ local M = {}
 ---@return boolean? ok
 ---@return string? err
 function M.validate(adapter)
-    if type(adapter) ~= 'table' then
-        return nil, 'adapter must be a table'
-    end
-    if type(adapter.name) ~= 'string' or adapter.name == '' then
-        return nil, 'adapter.name must be a non-empty string'
-    end
-    for _, field in ipairs({ 'probe', 'start', 'cancel', 'close' }) do
-        if type(adapter[field]) ~= 'function' then
-            return nil, 'adapter.' .. field .. ' must be a function'
-        end
-    end
-    if adapter.send_input ~= nil and type(adapter.send_input) ~= 'function' then
-        return nil, 'adapter.send_input must be a function when present'
-    end
-    return true
+	if type(adapter) ~= 'table' then
+		return nil, 'adapter must be a table'
+	end
+	if type(adapter.name) ~= 'string' or adapter.name == '' then
+		return nil, 'adapter.name must be a non-empty string'
+	end
+	for _, field in ipairs({ 'probe', 'start', 'cancel', 'close' }) do
+		if type(adapter[field]) ~= 'function' then
+			return nil, 'adapter.' .. field .. ' must be a function'
+		end
+	end
+	if adapter.send_input ~= nil and type(adapter.send_input) ~= 'function' then
+		return nil, 'adapter.send_input must be a function when present'
+	end
+	return true
 end
 
 ---Probe an adapter's capabilities without side effects. Probe failures
@@ -63,23 +63,23 @@ end
 ---@return AiHarnessCapabilities? caps
 ---@return string? err
 function M.probe(adapter)
-    local valid, err = M.validate(adapter)
-    if not valid or adapter == nil then
-        return nil, err
-    end
-    local ok, caps = pcall(adapter.probe)
-    if not ok then
-        return nil, 'adapter probe raised: ' .. tostring(caps)
-    end
-    if type(caps) ~= 'table' then
-        return nil, 'adapter probe must return a table'
-    end
-    for _, key in ipairs(types.CAPABILITY_KEYS) do
-        if type(caps[key]) ~= 'boolean' then
-            return nil, 'capability ' .. key .. ' must be a boolean'
-        end
-    end
-    return caps
+	local valid, err = M.validate(adapter)
+	if not valid or adapter == nil then
+		return nil, err
+	end
+	local ok, caps = pcall(adapter.probe)
+	if not ok then
+		return nil, 'adapter probe raised: ' .. tostring(caps)
+	end
+	if type(caps) ~= 'table' then
+		return nil, 'adapter probe must return a table'
+	end
+	for _, key in ipairs(types.CAPABILITY_KEYS) do
+		if type(caps[key]) ~= 'boolean' then
+			return nil, 'capability ' .. key .. ' must be a boolean'
+		end
+	end
+	return caps
 end
 
 ---Choose the first adapter (in sorted name order) whose probed
@@ -90,31 +90,31 @@ end
 ---@return table? adapter
 ---@return string? err
 function M.negotiate(adapters, needs)
-    if type(adapters) ~= 'table' then
-        return nil, 'adapters must be a table'
-    end
-    needs = needs or {}
-    local names = {}
-    for name in pairs(adapters) do
-        names[#names + 1] = name
-    end
-    table.sort(names)
-    for _, name in ipairs(names) do
-        local caps, _ = M.probe(adapters[name])
-        if caps ~= nil then
-            local satisfied = true
-            for _, key in ipairs(types.CAPABILITY_KEYS) do
-                if needs[key] == true and caps[key] ~= true then
-                    satisfied = false
-                    break
-                end
-            end
-            if satisfied then
-                return adapters[name]
-            end
-        end
-    end
-    return nil, 'no adapter satisfies the requested capabilities'
+	if type(adapters) ~= 'table' then
+		return nil, 'adapters must be a table'
+	end
+	needs = needs or {}
+	local names = {}
+	for name in pairs(adapters) do
+		names[#names + 1] = name
+	end
+	table.sort(names)
+	for _, name in ipairs(names) do
+		local caps, _ = M.probe(adapters[name])
+		if caps ~= nil then
+			local satisfied = true
+			for _, key in ipairs(types.CAPABILITY_KEYS) do
+				if needs[key] == true and caps[key] ~= true then
+					satisfied = false
+					break
+				end
+			end
+			if satisfied then
+				return adapters[name]
+			end
+		end
+	end
+	return nil, 'no adapter satisfies the requested capabilities'
 end
 
 return M

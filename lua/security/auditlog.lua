@@ -16,12 +16,12 @@ local LOG_NAME = 'tool-calls.jsonl'
 ---@param path string
 ---@return string? dir
 local function dirname(path)
-    return path:match('^(.*)/[^/]*$')
+	return path:match('^(.*)/[^/]*$')
 end
 
 ---@return string path
 local function log_path()
-    return vim.fn.stdpath('data') .. '/diver/' .. LOG_NAME
+	return vim.fn.stdpath('data') .. '/diver/' .. LOG_NAME
 end
 
 ---Append one invocation record. Never throws: logging must not break
@@ -29,41 +29,41 @@ end
 ---@param record table { tool: string, target: string?, via: string?, decision: string? }
 ---@return boolean ok
 function M.append(record)
-    if type(record) ~= 'table' then
-        return false
-    end
-    local entry = {
-        decision = tostring(record.decision or ''):sub(1, 64),
-        target = tostring(record.target or ''):sub(1, 256),
-        tool = tostring(record.tool or 'unknown'):sub(1, 128),
-        ts = os.time(),
-        via = tostring(record.via or ''):sub(1, 64),
-    }
-    local ok, encoded = pcall(vim.json.encode, entry)
-    if not ok or type(encoded) ~= 'string' then
-        return false
-    end
-    if #encoded > LINE_MAX then
-        encoded = encoded:sub(1, LINE_MAX)
-    end
-    local path = log_path()
-    local dir = dirname(path)
-    if dir then
-        vim.fn.mkdir(dir, 'p')
-    end
-    local handle = io.open(path, 'a')
-    if handle == nil then
-        return false
-    end
-    handle:write(encoded .. '\n')
-    handle:close()
-    return true
+	if type(record) ~= 'table' then
+		return false
+	end
+	local entry = {
+		decision = tostring(record.decision or ''):sub(1, 64),
+		target = tostring(record.target or ''):sub(1, 256),
+		tool = tostring(record.tool or 'unknown'):sub(1, 128),
+		ts = os.time(),
+		via = tostring(record.via or ''):sub(1, 64),
+	}
+	local ok, encoded = pcall(vim.json.encode, entry)
+	if not ok or type(encoded) ~= 'string' then
+		return false
+	end
+	if #encoded > LINE_MAX then
+		encoded = encoded:sub(1, LINE_MAX)
+	end
+	local path = log_path()
+	local dir = dirname(path)
+	if dir then
+		vim.fn.mkdir(dir, 'p')
+	end
+	local handle = io.open(path, 'a')
+	if handle == nil then
+		return false
+	end
+	handle:write(encoded .. '\n')
+	handle:close()
+	return true
 end
 
 ---Path of the log file, for review commands.
 ---@return string
 function M.path()
-    return log_path()
+	return log_path()
 end
 
 return M

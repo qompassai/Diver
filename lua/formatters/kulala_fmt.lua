@@ -12,27 +12,27 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    local name = context.filename ~= '' and context.filename or 'request.http'
-    return {
-        'format',
-        '--stdin',
-        name,
-    }
+	local name = context.filename ~= '' and context.filename or 'request.http'
+	return {
+		'format',
+		'--stdin',
+		name,
+	}
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'kulala-fmt',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = nil,
-    env = {},
-    root_markers = {},
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = 'http',
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'kulala-fmt',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = nil,
+	env = {},
+	root_markers = {},
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = 'http',
+	decode = nil,
+	pre_transform = nil,
 }

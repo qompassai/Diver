@@ -11,24 +11,24 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    return {
-        assert(context.tempfile),
-    }
+	return {
+		assert(context.tempfile),
+	}
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'janetfmt',
-    args = build_args,
-    mode = 'tempfile',
-    output = 'stdout',
-    cwd = nil,
-    env = {},
-    root_markers = {},
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = 'janet',
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'janetfmt',
+	args = build_args,
+	mode = 'tempfile',
+	output = 'stdout',
+	cwd = nil,
+	env = {},
+	root_markers = {},
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = 'janet',
+	decode = nil,
+	pre_transform = nil,
 }

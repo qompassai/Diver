@@ -9,12 +9,12 @@
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = { 'fmt', '-' },
-    automatic = true,
-    cmd = 'packer',
-    exit_codes = { 0 },
-    extension = 'pkr.hcl',
-    mode = 'stdin',
-    output = 'stdout',
+	allow_empty = false,
+	args = { 'fmt', '-' },
+	automatic = true,
+	cmd = 'packer',
+	exit_codes = { 0 },
+	extension = 'pkr.hcl',
+	mode = 'stdin',
+	output = 'stdout',
 }

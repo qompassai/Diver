@@ -31,48 +31,48 @@ M.FRAMES_MAX = 4096
 ---@return table[]|nil tags { name, from, to, direction, fps }
 ---@return string|nil err
 local function build_tags(ch)
-    local names = {}
-    for name in pairs(ch.timelines) do
-        names[#names + 1] = name
-    end
-    table.sort(names)
-    local tags, cursor = {}, 1
-    for _, name in ipairs(names) do
-        local tl = ch.timelines[name]
-        local count = math.floor(tl.duration_sec * tl.fps + 1e-9) + 1
-        if cursor + count - 1 > M.FRAMES_MAX then
-            return nil, 'aseprite: total frame count exceeds cap'
-        end
-        local direction = 'forward'
-        if tl.loop == 'pingpong' then
-            direction = 'ping-pong'
-        elseif tl.loop == true then
-            direction = 'forward'
-        end
-        tags[#tags + 1] = {
-            name = name,
-            from = cursor,
-            to = cursor + count - 1,
-            direction = direction,
-            fps = tl.fps,
-            frames = count,
-        }
-        cursor = cursor + count
-    end
-    return tags, nil
+	local names = {}
+	for name in pairs(ch.timelines) do
+		names[#names + 1] = name
+	end
+	table.sort(names)
+	local tags, cursor = {}, 1
+	for _, name in ipairs(names) do
+		local tl = ch.timelines[name]
+		local count = math.floor(tl.duration_sec * tl.fps + 1e-9) + 1
+		if cursor + count - 1 > M.FRAMES_MAX then
+			return nil, 'aseprite: total frame count exceeds cap'
+		end
+		local direction = 'forward'
+		if tl.loop == 'pingpong' then
+			direction = 'ping-pong'
+		elseif tl.loop == true then
+			direction = 'forward'
+		end
+		tags[#tags + 1] = {
+			name = name,
+			from = cursor,
+			to = cursor + count - 1,
+			direction = direction,
+			fps = tl.fps,
+			frames = count,
+		}
+		cursor = cursor + count
+	end
+	return tags, nil
 end
 
 ---@param sprite string
 ---@param part_name string
 ---@return string|nil err
 local function check_sprite_path(sprite, part_name)
-    if type(sprite) ~= 'string' or sprite == '' then
-        return "aseprite: part '" .. part_name .. "' needs a sprite PNG to assemble"
-    end
-    if sprite:sub(1, 1) == '/' or sprite:find('%.%.') ~= nil or sprite:find('%z') ~= nil then
-        return "aseprite: unsafe sprite path for part '" .. part_name .. "'"
-    end
-    return nil
+	if type(sprite) ~= 'string' or sprite == '' then
+		return "aseprite: part '" .. part_name .. "' needs a sprite PNG to assemble"
+	end
+	if sprite:sub(1, 1) == '/' or sprite:find('%.%.') ~= nil or sprite:find('%z') ~= nil then
+		return "aseprite: unsafe sprite path for part '" .. part_name .. "'"
+	end
+	return nil
 end
 
 ---@class AsepriteCharacterOpts
@@ -84,19 +84,19 @@ end
 ---@param path string
 ---@return boolean
 local function is_executable(path)
-    if type(path) ~= 'string' or path == '' or path:find('%z') ~= nil then
-        return false
-    end
-    if vim ~= nil and vim.fn ~= nil and vim.fn.executable ~= nil then
-        return vim.fn.executable(path) == 1
-    end
-    local probe = io.open(path, 'rb')
-    if probe == nil then
-        return false
-    end
-    probe:close()
-    local res = os.execute('test -x ' .. "'" .. path:gsub("'", "'\\''") .. "'")
-    return res == true or res == 0
+	if type(path) ~= 'string' or path == '' or path:find('%z') ~= nil then
+		return false
+	end
+	if vim ~= nil and vim.fn ~= nil and vim.fn.executable ~= nil then
+		return vim.fn.executable(path) == 1
+	end
+	local probe = io.open(path, 'rb')
+	if probe == nil then
+		return false
+	end
+	probe:close()
+	local res = os.execute('test -x ' .. "'" .. path:gsub("'", "'\\''") .. "'")
+	return res == true or res == 0
 end
 
 ---Find the aseprite binary: explicit override, then env vars (same
@@ -104,35 +104,35 @@ end
 ---@param override string|nil
 ---@return string|nil bin
 function M.find_binary(override)
-    if type(override) == 'string' and override ~= '' and is_executable(override) then
-        return override
-    end
-    for _, env_name in ipairs(M.ENV_NAMES) do
-        local from_env = os.getenv(env_name)
-        if type(from_env) == 'string' and from_env ~= '' and is_executable(from_env) then
-            return from_env
-        end
-    end
-    local path_var = os.getenv('PATH') or ''
-    for dir in path_var:gmatch('[^:]+') do
-        for _, name in ipairs(M.BINARIES) do
-            local candidate = dir .. '/' .. name
-            if is_executable(candidate) then
-                return candidate
-            end
-        end
-    end
-    return nil
+	if type(override) == 'string' and override ~= '' and is_executable(override) then
+		return override
+	end
+	for _, env_name in ipairs(M.ENV_NAMES) do
+		local from_env = os.getenv(env_name)
+		if type(from_env) == 'string' and from_env ~= '' and is_executable(from_env) then
+			return from_env
+		end
+	end
+	local path_var = os.getenv('PATH') or ''
+	for dir in path_var:gmatch('[^:]+') do
+		for _, name in ipairs(M.BINARIES) do
+			local candidate = dir .. '/' .. name
+			if is_executable(candidate) then
+				return candidate
+			end
+		end
+	end
+	return nil
 end
 
 ---@param name string
 ---@return string safe single path segment
 local function sanitize_name(name)
-    local safe = tostring(name):gsub('[%c%z]', ''):gsub('[^%w%-_]', '_'):sub(1, 48)
-    if safe == '' then
-        return 'character'
-    end
-    return safe
+	local safe = tostring(name):gsub('[%c%z]', ''):gsub('[^%w%-_]', '_'):sub(1, 48)
+	if safe == '' then
+		return 'character'
+	end
+	return safe
 end
 
 local ASSEMBLY_TEMPLATE = [==[
@@ -195,49 +195,49 @@ print("DIVER_ASEPRITE_OK " .. out_path)
 ---@return string[]|nil argv
 ---@return string|nil err
 function M.build_sheet_argv(bin, project_path, sheet_path, data_path, opts)
-    opts = opts or {}
-    for _, p in ipairs({ bin, project_path, sheet_path, data_path }) do
-        if type(p) ~= 'string' or p == '' or p:find('%z') ~= nil then
-            return nil, 'aseprite: all paths must be non-empty strings'
-        end
-    end
-    local sheet_type = opts.sheet_type or 'packed'
-    if sheet_type ~= 'packed' and sheet_type ~= 'rows' and sheet_type ~= 'columns' then
-        return nil, "aseprite: sheet_type must be 'packed', 'rows', or 'columns'"
-    end
-    return {
-        bin,
-        '-b',
-        project_path,
-        '--sheet',
-        sheet_path,
-        '--sheet-type',
-        sheet_type,
-        '--data',
-        data_path,
-        '--format',
-        'json-array',
-    },
-        nil
+	opts = opts or {}
+	for _, p in ipairs({ bin, project_path, sheet_path, data_path }) do
+		if type(p) ~= 'string' or p == '' or p:find('%z') ~= nil then
+			return nil, 'aseprite: all paths must be non-empty strings'
+		end
+	end
+	local sheet_type = opts.sheet_type or 'packed'
+	if sheet_type ~= 'packed' and sheet_type ~= 'rows' and sheet_type ~= 'columns' then
+		return nil, "aseprite: sheet_type must be 'packed', 'rows', or 'columns'"
+	end
+	return {
+		bin,
+		'-b',
+		project_path,
+		'--sheet',
+		sheet_path,
+		'--sheet-type',
+		sheet_type,
+		'--data',
+		data_path,
+		'--format',
+		'json-array',
+	},
+		nil
 end
 
 ---Honest capability report. 2D sheet pipeline only; per-frame part
 ---transforms stay in the definition for engine-side sampling.
 ---@return { dims_2d: boolean, dims_3d: boolean, notes: string[] }
 function M.capabilities()
-    return {
-        dims_2d = true,
-        dims_3d = false,
-        notes = {
-            'Builds a batch-safe Aseprite Lua assembly script + CLI sheet-export',
-            'argv (--sheet with timeline-derived tags).',
-            'Assembly carries parts as layers and timelines as tags; per-frame',
-            'transforms are sampled engine-side via shared.character.sample_pose().',
-            'Pixel-accurate per-frame baking of transformed parts needs a renderer;',
-            'see games.blender.character.',
-            'Fails closed when the aseprite binary is absent.',
-        },
-    }
+	return {
+		dims_2d = true,
+		dims_3d = false,
+		notes = {
+			'Builds a batch-safe Aseprite Lua assembly script + CLI sheet-export',
+			'argv (--sheet with timeline-derived tags).',
+			'Assembly carries parts as layers and timelines as tags; per-frame',
+			'transforms are sampled engine-side via shared.character.sample_pose().',
+			'Pixel-accurate per-frame baking of transformed parts needs a renderer;',
+			'see games.blender.character.',
+			'Fails closed when the aseprite binary is absent.',
+		},
+	}
 end
 
 ---Assemble the character in Aseprite and export the sheet:
@@ -250,127 +250,127 @@ end
 ---@return table|nil result { project, sheet, data }
 ---@return string|nil err
 function M.export_sheet(ch, out_dir, opts)
-    opts = opts or {}
-    if type(out_dir) ~= 'string' or out_dir == '' or out_dir:find('%z') ~= nil then
-        return nil, 'aseprite: out_dir required'
-    end
-    local script, serr = M.build_assembly_script(ch)
-    if script == nil then
-        return nil, serr
-    end
-    local bin = M.find_binary(opts.bin)
-    if bin == nil then
-        return nil, 'aseprite: binary not found (tried ' .. table.concat(M.BINARIES, ', ') .. '); cannot export sheet'
-    end
-    if vim == nil or vim.fn == nil or vim.system == nil then
-        return nil, 'aseprite: sheet export requires Neovim (vim.system)'
-    end
-    local width = opts.width or 256
-    local height = opts.height or 256
-    if type(width) ~= 'number' or width ~= math.floor(width) or width < 1 or width > M.CANVAS_DIM_MAX then
-        return nil, 'aseprite: width out of range'
-    end
-    if type(height) ~= 'number' or height ~= math.floor(height) or height < 1 or height > M.CANVAS_DIM_MAX then
-        return nil, 'aseprite: height out of range'
-    end
-    local safe = sanitize_name(ch.name)
-    vim.fn.mkdir(out_dir, 'p')
-    local workdir = vim.fn.tempname() .. '-aseprite-character'
-    vim.fn.mkdir(workdir, 'p')
-    local script_path = workdir .. '/assemble.lua'
-    if vim.fn.writefile(vim.split(script, '\n', { plain = true }), script_path) ~= 0 then
-        vim.fn.delete(workdir, 'rf')
-        return nil, 'aseprite: could not write assembly script'
-    end
-    local project_path = out_dir .. '/' .. safe .. '.aseprite'
-    local sheet_path = out_dir .. '/' .. safe .. '_sheet.png'
-    local data_path = out_dir .. '/' .. safe .. '_sheet.json'
-    local function fail(err)
-        vim.fn.delete(workdir, 'rf')
-        return nil, err
-    end
-    local assemble_obj = vim.system({
-        bin,
-        '-b',
-        '--script',
-        script_path,
-        '--script-param',
-        'out=' .. project_path,
-        '--script-param',
-        'width=' .. tostring(width),
-        '--script-param',
-        'height=' .. tostring(height),
-        '--script-param',
-        'partdir=' .. out_dir,
-    }, { text = true, timeout = M.EXPORT_TIMEOUT_MS })
-    ---@cast assemble_obj vim.SystemObj
-    local assemble = assemble_obj:wait()
-    if assemble.code ~= 0 then
-        return fail('aseprite: assembly failed (exit ' .. assemble.code .. ')')
-    end
-    local argv, aerr = M.build_sheet_argv(bin, project_path, sheet_path, data_path, opts)
-    if argv == nil then
-        return fail(aerr)
-    end
-    local exported_obj = vim.system(argv, { text = true, timeout = M.EXPORT_TIMEOUT_MS })
-    ---@cast exported_obj vim.SystemObj
-    local exported = exported_obj:wait()
-    vim.fn.delete(workdir, 'rf')
-    if exported.code ~= 0 then
-        return nil, 'aseprite: sheet export failed (exit ' .. exported.code .. ')'
-    end
-    return { project = project_path, sheet = sheet_path, data = data_path }, nil
+	opts = opts or {}
+	if type(out_dir) ~= 'string' or out_dir == '' or out_dir:find('%z') ~= nil then
+		return nil, 'aseprite: out_dir required'
+	end
+	local script, serr = M.build_assembly_script(ch)
+	if script == nil then
+		return nil, serr
+	end
+	local bin = M.find_binary(opts.bin)
+	if bin == nil then
+		return nil, 'aseprite: binary not found (tried ' .. table.concat(M.BINARIES, ', ') .. '); cannot export sheet'
+	end
+	if vim == nil or vim.fn == nil or vim.system == nil then
+		return nil, 'aseprite: sheet export requires Neovim (vim.system)'
+	end
+	local width = opts.width or 256
+	local height = opts.height or 256
+	if type(width) ~= 'number' or width ~= math.floor(width) or width < 1 or width > M.CANVAS_DIM_MAX then
+		return nil, 'aseprite: width out of range'
+	end
+	if type(height) ~= 'number' or height ~= math.floor(height) or height < 1 or height > M.CANVAS_DIM_MAX then
+		return nil, 'aseprite: height out of range'
+	end
+	local safe = sanitize_name(ch.name)
+	vim.fn.mkdir(out_dir, 'p')
+	local workdir = vim.fn.tempname() .. '-aseprite-character'
+	vim.fn.mkdir(workdir, 'p')
+	local script_path = workdir .. '/assemble.lua'
+	if vim.fn.writefile(vim.split(script, '\n', { plain = true }), script_path) ~= 0 then
+		vim.fn.delete(workdir, 'rf')
+		return nil, 'aseprite: could not write assembly script'
+	end
+	local project_path = out_dir .. '/' .. safe .. '.aseprite'
+	local sheet_path = out_dir .. '/' .. safe .. '_sheet.png'
+	local data_path = out_dir .. '/' .. safe .. '_sheet.json'
+	local function fail(err)
+		vim.fn.delete(workdir, 'rf')
+		return nil, err
+	end
+	local assemble_obj = vim.system({
+		bin,
+		'-b',
+		'--script',
+		script_path,
+		'--script-param',
+		'out=' .. project_path,
+		'--script-param',
+		'width=' .. tostring(width),
+		'--script-param',
+		'height=' .. tostring(height),
+		'--script-param',
+		'partdir=' .. out_dir,
+	}, { text = true, timeout = M.EXPORT_TIMEOUT_MS })
+	---@cast assemble_obj vim.SystemObj
+	local assemble = assemble_obj:wait()
+	if assemble.code ~= 0 then
+		return fail('aseprite: assembly failed (exit ' .. assemble.code .. ')')
+	end
+	local argv, aerr = M.build_sheet_argv(bin, project_path, sheet_path, data_path, opts)
+	if argv == nil then
+		return fail(aerr)
+	end
+	local exported_obj = vim.system(argv, { text = true, timeout = M.EXPORT_TIMEOUT_MS })
+	---@cast exported_obj vim.SystemObj
+	local exported = exported_obj:wait()
+	vim.fn.delete(workdir, 'rf')
+	if exported.code ~= 0 then
+		return nil, 'aseprite: sheet export failed (exit ' .. exported.code .. ')'
+	end
+	return { project = project_path, sheet = sheet_path, data = data_path }, nil
 end
 
 ---@param ch table validated character
 ---@param tags table[] from build_tags
 ---@return string script
 local function render_assembly(ch, tags)
-    local layer_lines = {}
-    local ordered = {}
-    for _, part in ipairs(ch.parts) do
-        ordered[#ordered + 1] = part
-    end
-    table.sort(ordered, function(a, b)
-        return a.zindex < b.zindex
-    end)
-    for _, part in ipairs(ordered) do
-        layer_lines[#layer_lines + 1] = 'do'
-        layer_lines[#layer_lines + 1] = '    local layer = spr:newLayer()'
-        layer_lines[#layer_lines + 1] = '    layer.name = "' .. part.name:gsub('"', '\\"') .. '"'
-        layer_lines[#layer_lines + 1] = 'end'
-    end
-    local import_lines = {}
-    for _, part in ipairs(ordered) do
-        import_lines[#import_lines + 1] = 'import_part("'
-            .. part.name:gsub('"', '\\"')
-            .. '", "'
-            .. part.sprite:gsub('"', '\\"')
-            .. '")'
-    end
-    local tag_lines = {}
-    for _, tag in ipairs(tags) do
-        local dir = 'AniDir.FORWARD'
-        if tag.direction == 'ping-pong' then
-            dir = 'AniDir.PING_PONG'
-        end
-        tag_lines[#tag_lines + 1] = 'do'
-        tag_lines[#tag_lines + 1] = '    local tag = spr:newTag(' .. tag.from .. ', ' .. tag.to .. ')'
-        tag_lines[#tag_lines + 1] = '    tag.name = "' .. tag.name:gsub('"', '\\"') .. '"'
-        tag_lines[#tag_lines + 1] = '    tag.aniDir = ' .. dir
-        tag_lines[#tag_lines + 1] = 'end'
-    end
-    local total = 0
-    for _, tag in ipairs(tags) do
-        total = tag.to
-    end
-    local text = ASSEMBLY_TEMPLATE
-    text = text:gsub('@@CHARACTER@@', sanitize_name(ch.name))
-    text = text:gsub('@@LAYERS@@', table.concat(layer_lines, '\n'))
-    text = text:gsub('@@IMPORTS@@', table.concat(import_lines, '\n'))
-    text = text:gsub('@@TAGS@@', table.concat(tag_lines, '\n'))
-    text = text:gsub('@@TOTAL_FRAMES@@', tostring(total))
-    return text
+	local layer_lines = {}
+	local ordered = {}
+	for _, part in ipairs(ch.parts) do
+		ordered[#ordered + 1] = part
+	end
+	table.sort(ordered, function(a, b)
+		return a.zindex < b.zindex
+	end)
+	for _, part in ipairs(ordered) do
+		layer_lines[#layer_lines + 1] = 'do'
+		layer_lines[#layer_lines + 1] = '    local layer = spr:newLayer()'
+		layer_lines[#layer_lines + 1] = '    layer.name = "' .. part.name:gsub('"', '\\"') .. '"'
+		layer_lines[#layer_lines + 1] = 'end'
+	end
+	local import_lines = {}
+	for _, part in ipairs(ordered) do
+		import_lines[#import_lines + 1] = 'import_part("'
+			.. part.name:gsub('"', '\\"')
+			.. '", "'
+			.. part.sprite:gsub('"', '\\"')
+			.. '")'
+	end
+	local tag_lines = {}
+	for _, tag in ipairs(tags) do
+		local dir = 'AniDir.FORWARD'
+		if tag.direction == 'ping-pong' then
+			dir = 'AniDir.PING_PONG'
+		end
+		tag_lines[#tag_lines + 1] = 'do'
+		tag_lines[#tag_lines + 1] = '    local tag = spr:newTag(' .. tag.from .. ', ' .. tag.to .. ')'
+		tag_lines[#tag_lines + 1] = '    tag.name = "' .. tag.name:gsub('"', '\\"') .. '"'
+		tag_lines[#tag_lines + 1] = '    tag.aniDir = ' .. dir
+		tag_lines[#tag_lines + 1] = 'end'
+	end
+	local total = 0
+	for _, tag in ipairs(tags) do
+		total = tag.to
+	end
+	local text = ASSEMBLY_TEMPLATE
+	text = text:gsub('@@CHARACTER@@', sanitize_name(ch.name))
+	text = text:gsub('@@LAYERS@@', table.concat(layer_lines, '\n'))
+	text = text:gsub('@@IMPORTS@@', table.concat(import_lines, '\n'))
+	text = text:gsub('@@TAGS@@', table.concat(tag_lines, '\n'))
+	text = text:gsub('@@TOTAL_FRAMES@@', tostring(total))
+	return text
 end
 
 ---Build the batch-safe Aseprite Lua assembly script. Static text
@@ -380,24 +380,24 @@ end
 ---@return string|nil script
 ---@return string|nil err
 function M.build_assembly_script(ch)
-    local ok, verr = kit.validate_character(ch)
-    if not ok then
-        return nil, 'aseprite: invalid character: ' .. tostring(verr[1])
-    end
-    if next(ch.timelines) == nil then
-        return nil, 'aseprite: character has no timelines to tag'
-    end
-    for _, part in ipairs(ch.parts) do
-        local perr = check_sprite_path(part.sprite, part.name)
-        if perr ~= nil then
-            return nil, perr
-        end
-    end
-    local tags, terr = build_tags(ch)
-    if tags == nil then
-        return nil, terr
-    end
-    return render_assembly(ch, tags), nil
+	local ok, verr = kit.validate_character(ch)
+	if not ok then
+		return nil, 'aseprite: invalid character: ' .. tostring(verr[1])
+	end
+	if next(ch.timelines) == nil then
+		return nil, 'aseprite: character has no timelines to tag'
+	end
+	for _, part in ipairs(ch.parts) do
+		local perr = check_sprite_path(part.sprite, part.name)
+		if perr ~= nil then
+			return nil, perr
+		end
+	end
+	local tags, terr = build_tags(ch)
+	if tags == nil then
+		return nil, terr
+	end
+	return render_assembly(ch, tags), nil
 end
 
 return M

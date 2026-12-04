@@ -12,40 +12,40 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    local name = context.filename ~= '' and context.filename or 'file.php'
-    return {
-        'format',
-        '--stdin-input',
-        '--stdin-filepath',
-        name,
-    }
+	local name = context.filename ~= '' and context.filename or 'file.php'
+	return {
+		'format',
+		'--stdin-input',
+		'--stdin-filepath',
+		name,
+	}
 end
 
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    if context.filename ~= '' then
-        local directory = vim.fs.dirname(context.filename)
-        if directory then
-            return directory
-        end
-    end
-    return context.root
+	if context.filename ~= '' then
+		local directory = vim.fs.dirname(context.filename)
+		if directory then
+			return directory
+		end
+	end
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'mago',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = working_directory,
-    env = {},
-    root_markers = { 'mago.toml', 'composer.json', '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = 'php',
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'mago',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = working_directory,
+	env = {},
+	root_markers = { 'mago.toml', 'composer.json', '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = 'php',
+	decode = nil,
+	pre_transform = nil,
 }

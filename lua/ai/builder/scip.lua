@@ -40,25 +40,25 @@ local CONTEXT_LANGUAGES_MAX = 64
 ---@param status ScipIndexStatus
 ---@return BuilderScipContext
 local function make_context(match, status)
-    return {
-        indexer = match.indexer,
-        language = match.language,
-        index_path = status.index_path,
-        fresh = status.fresh,
-        ensured = status.exists and status.fresh,
-    }
+	return {
+		indexer = match.indexer,
+		language = match.language,
+		index_path = status.index_path,
+		fresh = status.fresh,
+		ensured = status.exists and status.fresh,
+	}
 end
 
 ---@param spec table Builder spec carrying `language` and `root`.
 ---@return string? language Normalized language, or nil when absent.
 local function spec_language(spec)
-    local language = spec.language
+	local language = spec.language
 
-    if type(language) ~= 'string' or language == '' then
-        return nil
-    end
+	if type(language) ~= 'string' or language == '' then
+		return nil
+	end
 
-    return language
+	return language
 end
 
 ---Attach SCIP context to a spec in place. Returns the context for the
@@ -67,32 +67,32 @@ end
 ---@param callback fun(err: string?, ctx: BuilderScipContext?)
 ---@return nil
 function M.attach(spec, callback)
-    M.prepare(spec, function(err, ctx)
-        if err == nil and ctx ~= nil then
-            spec.scip = ctx
-        end
+	M.prepare(spec, function(err, ctx)
+		if err == nil and ctx ~= nil then
+			spec.scip = ctx
+		end
 
-        callback(err, ctx)
-    end)
+		callback(err, ctx)
+	end)
 end
 
 ---List the languages SCIP can currently provide context for.
 ---@return { language: string, indexer: string }[]
 function M.coverage()
-    local ok, scip_lang = pcall(require, 'scip.lang')
+	local ok, scip_lang = pcall(require, 'scip.lang')
 
-    if not ok then
-        return {}
-    end
+	if not ok then
+		return {}
+	end
 
-    local languages = scip_lang.languages()
-    local bounded = {}
+	local languages = scip_lang.languages()
+	local bounded = {}
 
-    for i = 1, math.min(#languages, CONTEXT_LANGUAGES_MAX) do
-        bounded[#bounded + 1] = languages[i]
-    end
+	for i = 1, math.min(#languages, CONTEXT_LANGUAGES_MAX) do
+		bounded[#bounded + 1] = languages[i]
+	end
 
-    return bounded
+	return bounded
 end
 
 ---Prepare SCIP context for a build task, asynchronously.
@@ -102,59 +102,59 @@ end
 ---@param callback fun(err: string?, ctx: BuilderScipContext?)
 ---@return nil
 function M.prepare(spec, callback)
-    vim.validate('callback', callback, 'function')
+	vim.validate('callback', callback, 'function')
 
-    if type(spec) ~= 'table' then
-        vim.schedule(function()
-            callback('spec must be a table', nil)
-        end)
-        return
-    end
+	if type(spec) ~= 'table' then
+		vim.schedule(function()
+			callback('spec must be a table', nil)
+		end)
+		return
+	end
 
-    local language = spec_language(spec)
+	local language = spec_language(spec)
 
-    if language == nil then
-        vim.schedule(function()
-            callback(nil, nil)
-        end)
-        return
-    end
+	if language == nil then
+		vim.schedule(function()
+			callback(nil, nil)
+		end)
+		return
+	end
 
-    local ok, scip_lang = pcall(require, 'scip.lang')
+	local ok, scip_lang = pcall(require, 'scip.lang')
 
-    if not ok then
-        vim.schedule(function()
-            callback(nil, nil)
-        end)
-        return
-    end
+	if not ok then
+		vim.schedule(function()
+			callback(nil, nil)
+		end)
+		return
+	end
 
-    local match, match_error = scip_lang.for_language(language)
+	local match, match_error = scip_lang.for_language(language)
 
-    if match == nil then
-        vim.schedule(function()
-            callback('no SCIP indexer for language: ' .. (match_error or language), nil)
-        end)
-        return
-    end
+	if match == nil then
+		vim.schedule(function()
+			callback('no SCIP indexer for language: ' .. (match_error or language), nil)
+		end)
+		return
+	end
 
-    local ok_query, scip_query = pcall(require, 'dev.scip.query')
+	local ok_query, scip_query = pcall(require, 'dev.scip.query')
 
-    if not ok_query then
-        vim.schedule(function()
-            callback(nil, nil)
-        end)
-        return
-    end
+	if not ok_query then
+		vim.schedule(function()
+			callback(nil, nil)
+		end)
+		return
+	end
 
-    scip_query.ensure({ language = match.language, root = spec.root }, function(err, status)
-        if err ~= nil then
-            callback(err, nil)
-            return
-        end
+	scip_query.ensure({ language = match.language, root = spec.root }, function(err, status)
+		if err ~= nil then
+			callback(err, nil)
+			return
+		end
 
-        callback(nil, make_context(match, status))
-    end)
+		callback(nil, make_context(match, status))
+	end)
 end
 
 ---Prepare SCIP context for a build task, synchronously.
@@ -163,41 +163,41 @@ end
 ---@param timeout_ms? integer Bounded wait budget.
 ---@return BuilderScipContext?, string?
 function M.prepare_sync(spec, timeout_ms)
-    if type(spec) ~= 'table' then
-        return nil, 'spec must be a table'
-    end
+	if type(spec) ~= 'table' then
+		return nil, 'spec must be a table'
+	end
 
-    local language = spec_language(spec)
+	local language = spec_language(spec)
 
-    if language == nil then
-        return nil, nil
-    end
+	if language == nil then
+		return nil, nil
+	end
 
-    local ok, scip_lang = pcall(require, 'scip.lang')
+	local ok, scip_lang = pcall(require, 'scip.lang')
 
-    if not ok then
-        return nil, nil
-    end
+	if not ok then
+		return nil, nil
+	end
 
-    local match, match_error = scip_lang.for_language(language)
+	local match, match_error = scip_lang.for_language(language)
 
-    if match == nil then
-        return nil, 'no SCIP indexer for language: ' .. (match_error or language)
-    end
+	if match == nil then
+		return nil, 'no SCIP indexer for language: ' .. (match_error or language)
+	end
 
-    local ok_query, scip_query = pcall(require, 'dev.scip.query')
+	local ok_query, scip_query = pcall(require, 'dev.scip.query')
 
-    if not ok_query then
-        return nil, nil
-    end
+	if not ok_query then
+		return nil, nil
+	end
 
-    local status, status_error = scip_query.ensure_sync({ language = match.language, root = spec.root }, timeout_ms)
+	local status, status_error = scip_query.ensure_sync({ language = match.language, root = spec.root }, timeout_ms)
 
-    if status == nil then
-        return nil, status_error
-    end
+	if status == nil then
+		return nil, status_error
+	end
 
-    return make_context(match, status), nil
+	return make_context(match, status), nil
 end
 
 return M

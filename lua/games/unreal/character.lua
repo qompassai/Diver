@@ -24,13 +24,13 @@ M.NAME_LEN_MAX = 48
 ---@return string|nil safe
 ---@return string|nil err
 local function check_sprite_path(sprite, part_name)
-    if sprite == nil then
-        return nil, nil
-    end
-    if sprite:sub(1, 1) == '/' or sprite:find('%.%.') ~= nil or sprite:find('%z') ~= nil then
-        return nil, "unreal: unsafe sprite path for part '" .. part_name .. "'"
-    end
-    return sprite, nil
+	if sprite == nil then
+		return nil, nil
+	end
+	if sprite:sub(1, 1) == '/' or sprite:find('%.%.') ~= nil or sprite:find('%z') ~= nil then
+		return nil, "unreal: unsafe sprite path for part '" .. part_name .. "'"
+	end
+	return sprite, nil
 end
 
 ---@param ch table validated character
@@ -38,59 +38,59 @@ end
 ---@return table|nil manifest
 ---@return string|nil err
 local function build_manifest(ch, opts)
-    opts = opts or {}
-    local parts = {}
-    for _, part in ipairs(ch.parts) do
-        local sprite, serr = check_sprite_path(part.sprite, part.name)
-        if serr ~= nil then
-            return nil, serr
-        end
-        parts[#parts + 1] = {
-            name = part.name,
-            anchor = { part.anchor.x, part.anchor.y },
-            zindex = part.zindex,
-            sprite = sprite,
-        }
-    end
-    local anims = {}
-    for anim_name, tl in pairs(ch.timelines) do
-        local fps = opts.fps or tl.fps
-        if type(fps) ~= 'number' or fps <= 0 or fps > kit.FPS_MAX then
-            return nil, 'unreal: fps out of range'
-        end
-        local count = math.floor(tl.duration_sec * fps + 1e-9) + 1
-        if count > M.FRAMES_MAX then
-            return nil, 'unreal: frame count exceeds cap'
-        end
-        local frames = {}
-        for i = 1, count do
-            local t = math.min((i - 1) / fps, tl.duration_sec)
-            local pose, perr = kit.sample_pose(ch, anim_name, t)
-            if pose == nil then
-                return nil, 'unreal: sample_pose failed: ' .. tostring(perr)
-            end
-            local baked = {}
-            for _, part in ipairs(ch.parts) do
-                local s = pose[part.name]
-                baked[part.name] = {
-                    pos = { s.pos.x, s.pos.y },
-                    rot = s.rot_deg,
-                    scale = { s.scale.x, s.scale.y },
-                    visible = s.visible,
-                }
-            end
-            frames[i] = { t = t, parts = baked }
-        end
-        anims[anim_name] = { fps = fps, loop = tl.loop, frames = frames }
-    end
-    return {
-        format = 'diver-character-unreal',
-        version = 1,
-        character = ch.name,
-        parts = parts,
-        anims = anims,
-    },
-        nil
+	opts = opts or {}
+	local parts = {}
+	for _, part in ipairs(ch.parts) do
+		local sprite, serr = check_sprite_path(part.sprite, part.name)
+		if serr ~= nil then
+			return nil, serr
+		end
+		parts[#parts + 1] = {
+			name = part.name,
+			anchor = { part.anchor.x, part.anchor.y },
+			zindex = part.zindex,
+			sprite = sprite,
+		}
+	end
+	local anims = {}
+	for anim_name, tl in pairs(ch.timelines) do
+		local fps = opts.fps or tl.fps
+		if type(fps) ~= 'number' or fps <= 0 or fps > kit.FPS_MAX then
+			return nil, 'unreal: fps out of range'
+		end
+		local count = math.floor(tl.duration_sec * fps + 1e-9) + 1
+		if count > M.FRAMES_MAX then
+			return nil, 'unreal: frame count exceeds cap'
+		end
+		local frames = {}
+		for i = 1, count do
+			local t = math.min((i - 1) / fps, tl.duration_sec)
+			local pose, perr = kit.sample_pose(ch, anim_name, t)
+			if pose == nil then
+				return nil, 'unreal: sample_pose failed: ' .. tostring(perr)
+			end
+			local baked = {}
+			for _, part in ipairs(ch.parts) do
+				local s = pose[part.name]
+				baked[part.name] = {
+					pos = { s.pos.x, s.pos.y },
+					rot = s.rot_deg,
+					scale = { s.scale.x, s.scale.y },
+					visible = s.visible,
+				}
+			end
+			frames[i] = { t = t, parts = baked }
+		end
+		anims[anim_name] = { fps = fps, loop = tl.loop, frames = frames }
+	end
+	return {
+		format = 'diver-character-unreal',
+		version = 1,
+		character = ch.name,
+		parts = parts,
+		anims = anims,
+	},
+		nil
 end
 
 ---@class UnrealCharacterOpts
@@ -105,79 +105,79 @@ end
 ---@param depth integer
 ---@return string|nil chunk
 local function encode_json(v, depth)
-    if depth > M.JSON_DEPTH_MAX then
-        return nil
-    end
-    local tv = type(v)
-    if tv == 'nil' then
-        return 'null'
-    end
-    if tv == 'boolean' then
-        return v and 'true' or 'false'
-    end
-    if tv == 'number' then
-        if v ~= v or math.abs(v) == math.huge then
-            return nil
-        end
-        if v == math.floor(v) and math.abs(v) < 1e15 then
-            return string.format('%d', v)
-        end
-        return tostring(v)
-    end
-    if tv == 'string' then
-        if v:find('%z') ~= nil then
-            return nil
-        end
-        return '"' .. v:gsub('\\', '\\\\'):gsub('"', '\\"'):gsub('\n', '\\n'):gsub('\r', '\\r'):gsub('\t', '\\t') .. '"'
-    end
-    if tv ~= 'table' then
-        return nil
-    end
-    local n = #v
-    local is_seq = true
-    for k in pairs(v) do
-        if type(k) ~= 'number' or k < 1 or k > n or k ~= math.floor(k) then
-            is_seq = false
-            break
-        end
-    end
-    local parts = {}
-    if is_seq then
-        for i = 1, n do
-            local item = encode_json(v[i], depth + 1)
-            if item == nil then
-                return nil
-            end
-            parts[#parts + 1] = item
-        end
-        return '[' .. table.concat(parts, ',') .. ']'
-    end
-    local keys = {}
-    for k in pairs(v) do
-        if type(k) ~= 'string' then
-            return nil
-        end
-        keys[#keys + 1] = k
-    end
-    table.sort(keys)
-    for _, k in ipairs(keys) do
-        local key, item = encode_json(k, depth + 1), encode_json(v[k], depth + 1)
-        if key == nil or item == nil then
-            return nil
-        end
-        parts[#parts + 1] = key .. ':' .. item
-    end
-    return '{' .. table.concat(parts, ',') .. '}'
+	if depth > M.JSON_DEPTH_MAX then
+		return nil
+	end
+	local tv = type(v)
+	if tv == 'nil' then
+		return 'null'
+	end
+	if tv == 'boolean' then
+		return v and 'true' or 'false'
+	end
+	if tv == 'number' then
+		if v ~= v or math.abs(v) == math.huge then
+			return nil
+		end
+		if v == math.floor(v) and math.abs(v) < 1e15 then
+			return string.format('%d', v)
+		end
+		return tostring(v)
+	end
+	if tv == 'string' then
+		if v:find('%z') ~= nil then
+			return nil
+		end
+		return '"' .. v:gsub('\\', '\\\\'):gsub('"', '\\"'):gsub('\n', '\\n'):gsub('\r', '\\r'):gsub('\t', '\\t') .. '"'
+	end
+	if tv ~= 'table' then
+		return nil
+	end
+	local n = #v
+	local is_seq = true
+	for k in pairs(v) do
+		if type(k) ~= 'number' or k < 1 or k > n or k ~= math.floor(k) then
+			is_seq = false
+			break
+		end
+	end
+	local parts = {}
+	if is_seq then
+		for i = 1, n do
+			local item = encode_json(v[i], depth + 1)
+			if item == nil then
+				return nil
+			end
+			parts[#parts + 1] = item
+		end
+		return '[' .. table.concat(parts, ',') .. ']'
+	end
+	local keys = {}
+	for k in pairs(v) do
+		if type(k) ~= 'string' then
+			return nil
+		end
+		keys[#keys + 1] = k
+	end
+	table.sort(keys)
+	for _, k in ipairs(keys) do
+		local key, item = encode_json(k, depth + 1), encode_json(v[k], depth + 1)
+		if key == nil or item == nil then
+			return nil
+		end
+		parts[#parts + 1] = key .. ':' .. item
+	end
+	return '{' .. table.concat(parts, ',') .. '}'
 end
 
 ---@param name string
 ---@return string safe single path segment
 local function sanitize_name(name)
-    local safe = tostring(name):gsub('[%c%z]', ''):gsub('[^%w%-_]', '_'):sub(1, M.NAME_LEN_MAX)
-    if safe == '' then
-        return 'character'
-    end
-    return safe
+	local safe = tostring(name):gsub('[%c%z]', ''):gsub('[^%w%-_]', '_'):sub(1, M.NAME_LEN_MAX)
+	if safe == '' then
+		return 'character'
+	end
+	return safe
 end
 
 local PYTHON_TEMPLATE = [==[
@@ -239,49 +239,49 @@ Contents:
 ---@return { files: UnrealInterchangeFile[] }|nil bundle
 ---@return string|nil err
 function M.build_interchange(ch, opts)
-    opts = opts or {}
-    local ok, verr = kit.validate_character(ch)
-    if not ok then
-        return nil, 'unreal: invalid character: ' .. tostring(verr[1])
-    end
-    if next(ch.timelines) == nil then
-        return nil, 'unreal: character has no timelines to bake'
-    end
-    local safe = sanitize_name(opts.name or ch.name)
-    local manifest, merr = build_manifest(ch, opts)
-    if manifest == nil then
-        return nil, merr
-    end
-    local encoded = encode_json(manifest, 0)
-    if encoded == nil then
-        return nil, 'unreal: manifest is not JSON-serializable'
-    end
-    local readme = README_TEMPLATE:gsub('@@SAFE@@', safe)
-    return {
-        files = {
-            { path = 'manifest.json', content = encoded .. '\n' },
-            { path = 'import_' .. safe .. '.py', content = PYTHON_TEMPLATE },
-            { path = 'README_diver_character.txt', content = readme },
-        },
-    },
-        nil
+	opts = opts or {}
+	local ok, verr = kit.validate_character(ch)
+	if not ok then
+		return nil, 'unreal: invalid character: ' .. tostring(verr[1])
+	end
+	if next(ch.timelines) == nil then
+		return nil, 'unreal: character has no timelines to bake'
+	end
+	local safe = sanitize_name(opts.name or ch.name)
+	local manifest, merr = build_manifest(ch, opts)
+	if manifest == nil then
+		return nil, merr
+	end
+	local encoded = encode_json(manifest, 0)
+	if encoded == nil then
+		return nil, 'unreal: manifest is not JSON-serializable'
+	end
+	local readme = README_TEMPLATE:gsub('@@SAFE@@', safe)
+	return {
+		files = {
+			{ path = 'manifest.json', content = encoded .. '\n' },
+			{ path = 'import_' .. safe .. '.py', content = PYTHON_TEMPLATE },
+			{ path = 'README_diver_character.txt', content = readme },
+		},
+	},
+		nil
 end
 
 ---Honest capability report. Import-pipeline hooks only: interchange
 ---files plus editor stubs as text. 3D is via-interchange, not native.
 ---@return { dims_2d: boolean, dims_3d: string, notes: string[] }
 function M.capabilities()
-    return {
-        dims_2d = true,
-        dims_3d = 'via-interchange',
-        notes = {
-            'Import-pipeline hooks ONLY: manifest.json + Python editor stub as text artifacts.',
-            '2D sprite-sheet PNGs bake via games.blender.character export_sprite_sheet (Blender required).',
-            '3D models travel via the Blender interchange pipeline (FBX/glTF); the skeleton is set up in Unreal.',
-            'No runtime bridge. Headless Unreal editor scripting cannot be validated in this sandbox;',
-            'stubs are starting points, not working integrations.',
-        },
-    }
+	return {
+		dims_2d = true,
+		dims_3d = 'via-interchange',
+		notes = {
+			'Import-pipeline hooks ONLY: manifest.json + Python editor stub as text artifacts.',
+			'2D sprite-sheet PNGs bake via games.blender.character export_sprite_sheet (Blender required).',
+			'3D models travel via the Blender interchange pipeline (FBX/glTF); the skeleton is set up in Unreal.',
+			'No runtime bridge. Headless Unreal editor scripting cannot be validated in this sandbox;',
+			'stubs are starting points, not working integrations.',
+		},
+	}
 end
 
 ---Export a 3D model for Unreal via the Blender interchange pipeline
@@ -295,34 +295,34 @@ end
 ---@return string|nil out_path
 ---@return string|nil err
 function M.export_model(ch, out_path, kind, opts)
-    opts = opts or {}
-    if kind ~= 'fbx' and kind ~= 'glb' then
-        return nil, "unreal: kind must be 'fbx' or 'glb'"
-    end
-    if type(out_path) ~= 'string' or out_path == '' then
-        return nil, 'unreal: out_path required'
-    end
-    local has_mod, blender_character = pcall(require, 'games.blender.character')
-    if not has_mod then
-        return nil, 'unreal: games.blender.character unavailable: ' .. tostring(blender_character)
-    end
-    if vim == nil or vim.fn == nil then
-        return nil, 'unreal: model export requires Neovim (scratch workdir)'
-    end
-    local workdir = vim.fn.tempname() .. '-unreal-character'
-    vim.fn.mkdir(workdir, 'p')
-    local blend_path = workdir .. '/character.blend'
-    local built, berr = blender_character.build_blend(ch, 'armature3d', blend_path, opts)
-    if built == nil then
-        vim.fn.delete(workdir, 'rf')
-        return nil, berr
-    end
-    local exported, eerr = blender_character.export_interchange(blend_path, out_path, kind, opts)
-    vim.fn.delete(workdir, 'rf')
-    if exported == nil then
-        return nil, eerr
-    end
-    return exported, nil
+	opts = opts or {}
+	if kind ~= 'fbx' and kind ~= 'glb' then
+		return nil, "unreal: kind must be 'fbx' or 'glb'"
+	end
+	if type(out_path) ~= 'string' or out_path == '' then
+		return nil, 'unreal: out_path required'
+	end
+	local has_mod, blender_character = pcall(require, 'games.blender.character')
+	if not has_mod then
+		return nil, 'unreal: games.blender.character unavailable: ' .. tostring(blender_character)
+	end
+	if vim == nil or vim.fn == nil then
+		return nil, 'unreal: model export requires Neovim (scratch workdir)'
+	end
+	local workdir = vim.fn.tempname() .. '-unreal-character'
+	vim.fn.mkdir(workdir, 'p')
+	local blend_path = workdir .. '/character.blend'
+	local built, berr = blender_character.build_blend(ch, 'armature3d', blend_path, opts)
+	if built == nil then
+		vim.fn.delete(workdir, 'rf')
+		return nil, berr
+	end
+	local exported, eerr = blender_character.export_interchange(blend_path, out_path, kind, opts)
+	vim.fn.delete(workdir, 'rf')
+	if exported == nil then
+		return nil, eerr
+	end
+	return exported, nil
 end
 
 ---Bake a 2D sprite-sheet PNG + frame manifest for this character via
@@ -336,12 +336,12 @@ end
 ---@return { png: string, manifest: string }|nil paths
 ---@return string|nil err
 function M.export_sprite_sheet(ch, out_dir, opts)
-    opts = opts or {}
-    local has_mod, blender_character = pcall(require, 'games.blender.character')
-    if not has_mod then
-        return nil, 'unreal: games.blender.character unavailable: ' .. tostring(blender_character)
-    end
-    return blender_character.export_sprite_sheet(ch, out_dir, opts)
+	opts = opts or {}
+	local has_mod, blender_character = pcall(require, 'games.blender.character')
+	if not has_mod then
+		return nil, 'unreal: games.blender.character unavailable: ' .. tostring(blender_character)
+	end
+	return blender_character.export_sprite_sheet(ch, out_dir, opts)
 end
 
 return M

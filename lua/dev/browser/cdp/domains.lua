@@ -9,13 +9,13 @@
 ---@module 'dev.browser.cdp.domains'
 
 local M = {
-    browser = {},
-    debugger = {},
-    log = {},
-    network = {},
-    page = {},
-    runtime = {},
-    target = {},
+	browser = {},
+	debugger = {},
+	log = {},
+	network = {},
+	page = {},
+	runtime = {},
+	target = {},
 }
 
 local browser = M.browser
@@ -32,10 +32,10 @@ local SCREENSHOT_QUALITY_MAX = 100
 local SCREENSHOT_QUALITY_MIN = 0
 
 local TEXT_MIME_EXACT = {
-    ['application/javascript'] = true,
-    ['application/json'] = true,
-    ['application/x-www-form-urlencoded'] = true,
-    ['application/xml'] = true,
+	['application/javascript'] = true,
+	['application/json'] = true,
+	['application/x-www-form-urlencoded'] = true,
+	['application/xml'] = true,
 }
 
 ---@alias CdpCallback fun(result: table|nil, err: string|nil)
@@ -44,13 +44,13 @@ local TEXT_MIME_EXACT = {
 ---@return boolean|nil ok
 ---@return string|nil err
 local function check_session(session)
-    if type(session) ~= 'table' or type(session.send) ~= 'function' then
-        return nil, 'invalid CDP session'
-    end
-    if type(session.is_closed) == 'function' and session:is_closed() then
-        return nil, 'session is closed'
-    end
-    return true
+	if type(session) ~= 'table' or type(session.send) ~= 'function' then
+		return nil, 'invalid CDP session'
+	end
+	if type(session.is_closed) == 'function' and session:is_closed() then
+		return nil, 'session is closed'
+	end
+	return true
 end
 
 ---@param value string|nil
@@ -58,24 +58,24 @@ end
 ---@return boolean|nil ok
 ---@return string|nil err
 local function need_nonempty_string(value, what)
-    if type(value) ~= 'string' or value == '' then
-        return nil, what .. ' must be a non-empty string'
-    end
-    return true
+	if type(value) ~= 'string' or value == '' then
+		return nil, what .. ' must be a non-empty string'
+	end
+	return true
 end
 
 ---@param session table
 ---@return boolean|nil ok
 ---@return string|nil err
 local function need_target_session(session)
-    local ok, err = check_session(session)
-    if not ok then
-        return nil, err
-    end
-    if session.session_id == nil then
-        return nil, 'needs an attached target session, not the browser session'
-    end
-    return true
+	local ok, err = check_session(session)
+	if not ok then
+		return nil, err
+	end
+	if session.session_id == nil then
+		return nil, 'needs an attached target session, not the browser session'
+	end
+	return true
 end
 
 -- Browser (browser-level session) ------------------------------------------
@@ -87,11 +87,11 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function browser.get_version(session, callback)
-    local ok, err = check_session(session)
-    if not ok then
-        return nil, err
-    end
-    return session:send('Browser.getVersion', nil, callback)
+	local ok, err = check_session(session)
+	if not ok then
+		return nil, err
+	end
+	return session:send('Browser.getVersion', nil, callback)
 end
 
 -- Debugger (attached target session; awareness only) ----------------------
@@ -103,11 +103,11 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function debugger.enable(session, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    return session:send('Debugger.enable', nil, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	return session:send('Debugger.enable', nil, callback)
 end
 
 ---Resume a paused debugger.
@@ -116,11 +116,11 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function debugger.resume(session, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    return session:send('Debugger.resume', nil, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	return session:send('Debugger.resume', nil, callback)
 end
 
 ---Set a breakpoint by URL regex. lineNumber 0 = first line match.
@@ -130,15 +130,15 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function debugger.set_breakpoint_by_url(session, url_regex, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    local vok, verr = need_nonempty_string(url_regex, 'url_regex')
-    if not vok then
-        return nil, verr
-    end
-    return session:send('Debugger.setBreakpointByUrl', { lineNumber = 0, urlRegex = url_regex }, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	local vok, verr = need_nonempty_string(url_regex, 'url_regex')
+	if not vok then
+		return nil, verr
+	end
+	return session:send('Debugger.setBreakpointByUrl', { lineNumber = 0, urlRegex = url_regex }, callback)
 end
 
 -- Log (attached target session) -----------------------------------------
@@ -149,11 +149,11 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function log.enable(session, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    return session:send('Log.enable', nil, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	return session:send('Log.enable', nil, callback)
 end
 
 -- Network (attached target session) --------------------------------------
@@ -164,11 +164,11 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function network.enable(session, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    return session:send('Network.enable', nil, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	return session:send('Network.enable', nil, callback)
 end
 
 ---Fetch a response body. Refuses non-text MIME and bodies over
@@ -181,49 +181,49 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function network.get_response_body(session, request_id, mime_type, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    local rok, rerr = need_nonempty_string(request_id, 'request_id')
-    if not rok then
-        return nil, rerr
-    end
-    if not network.is_text_mime(mime_type) then
-        return nil, 'refusing non-text MIME: ' .. tostring(mime_type)
-    end
-    local function bounded(result, berr)
-        if berr ~= nil then
-            callback(nil, berr)
-            return
-        end
-        local body = type(result) == 'table' and result.body or nil
-        if type(body) == 'string' and #body > RESPONSE_BODY_MAX then
-            local limit = tostring(RESPONSE_BODY_MAX)
-            callback(nil, 'response body exceeds ' .. limit .. ' bytes')
-            return
-        end
-        callback(result, nil)
-    end
-    return session:send('Network.getResponseBody', { requestId = request_id }, bounded)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	local rok, rerr = need_nonempty_string(request_id, 'request_id')
+	if not rok then
+		return nil, rerr
+	end
+	if not network.is_text_mime(mime_type) then
+		return nil, 'refusing non-text MIME: ' .. tostring(mime_type)
+	end
+	local function bounded(result, berr)
+		if berr ~= nil then
+			callback(nil, berr)
+			return
+		end
+		local body = type(result) == 'table' and result.body or nil
+		if type(body) == 'string' and #body > RESPONSE_BODY_MAX then
+			local limit = tostring(RESPONSE_BODY_MAX)
+			callback(nil, 'response body exceeds ' .. limit .. ' bytes')
+			return
+		end
+		callback(result, nil)
+	end
+	return session:send('Network.getResponseBody', { requestId = request_id }, bounded)
 end
 
 ---True for text/*, application/json, application/javascript, and +json/+xml.
 ---@param mime string|nil
 ---@return boolean
 function network.is_text_mime(mime)
-    if type(mime) ~= 'string' then
-        return false
-    end
-    local base = mime:match('^%s*([^;%s]+)') or ''
-    base = base:lower()
-    if base:sub(1, 5) == 'text/' then
-        return true
-    end
-    if TEXT_MIME_EXACT[base] then
-        return true
-    end
-    return base:match('%+json$') ~= nil or base:match('%+xml$') ~= nil
+	if type(mime) ~= 'string' then
+		return false
+	end
+	local base = mime:match('^%s*([^;%s]+)') or ''
+	base = base:lower()
+	if base:sub(1, 5) == 'text/' then
+		return true
+	end
+	if TEXT_MIME_EXACT[base] then
+		return true
+	end
+	return base:match('%+json$') ~= nil or base:match('%+xml$') ~= nil
 end
 
 -- Page (attached target session) ----------------------------------------
@@ -240,36 +240,36 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function page.capture_screenshot(session, opts, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    if type(opts) ~= 'table' then
-        return nil, 'opts must be a table'
-    end
-    local format = opts.format or 'png'
-    if format ~= 'png' and format ~= 'jpeg' then
-        return nil, 'format must be "png" or "jpeg"'
-    end
-    local params = { format = format }
-    if opts.quality ~= nil then
-        if format ~= 'jpeg' then
-            return nil, 'quality only applies to jpeg'
-        end
-        local q = opts.quality
-        local q_ok = type(q) == 'number' and q >= SCREENSHOT_QUALITY_MIN and q <= SCREENSHOT_QUALITY_MAX
-        if not q_ok then
-            return nil, 'quality must be 0..100'
-        end
-        params.quality = math.floor(opts.quality)
-    end
-    if opts.clip ~= nil then
-        if type(opts.clip) ~= 'table' then
-            return nil, 'clip must be a table'
-        end
-        params.clip = opts.clip
-    end
-    return session:send('Page.captureScreenshot', params, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	if type(opts) ~= 'table' then
+		return nil, 'opts must be a table'
+	end
+	local format = opts.format or 'png'
+	if format ~= 'png' and format ~= 'jpeg' then
+		return nil, 'format must be "png" or "jpeg"'
+	end
+	local params = { format = format }
+	if opts.quality ~= nil then
+		if format ~= 'jpeg' then
+			return nil, 'quality only applies to jpeg'
+		end
+		local q = opts.quality
+		local q_ok = type(q) == 'number' and q >= SCREENSHOT_QUALITY_MIN and q <= SCREENSHOT_QUALITY_MAX
+		if not q_ok then
+			return nil, 'quality must be 0..100'
+		end
+		params.quality = math.floor(opts.quality)
+	end
+	if opts.clip ~= nil then
+		if type(opts.clip) ~= 'table' then
+			return nil, 'clip must be a table'
+		end
+		params.clip = opts.clip
+	end
+	return session:send('Page.captureScreenshot', params, callback)
 end
 
 ---Enable Page domain events.
@@ -278,11 +278,11 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function page.enable(session, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    return session:send('Page.enable', nil, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	return session:send('Page.enable', nil, callback)
 end
 
 ---Navigate the page; result carries frameId/loaderId and maybe errorText.
@@ -292,15 +292,15 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function page.navigate(session, url, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    local vok, verr = need_nonempty_string(url, 'url')
-    if not vok then
-        return nil, verr
-    end
-    return session:send('Page.navigate', { url = url }, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	local vok, verr = need_nonempty_string(url, 'url')
+	if not vok then
+		return nil, verr
+	end
+	return session:send('Page.navigate', { url = url }, callback)
 end
 
 ---Reload the page.
@@ -309,11 +309,11 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function page.reload(session, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    return session:send('Page.reload', nil, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	return session:send('Page.reload', nil, callback)
 end
 
 -- Runtime (attached target session) -------------------------------------
@@ -324,11 +324,11 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function runtime.enable(session, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    return session:send('Runtime.enable', nil, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	return session:send('Runtime.enable', nil, callback)
 end
 
 ---Evaluate JS with returnByValue and awaitPromise forced on, so results
@@ -339,22 +339,22 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function runtime.evaluate(session, expression, callback)
-    local ok, err = need_target_session(session)
-    if not ok then
-        return nil, err
-    end
-    local vok, verr = need_nonempty_string(expression, 'expression')
-    if not vok then
-        return nil, verr
-    end
-    if #expression > EVALUATE_EXPRESSION_MAX then
-        return nil, 'expression exceeds ' .. EVALUATE_EXPRESSION_MAX .. ' bytes'
-    end
-    return session:send('Runtime.evaluate', {
-        expression = expression,
-        returnByValue = true,
-        awaitPromise = true,
-    }, callback)
+	local ok, err = need_target_session(session)
+	if not ok then
+		return nil, err
+	end
+	local vok, verr = need_nonempty_string(expression, 'expression')
+	if not vok then
+		return nil, verr
+	end
+	if #expression > EVALUATE_EXPRESSION_MAX then
+		return nil, 'expression exceeds ' .. EVALUATE_EXPRESSION_MAX .. ' bytes'
+	end
+	return session:send('Runtime.evaluate', {
+		expression = expression,
+		returnByValue = true,
+		awaitPromise = true,
+	}, callback)
 end
 
 -- Target (browser-level session) --------------------------------------
@@ -366,15 +366,15 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function target.attach_to_target(session, target_id, callback)
-    local ok, err = check_session(session)
-    if not ok then
-        return nil, err
-    end
-    local vok, verr = need_nonempty_string(target_id, 'target_id')
-    if not vok then
-        return nil, verr
-    end
-    return session:send('Target.attachToTarget', { targetId = target_id, flatten = true }, callback)
+	local ok, err = check_session(session)
+	if not ok then
+		return nil, err
+	end
+	local vok, verr = need_nonempty_string(target_id, 'target_id')
+	if not vok then
+		return nil, verr
+	end
+	return session:send('Target.attachToTarget', { targetId = target_id, flatten = true }, callback)
 end
 
 ---Close a target.
@@ -384,15 +384,15 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function target.close_target(session, target_id, callback)
-    local ok, err = check_session(session)
-    if not ok then
-        return nil, err
-    end
-    local vok, verr = need_nonempty_string(target_id, 'target_id')
-    if not vok then
-        return nil, verr
-    end
-    return session:send('Target.closeTarget', { targetId = target_id }, callback)
+	local ok, err = check_session(session)
+	if not ok then
+		return nil, err
+	end
+	local vok, verr = need_nonempty_string(target_id, 'target_id')
+	if not vok then
+		return nil, verr
+	end
+	return session:send('Target.closeTarget', { targetId = target_id }, callback)
 end
 
 ---Open a new target (tab) at the given URL.
@@ -402,15 +402,15 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function target.create_target(session, url, callback)
-    local ok, err = check_session(session)
-    if not ok then
-        return nil, err
-    end
-    local vok, verr = need_nonempty_string(url, 'url')
-    if not vok then
-        return nil, verr
-    end
-    return session:send('Target.createTarget', { url = url }, callback)
+	local ok, err = check_session(session)
+	if not ok then
+		return nil, err
+	end
+	local vok, verr = need_nonempty_string(url, 'url')
+	if not vok then
+		return nil, verr
+	end
+	return session:send('Target.createTarget', { url = url }, callback)
 end
 
 ---List all targets known to the browser.
@@ -419,11 +419,11 @@ end
 ---@return integer|nil id
 ---@return string|nil err
 function target.get_targets(session, callback)
-    local ok, err = check_session(session)
-    if not ok then
-        return nil, err
-    end
-    return session:send('Target.getTargets', nil, callback)
+	local ok, err = check_session(session)
+	if not ok then
+		return nil, err
+	end
+	return session:send('Target.getTargets', nil, callback)
 end
 
 return M

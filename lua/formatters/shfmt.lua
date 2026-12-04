@@ -17,62 +17,62 @@
 ---@param context FormatterContext
 ---@return string[]
 local function args(context)
-    return {
-        '-version=false',
-        '-l=false',
-        '-w=false',
-        '-d=false',
-        '-s=false',
-        '-mn=false',
-        '--apply-ignore=false',
-        '-ln=auto',
-        '-p=false',
-        '-filename=' .. context.filename,
-        '-i=0',
-        '-bn=false',
-        '-ci=false',
-        '-sr=false',
-        '-kp=false',
-        '-fn=false',
-        '-f=false',
-        '--to-json=false',
-        '--from-json=false',
-    }
+	return {
+		'-version=false',
+		'-l=false',
+		'-w=false',
+		'-d=false',
+		'-s=false',
+		'-mn=false',
+		'--apply-ignore=false',
+		'-ln=auto',
+		'-p=false',
+		'-filename=' .. context.filename,
+		'-i=0',
+		'-bn=false',
+		'-ci=false',
+		'-sr=false',
+		'-kp=false',
+		'-fn=false',
+		'-f=false',
+		'--to-json=false',
+		'--from-json=false',
+	}
 end
 
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    if context.filename ~= '' then
-        local directory = vim.fs.dirname(context.filename)
-        if directory then
-            return directory
-        end
-    end
-    return context.root
+	if context.filename ~= '' then
+		local directory = vim.fs.dirname(context.filename)
+		if directory then
+			return directory
+		end
+	end
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = args,
-    automatic = true,
-    cmd = 'shfmt',
-    cwd = working_directory,
-    decode = nil,
-    env = {
-        NO_COLOR = '1',
-        TERM = 'dumb',
-    },
-    exit_codes = {
-        0,
-    },
-    extension = 'sh',
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = {
-        '.editorconfig',
-        '.git',
-    },
+	allow_empty = false,
+	args = args,
+	automatic = true,
+	cmd = 'shfmt',
+	cwd = working_directory,
+	decode = nil,
+	env = {
+		NO_COLOR = '1',
+		TERM = 'dumb',
+	},
+	exit_codes = {
+		0,
+	},
+	extension = 'sh',
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = {
+		'.editorconfig',
+		'.git',
+	},
 }

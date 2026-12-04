@@ -16,49 +16,49 @@
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    if context.filename ~= '' then
-        local directory = vim.fs.dirname(context.filename)
-        if directory then
-            return directory
-        end
-    end
-    return context.root
+	if context.filename ~= '' then
+		local directory = vim.fs.dirname(context.filename)
+		if directory then
+			return directory
+		end
+	end
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'jsonnetfmt',
-    args = {
-        '--indent',
-        '2',
-        '--max-blank-lines',
-        '2',
-        '--string-style',
-        's',
-        '--comment-style',
-        's',
-        '--pretty-field-names',
-        '--no-pad-arrays',
-        '--pad-objects',
-        '--sort-imports',
-        '--use-implicit-plus',
-        '-',
-    },
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = working_directory,
-    root_markers = {
-        'jsonnetfile.json',
-        'jsonnetfile.lock.json',
-        '.git',
-    },
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'jsonnet',
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'jsonnetfmt',
+	args = {
+		'--indent',
+		'2',
+		'--max-blank-lines',
+		'2',
+		'--string-style',
+		's',
+		'--comment-style',
+		's',
+		'--pretty-field-names',
+		'--no-pad-arrays',
+		'--pad-objects',
+		'--sort-imports',
+		'--use-implicit-plus',
+		'-',
+	},
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = working_directory,
+	root_markers = {
+		'jsonnetfile.json',
+		'jsonnetfile.lock.json',
+		'.git',
+	},
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'jsonnet',
+	decode = nil,
+	pre_transform = nil,
 }

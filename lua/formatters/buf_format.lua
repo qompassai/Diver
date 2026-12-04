@@ -14,39 +14,39 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    local tempfile = context.tempfile
-    if not tempfile or tempfile == '' then
-        error('buf_format requires a private tempfile from the native formatter runner')
-    end
-    return {
-        'format',
-        tempfile,
-    }
+	local tempfile = context.tempfile
+	if not tempfile or tempfile == '' then
+		error('buf_format requires a private tempfile from the native formatter runner')
+	end
+	return {
+		'format',
+		tempfile,
+	}
 end
 
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    return context.root
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'buf',
-    args = build_args,
-    mode = 'tempfile',
-    output = 'stdout',
-    cwd = working_directory,
-    root_markers = {
-        'buf.yaml',
-        'buf.work.yaml',
-        '.git',
-    },
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'proto',
+	cmd = 'buf',
+	args = build_args,
+	mode = 'tempfile',
+	output = 'stdout',
+	cwd = working_directory,
+	root_markers = {
+		'buf.yaml',
+		'buf.work.yaml',
+		'.git',
+	},
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'proto',
 }

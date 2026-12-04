@@ -14,35 +14,35 @@
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    if context.filename ~= '' then
-        local directory = vim.fs.dirname(context.filename)
-        if directory then
-            return directory
-        end
-    end
-    return context.root
+	if context.filename ~= '' then
+		local directory = vim.fs.dirname(context.filename)
+		if directory then
+			return directory
+		end
+	end
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'cljfmt',
-    args = {
-        'fix',
-        '-',
-    },
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = working_directory,
-    root_markers = {
-        '.cljfmt.edn',
-        'deps.edn',
-        '.git',
-    },
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'clj',
+	cmd = 'cljfmt',
+	args = {
+		'fix',
+		'-',
+	},
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = working_directory,
+	root_markers = {
+		'.cljfmt.edn',
+		'deps.edn',
+		'.git',
+	},
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'clj',
 }

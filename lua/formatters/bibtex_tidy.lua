@@ -17,26 +17,26 @@
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    return context.root
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'bibtex-tidy',
-    args = { '--no-modify', '--quiet' },
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = working_directory,
-    root_markers = {
-        '.latexmkrc',
-        'latexmkrc',
-        'tectonic.toml',
-        '.git',
-    },
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
+	cmd = 'bibtex-tidy',
+	args = { '--no-modify', '--quiet' },
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = working_directory,
+	root_markers = {
+		'.latexmkrc',
+		'latexmkrc',
+		'tectonic.toml',
+		'.git',
+	},
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
 }

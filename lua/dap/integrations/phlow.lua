@@ -30,7 +30,7 @@ local client = nil
 ---@param value unknown
 ---@return boolean
 local function nonempty_string(value)
-    return type(value) == 'string' and value ~= ''
+	return type(value) == 'string' and value ~= ''
 end
 
 ---@return table?, string?
@@ -38,115 +38,115 @@ end
 ---this integration was written against. Returns `(nil, err)` when the
 ---sibling module is missing or its shape does not match.
 local function load_phlow()
-    local ok, phlow = pcall(require, 'ai.phlow')
+	local ok, phlow = pcall(require, 'ai.phlow')
 
-    if not ok or type(phlow) ~= 'table' then
-        return nil, 'phlow client module is unavailable'
-    end
+	if not ok or type(phlow) ~= 'table' then
+		return nil, 'phlow client module is unavailable'
+	end
 
-    if not nonempty_string(phlow.API_VERSION) then
-        return nil, 'phlow client does not expose a valid API_VERSION'
-    end
+	if not nonempty_string(phlow.API_VERSION) then
+		return nil, 'phlow client does not expose a valid API_VERSION'
+	end
 
-    if type(phlow.connect) ~= 'function' then
-        return nil, 'phlow client does not expose connect(opts)'
-    end
+	if type(phlow.connect) ~= 'function' then
+		return nil, 'phlow client does not expose connect(opts)'
+	end
 
-    return phlow, nil
+	return phlow, nil
 end
 
 ---@param message string
 ---@param level? integer
 local function notify(message, level)
-    vim.notify(('[%s] %s'):format(SOURCE, message), level or vim.log.levels.INFO)
+	vim.notify(('[%s] %s'):format(SOURCE, message), level or vim.log.levels.INFO)
 end
 
 ---Connect to Phlow. Lazy: nothing connects at require time. Replaces any
 ---previously connected client after closing it exactly once.
 function M.connect(opts)
-    local phlow, load_err = load_phlow()
+	local phlow, load_err = load_phlow()
 
-    if phlow == nil then
-        return nil, load_err
-    end
+	if phlow == nil then
+		return nil, load_err
+	end
 
-    local new_client, connect_err = phlow.connect(opts or {})
+	local new_client, connect_err = phlow.connect(opts or {})
 
-    if new_client == nil or type(new_client.request) ~= 'function' then
-        return nil, connect_err or 'phlow.connect returned no usable client'
-    end
+	if new_client == nil or type(new_client.request) ~= 'function' then
+		return nil, connect_err or 'phlow.connect returned no usable client'
+	end
 
-    if client ~= nil and type(client.close) == 'function' then
-        pcall(client.close, client)
-    end
+	if client ~= nil and type(client.close) == 'function' then
+		pcall(client.close, client)
+	end
 
-    client = new_client
-    notify(('connected (phlow API %s)'):format(phlow.API_VERSION))
-    return client, nil
+	client = new_client
+	notify(('connected (phlow API %s)'):format(phlow.API_VERSION))
+	return client, nil
 end
 
 ---Close the Phlow connection exactly once and forget the client.
 function M.disconnect()
-    if client == nil then
-        return
-    end
+	if client == nil then
+		return
+	end
 
-    if type(client.close) == 'function' then
-        pcall(client.close, client)
-    end
+	if type(client.close) == 'function' then
+		pcall(client.close, client)
+	end
 
-    client = nil
-    notify('disconnected')
+	client = nil
+	notify('disconnected')
 end
 ---Subscribe to Phlow's debug event stream. The handler receives each decoded
 ---debug event table; handler errors are reported, never swallowed silently.
 ---@param fn fun(event: table)
 ---@return boolean, string?
 function M.on_debug_event(fn)
-    if type(fn) ~= 'function' then
-        return false, 'handler must be a function'
-    end
+	if type(fn) ~= 'function' then
+		return false, 'handler must be a function'
+	end
 
-    if client == nil then
-        return false, 'not connected: call connect() first'
-    end
+	if client == nil then
+		return false, 'not connected: call connect() first'
+	end
 
-    if type(client.on_event) ~= 'function' then
-        return false, 'connected client does not support on_event'
-    end
+	if type(client.on_event) ~= 'function' then
+		return false, 'connected client does not support on_event'
+	end
 
-    local ok, subscribe_err = pcall(client.on_event, client, DEBUG_EVENT_NAME, fn)
+	local ok, subscribe_err = pcall(client.on_event, client, DEBUG_EVENT_NAME, fn)
 
-    if not ok then
-        return false, ('event subscription failed: %s'):format(tostring(subscribe_err))
-    end
+	if not ok then
+		return false, ('event subscription failed: %s'):format(tostring(subscribe_err))
+	end
 
-    return true, nil
+	return true, nil
 end
 
 ---Ask Phlow to broker a debug session and return the session info Phlow
 ---provides. Presentation only: no orchestration state is kept here.
 function M.request_debug_session(opts)
-    if client == nil then
-        return nil, 'not connected: call connect() first'
-    end
+	if client == nil then
+		return nil, 'not connected: call connect() first'
+	end
 
-    local params = opts or {}
-    local ok, result, request_err = pcall(client.request, client, DEBUG_SESSION_CMD, params)
+	local params = opts or {}
+	local ok, result, request_err = pcall(client.request, client, DEBUG_SESSION_CMD, params)
 
-    if not ok then
-        return nil, ('debug session request failed: %s'):format(tostring(result))
-    end
+	if not ok then
+		return nil, ('debug session request failed: %s'):format(tostring(result))
+	end
 
-    if result == nil then
-        return nil, request_err or 'phlow returned no session info'
-    end
+	if result == nil then
+		return nil, request_err or 'phlow returned no session info'
+	end
 
-    if type(result) ~= 'table' then
-        return nil, 'phlow returned a malformed session (expected a table)'
-    end
+	if type(result) ~= 'table' then
+		return nil, 'phlow returned a malformed session (expected a table)'
+	end
 
-    return result, nil
+	return result, nil
 end
 
 return M

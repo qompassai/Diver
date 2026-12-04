@@ -29,77 +29,77 @@ local SOURCE = 'bash'
 ---@param context LintContext
 ---@return string[]
 local function args(context)
-    assert(context.filename ~= '')
-    assert(context.root ~= '')
+	assert(context.filename ~= '')
+	assert(context.root ~= '')
 
-    return {
-        --
-        -- noexec:
-        --
-        -- Read and parse the complete script but execute no commands.
-        --
-        '-n',
+	return {
+		--
+		-- noexec:
+		--
+		-- Read and parse the complete script but execute no commands.
+		--
+		'-n',
 
-        --
-        -- Prevent environment-specific startup behavior from influencing the
-        -- syntax-check process.
-        --
-        '--noprofile',
-        '--norc',
+		--
+		-- Prevent environment-specific startup behavior from influencing the
+		-- syntax-check process.
+		--
+		'--noprofile',
+		'--norc',
 
-        context.filename,
-    }
+		context.filename,
+	}
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 ---@param value integer|number|string|nil
 ---@param fallback integer
 ---@return integer
 local function integer(value, fallback)
-    assert(fallback >= 0)
+	assert(fallback >= 0)
 
-    local parsed = tonumber(value)
+	local parsed = tonumber(value)
 
-    if parsed == nil then
-        return fallback
-    end
+	if parsed == nil then
+		return fallback
+	end
 
-    return floor(parsed)
+	return floor(parsed)
 end
 
 ---@param path string
 ---@return boolean
 local function is_absolute(path)
-    assert(type(path) == 'string')
-    assert(path ~= '')
+	assert(type(path) == 'string')
+	assert(path ~= '')
 
-    return vim.fn.isabsolutepath(path) == 1
+	return vim.fn.isabsolutepath(path) == 1
 end
 
 local function normalize_path(path, root)
-    assert(path ~= '')
-    assert(root ~= '')
+	assert(path ~= '')
+	assert(root ~= '')
 
-    if path:sub(1, 7) == 'file://' then
-        local ok, filename = pcall(vim.uri_to_fname, path)
+	if path:sub(1, 7) == 'file://' then
+		local ok, filename = pcall(vim.uri_to_fname, path)
 
-        if ok and type(filename) == 'string' and filename ~= '' then
-            return fs.normalize(filename)
-        end
-    end
+		if ok and type(filename) == 'string' and filename ~= '' then
+			return fs.normalize(filename)
+		end
+	end
 
-    if is_absolute(path) then
-        return fs.normalize(path)
-    end
+	if is_absolute(path) then
+		return fs.normalize(path)
+	end
 
-    return fs.normalize(fs.joinpath(root, path))
+	return fs.normalize(fs.joinpath(root, path))
 end
 
 ---@param candidate string
@@ -107,11 +107,11 @@ end
 ---@param root string
 ---@return boolean
 local function belongs_to_buffer(candidate, filename, root)
-    assert(candidate ~= '')
-    assert(filename ~= '')
-    assert(root ~= '')
+	assert(candidate ~= '')
+	assert(filename ~= '')
+	assert(root ~= '')
 
-    return normalize_path(candidate, root) == filename
+	return normalize_path(candidate, root) == filename
 end
 
 ---@param entry BashParsedDiagnostic
@@ -119,184 +119,184 @@ end
 ---@param root string
 ---@return vim.Diagnostic.Set?
 local function diagnostic_from_entry(entry, filename, root)
-    if not belongs_to_buffer(entry.filename, filename, root) then
-        return nil
-    end
+	if not belongs_to_buffer(entry.filename, filename, root) then
+		return nil
+	end
 
-    --
-    -- Bash lines are one-based.
-    -- vim.Diagnostic lines are zero-based.
-    --
-    local lnum = max(entry.line - 1, 0)
+	--
+	-- Bash lines are one-based.
+	-- vim.Diagnostic lines are zero-based.
+	--
+	local lnum = max(entry.line - 1, 0)
 
-    return {
-        code = CODE,
-        --
-        -- Bash's parser error stream normally reports a line but not a reliable
-        -- source column. Do not invent semantic precision that Bash didn't give
-        -- us.
-        --
-        col = 0,
-        end_col = 1,
-        end_lnum = lnum,
-        lnum = lnum,
-        message = entry.message,
-        severity = ERROR,
-        source = SOURCE,
-    }
+	return {
+		code = CODE,
+		--
+		-- Bash's parser error stream normally reports a line but not a reliable
+		-- source column. Do not invent semantic precision that Bash didn't give
+		-- us.
+		--
+		col = 0,
+		end_col = 1,
+		end_lnum = lnum,
+		lnum = lnum,
+		message = entry.message,
+		severity = ERROR,
+		source = SOURCE,
+	}
 end
 
 ---@param value string
 ---@return string
 local function trim(value)
-    assert(type(value) == 'string')
+	assert(type(value) == 'string')
 
-    return (value:gsub('^%s*(.-)%s*$', '%1'))
+	return (value:gsub('^%s*(.-)%s*$', '%1'))
 end
 
 ---@param value string
 ---@return string
 local function normalize_message(value)
-    assert(type(value) == 'string')
+	assert(type(value) == 'string')
 
-    value = value:gsub('\r\n', '\n')
-    value = value:gsub('\r', '\n')
+	value = value:gsub('\r\n', '\n')
+	value = value:gsub('\r', '\n')
 
-    value = trim(value)
+	value = trim(value)
 
-    if #value > MESSAGE_LENGTH_MAX then
-        value = value:sub(1, MESSAGE_LENGTH_MAX) .. '\n[message truncated]'
-    end
+	if #value > MESSAGE_LENGTH_MAX then
+		value = value:sub(1, MESSAGE_LENGTH_MAX) .. '\n[message truncated]'
+	end
 
-    return value
+	return value
 end
 
 ---@param line string
 ---@return BashParsedDiagnostic?
 local function parse_line(line)
-    assert(type(line) == 'string')
+	assert(type(line) == 'string')
 
-    if line == '' or #line > LINE_LENGTH_MAX then
-        return nil
-    end
+	if line == '' or #line > LINE_LENGTH_MAX then
+		return nil
+	end
 
-    --
-    -- Typical Bash parser output:
-    --
-    --   file.sh: line 12: syntax error near unexpected token `fi'
-    --   file.sh: line 12: `fi'
-    --
-    -- We intentionally accept only the diagnostic-bearing first form.
-    --
-    local filename, line_number, message = line:match('^(.+):%s+line%s+(%d+):%s+(.+)$')
+	--
+	-- Typical Bash parser output:
+	--
+	--   file.sh: line 12: syntax error near unexpected token `fi'
+	--   file.sh: line 12: `fi'
+	--
+	-- We intentionally accept only the diagnostic-bearing first form.
+	--
+	local filename, line_number, message = line:match('^(.+):%s+line%s+(%d+):%s+(.+)$')
 
-    if filename == nil or line_number == nil or message == nil then
-        return nil
-    end
+	if filename == nil or line_number == nil or message == nil then
+		return nil
+	end
 
-    local parsed_line = integer(line_number, 0)
+	local parsed_line = integer(line_number, 0)
 
-    if parsed_line < 1 then
-        return nil
-    end
+	if parsed_line < 1 then
+		return nil
+	end
 
-    message = normalize_message(message)
+	message = normalize_message(message)
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    local lower = message:lower()
+	local lower = message:lower()
 
-    local is_diagnostic = lower:find('syntax error', 1, true) ~= nil
-        or lower:find('unexpected eof', 1, true) ~= nil
-        or lower:find('unexpected end of file', 1, true) ~= nil
-        or lower:find('unterminated', 1, true) ~= nil
+	local is_diagnostic = lower:find('syntax error', 1, true) ~= nil
+		or lower:find('unexpected eof', 1, true) ~= nil
+		or lower:find('unexpected end of file', 1, true) ~= nil
+		or lower:find('unterminated', 1, true) ~= nil
 
-    if not is_diagnostic then
-        return nil
-    end
+	if not is_diagnostic then
+		return nil
+	end
 
-    return {
-        filename = filename,
-        line = parsed_line,
-        message = message,
-    }
+	return {
+		filename = filename,
+		line = parsed_line,
+		message = message,
+	}
 end
 
 ---@param output string
 ---@param context LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, context)
-    if output == '' then
-        return {}
-    end
+	if output == '' then
+		return {}
+	end
 
-    assert(type(context) == 'table', 'bash parser requires a LintContext')
+	assert(type(context) == 'table', 'bash parser requires a LintContext')
 
-    ---@cast context LintContext
+	---@cast context LintContext
 
-    assert(context.filename ~= '')
-    assert(context.root ~= '')
+	assert(context.filename ~= '')
+	assert(context.root ~= '')
 
-    assert(#output <= OUTPUT_LENGTH_MAX, 'bash output exceeded maximum size')
+	assert(#output <= OUTPUT_LENGTH_MAX, 'bash output exceeded maximum size')
 
-    local filename = fs.normalize(context.filename)
+	local filename = fs.normalize(context.filename)
 
-    local root = fs.normalize(context.root)
+	local root = fs.normalize(context.root)
 
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    for line in output:gmatch('[^\r\n]+') do
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
+	for line in output:gmatch('[^\r\n]+') do
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        local raw = parse_line(line)
+		local raw = parse_line(line)
 
-        if raw ~= nil then
-            local entry = diagnostic_from_entry(raw, filename, root)
+		if raw ~= nil then
+			local entry = diagnostic_from_entry(raw, filename, root)
 
-            if entry ~= nil then
-                diagnostics[#diagnostics + 1] = entry
-            end
-        end
-    end
+			if entry ~= nil then
+				diagnostics[#diagnostics + 1] = entry
+			end
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    append_fname = false,
-    args = args,
-    automatic = true,
-    cmd = 'bash',
-    cwd = cwd,
-    --
-    -- A Bash parser error results in a nonzero process exit. That is normal
-    -- diagnostic-producing behavior for this adapter.
-    --
-    ignore_exitcode = true,
-    parser = parse,
-    root_markers = {
-        '.bashrc',
-        '.bash_profile',
-        '.bash_logout',
+	append_fname = false,
+	args = args,
+	automatic = true,
+	cmd = 'bash',
+	cwd = cwd,
+	--
+	-- A Bash parser error results in a nonzero process exit. That is normal
+	-- diagnostic-producing behavior for this adapter.
+	--
+	ignore_exitcode = true,
+	parser = parse,
+	root_markers = {
+		'.bashrc',
+		'.bash_profile',
+		'.bash_logout',
 
-        'Bashfile',
+		'Bashfile',
 
-        'Makefile',
+		'Makefile',
 
-        '.git',
-    },
-    stdin = false,
-    --
-    -- Bash parser diagnostics are written to stderr.
-    --
-    stream = 'stderr',
-    timeout = 15000,
+		'.git',
+	},
+	stdin = false,
+	--
+	-- Bash parser diagnostics are written to stderr.
+	--
+	stream = 'stderr',
+	timeout = 15000,
 }

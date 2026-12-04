@@ -13,23 +13,23 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    local input_file = context.filename
-    if input_file == '' then
-        input_file = vim.fs.joinpath(context.root, 'buffer.hs')
-    end
-    return { '--mode', 'stdout', '--stdin-input-file', input_file }
+	local input_file = context.filename
+	if input_file == '' then
+		input_file = vim.fs.joinpath(context.root, 'buffer.hs')
+	end
+	return { '--mode', 'stdout', '--stdin-input-file', input_file }
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'fourmolu',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { 'fourmolu.yaml', '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'hs',
+	cmd = 'fourmolu',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { 'fourmolu.yaml', '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'hs',
 }

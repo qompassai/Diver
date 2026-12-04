@@ -16,21 +16,21 @@ local generation_counter = 0
 
 ---@return AiHarnessCapabilities
 function M.probe()
-    local ok_session = pcall(require, 'ai.acp.session')
-    local ok_permissions = pcall(require, 'ai.acp.permissions')
-    local available = ok_session and ok_permissions
-    return {
-        artifacts = false,
-        available = available,
-        cancellation = true,
-        notes = 'resume unwired: ACP session resumption not verified in ai.acp',
-        permissions = true,
-        remote = false,
-        resume = false,
-        streaming = true,
-        tools = true,
-        wired_start = true,
-    }
+	local ok_session = pcall(require, 'ai.acp.session')
+	local ok_permissions = pcall(require, 'ai.acp.permissions')
+	local available = ok_session and ok_permissions
+	return {
+		artifacts = false,
+		available = available,
+		cancellation = true,
+		notes = 'resume unwired: ACP session resumption not verified in ai.acp',
+		permissions = true,
+		remote = false,
+		resume = false,
+		streaming = true,
+		tools = true,
+		wired_start = true,
+	}
 end
 
 ---Start a coding-agent session. Requires run.extensions.acp.agent naming a
@@ -42,69 +42,69 @@ end
 ---@return table? handle
 ---@return string? err
 function M.start(run, sink)
-    assert(run ~= nil, 'run required')
-    assert(sink ~= nil, 'sink required')
-    local ext = (run.extensions ~= nil and run.extensions.acp) or {}
-    if type(ext.agent) ~= 'string' or ext.agent == '' then
-        return nil, 'acp adapter requires run.extensions.acp.agent'
-    end
-    local found, session = pcall(require, 'ai.acp.session')
-    if not found then
-        return nil, 'ai.acp.session unavailable: ' .. tostring(session)
-    end
-    generation_counter = generation_counter + 1
-    local handle = {
-        adapter = 'acp',
-        closed = false,
-        generation = generation_counter,
-        run_id = run.id,
-        session_key = nil,
-    }
-    local my_generation = handle.generation
-    local opts = {
-        cwd = run.workspace,
-        on_update = function(params)
-            if my_generation ~= handle.generation or handle.closed then
-                return
-            end
-            sink:append(run.id, 'diagnostic.observed', {
-                adapter = 'acp',
-                kind = 'session_update',
-                update = params,
-            }, { source = 'acp' })
-        end,
-    }
-    local started = false
-    local start_err = nil
-    session.start(ext.agent, opts, function(session_key, err)
-        if my_generation ~= handle.generation or handle.closed then
-            return
-        end
-        if session_key == nil then
-            sink:append(run.id, 'model.completed', {
-                adapter = 'acp',
-                outcome = 'failed',
-                error = tostring(err),
-            }, { source = 'acp' })
-            return
-        end
-        handle.session_key = session_key
-        started = true
-        session.prompt(session_key, run.goal, function(prompt_err)
-            if my_generation ~= handle.generation or handle.closed then
-                return
-            end
-            sink:append(run.id, 'model.completed', {
-                adapter = 'acp',
-                outcome = prompt_err == nil and 'completed' or 'failed',
-                error = prompt_err,
-            }, { source = 'acp' })
-        end)
-    end)
-    if not started and start_err ~= nil then
-        return nil, tostring(start_err)
-    end
-    return handle
+	assert(run ~= nil, 'run required')
+	assert(sink ~= nil, 'sink required')
+	local ext = (run.extensions ~= nil and run.extensions.acp) or {}
+	if type(ext.agent) ~= 'string' or ext.agent == '' then
+		return nil, 'acp adapter requires run.extensions.acp.agent'
+	end
+	local found, session = pcall(require, 'ai.acp.session')
+	if not found then
+		return nil, 'ai.acp.session unavailable: ' .. tostring(session)
+	end
+	generation_counter = generation_counter + 1
+	local handle = {
+		adapter = 'acp',
+		closed = false,
+		generation = generation_counter,
+		run_id = run.id,
+		session_key = nil,
+	}
+	local my_generation = handle.generation
+	local opts = {
+		cwd = run.workspace,
+		on_update = function(params)
+			if my_generation ~= handle.generation or handle.closed then
+				return
+			end
+			sink:append(run.id, 'diagnostic.observed', {
+				adapter = 'acp',
+				kind = 'session_update',
+				update = params,
+			}, { source = 'acp' })
+		end,
+	}
+	local started = false
+	local start_err = nil
+	session.start(ext.agent, opts, function(session_key, err)
+		if my_generation ~= handle.generation or handle.closed then
+			return
+		end
+		if session_key == nil then
+			sink:append(run.id, 'model.completed', {
+				adapter = 'acp',
+				outcome = 'failed',
+				error = tostring(err),
+			}, { source = 'acp' })
+			return
+		end
+		handle.session_key = session_key
+		started = true
+		session.prompt(session_key, run.goal, function(prompt_err)
+			if my_generation ~= handle.generation or handle.closed then
+				return
+			end
+			sink:append(run.id, 'model.completed', {
+				adapter = 'acp',
+				outcome = prompt_err == nil and 'completed' or 'failed',
+				error = prompt_err,
+			}, { source = 'acp' })
+		end)
+	end)
+	if not started and start_err ~= nil then
+		return nil, tostring(start_err)
+	end
+	return handle
 end
 
 ---Send follow-up input to a live session via session/prompt.
@@ -113,48 +113,48 @@ end
 ---@return boolean? ok
 ---@return string? err
 function M.send_input(handle, input)
-    assert(handle ~= nil, 'handle required')
-    if type(input) ~= 'table' or type(input.text) ~= 'string' or input.text == '' then
-        return nil, 'acp send_input requires input.text'
-    end
-    if handle.session_key == nil then
-        return nil, 'acp session not started yet'
-    end
-    local found, session = pcall(require, 'ai.acp.session')
-    if not found then
-        return nil, 'ai.acp.session unavailable'
-    end
-    local ok, err = pcall(session.prompt, handle.session_key, input.text)
-    if not ok then
-        return nil, tostring(err)
-    end
-    return true
+	assert(handle ~= nil, 'handle required')
+	if type(input) ~= 'table' or type(input.text) ~= 'string' or input.text == '' then
+		return nil, 'acp send_input requires input.text'
+	end
+	if handle.session_key == nil then
+		return nil, 'acp session not started yet'
+	end
+	local found, session = pcall(require, 'ai.acp.session')
+	if not found then
+		return nil, 'ai.acp.session unavailable'
+	end
+	local ok, err = pcall(session.prompt, handle.session_key, input.text)
+	if not ok then
+		return nil, tostring(err)
+	end
+	return true
 end
 
 ---@param handle table
 ---@param _reason string
 ---@return boolean
 function M.cancel(handle, _reason)
-    assert(handle ~= nil, 'handle required')
-    handle.generation = handle.generation + 1
-    if handle.session_key ~= nil then
-        pcall(function()
-            require('ai.acp.session').cancel(handle.session_key)
-        end)
-    end
-    return true
+	assert(handle ~= nil, 'handle required')
+	handle.generation = handle.generation + 1
+	if handle.session_key ~= nil then
+		pcall(function()
+			require('ai.acp.session').cancel(handle.session_key)
+		end)
+	end
+	return true
 end
 
 ---@param handle table
 function M.close(handle)
-    assert(handle ~= nil, 'handle required')
-    handle.closed = true
-    if handle.session_key ~= nil then
-        pcall(function()
-            require('ai.acp.session').stop(handle.session_key)
-        end)
-        handle.session_key = nil
-    end
+	assert(handle ~= nil, 'handle required')
+	handle.closed = true
+	if handle.session_key ~= nil then
+		pcall(function()
+			require('ai.acp.session').stop(handle.session_key)
+		end)
+		handle.session_key = nil
+	end
 end
 
 return M

@@ -52,8 +52,8 @@ local HDB_ADAPTER_NAME = 'haskell-debugger'
 
 ---@type string[]
 local HDB_WELL_KNOWN = {
-    '~/.cabal/bin/hdb',
-    '~/.local/bin/hdb',
+	'~/.cabal/bin/hdb',
+	'~/.local/bin/hdb',
 }
 
 --- nvim-dap adapter name for the phoityne adapter (legacy value).
@@ -61,16 +61,16 @@ local PHOITYNE_ADAPTER_NAME = 'haskell'
 
 ---@type string[]
 local PHOITYNE_WELL_KNOWN = {
-    '~/.cabal/bin/haskell-debug-adapter',
-    '~/.local/bin/haskell-debug-adapter',
+	'~/.cabal/bin/haskell-debug-adapter',
+	'~/.local/bin/haskell-debug-adapter',
 }
 
 ---@type string[]
 local ROOT_MARKERS = {
-    'stack.yaml',
-    'cabal.project',
-    'package.yaml',
-    '.git',
+	'stack.yaml',
+	'cabal.project',
+	'package.yaml',
+	'.git',
 }
 
 local SOURCE = 'haskell'
@@ -89,97 +89,97 @@ local SOURCE = 'haskell'
 ---@field hdb_path string? user override from setup()
 ---@field phoityne_path string? user override from setup()
 local state = {
-    hdb_path = nil,
-    phoityne_path = nil,
+	hdb_path = nil,
+	phoityne_path = nil,
 }
 
 ---@param message string
 ---@param level? integer
 local function notify(message, level)
-    vim.notify(('[%s] %s'):format(SOURCE, message), level or levels.INFO)
+	vim.notify(('[%s] %s'):format(SOURCE, message), level or levels.INFO)
 end
 
 ---@param value unknown
 ---@return boolean
 local function nonempty_string(value)
-    return type(value) == 'string' and value ~= ''
+	return type(value) == 'string' and value ~= ''
 end
 
 ---@param path string
 ---@return boolean
 local function executable(path)
-    return nonempty_string(path) and fn.executable(path) == 1
+	return nonempty_string(path) and fn.executable(path) == 1
 end
 
 ---@param path string
 ---@return string
 local function normalize(path)
-    if path == '' then
-        return ''
-    end
+	if path == '' then
+		return ''
+	end
 
-    return fs.normalize(fn.fnamemodify(path, ':p'))
+	return fs.normalize(fn.fnamemodify(path, ':p'))
 end
 
 ---@param bufnr? integer
 ---@return string
 local function buffer_filename(bufnr)
-    bufnr = bufnr or api.nvim_get_current_buf()
+	bufnr = bufnr or api.nvim_get_current_buf()
 
-    if not api.nvim_buf_is_valid(bufnr) then
-        return ''
-    end
+	if not api.nvim_buf_is_valid(bufnr) then
+		return ''
+	end
 
-    local name = api.nvim_buf_get_name(bufnr)
+	local name = api.nvim_buf_get_name(bufnr)
 
-    if name == '' then
-        return ''
-    end
+	if name == '' then
+		return ''
+	end
 
-    return normalize(name)
+	return normalize(name)
 end
 
 ---@param bufnr? integer
 ---@return string
 local function project_root(bufnr)
-    bufnr = bufnr or api.nvim_get_current_buf()
+	bufnr = bufnr or api.nvim_get_current_buf()
 
-    local filename = buffer_filename(bufnr)
+	local filename = buffer_filename(bufnr)
 
-    if filename ~= '' then
-        local detected = fs.root(filename, ROOT_MARKERS)
+	if filename ~= '' then
+		local detected = fs.root(filename, ROOT_MARKERS)
 
-        if type(detected) == 'string' and detected ~= '' then
-            return fs.normalize(detected)
-        end
+		if type(detected) == 'string' and detected ~= '' then
+			return fs.normalize(detected)
+		end
 
-        --
-        -- A lone *.cabal file next to the source also anchors a project.
-        --
-        local parent = fs.dirname(filename)
+		--
+		-- A lone *.cabal file next to the source also anchors a project.
+		--
+		local parent = fs.dirname(filename)
 
-        if type(parent) == 'string' and parent ~= '' then
-            local handle = vim.uv.fs_scandir(parent)
+		if type(parent) == 'string' and parent ~= '' then
+			local handle = vim.uv.fs_scandir(parent)
 
-            if handle ~= nil then
-                while true do
-                    local entry = vim.uv.fs_scandir_next(handle)
+			if handle ~= nil then
+				while true do
+					local entry = vim.uv.fs_scandir_next(handle)
 
-                    if entry == nil then
-                        break
-                    end
+					if entry == nil then
+						break
+					end
 
-                    if entry:match('%.cabal$') ~= nil then
-                        return fs.normalize(parent)
-                    end
-                end
-            end
+					if entry:match('%.cabal$') ~= nil then
+						return fs.normalize(parent)
+					end
+				end
+			end
 
-            return fs.normalize(parent)
-        end
-    end
+			return fs.normalize(parent)
+		end
+	end
 
-    return fs.normalize(fn.getcwd())
+	return fs.normalize(fn.getcwd())
 end
 
 ---@param override string?
@@ -189,47 +189,47 @@ end
 ---@param well_known string[]
 ---@return string[]
 local function adapter_candidates(override, env_name, global_name, exe_name, well_known)
-    local candidates = {}
+	local candidates = {}
 
-    if nonempty_string(override) then
-        candidates[#candidates + 1] = normalize(fn.expand(override))
-    end
+	if nonempty_string(override) then
+		candidates[#candidates + 1] = normalize(fn.expand(override))
+	end
 
-    local configured = vim.env[env_name]
+	local configured = vim.env[env_name]
 
-    if nonempty_string(configured) then
-        candidates[#candidates + 1] = normalize(fn.expand(configured))
-    end
+	if nonempty_string(configured) then
+		candidates[#candidates + 1] = normalize(fn.expand(configured))
+	end
 
-    local global = vim.g[global_name]
+	local global = vim.g[global_name]
 
-    if nonempty_string(global) then
-        candidates[#candidates + 1] = normalize(fn.expand(global))
-    end
+	if nonempty_string(global) then
+		candidates[#candidates + 1] = normalize(fn.expand(global))
+	end
 
-    local on_path = fn.exepath(exe_name)
+	local on_path = fn.exepath(exe_name)
 
-    if nonempty_string(on_path) then
-        candidates[#candidates + 1] = fs.normalize(on_path)
-    end
+	if nonempty_string(on_path) then
+		candidates[#candidates + 1] = fs.normalize(on_path)
+	end
 
-    for _, suffix in ipairs(well_known) do
-        candidates[#candidates + 1] = fn.expand(suffix)
-    end
+	for _, suffix in ipairs(well_known) do
+		candidates[#candidates + 1] = fn.expand(suffix)
+	end
 
-    return candidates
+	return candidates
 end
 
 ---@param candidates string[]
 ---@return string?
 local function first_executable(candidates)
-    for _, candidate in ipairs(candidates) do
-        if executable(candidate) then
-            return fs.normalize(candidate)
-        end
-    end
+	for _, candidate in ipairs(candidates) do
+		if executable(candidate) then
+			return fs.normalize(candidate)
+		end
+	end
 
-    return nil
+	return nil
 end
 
 --- Discover the hdb executable. An override (from setup() or the
@@ -237,29 +237,29 @@ end
 --- mistyped override falls through to the remaining candidates.
 ---@return string?
 function M.hdb_path()
-    if nonempty_string(state.hdb_path) and executable(state.hdb_path) then
-        return state.hdb_path
-    end
+	if nonempty_string(state.hdb_path) and executable(state.hdb_path) then
+		return state.hdb_path
+	end
 
-    return first_executable(adapter_candidates(nil, 'NVIM_HDB_PATH', 'hdb_path', 'hdb', HDB_WELL_KNOWN))
+	return first_executable(adapter_candidates(nil, 'NVIM_HDB_PATH', 'hdb_path', 'hdb', HDB_WELL_KNOWN))
 end
 
 --- Discover the haskell-debug-adapter (phoityne) executable.
 ---@return string?
 function M.adapter_path()
-    if nonempty_string(state.phoityne_path) and executable(state.phoityne_path) then
-        return state.phoityne_path
-    end
+	if nonempty_string(state.phoityne_path) and executable(state.phoityne_path) then
+		return state.phoityne_path
+	end
 
-    return first_executable(
-        adapter_candidates(
-            nil,
-            'NVIM_HASKELL_DEBUG_ADAPTER_PATH',
-            'haskell_debug_adapter_path',
-            'haskell-debug-adapter',
-            PHOITYNE_WELL_KNOWN
-        )
-    )
+	return first_executable(
+		adapter_candidates(
+			nil,
+			'NVIM_HASKELL_DEBUG_ADAPTER_PATH',
+			'haskell_debug_adapter_path',
+			'haskell-debug-adapter',
+			PHOITYNE_WELL_KNOWN
+		)
+	)
 end
 
 --- Detect which adapters are installed. When both are present, hdb wins:
@@ -267,30 +267,30 @@ end
 --- GHC, while phoityne is a community adapter kept as the fallback.
 ---@return HaskellProbeResult
 function M.probe()
-    local hdb_path = M.hdb_path()
-    local phoityne_path = M.adapter_path()
+	local hdb_path = M.hdb_path()
+	local phoityne_path = M.adapter_path()
 
-    local result = {
-        adapter = nil,
-        hdb_path = hdb_path,
-        phoityne_path = phoityne_path,
-        message = '',
-    }
+	local result = {
+		adapter = nil,
+		hdb_path = hdb_path,
+		phoityne_path = phoityne_path,
+		message = '',
+	}
 
-    if hdb_path ~= nil and phoityne_path ~= nil then
-        result.adapter = 'hdb'
-        result.message = 'hdb and haskell-debug-adapter (phoityne) found; preferring hdb'
-    elseif hdb_path ~= nil then
-        result.adapter = 'hdb'
-        result.message = 'hdb found'
-    elseif phoityne_path ~= nil then
-        result.adapter = 'phoityne'
-        result.message = 'haskell-debug-adapter (phoityne) found; hdb not installed'
-    else
-        result.message = 'neither hdb nor haskell-debug-adapter (phoityne) found'
-    end
+	if hdb_path ~= nil and phoityne_path ~= nil then
+		result.adapter = 'hdb'
+		result.message = 'hdb and haskell-debug-adapter (phoityne) found; preferring hdb'
+	elseif hdb_path ~= nil then
+		result.adapter = 'hdb'
+		result.message = 'hdb found'
+	elseif phoityne_path ~= nil then
+		result.adapter = 'phoityne'
+		result.message = 'haskell-debug-adapter (phoityne) found; hdb not installed'
+	else
+		result.message = 'neither hdb nor haskell-debug-adapter (phoityne) found'
+	end
 
-    return result
+	return result
 end
 
 --- Resolve an adapter definition: the probed/preferred adapter when
@@ -300,123 +300,123 @@ end
 ---@return table? adapter definition
 ---@return string? err
 function M.resolve_adapter(which)
-    if which == nil then
-        local probe = M.probe()
+	if which == nil then
+		local probe = M.probe()
 
-        if probe.adapter == nil then
-            return nil, 'no Haskell debug adapter installed: ' .. probe.message
-        end
+		if probe.adapter == nil then
+			return nil, 'no Haskell debug adapter installed: ' .. probe.message
+		end
 
-        which = probe.adapter
-    end
+		which = probe.adapter
+	end
 
-    if which == 'hdb' then
-        local path = M.hdb_path()
+	if which == 'hdb' then
+		local path = M.hdb_path()
 
-        if path == nil then
-            return nil,
-                'hdb (Well-Typed haskell-debugger) is not installed: '
-                    .. 'see https://well-typed.github.io/haskell-debugger/ '
-                    .. '(note: `cabal install haskell-debug-adapter` installs the phoityne adapter instead)'
-        end
+		if path == nil then
+			return nil,
+				'hdb (Well-Typed haskell-debugger) is not installed: '
+					.. 'see https://well-typed.github.io/haskell-debugger/ '
+					.. '(note: `cabal install haskell-debug-adapter` installs the phoityne adapter instead)'
+		end
 
-        M.adapters.hdb.executable.command = path
-        M.adapter = M.adapters.hdb
+		M.adapters.hdb.executable.command = path
+		M.adapter = M.adapters.hdb
 
-        return M.adapters.hdb
-    end
+		return M.adapters.hdb
+	end
 
-    if which == 'phoityne' then
-        local path = M.adapter_path()
+	if which == 'phoityne' then
+		local path = M.adapter_path()
 
-        if path == nil then
-            return nil,
-                'haskell-debug-adapter (phoityne) is not installed: '
-                    .. 'stack install haskell-debug-adapter or set NVIM_HASKELL_DEBUG_ADAPTER_PATH'
-        end
+		if path == nil then
+			return nil,
+				'haskell-debug-adapter (phoityne) is not installed: '
+					.. 'stack install haskell-debug-adapter or set NVIM_HASKELL_DEBUG_ADAPTER_PATH'
+		end
 
-        M.adapters.phoityne.command = path
-        M.adapter = M.adapters.phoityne
+		M.adapters.phoityne.command = path
+		M.adapter = M.adapters.phoityne
 
-        return M.adapters.phoityne
-    end
+		return M.adapters.phoityne
+	end
 
-    return nil, ("unknown Haskell debug adapter '%s' (expected 'hdb' or 'phoityne')"):format(tostring(which))
+	return nil, ("unknown Haskell debug adapter '%s' (expected 'hdb' or 'phoityne')"):format(tostring(which))
 end
 
 ---@param root string
 ---@return HaskellBuildTool
 local function detect_build_tool(root)
-    if root == '' then
-        return { kind = 'none', root = root }
-    end
+	if root == '' then
+		return { kind = 'none', root = root }
+	end
 
-    if vim.fn.filereadable(root .. '/stack.yaml') == 1 then
-        return { kind = 'stack', root = root }
-    end
+	if vim.fn.filereadable(root .. '/stack.yaml') == 1 then
+		return { kind = 'stack', root = root }
+	end
 
-    if vim.fn.filereadable(root .. '/cabal.project') == 1 or vim.fn.filereadable(root .. '/package.yaml') == 1 then
-        return { kind = 'cabal', root = root }
-    end
+	if vim.fn.filereadable(root .. '/cabal.project') == 1 or vim.fn.filereadable(root .. '/package.yaml') == 1 then
+		return { kind = 'cabal', root = root }
+	end
 
-    return { kind = 'none', root = root }
+	return { kind = 'none', root = root }
 end
 
 ---@param root string
 ---@return string?
 local function first_cabal_target(root)
-    if root == '' then
-        return nil
-    end
+	if root == '' then
+		return nil
+	end
 
-    local handle = vim.uv.fs_scandir(root)
+	local handle = vim.uv.fs_scandir(root)
 
-    if handle == nil then
-        return nil
-    end
+	if handle == nil then
+		return nil
+	end
 
-    while true do
-        local entry = vim.uv.fs_scandir_next(handle)
+	while true do
+		local entry = vim.uv.fs_scandir_next(handle)
 
-        if entry == nil then
-            break
-        end
+		if entry == nil then
+			break
+		end
 
-        local name = entry:match('^(.+)%.cabal$')
+		local name = entry:match('^(.+)%.cabal$')
 
-        if name ~= nil then
-            return name
-        end
-    end
+		if name ~= nil then
+			return name
+		end
+	end
 
-    return nil
+	return nil
 end
 
 ---@param tool HaskellBuildTool
 ---@return string
 local function ghci_command(tool)
-    local global = vim.g.haskell_ghci_cmd
+	local global = vim.g.haskell_ghci_cmd
 
-    if nonempty_string(global) then
-        return global
-    end
+	if nonempty_string(global) then
+		return global
+	end
 
-    --
-    -- phoityne drives the project through ghci-dap; the command below is the
-    -- shape its README documents, adapted to the detected build tool.
-    --
-    if tool.kind == 'stack' then
-        return 'stack ghci --with-ghc=ghci-dap --test --no-load --no-build --main-is TARGET'
-    end
+	--
+	-- phoityne drives the project through ghci-dap; the command below is the
+	-- shape its README documents, adapted to the detected build tool.
+	--
+	if tool.kind == 'stack' then
+		return 'stack ghci --with-ghc=ghci-dap --test --no-load --no-build --main-is TARGET'
+	end
 
-    if tool.kind == 'cabal' then
-        local target = first_cabal_target(tool.root) or 'TARGET'
-        local build_dir = '${workspaceFolder}/.vscode/dist-cabal-repl'
+	if tool.kind == 'cabal' then
+		local target = first_cabal_target(tool.root) or 'TARGET'
+		local build_dir = '${workspaceFolder}/.vscode/dist-cabal-repl'
 
-        return ('cabal repl -w ghci-dap --repl-no-load --builddir=%s %s'):format(build_dir, target)
-    end
+		return ('cabal repl -w ghci-dap --repl-no-load --builddir=%s %s'):format(build_dir, target)
+	end
 
-    return 'ghci-dap'
+	return 'ghci-dap'
 end
 
 --- hdb wants entryFile relative to projectRoot (official "Configuration"
@@ -425,149 +425,149 @@ end
 ---@param root string
 ---@return string
 local function relative_entry_file(entry_file, root)
-    if root ~= '' and entry_file:sub(1, #root) == root then
-        local rest = entry_file:sub(#root + 1)
+	if root ~= '' and entry_file:sub(1, #root) == root then
+		local rest = entry_file:sub(#root + 1)
 
-        if rest:sub(1, 1) == '/' then
-            rest = rest:sub(2)
-        end
+		if rest:sub(1, 1) == '/' then
+			rest = rest:sub(2)
+		end
 
-        if rest ~= '' then
-            return rest
-        end
-    end
+		if rest ~= '' then
+			return rest
+		end
+	end
 
-    return entry_file
+	return entry_file
 end
 
 ---@param opts? table
 ---@return table? config
 ---@return string? err
 function M.build_launch_hdb(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    if M.hdb_path() == nil then
-        return nil,
-            'hdb (Well-Typed haskell-debugger) is not installed: '
-                .. 'see https://well-typed.github.io/haskell-debugger/'
-    end
+	if M.hdb_path() == nil then
+		return nil,
+			'hdb (Well-Typed haskell-debugger) is not installed: '
+				.. 'see https://well-typed.github.io/haskell-debugger/'
+	end
 
-    local root = opts.project_root or project_root()
+	local root = opts.project_root or project_root()
 
-    if not nonempty_string(root) then
-        return nil, 'project_root must be a non-empty string'
-    end
+	if not nonempty_string(root) then
+		return nil, 'project_root must be a non-empty string'
+	end
 
-    local entry_file = opts.entry_file
+	local entry_file = opts.entry_file
 
-    if entry_file == nil then
-        entry_file = buffer_filename()
+	if entry_file == nil then
+		entry_file = buffer_filename()
 
-        if entry_file == '' then
-            entry_file = '${file}'
-        end
-    end
+		if entry_file == '' then
+			entry_file = '${file}'
+		end
+	end
 
-    if not nonempty_string(entry_file) then
-        return nil, 'entry_file must be a non-empty string'
-    end
+	if not nonempty_string(entry_file) then
+		return nil, 'entry_file must be a non-empty string'
+	end
 
-    local entry_point = opts.entry_point or 'main'
+	local entry_point = opts.entry_point or 'main'
 
-    if not nonempty_string(entry_point) then
-        return nil, 'entry_point must be a non-empty string'
-    end
+	if not nonempty_string(entry_point) then
+		return nil, 'entry_point must be a non-empty string'
+	end
 
-    local entry_args = opts.entry_args or {}
+	local entry_args = opts.entry_args or {}
 
-    if type(entry_args) ~= 'table' then
-        return nil, 'entry_args must be a list of strings'
-    end
+	if type(entry_args) ~= 'table' then
+		return nil, 'entry_args must be a list of strings'
+	end
 
-    local extra_ghc_args = opts.extra_ghc_args or {}
+	local extra_ghc_args = opts.extra_ghc_args or {}
 
-    if type(extra_ghc_args) ~= 'table' then
-        return nil, 'extra_ghc_args must be a list of strings'
-    end
+	if type(extra_ghc_args) ~= 'table' then
+		return nil, 'extra_ghc_args must be a list of strings'
+	end
 
-    return {
-        name = opts.name or 'Haskell: Launch (hdb)',
-        type = HDB_ADAPTER_NAME,
-        request = 'launch',
-        projectRoot = root,
-        entryFile = relative_entry_file(entry_file, root),
-        entryPoint = entry_point,
-        entryArgs = entry_args,
-        extraGhcArgs = extra_ghc_args,
-    }
+	return {
+		name = opts.name or 'Haskell: Launch (hdb)',
+		type = HDB_ADAPTER_NAME,
+		request = 'launch',
+		projectRoot = root,
+		entryFile = relative_entry_file(entry_file, root),
+		entryPoint = entry_point,
+		entryArgs = entry_args,
+		extraGhcArgs = extra_ghc_args,
+	}
 end
 
 ---@param opts? table
 ---@return table? config
 ---@return string? err
 function M.build_launch_phoityne(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    if M.adapter_path() == nil then
-        return nil,
-            'haskell-debug-adapter (phoityne) is not installed: '
-                .. 'stack install haskell-debug-adapter or set NVIM_HASKELL_DEBUG_ADAPTER_PATH'
-    end
+	if M.adapter_path() == nil then
+		return nil,
+			'haskell-debug-adapter (phoityne) is not installed: '
+				.. 'stack install haskell-debug-adapter or set NVIM_HASKELL_DEBUG_ADAPTER_PATH'
+	end
 
-    local root = opts.project_root or project_root()
+	local root = opts.project_root or project_root()
 
-    if not nonempty_string(root) then
-        return nil, 'project_root must be a non-empty string'
-    end
+	if not nonempty_string(root) then
+		return nil, 'project_root must be a non-empty string'
+	end
 
-    local startup = opts.startup
+	local startup = opts.startup
 
-    if startup == nil then
-        startup = buffer_filename()
+	if startup == nil then
+		startup = buffer_filename()
 
-        if startup == '' then
-            startup = '${file}'
-        end
-    end
+		if startup == '' then
+			startup = '${file}'
+		end
+	end
 
-    if not nonempty_string(startup) then
-        return nil, 'startup must be a non-empty string'
-    end
+	if not nonempty_string(startup) then
+		return nil, 'startup must be a non-empty string'
+	end
 
-    if opts.stop_on_entry ~= nil and type(opts.stop_on_entry) ~= 'boolean' then
-        return nil, 'stop_on_entry must be a boolean'
-    end
+	if opts.stop_on_entry ~= nil and type(opts.stop_on_entry) ~= 'boolean' then
+		return nil, 'stop_on_entry must be a boolean'
+	end
 
-    local main_args = opts.main_args or ''
+	local main_args = opts.main_args or ''
 
-    if type(main_args) ~= 'string' then
-        return nil, 'main_args must be a string'
-    end
+	if type(main_args) ~= 'string' then
+		return nil, 'main_args must be a string'
+	end
 
-    local ghci_cmd = opts.ghci_cmd or ghci_command(detect_build_tool(root))
+	local ghci_cmd = opts.ghci_cmd or ghci_command(detect_build_tool(root))
 
-    if not nonempty_string(ghci_cmd) then
-        return nil, 'ghci_cmd must be a non-empty string'
-    end
+	if not nonempty_string(ghci_cmd) then
+		return nil, 'ghci_cmd must be a non-empty string'
+	end
 
-    return {
-        name = opts.name or 'Haskell: Launch (phoityne)',
-        type = PHOITYNE_ADAPTER_NAME,
-        request = 'launch',
-        workspace = root,
-        startup = startup,
-        startupFunc = 'main',
-        startupArgs = '',
-        stopOnEntry = opts.stop_on_entry or false,
-        mainArgs = main_args,
-        ghciPrompt = 'H>>= ',
-        ghciInitialPrompt = 'H>>= ',
-        ghciCmd = ghci_cmd,
-        ghciEnv = vim.empty_dict(),
-        logFile = fs.joinpath(fn.stdpath('cache'), 'haskell-debug-adapter.log'),
-        logLevel = 'WARNING',
-        forceInspect = false,
-    }
+	return {
+		name = opts.name or 'Haskell: Launch (phoityne)',
+		type = PHOITYNE_ADAPTER_NAME,
+		request = 'launch',
+		workspace = root,
+		startup = startup,
+		startupFunc = 'main',
+		startupArgs = '',
+		stopOnEntry = opts.stop_on_entry or false,
+		mainArgs = main_args,
+		ghciPrompt = 'H>>= ',
+		ghciInitialPrompt = 'H>>= ',
+		ghciCmd = ghci_cmd,
+		ghciEnv = vim.empty_dict(),
+		logFile = fs.joinpath(fn.stdpath('cache'), 'haskell-debug-adapter.log'),
+		logLevel = 'WARNING',
+		forceInspect = false,
+	}
 end
 
 --- Build a launch configuration for the probed/preferred adapter, or for
@@ -577,59 +577,59 @@ end
 ---@return table? config
 ---@return string? err
 function M.build_launch(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    local which = opts.adapter
+	local which = opts.adapter
 
-    if which == nil then
-        local probe = M.probe()
+	if which == nil then
+		local probe = M.probe()
 
-        if probe.adapter == nil then
-            return nil, 'no Haskell debug adapter installed: ' .. probe.message
-        end
+		if probe.adapter == nil then
+			return nil, 'no Haskell debug adapter installed: ' .. probe.message
+		end
 
-        which = probe.adapter
-    end
+		which = probe.adapter
+	end
 
-    if which == 'hdb' then
-        return M.build_launch_hdb(opts)
-    end
+	if which == 'hdb' then
+		return M.build_launch_hdb(opts)
+	end
 
-    if which == 'phoityne' then
-        return M.build_launch_phoityne(opts)
-    end
+	if which == 'phoityne' then
+		return M.build_launch_phoityne(opts)
+	end
 
-    return nil, ("unknown Haskell debug adapter '%s' (expected 'hdb' or 'phoityne')"):format(tostring(which))
+	return nil, ("unknown Haskell debug adapter '%s' (expected 'hdb' or 'phoityne')"):format(tostring(which))
 end
 
 ---@type table<string, table>
 M.adapters = {
-    hdb = {
-        name = HDB_ADAPTER_NAME,
-        type = 'server',
-        port = '${port}',
-        executable = {
-            command = 'hdb',
-            --
-            -- Verified DAP entry point (well-typed/haskell-debugger,
-            -- hdb/Development/Debug/Options.hs): `hdb server --port <port>`.
-            -- hdb has no stdio DAP mode.
-            --
-            args = { 'server', '--port', '${port}' },
-        },
-        options = {
-            source_filetype = 'haskell',
-        },
-    },
-    phoityne = {
-        name = PHOITYNE_ADAPTER_NAME,
-        type = 'executable',
-        command = 'haskell-debug-adapter',
-        args = {},
-        options = {
-            source_filetype = 'haskell',
-        },
-    },
+	hdb = {
+		name = HDB_ADAPTER_NAME,
+		type = 'server',
+		port = '${port}',
+		executable = {
+			command = 'hdb',
+			--
+			-- Verified DAP entry point (well-typed/haskell-debugger,
+			-- hdb/Development/Debug/Options.hs): `hdb server --port <port>`.
+			-- hdb has no stdio DAP mode.
+			--
+			args = { 'server', '--port', '${port}' },
+		},
+		options = {
+			source_filetype = 'haskell',
+		},
+	},
+	phoityne = {
+		name = PHOITYNE_ADAPTER_NAME,
+		type = 'executable',
+		command = 'haskell-debug-adapter',
+		args = {},
+		options = {
+			source_filetype = 'haskell',
+		},
+	},
 }
 
 --- Preferred adapter definition; refreshed by setup() and resolve_adapter().
@@ -641,199 +641,199 @@ M.adapter = M.adapters.phoityne
 ---@param stop_on_entry boolean
 ---@return table
 local function phoityne_config(name, startup, stop_on_entry)
-    return {
-        name = name,
-        type = PHOITYNE_ADAPTER_NAME,
-        request = 'launch',
-        workspace = function()
-            return project_root()
-        end,
-        startup = startup,
-        startupFunc = 'main',
-        startupArgs = '',
-        stopOnEntry = stop_on_entry,
-        mainArgs = '',
-        ghciPrompt = 'H>>= ',
-        ghciInitialPrompt = 'H>>= ',
-        ghciCmd = function()
-            return ghci_command(detect_build_tool(project_root()))
-        end,
-        ghciEnv = vim.empty_dict(),
-        logFile = fs.joinpath(fn.stdpath('cache'), 'haskell-debug-adapter.log'),
-        logLevel = 'WARNING',
-        forceInspect = false,
-    }
+	return {
+		name = name,
+		type = PHOITYNE_ADAPTER_NAME,
+		request = 'launch',
+		workspace = function()
+			return project_root()
+		end,
+		startup = startup,
+		startupFunc = 'main',
+		startupArgs = '',
+		stopOnEntry = stop_on_entry,
+		mainArgs = '',
+		ghciPrompt = 'H>>= ',
+		ghciInitialPrompt = 'H>>= ',
+		ghciCmd = function()
+			return ghci_command(detect_build_tool(project_root()))
+		end,
+		ghciEnv = vim.empty_dict(),
+		logFile = fs.joinpath(fn.stdpath('cache'), 'haskell-debug-adapter.log'),
+		logLevel = 'WARNING',
+		forceInspect = false,
+	}
 end
 
 ---@type table<string, table[]>
 M.configurations = {
-    haskell = {
-        {
-            name = 'Haskell: Launch (hdb)',
-            type = HDB_ADAPTER_NAME,
-            request = 'launch',
-            projectRoot = function()
-                return project_root()
-            end,
-            entryFile = function()
-                local root = project_root()
-                local filename = buffer_filename()
+	haskell = {
+		{
+			name = 'Haskell: Launch (hdb)',
+			type = HDB_ADAPTER_NAME,
+			request = 'launch',
+			projectRoot = function()
+				return project_root()
+			end,
+			entryFile = function()
+				local root = project_root()
+				local filename = buffer_filename()
 
-                if filename == '' then
-                    return '${file}'
-                end
+				if filename == '' then
+					return '${file}'
+				end
 
-                return relative_entry_file(filename, root)
-            end,
-            entryPoint = 'main',
-            entryArgs = {},
-            extraGhcArgs = {},
-        },
-        {
-            name = 'Haskell: Debug Main (hdb)',
-            type = HDB_ADAPTER_NAME,
-            request = 'launch',
-            projectRoot = function()
-                return project_root()
-            end,
-            entryFile = 'app/Main.hs',
-            entryPoint = 'main',
-            entryArgs = {},
-            extraGhcArgs = {},
-        },
-        phoityne_config('Haskell: Launch (phoityne)', function()
-            local filename = buffer_filename()
+				return relative_entry_file(filename, root)
+			end,
+			entryPoint = 'main',
+			entryArgs = {},
+			extraGhcArgs = {},
+		},
+		{
+			name = 'Haskell: Debug Main (hdb)',
+			type = HDB_ADAPTER_NAME,
+			request = 'launch',
+			projectRoot = function()
+				return project_root()
+			end,
+			entryFile = 'app/Main.hs',
+			entryPoint = 'main',
+			entryArgs = {},
+			extraGhcArgs = {},
+		},
+		phoityne_config('Haskell: Launch (phoityne)', function()
+			local filename = buffer_filename()
 
-            if filename ~= '' then
-                return filename
-            end
+			if filename ~= '' then
+				return filename
+			end
 
-            return '${file}'
-        end, false),
-        phoityne_config('Haskell: Debug Main (phoityne)', '${workspaceFolder}/app/Main.hs', false),
-        phoityne_config('Haskell: Debug Current File (phoityne)', function()
-            local filename = buffer_filename()
+			return '${file}'
+		end, false),
+		phoityne_config('Haskell: Debug Main (phoityne)', '${workspaceFolder}/app/Main.hs', false),
+		phoityne_config('Haskell: Debug Current File (phoityne)', function()
+			local filename = buffer_filename()
 
-            if filename ~= '' then
-                return filename
-            end
+			if filename ~= '' then
+				return filename
+			end
 
-            return '${file}'
-        end, true),
-        phoityne_config('Haskell: Debug Test Suite (phoityne)', '${workspaceFolder}/test/Spec.hs', false),
-    },
+			return '${file}'
+		end, true),
+		phoityne_config('Haskell: Debug Test Suite (phoityne)', '${workspaceFolder}/test/Spec.hs', false),
+	},
 }
 
 local function check_health()
-    local probe = M.probe()
-    local root = project_root()
-    local tool = detect_build_tool(root)
-    local missing = {}
+	local probe = M.probe()
+	local root = project_root()
+	local tool = detect_build_tool(root)
+	local missing = {}
 
-    if probe.phoityne_path ~= nil then
-        for _, program in ipairs({ 'ghci-dap', 'haskell-dap' }) do
-            if fn.exepath(program) == '' then
-                missing[#missing + 1] = program
-            end
-        end
-    end
+	if probe.phoityne_path ~= nil then
+		for _, program in ipairs({ 'ghci-dap', 'haskell-dap' }) do
+			if fn.exepath(program) == '' then
+				missing[#missing + 1] = program
+			end
+		end
+	end
 
-    local messages = {
-        'Haskell DAP (hdb + phoityne)',
-        '',
-        'hdb (Well-Typed): ' .. (probe.hdb_path or 'not found'),
-        'phoityne: ' .. (probe.phoityne_path or 'not found'),
-        'preferred: ' .. (probe.adapter or 'none'),
-        'build tool: ' .. tool.kind,
-        'project root: ' .. root,
-        'ghci command: ' .. ghci_command(tool),
-    }
+	local messages = {
+		'Haskell DAP (hdb + phoityne)',
+		'',
+		'hdb (Well-Typed): ' .. (probe.hdb_path or 'not found'),
+		'phoityne: ' .. (probe.phoityne_path or 'not found'),
+		'preferred: ' .. (probe.adapter or 'none'),
+		'build tool: ' .. tool.kind,
+		'project root: ' .. root,
+		'ghci command: ' .. ghci_command(tool),
+	}
 
-    if probe.adapter == 'hdb' then
-        messages[#messages + 1] = ''
-        messages[#messages + 1] = 'hdb needs GHC >= 9.14 on PATH (same version it was built with)'
-    end
+	if probe.adapter == 'hdb' then
+		messages[#messages + 1] = ''
+		messages[#messages + 1] = 'hdb needs GHC >= 9.14 on PATH (same version it was built with)'
+	end
 
-    if #missing > 0 then
-        messages[#messages + 1] = ''
-        messages[#messages + 1] = 'missing phoityne helpers: ' .. table.concat(missing, ', ')
-    end
+	if #missing > 0 then
+		messages[#messages + 1] = ''
+		messages[#messages + 1] = 'missing phoityne helpers: ' .. table.concat(missing, ', ')
+	end
 
-    if probe.adapter == nil then
-        messages[#messages + 1] = ''
-        messages[#messages + 1] = 'install hdb (cabal install haskell-debugger)'
-        messages[#messages + 1] = 'or haskell-debug-adapter (stack install haskell-debug-adapter),'
-        messages[#messages + 1] = 'or set NVIM_HDB_PATH / NVIM_HASKELL_DEBUG_ADAPTER_PATH'
-    end
+	if probe.adapter == nil then
+		messages[#messages + 1] = ''
+		messages[#messages + 1] = 'install hdb (cabal install haskell-debugger)'
+		messages[#messages + 1] = 'or haskell-debug-adapter (stack install haskell-debug-adapter),'
+		messages[#messages + 1] = 'or set NVIM_HDB_PATH / NVIM_HASKELL_DEBUG_ADAPTER_PATH'
+	end
 
-    local level = levels.WARN
+	local level = levels.WARN
 
-    if probe.adapter ~= nil and #missing == 0 then
-        level = levels.INFO
-    end
+	if probe.adapter ~= nil and #missing == 0 then
+		level = levels.INFO
+	end
 
-    notify(table.concat(messages, '\n'), level)
+	notify(table.concat(messages, '\n'), level)
 end
 
 ---@type table<string, DebugCommand>
 M.commands = {
-    HaskellDebugCheck = {
-        callback = function()
-            check_health()
-        end,
-        desc = 'Check Haskell DAP configuration (hdb + phoityne)',
-    },
+	HaskellDebugCheck = {
+		callback = function()
+			check_health()
+		end,
+		desc = 'Check Haskell DAP configuration (hdb + phoityne)',
+	},
 }
 
 ---@type table<string, DebugMapping>
 M.mappings = {
-    haskell_check = {
-        lhs = '<leader>dHc',
-        mode = 'n',
-        rhs = function()
-            check_health()
-        end,
-        desc = 'Haskell DAP: Check configuration (hdb + phoityne)',
-    },
+	haskell_check = {
+		lhs = '<leader>dHc',
+		mode = 'n',
+		rhs = function()
+			check_health()
+		end,
+		desc = 'Haskell DAP: Check configuration (hdb + phoityne)',
+	},
 }
 
 ---@param opts? table user overrides; honours `opts.hdb_path` and `opts.adapter_path`
 function M.setup(opts)
-    opts = opts or {}
+	opts = opts or {}
 
-    if nonempty_string(opts.hdb_path) then
-        state.hdb_path = normalize(fn.expand(opts.hdb_path))
-    end
+	if nonempty_string(opts.hdb_path) then
+		state.hdb_path = normalize(fn.expand(opts.hdb_path))
+	end
 
-    if nonempty_string(opts.adapter_path) then
-        state.phoityne_path = normalize(fn.expand(opts.adapter_path))
-    end
+	if nonempty_string(opts.adapter_path) then
+		state.phoityne_path = normalize(fn.expand(opts.adapter_path))
+	end
 
-    local probe = M.probe()
+	local probe = M.probe()
 
-    if probe.hdb_path ~= nil then
-        M.adapters.hdb.executable.command = probe.hdb_path
-    end
+	if probe.hdb_path ~= nil then
+		M.adapters.hdb.executable.command = probe.hdb_path
+	end
 
-    if probe.phoityne_path ~= nil then
-        M.adapters.phoityne.command = probe.phoityne_path
-    end
+	if probe.phoityne_path ~= nil then
+		M.adapters.phoityne.command = probe.phoityne_path
+	end
 
-    if probe.adapter ~= nil then
-        M.adapter = M.adapters[probe.adapter]
-    else
-        -- Defer the nag: surfaced by Session.spawn when a session starts.
-        -- M.adapter is still the default phoityne executable adapter here.
-        M.adapter.missing_message = table.concat({
-            'No Haskell debug adapter was found.',
-            '',
-            'Install hdb (cabal install haskell-debugger) or',
-            'haskell-debug-adapter (stack install haskell-debug-adapter),',
-            'or set NVIM_HDB_PATH / NVIM_HASKELL_DEBUG_ADAPTER_PATH.',
-            'phoityne also needs ghci-dap and haskell-dap on PATH;',
-            'hdb needs GHC >= 9.14 on PATH.',
-        }, '\n')
-    end
+	if probe.adapter ~= nil then
+		M.adapter = M.adapters[probe.adapter]
+	else
+		-- Defer the nag: surfaced by Session.spawn when a session starts.
+		-- M.adapter is still the default phoityne executable adapter here.
+		M.adapter.missing_message = table.concat({
+			'No Haskell debug adapter was found.',
+			'',
+			'Install hdb (cabal install haskell-debugger) or',
+			'haskell-debug-adapter (stack install haskell-debug-adapter),',
+			'or set NVIM_HDB_PATH / NVIM_HASKELL_DEBUG_ADAPTER_PATH.',
+			'phoityne also needs ghci-dap and haskell-dap on PATH;',
+			'hdb needs GHC >= 9.14 on PATH.',
+		}, '\n')
+	end
 end
 
 return M

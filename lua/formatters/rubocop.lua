@@ -14,33 +14,33 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    local name = context.filename
-    if name == '' then
-        name = 'buffer.rb'
-    end
-    return {
-        '--autocorrect',
-        '--format',
-        'quiet',
-        '--stderr',
-        '--stdin',
-        name,
-    }
+	local name = context.filename
+	if name == '' then
+		name = 'buffer.rb'
+	end
+	return {
+		'--autocorrect',
+		'--format',
+		'quiet',
+		'--stderr',
+		'--stdin',
+		name,
+	}
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'rubocop',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0, 1 },
-    extension = 'rb',
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { '.rubocop.yml', '.rubocop.yaml', 'Gemfile', '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'rubocop',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0, 1 },
+	extension = 'rb',
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { '.rubocop.yml', '.rubocop.yaml', 'Gemfile', '.git' },
 }

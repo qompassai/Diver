@@ -27,34 +27,34 @@ local M = {}
 ---@param name string buffer file name
 ---@return string ext lowercase extension without the dot ('' when none)
 local function extension_of(name)
-    return vim.fn.fnamemodify(name, ':e'):lower()
+	return vim.fn.fnamemodify(name, ':e'):lower()
 end
 
 ---@param bufnr integer
 ---@param opts GatedCommandsOpts
 ---@return boolean open true when any configured gate dimension matches the buffer
 local function gate_open(bufnr, opts)
-    local name = api.nvim_buf_get_name(bufnr)
-    if opts.extensions ~= nil and name ~= '' then
-        local ext = extension_of(name)
-        for _, wanted in ipairs(opts.extensions) do
-            if ext == wanted then
-                return true
-            end
-        end
-    end
-    if opts.filetypes ~= nil then
-        local filetype = vim.bo[bufnr].filetype
-        for _, wanted in ipairs(opts.filetypes) do
-            if filetype == wanted then
-                return true
-            end
-        end
-    end
-    if opts.root_markers ~= nil and name ~= '' then
-        return vim.fs.root(bufnr, opts.root_markers) ~= nil
-    end
-    return false
+	local name = api.nvim_buf_get_name(bufnr)
+	if opts.extensions ~= nil and name ~= '' then
+		local ext = extension_of(name)
+		for _, wanted in ipairs(opts.extensions) do
+			if ext == wanted then
+				return true
+			end
+		end
+	end
+	if opts.filetypes ~= nil then
+		local filetype = vim.bo[bufnr].filetype
+		for _, wanted in ipairs(opts.filetypes) do
+			if filetype == wanted then
+				return true
+			end
+		end
+	end
+	if opts.root_markers ~= nil and name ~= '' then
+		return vim.fs.root(bufnr, opts.root_markers) ~= nil
+	end
+	return false
 end
 
 ---Install the gate. register runs at most once per matching buffer
@@ -62,37 +62,37 @@ end
 ---time is tried immediately, later buffers via BufEnter/FileType.
 ---@param opts GatedCommandsOpts
 function M.attach(opts)
-    assert(type(opts) == 'table', 'gated_commands.attach: opts table is required')
-    assert(type(opts.group) == 'string' and opts.group ~= '', 'gated_commands.attach: group is required')
-    assert(type(opts.register) == 'function', 'gated_commands.attach: register function is required')
-    assert(
-        opts.extensions ~= nil or opts.filetypes ~= nil or opts.root_markers ~= nil,
-        'gated_commands.attach: at least one gate dimension is required'
-    )
-    local flag = 'gated_commands_' .. opts.group
-    ---@param bufnr integer
-    local function try_attach(bufnr)
-        if not api.nvim_buf_is_valid(bufnr) then
-            return
-        end
-        if vim.b[bufnr][flag] == true then
-            return
-        end
-        if not gate_open(bufnr, opts) then
-            return
-        end
-        opts.register(bufnr)
-        vim.b[bufnr][flag] = true
-    end
-    local group = api.nvim_create_augroup(opts.group, { clear = true })
-    api.nvim_create_autocmd({ 'BufEnter', 'FileType' }, {
-        group = group,
-        callback = function(event)
-            try_attach(event.buf)
-        end,
-        desc = 'Attach ' .. opts.group .. ' commands to matching buffers',
-    })
-    try_attach(api.nvim_get_current_buf())
+	assert(type(opts) == 'table', 'gated_commands.attach: opts table is required')
+	assert(type(opts.group) == 'string' and opts.group ~= '', 'gated_commands.attach: group is required')
+	assert(type(opts.register) == 'function', 'gated_commands.attach: register function is required')
+	assert(
+		opts.extensions ~= nil or opts.filetypes ~= nil or opts.root_markers ~= nil,
+		'gated_commands.attach: at least one gate dimension is required'
+	)
+	local flag = 'gated_commands_' .. opts.group
+	---@param bufnr integer
+	local function try_attach(bufnr)
+		if not api.nvim_buf_is_valid(bufnr) then
+			return
+		end
+		if vim.b[bufnr][flag] == true then
+			return
+		end
+		if not gate_open(bufnr, opts) then
+			return
+		end
+		opts.register(bufnr)
+		vim.b[bufnr][flag] = true
+	end
+	local group = api.nvim_create_augroup(opts.group, { clear = true })
+	api.nvim_create_autocmd({ 'BufEnter', 'FileType' }, {
+		group = group,
+		callback = function(event)
+			try_attach(event.buf)
+		end,
+		desc = 'Attach ' .. opts.group .. ' commands to matching buffers',
+	})
+	try_attach(api.nvim_get_current_buf())
 end
 
 return M

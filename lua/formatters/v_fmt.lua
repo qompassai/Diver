@@ -11,26 +11,26 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'v' then
-        error('v_fmt requires the v filetype')
-    end
+	if context.filetype ~= 'v' then
+		error('v_fmt requires the v filetype')
+	end
 
-    return { 'fmt', '-pipe' }
+	return { 'fmt', '-pipe' }
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'v',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = nil,
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { 'v.mod', '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'v',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = nil,
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { 'v.mod', '.git' },
 }

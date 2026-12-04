@@ -29,11 +29,11 @@ local M = {}
 local configured = false
 
 function M.setup()
-    if configured then
-        return
-    end
-    configured = true
-    require('ai.builder.commands')
+	if configured then
+		return
+	end
+	configured = true
+	require('ai.builder.commands')
 end
 
 return M

@@ -12,14 +12,14 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'dhall',
-    args = { 'format' },
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'dhall',
+	cmd = 'dhall',
+	args = { 'format' },
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'dhall',
 }

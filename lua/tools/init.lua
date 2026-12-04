@@ -6,7 +6,7 @@ M.video = require('tools.video')
 
 ---Wire the tools suites. Called once from the top-level init.lua.
 function M.setup()
-    M.video.setup()
+	M.video.setup()
 end
 
 return M

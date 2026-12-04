@@ -5416,23 +5416,23 @@ function LoveMathTransform:scale(sx, sy) end
 ---@return LoveMathTransform
 --- The Transform object the method was called on. Allows easily chaining Transfo...
 function LoveMathTransform:setMatrix(
-    layout,
-    e1_1,
-    e1_2,
-    e1_3,
-    e1_4,
-    e2_1,
-    e2_2,
-    e2_3,
-    e2_4,
-    e3_1,
-    e3_2,
-    e3_3,
-    e3_4,
-    e4_1,
-    e4_2,
-    e4_3,
-    e4_4
+	layout,
+	e1_1,
+	e1_2,
+	e1_3,
+	e1_4,
+	e2_1,
+	e2_2,
+	e2_3,
+	e2_4,
+	e3_1,
+	e3_2,
+	e3_3,
+	e3_4,
+	e4_1,
+	e4_2,
+	e4_3,
+	e4_4
 )
 end
 

@@ -18,7 +18,7 @@ M.sprites = require('games.blender.sprites')
 M.versions = require('games.blender.versions')
 
 function M.setup()
-    M.commands.setup()
+	M.commands.setup()
 end
 M.run_action_by_id = M.actions.run_action_by_id
 

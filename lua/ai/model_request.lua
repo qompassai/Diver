@@ -42,12 +42,12 @@ local FIELD_BYTES_MAX = 1024
 
 -- Capability strings Phlow routing understands; vendor/model names are rejected.
 local KNOWN_CAPABILITIES = {
-    citations = true,
-    long_context = true,
-    streaming = true,
-    structured_output = true,
-    tools = true,
-    vision = true,
+	citations = true,
+	long_context = true,
+	streaming = true,
+	structured_output = true,
+	tools = true,
+	vision = true,
 }
 
 ---@class AiModelRequest
@@ -68,38 +68,38 @@ local KNOWN_CAPABILITIES = {
 ---@return table<string,boolean>? set
 ---@return string? err
 local function capability_set(given)
-    if given == nil then
-        return {}, nil
-    end
-    if type(given) ~= 'table' then
-        return nil, 'required_capabilities must be a set or array of capability strings'
-    end
-    local set, count = {}, 0
-    for key, value in pairs(given) do
-        count = count + 1
-        if count > CAPABILITY_STRINGS_MAX then
-            return nil, 'required_capabilities holds too many entries'
-        end
-        local capability = type(key) == 'string' and key or value
-        if type(capability) ~= 'string' or not KNOWN_CAPABILITIES[capability] then
-            return nil, 'required_capabilities accepts capability strings only, got: ' .. tostring(capability)
-        end
-        set[capability] = true
-    end
-    return set, nil
+	if given == nil then
+		return {}, nil
+	end
+	if type(given) ~= 'table' then
+		return nil, 'required_capabilities must be a set or array of capability strings'
+	end
+	local set, count = {}, 0
+	for key, value in pairs(given) do
+		count = count + 1
+		if count > CAPABILITY_STRINGS_MAX then
+			return nil, 'required_capabilities holds too many entries'
+		end
+		local capability = type(key) == 'string' and key or value
+		if type(capability) ~= 'string' or not KNOWN_CAPABILITIES[capability] then
+			return nil, 'required_capabilities accepts capability strings only, got: ' .. tostring(capability)
+		end
+		set[capability] = true
+	end
+	return set, nil
 end
 
 ---@param value any
 ---@param name string
 ---@return string? err
 local function check_string(value, name)
-    if value == nil then
-        return nil
-    end
-    if type(value) ~= 'string' or #value > FIELD_BYTES_MAX then
-        return name .. ' must be a string of at most ' .. FIELD_BYTES_MAX .. ' bytes'
-    end
-    return nil
+	if value == nil then
+		return nil
+	end
+	if type(value) ~= 'string' or #value > FIELD_BYTES_MAX then
+		return name .. ' must be a string of at most ' .. FIELD_BYTES_MAX .. ' bytes'
+	end
+	return nil
 end
 
 -- Build or normalize a provider-neutral ModelRequest. Idempotent: a request
@@ -108,54 +108,53 @@ end
 ---@return AiModelRequest? request
 ---@return string? err
 function M.new(spec)
-    spec = spec == nil and {} or spec
-    if type(spec) ~= 'table' then
-        return nil, 'model request must be a table'
-    end
-    local err = check_string(spec.objective, 'objective')
-    if err then
-        return nil, err
-    end
-    if spec.messages ~= nil and type(spec.messages) ~= 'table' then
-        return nil, 'messages must be a message array'
-    end
-    if spec.tools ~= nil and type(spec.tools) ~= 'table' then
-        return nil, 'tools must be a tool-schema array'
-    end
-    if spec.output_schema ~= nil and type(spec.output_schema) ~= 'table' then
-        return nil, 'output_schema must be a table'
-    end
-    local capabilities, cap_err = capability_set(spec.required_capabilities)
-    if not capabilities then
-        return nil, cap_err
-    end
-    for _, field in ipairs({ 'context', 'privacy', 'budget', 'preferences', 'provenance_policy' }) do
-        if spec[field] ~= nil and type(spec[field]) ~= 'table' then
-            return nil, field .. ' must be a table'
-        end
-    end
-    -- Preferences describe routing wants; vendor/model selection stays in the
-    -- legacy config, so naming one here is a caller bug, not a routing input.
-    local preferences = spec.preferences
-    if
-        preferences ~= nil
-        and (preferences.provider ~= nil or preferences.vendor ~= nil or preferences.model ~= nil)
-    then
-        return nil, 'preferences must describe capabilities, never vendor or model names'
-    end
-    return {
-        objective = spec.objective,
-        messages = spec.messages,
-        context = spec.context,
-        tools = spec.tools,
-        output_schema = spec.output_schema,
-        required_capabilities = capabilities,
-        privacy = spec.privacy,
-        budget = spec.budget,
-        preferences = preferences,
-        provenance_policy = spec.provenance_policy,
-    },
-        nil
+	spec = spec == nil and {} or spec
+	if type(spec) ~= 'table' then
+		return nil, 'model request must be a table'
+	end
+	local err = check_string(spec.objective, 'objective')
+	if err then
+		return nil, err
+	end
+	if spec.messages ~= nil and type(spec.messages) ~= 'table' then
+		return nil, 'messages must be a message array'
+	end
+	if spec.tools ~= nil and type(spec.tools) ~= 'table' then
+		return nil, 'tools must be a tool-schema array'
+	end
+	if spec.output_schema ~= nil and type(spec.output_schema) ~= 'table' then
+		return nil, 'output_schema must be a table'
+	end
+	local capabilities, cap_err = capability_set(spec.required_capabilities)
+	if not capabilities then
+		return nil, cap_err
+	end
+	for _, field in ipairs({ 'context', 'privacy', 'budget', 'preferences', 'provenance_policy' }) do
+		if spec[field] ~= nil and type(spec[field]) ~= 'table' then
+			return nil, field .. ' must be a table'
+		end
+	end
+	-- Preferences describe routing wants; vendor/model selection stays in the
+	-- legacy config, so naming one here is a caller bug, not a routing input.
+	local preferences = spec.preferences
+	if
+		preferences ~= nil and (preferences.provider ~= nil or preferences.vendor ~= nil or preferences.model ~= nil)
+	then
+		return nil, 'preferences must describe capabilities, never vendor or model names'
+	end
+	return {
+		objective = spec.objective,
+		messages = spec.messages,
+		context = spec.context,
+		tools = spec.tools,
+		output_schema = spec.output_schema,
+		required_capabilities = capabilities,
+		privacy = spec.privacy,
+		budget = spec.budget,
+		preferences = preferences,
+		provenance_policy = spec.provenance_policy,
+	},
+		nil
 end
 
 -- Map a neutral request onto the existing per-provider call shape without
@@ -169,22 +168,22 @@ end
 ---@return table? legacy  -- { provider, messages, tools, objective, output_schema, provenance_policy }
 ---@return string? err
 function M.to_legacy(request, provider)
-    if type(provider) ~= 'string' or provider == '' then
-        return nil, 'to_legacy requires a legacy provider name'
-    end
-    local normalized, err = M.new(request)
-    if not normalized then
-        return nil, err
-    end
-    return {
-        provider = provider,
-        messages = normalized.messages or {},
-        tools = normalized.tools,
-        objective = normalized.objective,
-        output_schema = normalized.output_schema,
-        provenance_policy = normalized.provenance_policy,
-    },
-        nil
+	if type(provider) ~= 'string' or provider == '' then
+		return nil, 'to_legacy requires a legacy provider name'
+	end
+	local normalized, err = M.new(request)
+	if not normalized then
+		return nil, err
+	end
+	return {
+		provider = provider,
+		messages = normalized.messages or {},
+		tools = normalized.tools,
+		objective = normalized.objective,
+		output_schema = normalized.output_schema,
+		provenance_policy = normalized.provenance_policy,
+	},
+		nil
 end
 
 return M

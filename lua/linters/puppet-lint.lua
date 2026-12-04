@@ -2,21 +2,21 @@
 -- Qompass AI Puppet Lint
 ---@module 'linters.puppet-lint'
 return {
-    append_fname = true,
-    args = function()
-        return {
-            '--log-format',
-            '%{fullpath}:%{line}:%{column}:%{kind}:%{check}:%{message}',
-        }
-    end,
-    cmd = 'puppet-lint',
-    errorformat = {
-        '%f:%l:%c:%t:%*[a-zA-Z0-9_ -]:%m',
-        '%f:%l:%c:%*[a-z]:%*[a-zA-Z0-9_ -]:%m',
-        '%-G%.%#',
-    },
-    ignore_exitcode = true,
-    name = 'puppet-lint',
-    stdin = false,
-    stream = 'stdout',
+	append_fname = true,
+	args = function()
+		return {
+			'--log-format',
+			'%{fullpath}:%{line}:%{column}:%{kind}:%{check}:%{message}',
+		}
+	end,
+	cmd = 'puppet-lint',
+	errorformat = {
+		'%f:%l:%c:%t:%*[a-zA-Z0-9_ -]:%m',
+		'%f:%l:%c:%*[a-z]:%*[a-zA-Z0-9_ -]:%m',
+		'%-G%.%#',
+	},
+	ignore_exitcode = true,
+	name = 'puppet-lint',
+	stdin = false,
+	stream = 'stdout',
 } --[[@as vim.lint.Config]]

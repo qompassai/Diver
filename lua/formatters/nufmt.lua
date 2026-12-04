@@ -10,12 +10,12 @@
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = { '--stdin' },
-    automatic = true,
-    cmd = 'nufmt',
-    exit_codes = { 0 },
-    extension = 'nu',
-    mode = 'stdin',
-    output = 'stdout',
+	allow_empty = false,
+	args = { '--stdin' },
+	automatic = true,
+	cmd = 'nufmt',
+	exit_codes = { 0 },
+	extension = 'nu',
+	mode = 'stdin',
+	output = 'stdout',
 }

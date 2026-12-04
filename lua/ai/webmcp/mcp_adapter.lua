@@ -61,134 +61,134 @@ local NAME_ECHO_MAX = 64
 ---@param payload any
 ---@return table
 local function to_call_result(ok, payload)
-    if not ok then
-        return {
-            content = {
-                { text = tostring(payload):sub(1, ERROR_TEXT_MAX), type = 'text' },
-            },
-            isError = true,
-        }
-    end
-    if payload == nil then
-        payload = {}
-    end
-    if type(payload) == 'table' and type(payload.content) == 'table' then
-        return payload
-    end
-    if type(payload) == 'string' then
-        return {
-            content = {
-                { text = payload, type = 'text' },
-            },
-            isError = false,
-        }
-    end
-    local encoded = vim.json.encode(payload)
-    assert(type(encoded) == 'string')
-    local result = {
-        content = {
-            { text = encoded, type = 'text' },
-        },
-        isError = false,
-    }
-    if type(payload) == 'table' then
-        result.structuredContent = payload
-    end
-    return result
+	if not ok then
+		return {
+			content = {
+				{ text = tostring(payload):sub(1, ERROR_TEXT_MAX), type = 'text' },
+			},
+			isError = true,
+		}
+	end
+	if payload == nil then
+		payload = {}
+	end
+	if type(payload) == 'table' and type(payload.content) == 'table' then
+		return payload
+	end
+	if type(payload) == 'string' then
+		return {
+			content = {
+				{ text = payload, type = 'text' },
+			},
+			isError = false,
+		}
+	end
+	local encoded = vim.json.encode(payload)
+	assert(type(encoded) == 'string')
+	local result = {
+		content = {
+			{ text = encoded, type = 'text' },
+		},
+		isError = false,
+	}
+	if type(payload) == 'table' then
+		result.structuredContent = payload
+	end
+	return result
 end
 
 ---Create one MCP session bound to a single bridge client.
 ---@param deps McpAdapterDeps
 ---@return table session A table with handle_line(raw)
 function M.new_session(deps)
-    assert(type(deps) == 'table', 'deps must be a table')
-    assert(type(deps.dispatch) == 'function', 'deps.dispatch must be a function')
-    assert(type(deps.is_authed) == 'function', 'deps.is_authed must be a function')
-    assert(type(deps.public_methods) == 'table', 'deps.public_methods must be a table')
-    assert(type(deps.require_token) == 'function', 'deps.require_token must be a function')
-    assert(type(deps.tool_defs) == 'function', 'deps.tool_defs must be a function')
-    assert(type(deps.write) == 'function', 'deps.write must be a function')
+	assert(type(deps) == 'table', 'deps must be a table')
+	assert(type(deps.dispatch) == 'function', 'deps.dispatch must be a function')
+	assert(type(deps.is_authed) == 'function', 'deps.is_authed must be a function')
+	assert(type(deps.public_methods) == 'table', 'deps.public_methods must be a table')
+	assert(type(deps.require_token) == 'function', 'deps.require_token must be a function')
+	assert(type(deps.tool_defs) == 'function', 'deps.tool_defs must be a function')
+	assert(type(deps.write) == 'function', 'deps.write must be a function')
 
-    ---May this session's client call `name` right now? Mirrors the
-    ---native dispatcher's rule in bridge.on_message_main.
-    ---@param name string
-    ---@return boolean
-    local function may_call(name)
-        if not deps.require_token() then
-            return true
-        end
-        if deps.public_methods[name] then
-            return true
-        end
-        return deps.is_authed()
-    end
+	---May this session's client call `name` right now? Mirrors the
+	---native dispatcher's rule in bridge.on_message_main.
+	---@param name string
+	---@return boolean
+	local function may_call(name)
+		if not deps.require_token() then
+			return true
+		end
+		if deps.public_methods[name] then
+			return true
+		end
+		return deps.is_authed()
+	end
 
-    local tools = {}
+	local tools = {}
 
-    ---@return table[] MCP tool descriptors this client may call
-    function tools.list()
-        local out = {}
-        for _, def in ipairs(deps.tool_defs()) do
-            if may_call(def.name) then
-                out[#out + 1] = def
-            end
-        end
-        return out
-    end
+	---@return table[] MCP tool descriptors this client may call
+	function tools.list()
+		local out = {}
+		for _, def in ipairs(deps.tool_defs()) do
+			if may_call(def.name) then
+				out[#out + 1] = def
+			end
+		end
+		return out
+	end
 
-    ---@param name string
-    ---@param args table
-    ---@return table? result
-    ---@return table? error
-    function tools.call(name, args)
-        if not may_call(name) then
-            return nil,
-                {
-                    code = ERR_UNAUTHORIZED,
-                    message = 'unauthorized: authenticate via bridge.auth or initialize _meta.token first',
-                }
-        end
-        local responded = false
-        local cap_ok = false
-        local cap_payload = nil
-        local known = deps.dispatch(name, args, function(ok, payload)
-            responded = true
-            cap_ok = ok
-            cap_payload = payload
-        end)
-        if not known then
-            return nil,
-                {
-                    code = ERR_UNKNOWN_TOOL,
-                    message = 'unknown tool: ' .. name:sub(1, NAME_ECHO_MAX),
-                }
-        end
-        if not responded then
-            return nil,
-                {
-                    code = ERR_ASYNC_ENDPOINT,
-                    message = 'endpoint answers asynchronously; use the native bridge protocol for '
-                        .. name:sub(1, NAME_ECHO_MAX),
-                }
-        end
-        return to_call_result(cap_ok, cap_payload)
-    end
+	---@param name string
+	---@param args table
+	---@return table? result
+	---@return table? error
+	function tools.call(name, args)
+		if not may_call(name) then
+			return nil,
+				{
+					code = ERR_UNAUTHORIZED,
+					message = 'unauthorized: authenticate via bridge.auth or initialize _meta.token first',
+				}
+		end
+		local responded = false
+		local cap_ok = false
+		local cap_payload = nil
+		local known = deps.dispatch(name, args, function(ok, payload)
+			responded = true
+			cap_ok = ok
+			cap_payload = payload
+		end)
+		if not known then
+			return nil,
+				{
+					code = ERR_UNKNOWN_TOOL,
+					message = 'unknown tool: ' .. name:sub(1, NAME_ECHO_MAX),
+				}
+		end
+		if not responded then
+			return nil,
+				{
+					code = ERR_ASYNC_ENDPOINT,
+					message = 'endpoint answers asynchronously; use the native bridge protocol for '
+						.. name:sub(1, NAME_ECHO_MAX),
+				}
+		end
+		return to_call_result(cap_ok, cap_payload)
+	end
 
-    local server = require('ai.mcp.server.protocol').new({
-        on_log = function() end,
-        tools = tools,
-        write = deps.write,
-    })
+	local server = require('ai.mcp.server.protocol').new({
+		on_log = function() end,
+		tools = tools,
+		write = deps.write,
+	})
 
-    local session = {}
+	local session = {}
 
-    ---Feed one raw JSON-RPC frame (no trailing newline needed).
-    ---@param raw string
-    function session.handle_line(raw)
-        server:handle_line(raw)
-    end
+	---Feed one raw JSON-RPC frame (no trailing newline needed).
+	---@param raw string
+	function session.handle_line(raw)
+		server:handle_line(raw)
+	end
 
-    return session
+	return session
 end
 
 return M

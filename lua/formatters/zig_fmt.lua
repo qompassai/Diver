@@ -12,26 +12,26 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'zig' then
-        error('zig_fmt requires the zig filetype')
-    end
+	if context.filetype ~= 'zig' then
+		error('zig_fmt requires the zig filetype')
+	end
 
-    return { 'fmt', '--stdin' }
+	return { 'fmt', '--stdin' }
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'zig',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = nil,
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { 'build.zig', 'build.zig.zon', '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'zig',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = nil,
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { 'build.zig', 'build.zig.zon', '.git' },
 }

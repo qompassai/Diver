@@ -15,32 +15,32 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filename ~= '' then
-        return {
-            'fix',
-            '--force',
-            '--quiet',
-            '--stdin-filename',
-            context.filename,
-            '-',
-        }
-    end
-    return { 'fix', '--force', '--quiet', '-' }
+	if context.filename ~= '' then
+		return {
+			'fix',
+			'--force',
+			'--quiet',
+			'--stdin-filename',
+			context.filename,
+			'-',
+		}
+	end
+	return { 'fix', '--force', '--quiet', '-' }
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = false,
-    cmd = 'sqlfluff',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0, 1 },
-    extension = 'sql',
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { '.sqlfluff', 'pyproject.toml', 'tox.ini', 'setup.cfg', '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = false,
+	cmd = 'sqlfluff',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0, 1 },
+	extension = 'sql',
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { '.sqlfluff', 'pyproject.toml', 'tox.ini', 'setup.cfg', '.git' },
 }

@@ -11,28 +11,28 @@
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    if context.filename ~= '' then
-        local directory = vim.fs.dirname(context.filename)
-        if directory then
-            return directory
-        end
-    end
-    return context.root
+	if context.filename ~= '' then
+		local directory = vim.fs.dirname(context.filename)
+		if directory then
+			return directory
+		end
+	end
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = { 'format', '-' },
-    automatic = true,
-    cmd = 'mix',
-    cwd = working_directory,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = 'ex',
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { 'mix.exs', '.git' },
+	allow_empty = false,
+	args = { 'format', '-' },
+	automatic = true,
+	cmd = 'mix',
+	cwd = working_directory,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = 'ex',
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { 'mix.exs', '.git' },
 }

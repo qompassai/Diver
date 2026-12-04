@@ -12,14 +12,14 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'cue',
-    args = { 'fmt', '-' },
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { 'cue.mod', '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'cue',
+	cmd = 'cue',
+	args = { 'fmt', '-' },
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { 'cue.mod', '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'cue',
 }

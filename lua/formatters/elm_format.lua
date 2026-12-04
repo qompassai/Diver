@@ -9,14 +9,14 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'elm-format',
-    args = { '--stdin' },
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { 'elm.json', '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'elm',
+	cmd = 'elm-format',
+	args = { '--stdin' },
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { 'elm.json', '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'elm',
 }

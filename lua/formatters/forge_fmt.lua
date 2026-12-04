@@ -12,14 +12,14 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'forge',
-    args = { 'fmt', '--raw', '-' },
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { 'foundry.toml', '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'sol',
+	cmd = 'forge',
+	args = { 'fmt', '--raw', '-' },
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { 'foundry.toml', '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'sol',
 }

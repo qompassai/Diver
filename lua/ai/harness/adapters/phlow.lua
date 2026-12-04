@@ -12,21 +12,21 @@ M.name = 'phlow'
 
 ---@return AiHarnessCapabilities
 function M.probe()
-    local ok_client = pcall(require, 'ai.phlow.client')
-    local ok_transports = pcall(require, 'ai.phlow.transports')
-    local ok_schemas = pcall(require, 'ai.phlow.schemas')
-    return {
-        artifacts = false,
-        available = ok_client and ok_transports and ok_schemas,
-        cancellation = false,
-        notes = 'transport wiring is Phase 6; use native ai.phlow API directly',
-        permissions = false,
-        remote = true,
-        resume = false,
-        streaming = false,
-        tools = false,
-        wired_start = false,
-    }
+	local ok_client = pcall(require, 'ai.phlow.client')
+	local ok_transports = pcall(require, 'ai.phlow.transports')
+	local ok_schemas = pcall(require, 'ai.phlow.schemas')
+	return {
+		artifacts = false,
+		available = ok_client and ok_transports and ok_schemas,
+		cancellation = false,
+		notes = 'transport wiring is Phase 6; use native ai.phlow API directly',
+		permissions = false,
+		remote = true,
+		resume = false,
+		streaming = false,
+		tools = false,
+		wired_start = false,
+	}
 end
 
 ---@param run table
@@ -34,22 +34,22 @@ end
 ---@return nil handle
 ---@return string err
 function M.start(run, sink)
-    assert(run ~= nil, 'run required')
-    assert(sink ~= nil, 'sink required')
-    return nil, 'phlow adapter start is Phase 6 work: use native ai.phlow API'
+	assert(run ~= nil, 'run required')
+	assert(sink ~= nil, 'sink required')
+	return nil, 'phlow adapter start is Phase 6 work: use native ai.phlow API'
 end
 
 ---@param handle table
 ---@param _reason string
 ---@return boolean
 function M.cancel(handle, _reason)
-    assert(handle ~= nil, 'handle required')
-    return true
+	assert(handle ~= nil, 'handle required')
+	return true
 end
 
 ---@param handle table
 function M.close(handle)
-    assert(handle ~= nil, 'handle required')
+	assert(handle ~= nil, 'handle required')
 end
 
 return M

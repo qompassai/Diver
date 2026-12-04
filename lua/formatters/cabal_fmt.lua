@@ -15,19 +15,19 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'cabal-fmt',
-    args = {},
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = {
-        'cabal.project',
-        '.git',
-    },
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'cabal',
+	cmd = 'cabal-fmt',
+	args = {},
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = {
+		'cabal.project',
+		'.git',
+	},
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'cabal',
 }

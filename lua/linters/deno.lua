@@ -57,29 +57,29 @@ local SOURCE = 'deno'
 ---@param value any
 ---@return string?
 local function clean_message(value)
-    if type(value) ~= 'string' or value == '' then
-        return nil
-    end
+	if type(value) ~= 'string' or value == '' then
+		return nil
+	end
 
-    local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
+	local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    if #message > MESSAGE_LENGTH_MAX then
-        message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
-    end
+	if #message > MESSAGE_LENGTH_MAX then
+		message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
+	end
 
-    return message
+	return message
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 ---@param value any
@@ -87,77 +87,77 @@ end
 ---@param maximum integer
 ---@return integer?
 local function integer_in_range(value, minimum, maximum)
-    assert(minimum >= 0)
-    assert(maximum >= minimum)
+	assert(minimum >= 0)
+	assert(maximum >= minimum)
 
-    if type(value) ~= 'number' or value ~= floor(value) then
-        return nil
-    end
+	if type(value) ~= 'number' or value ~= floor(value) then
+		return nil
+	end
 
-    if value < minimum or value > maximum then
-        return nil
-    end
+	if value < minimum or value > maximum then
+		return nil
+	end
 
-    ---@cast value integer
-    return value
+	---@cast value integer
+	return value
 end
 
 ---@param position any
 ---@return integer row 0-based line.
 ---@return integer column 0-based column.
 local function parse_position(position)
-    local row = 0
-    local column = 0
+	local row = 0
+	local column = 0
 
-    if type(position) == 'table' then
-        -- Deno reports 1-based lines and 0-based columns.
-        row = integer_in_range(position.line, 1, 2147483647) or 1
-        row = row - 1
-        column = integer_in_range(position.col, 0, 2147483647) or 0
-    end
+	if type(position) == 'table' then
+		-- Deno reports 1-based lines and 0-based columns.
+		row = integer_in_range(position.line, 1, 2147483647) or 1
+		row = row - 1
+		column = integer_in_range(position.col, 0, 2147483647) or 0
+	end
 
-    return row, column
+	return row, column
 end
 
 ---@param item DenoDiagnostic
 ---@param severity integer
 ---@return vim.Diagnostic.Set?
 local function diagnostic_from_item(item, severity)
-    if type(item) ~= 'table' then
-        return nil
-    end
+	if type(item) ~= 'table' then
+		return nil
+	end
 
-    local message = clean_message(item.message)
-    if message == nil then
-        return nil
-    end
+	local message = clean_message(item.message)
+	if message == nil then
+		return nil
+	end
 
-    local hint = clean_message(item.hint)
-    if hint ~= nil then
-        message = message .. ' Hint: ' .. hint
-    end
+	local hint = clean_message(item.hint)
+	if hint ~= nil then
+		message = message .. ' Hint: ' .. hint
+	end
 
-    local range = item.range
-    local start_row, start_column = parse_position(type(range) == 'table' and range.start or nil)
-    local end_row, end_column = parse_position(type(range) == 'table' and range['end'] or nil)
+	local range = item.range
+	local start_row, start_column = parse_position(type(range) == 'table' and range.start or nil)
+	local end_row, end_column = parse_position(type(range) == 'table' and range['end'] or nil)
 
-    if end_row < start_row or (end_row == start_row and end_column < start_column) then
-        end_row = start_row
-        end_column = start_column
-    end
+	if end_row < start_row or (end_row == start_row and end_column < start_column) then
+		end_row = start_row
+		end_column = start_column
+	end
 
-    local code = type(item.code) == 'string' and item.code ~= '' and item.code or nil
+	local code = type(item.code) == 'string' and item.code ~= '' and item.code or nil
 
-    return {
-        code = code,
-        col = start_column,
-        end_col = max(end_column, start_column),
-        end_lnum = end_row,
-        lnum = start_row,
-        message = message,
-        severity = severity,
-        source = SOURCE,
-    }
+	return {
+		code = code,
+		col = start_column,
+		end_col = max(end_column, start_column),
+		end_lnum = end_row,
+		lnum = start_row,
+		message = message,
+		severity = severity,
+		source = SOURCE,
+	}
 end
 
 ---@param decoded table
@@ -165,65 +165,65 @@ end
 ---@param severity integer
 ---@param diagnostics vim.Diagnostic.Set[]
 local function append_group(decoded, key, severity, diagnostics)
-    local group = decoded[key]
-    if not vim.islist(group) then
-        return
-    end
+	local group = decoded[key]
+	if not vim.islist(group) then
+		return
+	end
 
-    for _, item in ipairs(group) do
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
+	for _, item in ipairs(group) do
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        local diagnostic_item = diagnostic_from_item(item, severity)
-        if diagnostic_item ~= nil then
-            diagnostics[#diagnostics + 1] = diagnostic_item
-        end
-    end
+		local diagnostic_item = diagnostic_from_item(item, severity)
+		if diagnostic_item ~= nil then
+			diagnostics[#diagnostics + 1] = diagnostic_item
+		end
+	end
 end
 
 ---@param output string
 ---@param _ LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, _)
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    if output == '' then
-        return diagnostics
-    end
+	if output == '' then
+		return diagnostics
+	end
 
-    assert(#output <= OUTPUT_BYTES_MAX, 'deno output exceeded maximum size')
+	assert(#output <= OUTPUT_BYTES_MAX, 'deno output exceeded maximum size')
 
-    local ok, decoded = pcall(vim.json.decode, output)
-    if not ok or type(decoded) ~= 'table' then
-        return diagnostics
-    end
+	local ok, decoded = pcall(vim.json.decode, output)
+	if not ok or type(decoded) ~= 'table' then
+		return diagnostics
+	end
 
-    append_group(decoded, 'diagnostics', WARN, diagnostics)
-    append_group(decoded, 'errors', ERROR, diagnostics)
+	append_group(decoded, 'diagnostics', WARN, diagnostics)
+	append_group(decoded, 'errors', ERROR, diagnostics)
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    -- Machine-readable output; the default human format is not parsed.
-    args = { 'lint', '--json' },
-    automatic = true,
-    cmd = 'deno',
-    cwd = cwd,
-    ignore_exitcode = true,
-    parser = parse,
-    root_markers = {
-        'deno.json',
-        'deno.jsonc',
-        '.git',
-    },
-    -- Reads the file from disk, so the runner refuses unsaved buffers.
-    stdin = false,
-    stream = 'stdout',
-    timeout = TIMEOUT_MS,
+	-- Machine-readable output; the default human format is not parsed.
+	args = { 'lint', '--json' },
+	automatic = true,
+	cmd = 'deno',
+	cwd = cwd,
+	ignore_exitcode = true,
+	parser = parse,
+	root_markers = {
+		'deno.json',
+		'deno.jsonc',
+		'.git',
+	},
+	-- Reads the file from disk, so the runner refuses unsaved buffers.
+	stdin = false,
+	stream = 'stdout',
+	timeout = TIMEOUT_MS,
 }

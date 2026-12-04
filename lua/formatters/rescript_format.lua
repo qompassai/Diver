@@ -11,28 +11,28 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'rescript' then
-        error('rescript_format requires the rescript filetype')
-    end
+	if context.filetype ~= 'rescript' then
+		error('rescript_format requires the rescript filetype')
+	end
 
-    local extension = context.filename:match('%.res[ci]?$') or '.res'
+	local extension = context.filename:match('%.res[ci]?$') or '.res'
 
-    return { 'format', '--stdin', extension }
+	return { 'format', '--stdin', extension }
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'rescript',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = nil,
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { 'rescript.json', 'bsconfig.json', '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'rescript',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = nil,
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { 'rescript.json', 'bsconfig.json', '.git' },
 }

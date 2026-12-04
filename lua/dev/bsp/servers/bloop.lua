@@ -17,47 +17,47 @@ local util = require('dev.bsp.servers.util')
 local M = {}
 
 local ROOT_MARKERS = {
-    '.bloop',
-    '.bsp',
+	'.bloop',
+	'.bsp',
 }
 
 ---@param root string
 ---@param preferred_name? string
 ---@return QompassBspConnection|nil, string|nil
 function M.connection(root, preferred_name)
-    return util.find_connection(root, preferred_name)
+	return util.find_connection(root, preferred_name)
 end
 
 ---@param connection QompassBspConnection
 ---@return boolean, string|nil
 function M.executable(connection)
-    if type(connection) ~= 'table' or type(connection.argv) ~= 'table' then
-        return false, 'The BSP connection is malformed'
-    end
+	if type(connection) ~= 'table' or type(connection.argv) ~= 'table' then
+		return false, 'The BSP connection is malformed'
+	end
 
-    return util.executable_from_argv(connection.argv)
+	return util.executable_from_argv(connection.argv)
 end
 
 ---@param root string
 ---@return boolean
 function M.is_bloop_project(root)
-    if type(root) ~= 'string' or root == '' then
-        return false
-    end
+	if type(root) ~= 'string' or root == '' then
+		return false
+	end
 
-    local stat = vim.uv.fs_stat(vim.fs.joinpath(root, '.bloop'))
-    return stat ~= nil and stat.type == 'directory'
+	local stat = vim.uv.fs_stat(vim.fs.joinpath(root, '.bloop'))
+	return stat ~= nil and stat.type == 'directory'
 end
 
 ---@return string[]
 function M.markers()
-    return vim.deepcopy(ROOT_MARKERS)
+	return vim.deepcopy(ROOT_MARKERS)
 end
 
 ---@param bufnr? integer
 ---@return string|nil
 function M.root(bufnr)
-    return util.root_from_markers(bufnr, ROOT_MARKERS)
+	return util.root_from_markers(bufnr, ROOT_MARKERS)
 end
 
 return M

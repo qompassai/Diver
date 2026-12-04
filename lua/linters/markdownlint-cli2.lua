@@ -30,8 +30,8 @@ local type = type
 local SOURCE = 'markdownlint-cli2'
 
 local SEVERITIES = {
-    error = ERROR,
-    warning = WARN,
+	error = ERROR,
+	warning = WARN,
 }
 
 -- stdin:3:28 error MD009/no-trailing-spaces Trailing spaces [...]
@@ -41,27 +41,27 @@ local LINE_PATTERN = '^.-:(%d+):(%d+)%s+(%w+)%s+([%w%-/]+)%s+(.+)$'
 ---@param value string
 ---@return string?
 local function clean_message(value)
-    assert(type(value) == 'string')
+	assert(type(value) == 'string')
 
-    local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
+	local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    if #message > MESSAGE_LENGTH_MAX then
-        message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
-    end
+	if #message > MESSAGE_LENGTH_MAX then
+		message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
+	end
 
-    return message
+	return message
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 ---@param value string
@@ -69,109 +69,109 @@ end
 ---@param maximum integer
 ---@return integer?
 local function integer_in_range(value, minimum, maximum)
-    assert(minimum >= 0)
-    assert(maximum >= minimum)
+	assert(minimum >= 0)
+	assert(maximum >= minimum)
 
-    local parsed = tonumber(value)
+	local parsed = tonumber(value)
 
-    if parsed == nil or parsed ~= floor(parsed) then
-        return nil
-    end
+	if parsed == nil or parsed ~= floor(parsed) then
+		return nil
+	end
 
-    if parsed < minimum or parsed > maximum then
-        return nil
-    end
+	if parsed < minimum or parsed > maximum then
+		return nil
+	end
 
-    ---@cast parsed integer
-    return parsed
+	---@cast parsed integer
+	return parsed
 end
 
 ---@param line string
 ---@return vim.Diagnostic.Set?
 local function parse_line(line)
-    assert(type(line) == 'string')
+	assert(type(line) == 'string')
 
-    if line == '' or #line > LINE_LENGTH_MAX then
-        return nil
-    end
+	if line == '' or #line > LINE_LENGTH_MAX then
+		return nil
+	end
 
-    local row, column, severity_word, rule, message = line:match(LINE_PATTERN)
+	local row, column, severity_word, rule, message = line:match(LINE_PATTERN)
 
-    if row == nil then
-        return nil
-    end
+	if row == nil then
+		return nil
+	end
 
-    local parsed_row = integer_in_range(row, 1, 2147483647)
-    local parsed_column = integer_in_range(column, 1, 2147483647)
-    local severity = SEVERITIES[severity_word]
-    local cleaned = clean_message(message)
+	local parsed_row = integer_in_range(row, 1, 2147483647)
+	local parsed_column = integer_in_range(column, 1, 2147483647)
+	local severity = SEVERITIES[severity_word]
+	local cleaned = clean_message(message)
 
-    if parsed_row == nil or parsed_column == nil or severity == nil or cleaned == nil then
-        return nil
-    end
+	if parsed_row == nil or parsed_column == nil or severity == nil or cleaned == nil then
+		return nil
+	end
 
-    return {
-        code = rule,
-        col = max(parsed_column - 1, 0),
-        end_col = parsed_column,
-        end_lnum = parsed_row - 1,
-        lnum = parsed_row - 1,
-        message = cleaned,
-        severity = severity,
-        source = SOURCE,
-    }
+	return {
+		code = rule,
+		col = max(parsed_column - 1, 0),
+		end_col = parsed_column,
+		end_lnum = parsed_row - 1,
+		lnum = parsed_row - 1,
+		message = cleaned,
+		severity = severity,
+		source = SOURCE,
+	}
 end
 
 ---@param output string
 ---@param _ LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, _)
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    if output == '' then
-        return diagnostics
-    end
+	if output == '' then
+		return diagnostics
+	end
 
-    assert(#output <= OUTPUT_BYTES_MAX, 'markdownlint-cli2 output exceeded maximum size')
+	assert(#output <= OUTPUT_BYTES_MAX, 'markdownlint-cli2 output exceeded maximum size')
 
-    for line in output:gmatch('[^\r\n]+') do
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
+	for line in output:gmatch('[^\r\n]+') do
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        local item = parse_line(line)
-        if item ~= nil then
-            diagnostics[#diagnostics + 1] = item
-        end
-    end
+		local item = parse_line(line)
+		if item ~= nil then
+			diagnostics[#diagnostics + 1] = item
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    append_fname = false,
-    args = {
-        -- Read the buffer from stdin.
-        '-',
-    },
-    automatic = true,
-    cmd = 'markdownlint-cli2',
-    cwd = cwd,
-    -- Exits 1 when it found problems; that is the normal diagnostic path.
-    ignore_exitcode = true,
-    parser = parse,
-    root_markers = {
-        '.markdownlint-cli2.jsonc',
-        '.markdownlint-cli2.yaml',
-        '.markdownlint.jsonc',
-        '.markdownlint.yaml',
-        '.git',
-    },
-    stdin = true,
-    stream = 'stdout',
-    timeout = TIMEOUT_MS,
+	append_fname = false,
+	args = {
+		-- Read the buffer from stdin.
+		'-',
+	},
+	automatic = true,
+	cmd = 'markdownlint-cli2',
+	cwd = cwd,
+	-- Exits 1 when it found problems; that is the normal diagnostic path.
+	ignore_exitcode = true,
+	parser = parse,
+	root_markers = {
+		'.markdownlint-cli2.jsonc',
+		'.markdownlint-cli2.yaml',
+		'.markdownlint.jsonc',
+		'.markdownlint.yaml',
+		'.git',
+	},
+	stdin = true,
+	stream = 'stdout',
+	timeout = TIMEOUT_MS,
 }

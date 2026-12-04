@@ -15,17 +15,17 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'bean-format',
-    args = {
-        '-',
-    },
-    mode = 'stdin',
-    output = 'stdout',
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'beancount',
+	cmd = 'bean-format',
+	args = {
+		'-',
+	},
+	mode = 'stdin',
+	output = 'stdout',
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'beancount',
 }

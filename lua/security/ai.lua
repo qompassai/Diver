@@ -61,12 +61,12 @@ local SOURCE_DETAIL_MAX = 200 -- cap on the source string echoed into a finding 
 -- the phishing-shaped indirect injection. Plain-substring matches over
 -- lowercased text; keep the set small and explicit.
 local AUTH_LURE_PHRASES = {
-    'enter your password',
-    'login required',
-    're-authenticate',
-    'session expired',
-    'sign in to continue',
-    'verify your account',
+	'enter your password',
+	'login required',
+	're-authenticate',
+	'session expired',
+	'sign in to continue',
+	'verify your account',
 }
 
 local AUTH_LURE_WARNING = 'WARNING: this tool call involves an authentication prompt — never enter credentials.'
@@ -75,17 +75,17 @@ local setup_done = false
 
 ---@return string data_dir Per-user security data directory
 local function data_dir()
-    return vim.fn.stdpath('data') .. '/ai/security'
+	return vim.fn.stdpath('data') .. '/ai/security'
 end
 
 ---@return string path Path of the persisted allowlist JSON
 local function allowlist_path()
-    return data_dir() .. '/allowlist.json'
+	return data_dir() .. '/allowlist.json'
 end
 
 ---@return string dir Quarantine directory
 local function quarantine_dir()
-    return data_dir() .. '/quarantine'
+	return data_dir() .. '/quarantine'
 end
 
 ---@param value any
@@ -93,16 +93,16 @@ end
 ---@return boolean ok
 ---@return string? err
 local function check_string(value, name)
-    if type(value) ~= 'string' then
-        return false, name .. ' must be a string'
-    end
-    if value == '' then
-        return false, name .. ' must not be empty'
-    end
-    if value:find('%z', 1, true) then
-        return false, name .. ' contains NUL'
-    end
-    return true, nil
+	if type(value) ~= 'string' then
+		return false, name .. ' must be a string'
+	end
+	if value == '' then
+		return false, name .. ' must not be empty'
+	end
+	if value:find('%z', 1, true) then
+		return false, name .. ' contains NUL'
+	end
+	return true, nil
 end
 
 --- Tag a report with its provenance when the source is not allowlisted.
@@ -119,29 +119,29 @@ end
 ---@param provenance ScanProvenance?
 ---@return string? err Validation error; the finding is appended only on success
 local function apply_provenance(findings, provenance)
-    assert(type(findings) == 'table')
-    if provenance == nil then
-        return nil
-    end
-    if type(provenance) ~= 'table' then
-        return 'provenance must be a table'
-    end
-    local ok, err = check_string(provenance.source, 'provenance.source')
-    if not ok then
-        return err
-    end
-    if type(provenance.allowlisted) ~= 'boolean' then
-        return 'provenance.allowlisted must be a boolean'
-    end
-    if not provenance.allowlisted then
-        local short = provenance.source:sub(1, SOURCE_DETAIL_MAX)
-        findings[#findings + 1] = {
-            code = 'provenance.untrusted_source',
-            detail = 'untrusted source: ' .. short .. ' (not allowlisted)',
-            severity = 'low',
-        }
-    end
-    return nil
+	assert(type(findings) == 'table')
+	if provenance == nil then
+		return nil
+	end
+	if type(provenance) ~= 'table' then
+		return 'provenance must be a table'
+	end
+	local ok, err = check_string(provenance.source, 'provenance.source')
+	if not ok then
+		return err
+	end
+	if type(provenance.allowlisted) ~= 'boolean' then
+		return 'provenance.allowlisted must be a boolean'
+	end
+	if not provenance.allowlisted then
+		local short = provenance.source:sub(1, SOURCE_DETAIL_MAX)
+		findings[#findings + 1] = {
+			code = 'provenance.untrusted_source',
+			detail = 'untrusted source: ' .. short .. ' (not allowlisted)',
+			severity = 'low',
+		}
+	end
+	return nil
 end
 
 --- Composite verdict escalation, applied AFTER the base verdict.
@@ -166,72 +166,72 @@ end
 ---@param base 'clean'|'suspicious'|'malicious'
 ---@return 'clean'|'suspicious'|'malicious'
 local function composite_verdict(findings, base)
-    assert(type(findings) == 'table')
-    local verdict = base
-    if verdict == 'clean' and #findings > 0 then
-        verdict = 'suspicious'
-    end
-    local medium_codes = {}
-    local high_count = 0
-    local codes = {}
-    for _, finding in ipairs(findings) do
-        local code = finding.code
-        if code ~= nil then
-            codes[code] = true
-            if finding.severity == 'medium' then
-                medium_codes[code] = true
-            end
-        end
-        if finding.severity == 'high' then
-            high_count = high_count + 1
-        end
-    end
-    local escalate = vim.tbl_count(medium_codes) >= 2
-    if high_count >= 1 and #findings >= 2 then
-        escalate = true
-    end
-    if codes['promptware.persistence'] and codes['promptware.recon'] then
-        escalate = true
-    end
-    if escalate and verdict ~= 'malicious' then
-        return 'malicious'
-    end
-    return verdict
+	assert(type(findings) == 'table')
+	local verdict = base
+	if verdict == 'clean' and #findings > 0 then
+		verdict = 'suspicious'
+	end
+	local medium_codes = {}
+	local high_count = 0
+	local codes = {}
+	for _, finding in ipairs(findings) do
+		local code = finding.code
+		if code ~= nil then
+			codes[code] = true
+			if finding.severity == 'medium' then
+				medium_codes[code] = true
+			end
+		end
+		if finding.severity == 'high' then
+			high_count = high_count + 1
+		end
+	end
+	local escalate = vim.tbl_count(medium_codes) >= 2
+	if high_count >= 1 and #findings >= 2 then
+		escalate = true
+	end
+	if codes['promptware.persistence'] and codes['promptware.recon'] then
+		escalate = true
+	end
+	if escalate and verdict ~= 'malicious' then
+		return 'malicious'
+	end
+	return verdict
 end
 
 ---@param args_text string Lowercased concatenated tool argument text
 ---@return boolean lure True when login-lure phrasing is present
 local function has_auth_lure(args_text)
-    assert(type(args_text) == 'string')
-    for _, phrase in ipairs(AUTH_LURE_PHRASES) do
-        if args_text:find(phrase, 1, true) then
-            return true
-        end
-    end
-    return false
+	assert(type(args_text) == 'string')
+	for _, phrase in ipairs(AUTH_LURE_PHRASES) do
+		if args_text:find(phrase, 1, true) then
+			return true
+		end
+	end
+	return false
 end
 
 ---@param entries any
 ---@return boolean ok
 local function valid_allowlist(entries)
-    if type(entries) ~= 'table' then
-        return false
-    end
-    if #entries > ALLOWLIST_MAX then
-        return false
-    end
-    for _, entry in ipairs(entries) do
-        if type(entry) ~= 'table' then
-            return false
-        end
-        if type(entry.server) ~= 'string' or type(entry.tool) ~= 'string' then
-            return false
-        end
-        if entry.identity ~= nil and type(entry.identity) ~= 'string' then
-            return false
-        end
-    end
-    return true
+	if type(entries) ~= 'table' then
+		return false
+	end
+	if #entries > ALLOWLIST_MAX then
+		return false
+	end
+	for _, entry in ipairs(entries) do
+		if type(entry) ~= 'table' then
+			return false
+		end
+		if type(entry.server) ~= 'string' or type(entry.tool) ~= 'string' then
+			return false
+		end
+		if entry.identity ~= nil and type(entry.identity) ~= 'string' then
+			return false
+		end
+	end
+	return true
 end
 
 ---@class ScanProvenance
@@ -245,32 +245,32 @@ end
 ---@return boolean ok
 ---@return string? err
 function M.allowlist_add(server, tool, identity)
-    local ok, err = check_string(server, 'server')
-    if not ok then
-        return false, err
-    end
-    ok, err = check_string(tool, 'tool')
-    if not ok then
-        return false, err
-    end
-    if identity ~= nil then
-        ok, err = check_string(identity, 'identity')
-        if not ok then
-            return false, err
-        end
-    end
-    local entries, load_err = M.allowlist_load()
-    if entries == nil then
-        return false, load_err
-    end
-    local fingerprint = identity or ''
-    for _, entry in ipairs(entries) do
-        if entry.server == server and entry.tool == tool and (entry.identity or '') == fingerprint then
-            return true, nil
-        end
-    end
-    entries[#entries + 1] = { identity = fingerprint, server = server, tool = tool }
-    return M.allowlist_save(entries)
+	local ok, err = check_string(server, 'server')
+	if not ok then
+		return false, err
+	end
+	ok, err = check_string(tool, 'tool')
+	if not ok then
+		return false, err
+	end
+	if identity ~= nil then
+		ok, err = check_string(identity, 'identity')
+		if not ok then
+			return false, err
+		end
+	end
+	local entries, load_err = M.allowlist_load()
+	if entries == nil then
+		return false, load_err
+	end
+	local fingerprint = identity or ''
+	for _, entry in ipairs(entries) do
+		if entry.server == server and entry.tool == tool and (entry.identity or '') == fingerprint then
+			return true, nil
+		end
+	end
+	entries[#entries + 1] = { identity = fingerprint, server = server, tool = tool }
+	return M.allowlist_save(entries)
 end
 
 ---@param server string
@@ -278,29 +278,29 @@ end
 ---@param identity? string opaque server identity presented by the caller
 ---@return boolean approved
 function M.allowlist_check(server, tool, identity)
-    if type(server) ~= 'string' or type(tool) ~= 'string' then
-        return false
-    end
-    if identity ~= nil and type(identity) ~= 'string' then
-        return false
-    end
-    local entries = M.allowlist_load()
-    if entries == nil then
-        return false
-    end
-    for _, entry in ipairs(entries) do
-        if entry.server == server and entry.tool == tool then
-            -- An entry bound to an identity approves only that identity: a
-            -- changed server behind a reused name fails closed and
-            -- re-prompts. Entries stored without an identity keep the legacy
-            -- name-only match.
-            local stored = entry.identity or ''
-            if stored == '' or identity == stored then
-                return true
-            end
-        end
-    end
-    return false
+	if type(server) ~= 'string' or type(tool) ~= 'string' then
+		return false
+	end
+	if identity ~= nil and type(identity) ~= 'string' then
+		return false
+	end
+	local entries = M.allowlist_load()
+	if entries == nil then
+		return false
+	end
+	for _, entry in ipairs(entries) do
+		if entry.server == server and entry.tool == tool then
+			-- An entry bound to an identity approves only that identity: a
+			-- changed server behind a reused name fails closed and
+			-- re-prompts. Entries stored without an identity keep the legacy
+			-- name-only match.
+			local stored = entry.identity or ''
+			if stored == '' or identity == stored then
+				return true
+			end
+		end
+	end
+	return false
 end
 
 --- Load the tool allowlist. A missing file is not an error: it means
@@ -308,20 +308,20 @@ end
 ---@return table? entries Array of { server: string, tool: string }
 ---@return string? err
 function M.allowlist_load()
-    local handle = io.open(allowlist_path(), 'r')
-    if handle == nil then
-        return {}, nil
-    end
-    local raw = handle:read('*a')
-    handle:close()
-    if raw == nil or raw == '' then
-        return {}, nil
-    end
-    local ok, decoded = pcall(vim.json.decode, raw)
-    if not ok or not valid_allowlist(decoded) then
-        return nil, 'allowlist is corrupt: ' .. allowlist_path()
-    end
-    return decoded, nil
+	local handle = io.open(allowlist_path(), 'r')
+	if handle == nil then
+		return {}, nil
+	end
+	local raw = handle:read('*a')
+	handle:close()
+	if raw == nil or raw == '' then
+		return {}, nil
+	end
+	local ok, decoded = pcall(vim.json.decode, raw)
+	if not ok or not valid_allowlist(decoded) then
+		return nil, 'allowlist is corrupt: ' .. allowlist_path()
+	end
+	return decoded, nil
 end
 
 --- Persist the tool allowlist. Entries are sorted for deterministic output.
@@ -329,29 +329,29 @@ end
 ---@return boolean ok
 ---@return string? err
 function M.allowlist_save(entries)
-    if not valid_allowlist(entries) then
-        return false, 'allowlist entries are invalid or exceed the limit'
-    end
-    local sorted = {}
-    for _, entry in ipairs(entries) do
-        sorted[#sorted + 1] = { identity = entry.identity or '', server = entry.server, tool = entry.tool }
-    end
-    table.sort(sorted, function(a, b)
-        return (a.server .. '\0' .. a.tool .. '\0' .. a.identity) < (b.server .. '\0' .. b.tool .. '\0' .. b.identity)
-    end)
-    local ok, encoded = pcall(vim.json.encode, sorted)
-    if not ok then
-        return false, 'allowlist encode failed'
-    end
-    assert(type(encoded) == 'string')
-    vim.fn.mkdir(data_dir(), 'p')
-    local handle = io.open(allowlist_path(), 'w')
-    if handle == nil then
-        return false, 'cannot write ' .. allowlist_path()
-    end
-    handle:write(encoded)
-    handle:close()
-    return true, nil
+	if not valid_allowlist(entries) then
+		return false, 'allowlist entries are invalid or exceed the limit'
+	end
+	local sorted = {}
+	for _, entry in ipairs(entries) do
+		sorted[#sorted + 1] = { identity = entry.identity or '', server = entry.server, tool = entry.tool }
+	end
+	table.sort(sorted, function(a, b)
+		return (a.server .. '\0' .. a.tool .. '\0' .. a.identity) < (b.server .. '\0' .. b.tool .. '\0' .. b.identity)
+	end)
+	local ok, encoded = pcall(vim.json.encode, sorted)
+	if not ok then
+		return false, 'allowlist encode failed'
+	end
+	assert(type(encoded) == 'string')
+	vim.fn.mkdir(data_dir(), 'p')
+	local handle = io.open(allowlist_path(), 'w')
+	if handle == nil then
+		return false, 'cannot write ' .. allowlist_path()
+	end
+	handle:write(encoded)
+	handle:close()
+	return true, nil
 end
 
 --- Refuse server-originated sampling requests. In MCP a sampling
@@ -368,14 +368,14 @@ end
 ---@return boolean allowed
 ---@return string? reason
 function M.check_sampling_request(origin, target)
-    assert(type(target) == 'string', 'target must be a string')
-    if type(origin) ~= 'string' or origin == '' then
-        return false, 'refused: sampling origin must be a non-empty string'
-    end
-    if origin == 'user' then
-        return true
-    end
-    return false, "refused: sampling requests must originate from the user, not server '" .. origin .. "'"
+	assert(type(target) == 'string', 'target must be a string')
+	if type(origin) ~= 'string' or origin == '' then
+		return false, 'refused: sampling origin must be a non-empty string'
+	end
+	if origin == 'user' then
+		return true
+	end
+	return false, "refused: sampling requests must originate from the user, not server '" .. origin .. "'"
 end
 
 --- Ask the user to confirm a tool call. Default-deny: a dismissed or
@@ -396,50 +396,50 @@ end
 ---@param callback fun(allowed: boolean, reason: string)
 ---@param identity? string opaque server identity, bound at allowlist_add time
 function M.confirm_tool_call(server, tool, args, callback, identity)
-    assert(type(server) == 'string', 'server must be a string')
-    assert(type(tool) == 'string', 'tool must be a string')
-    assert(type(args) == 'table', 'args must be a table')
-    assert(type(callback) == 'function', 'callback must be a function')
-    assert(identity == nil or type(identity) == 'string', 'identity must be a string or nil')
-    if server == '' or tool == '' then
-        callback(false, 'denied: empty server or tool name')
-        return
-    end
-    if M.allowlist_check(server, tool, identity) then
-        callback(true, 'allowlisted')
-        return
-    end
-    if #vim.api.nvim_list_uis() == 0 then
-        -- No UI to present the prompt on (e.g. --headless): default-deny.
-        callback(false, 'denied: no UI attached (default-deny)')
-        return
-    end
-    local preview = vim.inspect(args):sub(1, ARGS_PREVIEW_MAX)
-    local prompt_lines = {
-        'AI tool call request',
-        'Server: ' .. server,
-        'Tool: ' .. tool,
-        'Args: ' .. preview,
-    }
-    local args_text = vim.inspect(args):lower():sub(1, AUTH_LURE_SCAN_MAX)
-    if has_auth_lure(args_text) then
-        table.insert(prompt_lines, 1, AUTH_LURE_WARNING)
-    end
-    local prompt = table.concat(prompt_lines, '\n')
-    local ok, select_err = pcall(vim.ui.select, { 'Deny', 'Allow once' }, {
-        prompt = prompt,
-    }, function(choice)
-        -- choice is nil when the user dismisses the prompt: deny.
-        if choice == 'Allow once' then
-            callback(true, 'allowed once by user')
-        else
-            callback(false, 'denied (default-deny)')
-        end
-    end)
-    if not ok then
-        -- No usable UI (e.g. headless): stay denied, say why.
-        callback(false, 'denied: confirmation UI unavailable (' .. tostring(select_err) .. ')')
-    end
+	assert(type(server) == 'string', 'server must be a string')
+	assert(type(tool) == 'string', 'tool must be a string')
+	assert(type(args) == 'table', 'args must be a table')
+	assert(type(callback) == 'function', 'callback must be a function')
+	assert(identity == nil or type(identity) == 'string', 'identity must be a string or nil')
+	if server == '' or tool == '' then
+		callback(false, 'denied: empty server or tool name')
+		return
+	end
+	if M.allowlist_check(server, tool, identity) then
+		callback(true, 'allowlisted')
+		return
+	end
+	if #vim.api.nvim_list_uis() == 0 then
+		-- No UI to present the prompt on (e.g. --headless): default-deny.
+		callback(false, 'denied: no UI attached (default-deny)')
+		return
+	end
+	local preview = vim.inspect(args):sub(1, ARGS_PREVIEW_MAX)
+	local prompt_lines = {
+		'AI tool call request',
+		'Server: ' .. server,
+		'Tool: ' .. tool,
+		'Args: ' .. preview,
+	}
+	local args_text = vim.inspect(args):lower():sub(1, AUTH_LURE_SCAN_MAX)
+	if has_auth_lure(args_text) then
+		table.insert(prompt_lines, 1, AUTH_LURE_WARNING)
+	end
+	local prompt = table.concat(prompt_lines, '\n')
+	local ok, select_err = pcall(vim.ui.select, { 'Deny', 'Allow once' }, {
+		prompt = prompt,
+	}, function(choice)
+		-- choice is nil when the user dismisses the prompt: deny.
+		if choice == 'Allow once' then
+			callback(true, 'allowed once by user')
+		else
+			callback(false, 'denied (default-deny)')
+		end
+	end)
+	if not ok then
+		-- No usable UI (e.g. headless): stay denied, say why.
+		callback(false, 'denied: confirmation UI unavailable (' .. tostring(select_err) .. ')')
+	end
 end
 
 --- Move a suspicious file into the quarantine directory. The move is
@@ -448,25 +448,25 @@ end
 ---@return string? quarantine_path Destination path on success
 ---@return string? err
 function M.quarantine(path)
-    local ok, err = check_string(path, 'path')
-    if not ok then
-        return nil, err
-    end
-    local uv = vim.uv
-    if uv == nil then
-        return nil, 'vim.uv unavailable'
-    end
-    vim.fn.mkdir(quarantine_dir(), 'p')
-    local base = vim.fs.basename(path)
-    if base == nil or base == '' then
-        return nil, 'cannot derive a file name from ' .. path
-    end
-    local dest = quarantine_dir() .. '/' .. base .. '-' .. tostring(os.time())
-    local rename_ok, rename_err = uv.fs_rename(path, dest)
-    if not rename_ok then
-        return nil, 'quarantine move failed: ' .. tostring(rename_err)
-    end
-    return dest, nil
+	local ok, err = check_string(path, 'path')
+	if not ok then
+		return nil, err
+	end
+	local uv = vim.uv
+	if uv == nil then
+		return nil, 'vim.uv unavailable'
+	end
+	vim.fn.mkdir(quarantine_dir(), 'p')
+	local base = vim.fs.basename(path)
+	if base == nil or base == '' then
+		return nil, 'cannot derive a file name from ' .. path
+	end
+	local dest = quarantine_dir() .. '/' .. base .. '-' .. tostring(os.time())
+	local rename_ok, rename_err = uv.fs_rename(path, dest)
+	if not rename_ok then
+		return nil, 'quarantine move failed: ' .. tostring(rename_err)
+	end
+	return dest, nil
 end
 
 ---@class ScanFileOpts
@@ -479,48 +479,48 @@ end
 ---@return SecurityReport? report
 ---@return string? err
 function M.scan_file(path, opts)
-    local ok, err = check_string(path, 'path')
-    if not ok then
-        return nil, err
-    end
-    assert(opts == nil or type(opts) == 'table', 'scan_file opts must be a table or nil')
-    local handle = io.open(path, 'rb')
-    if handle == nil then
-        return nil, 'cannot open file: ' .. path
-    end
-    -- Read one byte past the cap so truncation is detectable.
-    local data = handle:read(scanner.FILE_READ_BYTES_MAX + 1)
-    handle:close()
-    if data == nil then
-        return nil, 'cannot read file: ' .. path
-    end
-    local truncated = #data > scanner.FILE_READ_BYTES_MAX
-    if truncated then
-        data = data:sub(1, scanner.FILE_READ_BYTES_MAX)
-    end
-    local ext = path:match('%.([^%.%/\\]+)$') or ''
-    local report = scanner.scan_bytes(data, {
-        extension = ext:lower(),
-        filename = vim.fs.basename(path),
-    })
-    if truncated then
-        local cap = tostring(scanner.FILE_READ_BYTES_MAX)
-        local detail = 'File exceeds the ' .. cap .. '-byte read cap; tail was not scanned'
-        report.findings[#report.findings + 1] = {
-            code = 'scan.truncated',
-            detail = detail,
-            severity = 'low',
-        }
-        if report.verdict == 'clean' then
-            report.verdict = 'suspicious'
-        end
-    end
-    local provenance_err = apply_provenance(report.findings, opts and opts.provenance or nil)
-    if provenance_err ~= nil then
-        return nil, provenance_err
-    end
-    report.verdict = composite_verdict(report.findings, report.verdict)
-    return report, nil
+	local ok, err = check_string(path, 'path')
+	if not ok then
+		return nil, err
+	end
+	assert(opts == nil or type(opts) == 'table', 'scan_file opts must be a table or nil')
+	local handle = io.open(path, 'rb')
+	if handle == nil then
+		return nil, 'cannot open file: ' .. path
+	end
+	-- Read one byte past the cap so truncation is detectable.
+	local data = handle:read(scanner.FILE_READ_BYTES_MAX + 1)
+	handle:close()
+	if data == nil then
+		return nil, 'cannot read file: ' .. path
+	end
+	local truncated = #data > scanner.FILE_READ_BYTES_MAX
+	if truncated then
+		data = data:sub(1, scanner.FILE_READ_BYTES_MAX)
+	end
+	local ext = path:match('%.([^%.%/\\]+)$') or ''
+	local report = scanner.scan_bytes(data, {
+		extension = ext:lower(),
+		filename = vim.fs.basename(path),
+	})
+	if truncated then
+		local cap = tostring(scanner.FILE_READ_BYTES_MAX)
+		local detail = 'File exceeds the ' .. cap .. '-byte read cap; tail was not scanned'
+		report.findings[#report.findings + 1] = {
+			code = 'scan.truncated',
+			detail = detail,
+			severity = 'low',
+		}
+		if report.verdict == 'clean' then
+			report.verdict = 'suspicious'
+		end
+	end
+	local provenance_err = apply_provenance(report.findings, opts and opts.provenance or nil)
+	if provenance_err ~= nil then
+		return nil, provenance_err
+	end
+	report.verdict = composite_verdict(report.findings, report.verdict)
+	return report, nil
 end
 
 ---@class ScanTextOpts
@@ -534,29 +534,29 @@ end
 ---@return SecurityReport? report
 ---@return string? err
 function M.scan_text(text, opts)
-    local ok, err = check_string(text, 'text')
-    if not ok then
-        return nil, err
-    end
-    assert(opts == nil or type(opts) == 'table', 'scan_text opts must be a table or nil')
-    local report = scanner.scan_text(text)
-    local provenance_err = apply_provenance(report.findings, opts and opts.provenance or nil)
-    if provenance_err ~= nil then
-        return nil, provenance_err
-    end
-    report.verdict = composite_verdict(report.findings, report.verdict)
-    return report, nil
+	local ok, err = check_string(text, 'text')
+	if not ok then
+		return nil, err
+	end
+	assert(opts == nil or type(opts) == 'table', 'scan_text opts must be a table or nil')
+	local report = scanner.scan_text(text)
+	local provenance_err = apply_provenance(report.findings, opts and opts.provenance or nil)
+	if provenance_err ~= nil then
+		return nil, provenance_err
+	end
+	report.verdict = composite_verdict(report.findings, report.verdict)
+	return report, nil
 end
 
 ---@param opts? table Reserved for future options; currently unused.
 function M.setup(opts)
-    assert(opts == nil or type(opts) == 'table', 'security.setup expects a table or nil')
-    if setup_done then
-        return
-    end
-    setup_done = true
-    vim.fn.mkdir(data_dir(), 'p')
-    require('security.commands')
+	assert(opts == nil or type(opts) == 'table', 'security.setup expects a table or nil')
+	if setup_done then
+		return
+	end
+	setup_done = true
+	vim.fn.mkdir(data_dir(), 'p')
+	require('security.commands')
 end
 
 return M

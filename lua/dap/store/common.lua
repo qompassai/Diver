@@ -51,71 +51,71 @@ local M = {}
 ---@param cwd? string
 ---@return string?
 function M.git_branch(cwd)
-    if vim.fn.executable('git') ~= 1 then
-        return nil
-    end
+	if vim.fn.executable('git') ~= 1 then
+		return nil
+	end
 
-    local branch_obj = vim.system({
-        'git',
-        '-C',
-        cwd or vim.fn.getcwd(),
-        'branch',
-        '--show-current',
-    }, {
-        text = true,
-    })
-    ---@cast branch_obj vim.SystemObj
-    local result = branch_obj:wait(1000)
+	local branch_obj = vim.system({
+		'git',
+		'-C',
+		cwd or vim.fn.getcwd(),
+		'branch',
+		'--show-current',
+	}, {
+		text = true,
+	})
+	---@cast branch_obj vim.SystemObj
+	local result = branch_obj:wait(1000)
 
-    if result.code ~= 0 then
-        return nil
-    end
+	if result.code ~= 0 then
+		return nil
+	end
 
-    local branch = vim.trim(result.stdout or '')
-    return branch ~= '' and branch or nil
+	local branch = vim.trim(result.stdout or '')
+	return branch ~= '' and branch or nil
 end
 ---@param cwd? string
 ---@return string?
 function M.git_commit(cwd)
-    if vim.fn.executable('git') ~= 1 then
-        return nil
-    end
+	if vim.fn.executable('git') ~= 1 then
+		return nil
+	end
 
-    local commit_obj = vim.system({
-        'git',
-        '-C',
-        cwd or vim.fn.getcwd(),
-        'rev-parse',
-        'HEAD',
-    }, {
-        text = true,
-    })
-    ---@cast commit_obj vim.SystemObj
-    local result = commit_obj:wait(1000)
+	local commit_obj = vim.system({
+		'git',
+		'-C',
+		cwd or vim.fn.getcwd(),
+		'rev-parse',
+		'HEAD',
+	}, {
+		text = true,
+	})
+	---@cast commit_obj vim.SystemObj
+	local result = commit_obj:wait(1000)
 
-    if result.code ~= 0 then
-        return nil
-    end
+	if result.code ~= 0 then
+		return nil
+	end
 
-    return vim.trim(result.stdout or '')
+	return vim.trim(result.stdout or '')
 end
 
 ---@return string
 function M.hostname()
-    return uv.os_gethostname() or 'unknown'
+	return uv.os_gethostname() or 'unknown'
 end
 
 ---@param seed? string
 ---@return string
 function M.id(seed)
-    local material = table.concat({
-        seed or '',
-        tostring(uv.hrtime()),
-        tostring(math.random()),
-        tostring(vim.fn.getpid()),
-    }, '\0')
+	local material = table.concat({
+		seed or '',
+		tostring(uv.hrtime()),
+		tostring(math.random()),
+		tostring(vim.fn.getpid()),
+	}, '\0')
 
-    return vim.fn.sha256(material):sub(1, 32)
+	return vim.fn.sha256(material):sub(1, 32)
 end
 
 --- Encode a value as JSON for storage in a TEXT column. Returns nil and an
@@ -125,11 +125,11 @@ end
 ---@return string? encoded JSON as a SQL literal
 ---@return string? err encode or literal error
 function M.json(value)
-    local ok, encoded = pcall(vim.json.encode, value or {})
-    if not ok then
-        return nil, 'failed to encode JSON: ' .. tostring(encoded)
-    end
-    return M.literal(encoded)
+	local ok, encoded = pcall(vim.json.encode, value or {})
+	if not ok then
+		return nil, 'failed to encode JSON: ' .. tostring(encoded)
+	end
+	return M.literal(encoded)
 end
 
 --- Escape a Lua value as a SQL literal. Accepts only nil, booleans, finite
@@ -139,32 +139,32 @@ end
 ---@return string? literal SQL-safe representation
 ---@return string?
 function M.literal(value)
-    if value == nil then
-        return 'NULL'
-    end
+	if value == nil then
+		return 'NULL'
+	end
 
-    if type(value) == 'boolean' then
-        return value and 'TRUE' or 'FALSE'
-    end
+	if type(value) == 'boolean' then
+		return value and 'TRUE' or 'FALSE'
+	end
 
-    if type(value) == 'number' then
-        if value ~= value or value == math.huge or value == -math.huge then
-            return nil, 'non-finite SQL number'
-        end
-        return tostring(value)
-    end
+	if type(value) == 'number' then
+		if value ~= value or value == math.huge or value == -math.huge then
+			return nil, 'non-finite SQL number'
+		end
+		return tostring(value)
+	end
 
-    if type(value) == 'string' then
-        return "'" .. value:gsub("'", "''") .. "'"
-    end
+	if type(value) == 'string' then
+		return "'" .. value:gsub("'", "''") .. "'"
+	end
 
-    return nil, 'cannot serialize value of type ' .. type(value)
+	return nil, 'cannot serialize value of type ' .. type(value)
 end
 
 ---@param root string
 ---@return string
 function M.project_id(root)
-    return vim.fn.sha256(vim.fs.normalize(root)):sub(1, 32)
+	return vim.fn.sha256(vim.fs.normalize(root)):sub(1, 32)
 end
 
 return M

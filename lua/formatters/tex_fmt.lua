@@ -22,9 +22,9 @@ local TEX_FMT_WIDTH = 100
 
 ---@type TexFmtConfig
 local CONFIG = {
-    width = TEX_FMT_WIDTH,
-    indent = TEX_FMT_INDENT,
-    no_config = true,
+	width = TEX_FMT_WIDTH,
+	indent = TEX_FMT_INDENT,
+	no_config = true,
 }
 
 assert(CONFIG.width > 0 and CONFIG.width <= 1000, 'tex_fmt: width must be within 1..1000 columns')
@@ -33,38 +33,38 @@ assert(CONFIG.indent > 0 and CONFIG.indent <= 16, 'tex_fmt: indent must be withi
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if not TEX_FILETYPES[context.filetype] then
-        error('tex_fmt requires a TeX filetype (tex, latex, plaintex)')
-    end
+	if not TEX_FILETYPES[context.filetype] then
+		error('tex_fmt requires a TeX filetype (tex, latex, plaintex)')
+	end
 
-    local args = {
-        '--stdin',
-        '--tabsize',
-        tostring(CONFIG.indent),
-        '--wraplen',
-        tostring(CONFIG.width),
-    }
+	local args = {
+		'--stdin',
+		'--tabsize',
+		tostring(CONFIG.indent),
+		'--wraplen',
+		tostring(CONFIG.width),
+	}
 
-    if CONFIG.no_config then
-        args[#args + 1] = '--noconfig'
-    end
+	if CONFIG.no_config then
+		args[#args + 1] = '--noconfig'
+	end
 
-    return args
+	return args
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'tex-fmt',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = nil,
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'tex-fmt',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = nil,
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { '.git' },
 }

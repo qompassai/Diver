@@ -20,32 +20,32 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    assert(context.filename ~= '', 'Cookstyle requires a filename for configuration/exclusions')
-    return {
-        '--autocorrect',
-        '--force-exclusion',
-        '--no-color',
-        '--stderr',
-        '--format',
-        'progress',
-        '--stdin',
-        context.filename,
-    }
+	assert(context.filename ~= '', 'Cookstyle requires a filename for configuration/exclusions')
+	return {
+		'--autocorrect',
+		'--force-exclusion',
+		'--no-color',
+		'--stderr',
+		'--format',
+		'progress',
+		'--stdin',
+		context.filename,
+	}
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'cookstyle',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = {
-        '.rubocop.yml',
-        'Gemfile',
-        '.git',
-    },
-    exit_codes = { 0, 1 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'rb',
+	cmd = 'cookstyle',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = {
+		'.rubocop.yml',
+		'Gemfile',
+		'.git',
+	},
+	exit_codes = { 0, 1 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'rb',
 }

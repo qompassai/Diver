@@ -12,26 +12,26 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'gleam' then
-        error('gleam_format requires the gleam filetype')
-    end
+	if context.filetype ~= 'gleam' then
+		error('gleam_format requires the gleam filetype')
+	end
 
-    return { 'format', '--stdin' }
+	return { 'format', '--stdin' }
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'gleam',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = nil,
-    env = {},
-    root_markers = { 'gleam.toml', '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = nil,
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'gleam',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = nil,
+	env = {},
+	root_markers = { 'gleam.toml', '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = nil,
+	decode = nil,
+	pre_transform = nil,
 }

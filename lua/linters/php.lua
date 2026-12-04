@@ -38,155 +38,155 @@ local LINE_PATTERN = '^PHP%s+[%w%s]*[Ee]rror:%s*(.+)%s+in%s+.+%s+on%s+line%s+(%d
 ---@param maximum integer
 ---@return integer?
 local function integer_in_range(value, minimum, maximum)
-    assert(minimum >= 0)
-    assert(maximum >= minimum)
+	assert(minimum >= 0)
+	assert(maximum >= minimum)
 
-    local parsed = tonumber(value)
+	local parsed = tonumber(value)
 
-    if parsed == nil or parsed ~= floor(parsed) then
-        return nil
-    end
+	if parsed == nil or parsed ~= floor(parsed) then
+		return nil
+	end
 
-    if parsed < minimum or parsed > maximum then
-        return nil
-    end
+	if parsed < minimum or parsed > maximum then
+		return nil
+	end
 
-    ---@cast parsed integer
-    return parsed
+	---@cast parsed integer
+	return parsed
 end
 
 ---@param value string
 ---@return string?
 local function clean_message(value)
-    assert(type(value) == 'string')
+	assert(type(value) == 'string')
 
-    local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
+	local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    if #message > MESSAGE_LENGTH_MAX then
-        message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
-    end
+	if #message > MESSAGE_LENGTH_MAX then
+		message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
+	end
 
-    return message
+	return message
 end
 
 ---@param line string
 ---@return vim.Diagnostic.Set?
 local function parse_line(line)
-    assert(type(line) == 'string')
+	assert(type(line) == 'string')
 
-    if line == '' or #line > LINE_LENGTH_MAX then
-        return nil
-    end
+	if line == '' or #line > LINE_LENGTH_MAX then
+		return nil
+	end
 
-    -- Skip the "No syntax errors detected" trailer.
-    if line:find('No syntax errors detected', 1, true) ~= nil then
-        return nil
-    end
+	-- Skip the "No syntax errors detected" trailer.
+	if line:find('No syntax errors detected', 1, true) ~= nil then
+		return nil
+	end
 
-    local message, row = line:match(LINE_PATTERN)
+	local message, row = line:match(LINE_PATTERN)
 
-    if message == nil or row == nil then
-        return nil
-    end
+	if message == nil or row == nil then
+		return nil
+	end
 
-    local parsed_row = integer_in_range(row, 1, 2147483647)
-    local cleaned = clean_message(message)
+	local parsed_row = integer_in_range(row, 1, 2147483647)
+	local cleaned = clean_message(message)
 
-    if parsed_row == nil or cleaned == nil then
-        return nil
-    end
+	if parsed_row == nil or cleaned == nil then
+		return nil
+	end
 
-    -- PHP reports a line but no column; do not invent precision.
-    return {
-        lnum = parsed_row - 1,
-        end_lnum = parsed_row - 1,
-        col = 0,
-        end_col = 1,
-        severity = ERROR,
-        source = SOURCE,
-        code = 'syntax',
-        message = cleaned,
-    }
+	-- PHP reports a line but no column; do not invent precision.
+	return {
+		lnum = parsed_row - 1,
+		end_lnum = parsed_row - 1,
+		col = 0,
+		end_col = 1,
+		severity = ERROR,
+		source = SOURCE,
+		code = 'syntax',
+		message = cleaned,
+	}
 end
 
 ---@param output string
 ---@param _ LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, _)
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    if output == '' then
-        return diagnostics
-    end
+	if output == '' then
+		return diagnostics
+	end
 
-    assert(#output <= OUTPUT_BYTES_MAX, 'php output exceeded maximum size')
+	assert(#output <= OUTPUT_BYTES_MAX, 'php output exceeded maximum size')
 
-    for line in output:gmatch('[^\r\n]+') do
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
+	for line in output:gmatch('[^\r\n]+') do
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        local item = parse_line(line)
-        if item ~= nil then
-            diagnostics[#diagnostics + 1] = item
-        end
-    end
+		local item = parse_line(line)
+		if item ~= nil then
+			diagnostics[#diagnostics + 1] = item
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 return ---@type Linter
 {
 
-    append_fname = false,
+	append_fname = false,
 
-    args = {
-        -- Lint only; never execute the code.
-        '-l',
-        -- Make sure the error is printed even if php.ini hides it.
-        '-d',
-        'display_errors=1',
-        -- Report every mistake, not just the default subset.
-        '-d',
-        'error_reporting=E_ALL',
-        -- Read the buffer from stdin.
-        '-',
-    },
-    automatic = true,
+	args = {
+		-- Lint only; never execute the code.
+		'-l',
+		-- Make sure the error is printed even if php.ini hides it.
+		'-d',
+		'display_errors=1',
+		-- Report every mistake, not just the default subset.
+		'-d',
+		'error_reporting=E_ALL',
+		-- Read the buffer from stdin.
+		'-',
+	},
+	automatic = true,
 
-    cmd = 'php',
+	cmd = 'php',
 
-    cwd = cwd,
+	cwd = cwd,
 
-    -- A syntax error exits nonzero; that is the normal diagnostic path.
-    ignore_exitcode = true,
+	-- A syntax error exits nonzero; that is the normal diagnostic path.
+	ignore_exitcode = true,
 
-    parser = parse,
+	parser = parse,
 
-    root_markers = {
-        'composer.json',
-        '.git',
-    },
+	root_markers = {
+		'composer.json',
+		'.git',
+	},
 
-    stdin = true,
+	stdin = true,
 
-    -- PHP writes lint errors to stderr.
-    stream = 'stderr',
+	-- PHP writes lint errors to stderr.
+	stream = 'stderr',
 
-    timeout = TIMEOUT_MS,
+	timeout = TIMEOUT_MS,
 }

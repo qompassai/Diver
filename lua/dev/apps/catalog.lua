@@ -17,48 +17,48 @@
 
 ---@type table<string, DevAppSpec>
 local catalog = {
-    btop = {
-        cmd = { 'btop' },
-        desc = 'Resource monitor (CPU, memory, disks, network)',
-        kind = 'float',
-    },
-    discordo = {
-        cmd = { 'discordo' },
-        desc = 'Terminal Discord client',
-        kind = 'tab',
-    },
-    ipython = {
-        cmd = { 'ipython' },
-        desc = 'Interactive Python shell',
-        kind = 'split',
-        ctx = 'root',
-    },
-    irssi = {
-        cmd = { 'irssi' },
-        desc = 'Terminal IRC client',
-        kind = 'tab',
-    },
-    jupyter = {
-        cmd = { 'jupyter', 'console' },
-        desc = 'Jupyter console in the terminal',
-        kind = 'split',
-        ctx = 'root',
-    },
-    khal = {
-        cmd = { 'khal', 'interactive' },
-        desc = 'Terminal calendar',
-        kind = 'float',
-    },
-    lynx = {
-        cmd = { 'lynx' },
-        desc = 'Terminal web browser',
-        kind = 'tab',
-    },
-    neomutt = {
-        cmd = { 'neomutt' },
-        desc = 'Terminal email client',
-        kind = 'tab',
-    },
+	btop = {
+		cmd = { 'btop' },
+		desc = 'Resource monitor (CPU, memory, disks, network)',
+		kind = 'float',
+	},
+	discordo = {
+		cmd = { 'discordo' },
+		desc = 'Terminal Discord client',
+		kind = 'tab',
+	},
+	ipython = {
+		cmd = { 'ipython' },
+		desc = 'Interactive Python shell',
+		kind = 'split',
+		ctx = 'root',
+	},
+	irssi = {
+		cmd = { 'irssi' },
+		desc = 'Terminal IRC client',
+		kind = 'tab',
+	},
+	jupyter = {
+		cmd = { 'jupyter', 'console' },
+		desc = 'Jupyter console in the terminal',
+		kind = 'split',
+		ctx = 'root',
+	},
+	khal = {
+		cmd = { 'khal', 'interactive' },
+		desc = 'Terminal calendar',
+		kind = 'float',
+	},
+	lynx = {
+		cmd = { 'lynx' },
+		desc = 'Terminal web browser',
+		kind = 'tab',
+	},
+	neomutt = {
+		cmd = { 'neomutt' },
+		desc = 'Terminal email client',
+		kind = 'tab',
+	},
 }
 
 return catalog

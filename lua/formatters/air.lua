@@ -16,43 +16,43 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    assert(context.filename ~= '', 'air requires a filename for --stdin-file-path')
-    return {
-        'format',
-        '--stdin-file-path',
-        context.filename,
-    }
+	assert(context.filename ~= '', 'air requires a filename for --stdin-file-path')
+	return {
+		'format',
+		'--stdin-file-path',
+		context.filename,
+	}
 end
 
 ---@param context FormatterContext
 ---@return string
 local function working_directory(context)
-    if context.filename ~= '' then
-        local directory = vim.fs.dirname(context.filename)
-        if directory then
-            return directory
-        end
-    end
-    return context.root
+	if context.filename ~= '' then
+		local directory = vim.fs.dirname(context.filename)
+		if directory then
+			return directory
+		end
+	end
+	return context.root
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'air',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = working_directory,
-    root_markers = {
-        'air.toml',
-        'DESCRIPTION',
-        '.git',
-    },
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'R',
+	cmd = 'air',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = working_directory,
+	root_markers = {
+		'air.toml',
+		'DESCRIPTION',
+		'.git',
+	},
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'R',
 }

@@ -34,86 +34,86 @@ local LINE_BYTES_MAX = 8 * 1024 * 1024
 ---@param argv string[]?
 ---@return McpStdioHandle
 function M.main(argv)
-    assert(vim ~= nil, 'mcp-server headless entry requires Neovim')
-    argv = argv or {}
-    local roots = {}
-    local i = 1
-    while i <= #argv do
-        if argv[i] == '--root' and type(argv[i + 1]) == 'string' then
-            roots[#roots + 1] = argv[i + 1]
-            i = i + 2
-        else
-            i = i + 1
-        end
-    end
-    local policy = require('ai.mcp.server.policy')
-    local tools = require('ai.mcp.server.tools')
-    local protocol = require('ai.mcp.server.protocol')
-    policy.setup({ roots = roots })
-    tools.setup()
-    local deps = M.real_deps()
-    local server = protocol.new({
-        json = vim.json,
-        write = function(line)
-            deps.write_stdout(line)
-        end,
-        tools = tools,
-        on_log = function(level, message)
-            deps.log_stderr('mcp-server [' .. level .. ']: ' .. message)
-        end,
-    })
-    -- NOTE (unverified in this environment): whether `nvim --headless -l`
-    -- keeps the uv loop alive for the stdin pipe, and how a closed stdin
-    -- surfaces there, needs a runtime probe on real hardware.
-    return M.start(server, deps)
+	assert(vim ~= nil, 'mcp-server headless entry requires Neovim')
+	argv = argv or {}
+	local roots = {}
+	local i = 1
+	while i <= #argv do
+		if argv[i] == '--root' and type(argv[i + 1]) == 'string' then
+			roots[#roots + 1] = argv[i + 1]
+			i = i + 2
+		else
+			i = i + 1
+		end
+	end
+	local policy = require('ai.mcp.server.policy')
+	local tools = require('ai.mcp.server.tools')
+	local protocol = require('ai.mcp.server.protocol')
+	policy.setup({ roots = roots })
+	tools.setup()
+	local deps = M.real_deps()
+	local server = protocol.new({
+		json = vim.json,
+		write = function(line)
+			deps.write_stdout(line)
+		end,
+		tools = tools,
+		on_log = function(level, message)
+			deps.log_stderr('mcp-server [' .. level .. ']: ' .. message)
+		end,
+	})
+	-- NOTE (unverified in this environment): whether `nvim --headless -l`
+	-- keeps the uv loop alive for the stdin pipe, and how a closed stdin
+	-- surfaces there, needs a runtime probe on real hardware.
+	return M.start(server, deps)
 end
 
 -- Real vim.uv-backed deps. Asserts Neovim; never called from tests.
 ---@return McpStdioDeps
 function M.real_deps()
-    assert(vim ~= nil and vim.uv ~= nil, 'real stdio deps require Neovim')
-    local uv = vim.uv
-    local deps = {}
+	assert(vim ~= nil and vim.uv ~= nil, 'real stdio deps require Neovim')
+	local uv = vim.uv
+	local deps = {}
 
-    function deps.open_stdin(on_data, on_eof)
-        local stdin = uv.new_pipe(false)
-        assert(stdin ~= nil, 'cannot create stdin pipe')
-        local ok, err = pcall(stdin.open, stdin, 0)
-        assert(ok, 'cannot open stdin pipe: ' .. tostring(err))
-        stdin:read_start(function(read_err, data)
-            if read_err ~= nil then
-                io.stderr:write('mcp-server: stdin read error: ' .. tostring(read_err) .. '\n')
-                on_eof()
-                return
-            end
-            if data == nil then
-                on_eof()
-                return
-            end
-            on_data(data)
-        end)
-        return stdin
-    end
+	function deps.open_stdin(on_data, on_eof)
+		local stdin = uv.new_pipe(false)
+		assert(stdin ~= nil, 'cannot create stdin pipe')
+		local ok, err = pcall(stdin.open, stdin, 0)
+		assert(ok, 'cannot open stdin pipe: ' .. tostring(err))
+		stdin:read_start(function(read_err, data)
+			if read_err ~= nil then
+				io.stderr:write('mcp-server: stdin read error: ' .. tostring(read_err) .. '\n')
+				on_eof()
+				return
+			end
+			if data == nil then
+				on_eof()
+				return
+			end
+			on_data(data)
+		end)
+		return stdin
+	end
 
-    local stdout = uv.new_pipe(false)
-    assert(stdout ~= nil, 'cannot create stdout pipe')
-    local ok, err = pcall(stdout.open, stdout, 1)
-    assert(ok, 'cannot open stdout pipe: ' .. tostring(err))
+	local stdout = uv.new_pipe(false)
+	assert(stdout ~= nil, 'cannot create stdout pipe')
+	local ok, err = pcall(stdout.open, stdout, 1)
+	assert(ok, 'cannot open stdout pipe: ' .. tostring(err))
 
-    function deps.write_stdout(line)
-        -- A failed stdout write means we cannot answer; never crash on it.
-        pcall(stdout.write, stdout, line .. '\n')
-    end
+	function deps.write_stdout(line)
+		-- A failed stdout write means we cannot answer; never crash on it.
+		pcall(stdout.write, stdout, line .. '\n')
+	end
 
-    function deps.log_stderr(message)
-        io.stderr:write(message .. '\n')
-    end
+	function deps.log_stderr(message)
+		io.stderr:write(message .. '\n')
+	end
 
-    function deps.exit(code)
-        os.exit(code, true)
-    end
+	function deps.exit(code)
+		os.exit(code, true)
+	end
 
-    return deps
+	return deps
 end
 
 -- Start pumping stdin lines into the protocol server. Returns an
@@ -123,73 +123,73 @@ end
 ---@param deps McpStdioDeps
 ---@return McpStdioHandle
 function M.start(server, deps)
-    assert(type(server) == 'table' and type(server.handle_line) == 'function', 'server required')
-    assert(type(deps) == 'table', 'deps required')
-    assert(type(deps.open_stdin) == 'function', 'deps.open_stdin required')
-    assert(type(deps.write_stdout) == 'function', 'deps.write_stdout required')
-    assert(type(deps.log_stderr) == 'function', 'deps.log_stderr required')
-    assert(type(deps.exit) == 'function', 'deps.exit required')
+	assert(type(server) == 'table' and type(server.handle_line) == 'function', 'server required')
+	assert(type(deps) == 'table', 'deps required')
+	assert(type(deps.open_stdin) == 'function', 'deps.open_stdin required')
+	assert(type(deps.write_stdout) == 'function', 'deps.write_stdout required')
+	assert(type(deps.log_stderr) == 'function', 'deps.log_stderr required')
+	assert(type(deps.exit) == 'function', 'deps.exit required')
 
-    local buffer = ''
-    local stopped = false
-    -- Always assigned before handle is returned (or the early-return path
-    -- takes a different handle), so no initializer is needed.
-    local stdin_handle
+	local buffer = ''
+	local stopped = false
+	-- Always assigned before handle is returned (or the early-return path
+	-- takes a different handle), so no initializer is needed.
+	local stdin_handle
 
-    local function on_data(data)
-        if stopped or data == nil or data == '' then
-            return
-        end
-        buffer = buffer .. data
-        while true do
-            local newline = buffer:find('\n', 1, true)
-            if newline == nil then
-                break
-            end
-            local line = buffer:sub(1, newline - 1):gsub('\r$', '')
-            buffer = buffer:sub(newline + 1)
-            if #line > LINE_BYTES_MAX then
-                deps.log_stderr('mcp-server: dropped oversized line (' .. #line .. ' bytes)')
-            else
-                server:handle_line(line)
-            end
-        end
-        -- A peer that never sends a newline cannot grow the buffer forever.
-        if #buffer > LINE_BYTES_MAX then
-            deps.log_stderr('mcp-server: dropped oversized partial line')
-            buffer = ''
-        end
-    end
+	local function on_data(data)
+		if stopped or data == nil or data == '' then
+			return
+		end
+		buffer = buffer .. data
+		while true do
+			local newline = buffer:find('\n', 1, true)
+			if newline == nil then
+				break
+			end
+			local line = buffer:sub(1, newline - 1):gsub('\r$', '')
+			buffer = buffer:sub(newline + 1)
+			if #line > LINE_BYTES_MAX then
+				deps.log_stderr('mcp-server: dropped oversized line (' .. #line .. ' bytes)')
+			else
+				server:handle_line(line)
+			end
+		end
+		-- A peer that never sends a newline cannot grow the buffer forever.
+		if #buffer > LINE_BYTES_MAX then
+			deps.log_stderr('mcp-server: dropped oversized partial line')
+			buffer = ''
+		end
+	end
 
-    local function on_eof()
-        if not stopped then
-            stopped = true
-            deps.exit(0)
-        end
-    end
+	local function on_eof()
+		if not stopped then
+			stopped = true
+			deps.exit(0)
+		end
+	end
 
-    local ok, handle_or_err = pcall(deps.open_stdin, on_data, on_eof)
-    if not ok then
-        deps.log_stderr('mcp-server: cannot open stdin: ' .. tostring(handle_or_err))
-        deps.exit(1)
-        return {
-            stop = function() end,
-        }
-    end
-    stdin_handle = handle_or_err
+	local ok, handle_or_err = pcall(deps.open_stdin, on_data, on_eof)
+	if not ok then
+		deps.log_stderr('mcp-server: cannot open stdin: ' .. tostring(handle_or_err))
+		deps.exit(1)
+		return {
+			stop = function() end,
+		}
+	end
+	stdin_handle = handle_or_err
 
-    local handle = {}
-    function handle.stop()
-        if stopped then
-            return
-        end
-        stopped = true
-        if stdin_handle ~= nil and type(stdin_handle.close) == 'function' then
-            pcall(stdin_handle.close, stdin_handle)
-        end
-        stdin_handle = nil
-    end
-    return handle
+	local handle = {}
+	function handle.stop()
+		if stopped then
+			return
+		end
+		stopped = true
+		if stdin_handle ~= nil and type(stdin_handle.close) == 'function' then
+			pcall(stdin_handle.close, stdin_handle)
+		end
+		stdin_handle = nil
+	end
+	return handle
 end
 
 -- Entry guard: `nvim --headless -l <this file> --serve [--root DIR]`.
@@ -197,11 +197,11 @@ end
 -- the guard never fires from require.
 local entry_args = { ... }
 if entry_args[1] == '--serve' then
-    local rest = {}
-    for i = 2, #entry_args do
-        rest[#rest + 1] = entry_args[i]
-    end
-    M.main(rest)
+	local rest = {}
+	for i = 2, #entry_args do
+		rest[#rest + 1] = entry_args[i]
+	end
+	M.main(rest)
 end
 
 return M

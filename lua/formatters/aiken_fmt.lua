@@ -14,22 +14,22 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'aiken',
-    args = {
-        'fmt',
-        '--stdin',
-    },
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = {
-        'aiken.toml',
-        '.git',
-    },
-    env = {
-        NO_COLOR = '1',
-    },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'ak',
+	cmd = 'aiken',
+	args = {
+		'fmt',
+		'--stdin',
+	},
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = {
+		'aiken.toml',
+		'.git',
+	},
+	env = {
+		NO_COLOR = '1',
+	},
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'ak',
 }

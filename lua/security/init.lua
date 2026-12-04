@@ -56,36 +56,36 @@ local ghidra_tool_status = 'skip'
 ---the harness is not up (a legitimate state: the harness starts on
 ---demand), 'fail' when the harness is up but registration is rejected.
 local function register_ghidra_tool()
-    if ghidra_tool_status == 'pass' then
-        return
-    end
-    local ok, harness = pcall(require, 'ai.harness')
-    if not ok or type(harness) ~= 'table' or type(harness.register_tool) ~= 'function' then
-        ghidra_tool_status = 'skip'
-        ghidra_tool_detail = 'ai.harness unavailable; ghidra_analyze not registered'
-        return
-    end
-    local registered, err = harness.register_tool('ghidra_analyze', {
-        description = 'Headless Ghidra analysis of a binary (functions, strings, decompile preview)',
-        input_schema = {
-            path = { required = true, type = 'string' },
-            timeout_ms = { required = false, type = 'integer' },
-        },
-        risk = 'process',
-        run = function(args)
-            return ghidra.analyze(args.path, { timeout_ms = args.timeout_ms })
-        end,
-    })
-    if registered then
-        ghidra_tool_status = 'pass'
-        ghidra_tool_detail = 'ghidra_analyze registered with the ai.harness tool registry'
-    elseif harness._state == nil then
-        ghidra_tool_status = 'skip'
-        ghidra_tool_detail = 'ai harness not set up; ghidra_analyze not registered'
-    else
-        ghidra_tool_status = 'fail'
-        ghidra_tool_detail = 'ghidra_analyze registration rejected: ' .. tostring(err)
-    end
+	if ghidra_tool_status == 'pass' then
+		return
+	end
+	local ok, harness = pcall(require, 'ai.harness')
+	if not ok or type(harness) ~= 'table' or type(harness.register_tool) ~= 'function' then
+		ghidra_tool_status = 'skip'
+		ghidra_tool_detail = 'ai.harness unavailable; ghidra_analyze not registered'
+		return
+	end
+	local registered, err = harness.register_tool('ghidra_analyze', {
+		description = 'Headless Ghidra analysis of a binary (functions, strings, decompile preview)',
+		input_schema = {
+			path = { required = true, type = 'string' },
+			timeout_ms = { required = false, type = 'integer' },
+		},
+		risk = 'process',
+		run = function(args)
+			return ghidra.analyze(args.path, { timeout_ms = args.timeout_ms })
+		end,
+	})
+	if registered then
+		ghidra_tool_status = 'pass'
+		ghidra_tool_detail = 'ghidra_analyze registered with the ai.harness tool registry'
+	elseif harness._state == nil then
+		ghidra_tool_status = 'skip'
+		ghidra_tool_detail = 'ai harness not set up; ghidra_analyze not registered'
+	else
+		ghidra_tool_status = 'fail'
+		ghidra_tool_detail = 'ghidra_analyze registration rejected: ' .. tostring(err)
+	end
 end
 
 ---@class security.AuditOptions
@@ -100,123 +100,123 @@ end
 ---@param opts? security.AuditOptions
 ---@return { at: integer, checks: { name: string, status: string, detail: string }[], ok: boolean }
 function M.audit(opts)
-    opts = opts or {}
-    ---@type { name: string, status: string, detail: string }[]
-    local checks = {}
-    local all_ok = true
+	opts = opts or {}
+	---@type { name: string, status: string, detail: string }[]
+	local checks = {}
+	local all_ok = true
 
-    local function record(name, status, detail)
-        checks[#checks + 1] = { name = name, status = status, detail = detail }
-        if status == 'fail' then
-            all_ok = false
-        end
-    end
+	local function record(name, status, detail)
+		checks[#checks + 1] = { name = name, status = status, detail = detail }
+		if status == 'fail' then
+			all_ok = false
+		end
+	end
 
-    -- RCE self-test: the guard must flag a known-bad string and must refuse
-    -- to run a string command. (A full-config sink scan is a separate job.)
-    local findings, scan_err = rce.scan_string('$(touch /tmp/pwned)')
-    local _, exec_err = rce.safe_exec('echo hi')
-    if scan_err == nil and findings ~= nil and #findings > 0 and exec_err ~= nil then
-        record('rce', 'pass', 'scan_string flags $(...); safe_exec refuses string commands')
-    else
-        record('rce', 'fail', 'self-test failed: scan_err=' .. tostring(scan_err))
-    end
+	-- RCE self-test: the guard must flag a known-bad string and must refuse
+	-- to run a string command. (A full-config sink scan is a separate job.)
+	local findings, scan_err = rce.scan_string('$(touch /tmp/pwned)')
+	local _, exec_err = rce.safe_exec('echo hi')
+	if scan_err == nil and findings ~= nil and #findings > 0 and exec_err ~= nil then
+		record('rce', 'pass', 'scan_string flags $(...); safe_exec refuses string commands')
+	else
+		record('rce', 'fail', 'self-test failed: scan_err=' .. tostring(scan_err))
+	end
 
-    -- MITM: only runs when the caller names an explicit download target.
-    local download = opts.download
-    if download == nil then
-        record('mitm', 'skip', 'no download target supplied; pass opts.download to verify one')
-    else
-        local _, dl_err = mitm.verify_download(download.url, download.sha256, download.dest)
-        if dl_err == nil then
-            record('mitm', 'pass', 'downloaded and checksum-verified: ' .. download.dest)
-        else
-            record('mitm', 'fail', dl_err)
-        end
-    end
+	-- MITM: only runs when the caller names an explicit download target.
+	local download = opts.download
+	if download == nil then
+		record('mitm', 'skip', 'no download target supplied; pass opts.download to verify one')
+	else
+		local _, dl_err = mitm.verify_download(download.url, download.sha256, download.dest)
+		if dl_err == nil then
+			record('mitm', 'pass', 'downloaded and checksum-verified: ' .. download.dest)
+		else
+			record('mitm', 'fail', dl_err)
+		end
+	end
 
-    -- Zombie: report, do not kill. Killing belongs to an explicit reap().
-    local pruned = zombie.prune()
-    record('zombie', 'pass', ('%d tracked job(s), %d dead entr(ies) pruned'):format(zombie.count(), pruned))
+	-- Zombie: report, do not kill. Killing belongs to an explicit reap().
+	local pruned = zombie.prune()
+	record('zombie', 'pass', ('%d tracked job(s), %d dead entr(ies) pruned'):format(zombie.count(), pruned))
 
-    -- Supply chain: read-only lockfile comparison.
-    local sc_report = supplychain.verify_lockfile({ root = opts.root })
-    if sc_report.ok then
-        record(
-            'supplychain',
-            'pass',
-            ('lockfiles in sync (%d pack, %d lazy entries checked)'):format(
-                sc_report.pack_lock.checked,
-                sc_report.lazy_lock.checked
-            )
-        )
-    else
-        record(
-            'supplychain',
-            'fail',
-            ('desync=%d missing=%d errors=%d unpinned=%d'):format(
-                #sc_report.pack_lock.desync,
-                #sc_report.pack_lock.missing,
-                #sc_report.pack_lock.errors,
-                #sc_report.lazy_lock.unpinned
-            )
-        )
-    end
+	-- Supply chain: read-only lockfile comparison.
+	local sc_report = supplychain.verify_lockfile({ root = opts.root })
+	if sc_report.ok then
+		record(
+			'supplychain',
+			'pass',
+			('lockfiles in sync (%d pack, %d lazy entries checked)'):format(
+				sc_report.pack_lock.checked,
+				sc_report.lazy_lock.checked
+			)
+		)
+	else
+		record(
+			'supplychain',
+			'fail',
+			('desync=%d missing=%d errors=%d unpinned=%d'):format(
+				#sc_report.pack_lock.desync,
+				#sc_report.pack_lock.missing,
+				#sc_report.pack_lock.errors,
+				#sc_report.lazy_lock.unpinned
+			)
+		)
+	end
 
-    -- Ghidra: presence probe only. Absence is a legitimate state (the tool
-    -- is optional), so it records 'skip' rather than 'fail' when missing.
-    local ghidra_status = ghidra.status()
-    if ghidra_status.available then
-        record(
-            'ghidra',
-            'pass',
-            ('headless available: %s (version %s)'):format(
-                tostring(ghidra_status.analyze_headless),
-                ghidra_status.version or 'unknown'
-            )
-        )
-    else
-        record('ghidra', 'skip', tostring(ghidra_status.error))
-    end
+	-- Ghidra: presence probe only. Absence is a legitimate state (the tool
+	-- is optional), so it records 'skip' rather than 'fail' when missing.
+	local ghidra_status = ghidra.status()
+	if ghidra_status.available then
+		record(
+			'ghidra',
+			'pass',
+			('headless available: %s (version %s)'):format(
+				tostring(ghidra_status.analyze_headless),
+				ghidra_status.version or 'unknown'
+			)
+		)
+	else
+		record('ghidra', 'skip', tostring(ghidra_status.error))
+	end
 
-    -- Ghidra harness tool: (re)attempt registration so a harness started
-    -- after security.setup() still picks the tool up, then report the
-    -- recorded outcome in the same pass/skip shape as the probe above.
-    register_ghidra_tool()
-    record('ghidra_tool', ghidra_tool_status, ghidra_tool_detail)
+	-- Ghidra harness tool: (re)attempt registration so a harness started
+	-- after security.setup() still picks the tool up, then report the
+	-- recorded outcome in the same pass/skip shape as the probe above.
+	register_ghidra_tool()
+	record('ghidra_tool', ghidra_tool_status, ghidra_tool_detail)
 
-    -- Blue team: the subtree init loads its leaves and runs their setups
-    -- at require time; the merged sops config proves that wiring ran.
-    -- The kit is optional, so absence records 'skip', never 'fail'.
-    local blue_sops = package.loaded['security.blue.sops']
-    if type(blue_sops) == 'table' and type(blue_sops.config) == 'table' then
-        record('blue', 'pass', 'blue-team leaves loaded; sops/ssh/dap setups applied')
-    else
-        record('blue', 'skip', 'security.blue not loaded')
-    end
+	-- Blue team: the subtree init loads its leaves and runs their setups
+	-- at require time; the merged sops config proves that wiring ran.
+	-- The kit is optional, so absence records 'skip', never 'fail'.
+	local blue_sops = package.loaded['security.blue.sops']
+	if type(blue_sops) == 'table' and type(blue_sops.config) == 'table' then
+		record('blue', 'pass', 'blue-team leaves loaded; sops/ssh/dap setups applied')
+	else
+		record('blue', 'skip', 'security.blue not loaded')
+	end
 
-    -- Container: the module self-wires its Dockerfile/compose BufNewFile
-    -- autocmds and the :DockerAudit/:DockerScan commands at require time,
-    -- so its presence in package.loaded proves the wiring ran. The kit is
-    -- optional, so absence records 'skip', never 'fail'.
-    local container_mod = package.loaded['security.container']
-    if type(container_mod) == 'table' and type(container_mod.audit_dockerfile) == 'function' then
-        record('container', 'pass', 'container checks loaded (Dockerfile autocmds and commands registered)')
-    else
-        record('container', 'skip', 'security.container not loaded')
-    end
+	-- Container: the module self-wires its Dockerfile/compose BufNewFile
+	-- autocmds and the :DockerAudit/:DockerScan commands at require time,
+	-- so its presence in package.loaded proves the wiring ran. The kit is
+	-- optional, so absence records 'skip', never 'fail'.
+	local container_mod = package.loaded['security.container']
+	if type(container_mod) == 'table' and type(container_mod.audit_dockerfile) == 'function' then
+		record('container', 'pass', 'container checks loaded (Dockerfile autocmds and commands registered)')
+	else
+		record('container', 'skip', 'security.container not loaded')
+	end
 
-    -- Red team: the checks are loaded but never run by the audit itself
-    -- (they walk the config tree and open the quickfix list when invoked
-    -- explicitly through security.red.red).
-    local red_leaf = package.loaded['security.red.red']
-    if type(red_leaf) == 'table' and type(red_leaf.run_all) == 'function' then
-        record('red', 'pass', 'red-team checks loaded (run_all available; not run by audit)')
-    else
-        record('red', 'skip', 'security.red not loaded')
-    end
+	-- Red team: the checks are loaded but never run by the audit itself
+	-- (they walk the config tree and open the quickfix list when invoked
+	-- explicitly through security.red.red).
+	local red_leaf = package.loaded['security.red.red']
+	if type(red_leaf) == 'table' and type(red_leaf.run_all) == 'function' then
+		record('red', 'pass', 'red-team checks loaded (run_all available; not run by audit)')
+	else
+		record('red', 'skip', 'security.red not loaded')
+	end
 
-    return { ok = all_ok, at = os.time(), checks = checks }
+	return { ok = all_ok, at = os.time(), checks = checks }
 end
 
 ---Wire up the security toolkit. Idempotent: the second and later calls are
@@ -224,30 +224,30 @@ end
 ---@param opts? table Reserved for future options; currently unused.
 ---@return table M
 function M.setup(opts)
-    if setup_done then
-        return M
-    end
-    assert(opts == nil or type(opts) == 'table', 'security.setup expects an options table')
-    vim.api.nvim_create_augroup(AUGROUP_NAME, { clear = true })
-    vim.api.nvim_create_user_command(COMMAND_NAME, function()
-        local report = M.audit()
-        local lines = { ('SecurityAudit: %s'):format(report.ok and 'PASS' or 'FAIL') }
-        for _, check in ipairs(report.checks) do
-            lines[#lines + 1] = ('  [%s] %s: %s'):format(check.status, check.name, check.detail)
-        end
-        vim.notify(table.concat(lines, '\n'), vim.log.levels.INFO)
-    end, { desc = 'Run the diver security audit (security.* checks)' })
-    -- Bug-bounty pipeline commands (:Bounty*). Idempotent; creates only
-    -- user commands and the ~/security/bugbounties working dirs.
-    bounty.setup()
-    ghidra.setup()
-    register_ghidra_tool()
-    require('security.guard').setup()
-    require('security.mask').setup()
-    require('security.pass').setup()
-    require('security.sshfs').setup()
-    setup_done = true
-    return M
+	if setup_done then
+		return M
+	end
+	assert(opts == nil or type(opts) == 'table', 'security.setup expects an options table')
+	vim.api.nvim_create_augroup(AUGROUP_NAME, { clear = true })
+	vim.api.nvim_create_user_command(COMMAND_NAME, function()
+		local report = M.audit()
+		local lines = { ('SecurityAudit: %s'):format(report.ok and 'PASS' or 'FAIL') }
+		for _, check in ipairs(report.checks) do
+			lines[#lines + 1] = ('  [%s] %s: %s'):format(check.status, check.name, check.detail)
+		end
+		vim.notify(table.concat(lines, '\n'), vim.log.levels.INFO)
+	end, { desc = 'Run the diver security audit (security.* checks)' })
+	-- Bug-bounty pipeline commands (:Bounty*). Idempotent; creates only
+	-- user commands and the ~/security/bugbounties working dirs.
+	bounty.setup()
+	ghidra.setup()
+	register_ghidra_tool()
+	require('security.guard').setup()
+	require('security.mask').setup()
+	require('security.pass').setup()
+	require('security.sshfs').setup()
+	setup_done = true
+	return M
 end
 
 -- AI security API (moved from ai.security): re-exported so AI modules

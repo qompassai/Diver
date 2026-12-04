@@ -44,7 +44,7 @@ local sessions = {} ---@type table<string, DataSession>
 ---@param key any
 ---@return boolean
 local function valid_key(key)
-    return type(key) == 'string' and key ~= '' and #key <= KEY_BYTES_MAX and key:find('%z') == nil
+	return type(key) == 'string' and key ~= '' and #key <= KEY_BYTES_MAX and key:find('%z') == nil
 end
 
 ---Acquire the session for key, creating it on first use. The same key
@@ -58,38 +58,38 @@ end
 ---@return DataSession? session
 ---@return string? err
 function M.acquire(key, adapter_name, adapter, target, label)
-    assert(type(adapter_name) == 'string', 'adapter_name must be a string')
-    assert(type(adapter) == 'table', 'adapter must be a table')
-    assert(type(label) == 'string', 'label must be a string')
-    if not valid_key(key) then
-        return nil, 'session key is invalid'
-    end
-    local session = sessions[key]
-    if session ~= nil then
-        session.refcount = session.refcount + 1
-        return session, nil
-    end
-    local count = 0
-    for _ in pairs(sessions) do
-        count = count + 1
-    end
-    if count >= SESSION_COUNT_MAX then
-        return nil, 'too many data sessions'
-    end
-    session = {
-        key = key,
-        adapter_name = adapter_name,
-        adapter = adapter,
-        target = target,
-        label = label,
-        refcount = 1,
-        created_at = os.time(),
-        query_count = 0,
-        write_count = 0,
-        last_error = nil,
-    }
-    sessions[key] = session
-    return session, nil
+	assert(type(adapter_name) == 'string', 'adapter_name must be a string')
+	assert(type(adapter) == 'table', 'adapter must be a table')
+	assert(type(label) == 'string', 'label must be a string')
+	if not valid_key(key) then
+		return nil, 'session key is invalid'
+	end
+	local session = sessions[key]
+	if session ~= nil then
+		session.refcount = session.refcount + 1
+		return session, nil
+	end
+	local count = 0
+	for _ in pairs(sessions) do
+		count = count + 1
+	end
+	if count >= SESSION_COUNT_MAX then
+		return nil, 'too many data sessions'
+	end
+	session = {
+		key = key,
+		adapter_name = adapter_name,
+		adapter = adapter,
+		target = target,
+		label = label,
+		refcount = 1,
+		created_at = os.time(),
+		query_count = 0,
+		write_count = 0,
+		last_error = nil,
+	}
+	sessions[key] = session
+	return session, nil
 end
 
 ---Release one acquisition. The session is forgotten when the last
@@ -97,29 +97,29 @@ end
 ---@param key string Session key.
 ---@return integer remaining Refcount after release, 0 when forgotten.
 function M.release(key)
-    if not valid_key(key) then
-        return 0
-    end
-    local session = sessions[key]
-    if session == nil then
-        return 0
-    end
-    session.refcount = session.refcount - 1
-    if session.refcount <= 0 then
-        sessions[key] = nil
-        return 0
-    end
-    return session.refcount
+	if not valid_key(key) then
+		return 0
+	end
+	local session = sessions[key]
+	if session == nil then
+		return 0
+	end
+	session.refcount = session.refcount - 1
+	if session.refcount <= 0 then
+		sessions[key] = nil
+		return 0
+	end
+	return session.refcount
 end
 
 ---Look up a session without changing its refcount.
 ---@param key string Session key.
 ---@return DataSession? session
 function M.get(key)
-    if not valid_key(key) then
-        return nil
-    end
-    return sessions[key]
+	if not valid_key(key) then
+		return nil
+	end
+	return sessions[key]
 end
 
 ---List sessions sorted by label for deterministic output. The target
@@ -127,22 +127,22 @@ end
 ---label leaves this module.
 ---@return DataSession[] list
 function M.list()
-    local list = {}
-    for _, session in pairs(sessions) do
-        list[#list + 1] = session
-    end
-    table.sort(list, function(a, b)
-        return a.label < b.label
-    end)
-    return list
+	local list = {}
+	for _, session in pairs(sessions) do
+		list[#list + 1] = session
+	end
+	table.sort(list, function(a, b)
+		return a.label < b.label
+	end)
+	return list
 end
 
 ---Forget every session regardless of refcount. Used at shutdown and
 ---in tests; normal callers use release().
 function M.reset()
-    for key in pairs(sessions) do
-        sessions[key] = nil
-    end
+	for key in pairs(sessions) do
+		sessions[key] = nil
+	end
 end
 
 return M

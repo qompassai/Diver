@@ -23,31 +23,31 @@ local REDACTED = '[REDACTED]' -- replacement marker for scrubbed values.
 ---env entry literally named KEY is never passed through.
 ---@type table<string, boolean>
 local SECRET_WORDS = {
-    key = true,
-    passwd = true,
-    password = true,
-    secret = true,
-    token = true,
+	key = true,
+	passwd = true,
+	password = true,
+	secret = true,
+	token = true,
 }
 
 ---@param name string Key name to inspect.
 ---@return boolean
 local function is_secret_key(name)
-    local lower = name:lower()
-    if SECRET_WORDS[lower] then
-        return true
-    end
-    -- Lua patterns have no alternation, so the suffixes are matched singly.
-    return lower:match('_token$') ~= nil
-        or lower:match('_secret$') ~= nil
-        or lower:match('_key$') ~= nil
-        or lower:match('_password$') ~= nil
+	local lower = name:lower()
+	if SECRET_WORDS[lower] then
+		return true
+	end
+	-- Lua patterns have no alternation, so the suffixes are matched singly.
+	return lower:match('_token$') ~= nil
+		or lower:match('_secret$') ~= nil
+		or lower:match('_key$') ~= nil
+		or lower:match('_password$') ~= nil
 end
 
 ---@param stat uv.fs_stat.result Stat result to inspect.
 ---@return boolean
 local function is_world_writable(stat)
-    return bit.band(stat.mode, MODE_WORLD_WRITABLE) ~= 0
+	return bit.band(stat.mode, MODE_WORLD_WRITABLE) ~= 0
 end
 
 ---Build a new environment table containing only allowlisted entries that
@@ -70,41 +70,41 @@ end
 ---Returns a fresh table on every call so callers cannot poison a shared one.
 ---@return string[]
 function M.default_allowlist()
-    return {
-        'HOME',
-        'LANG',
-        'LC_ALL',
-        'LC_COLLATE',
-        'LC_CTYPE',
-        'LC_MESSAGES',
-        'LC_NUMERIC',
-        'LC_TIME',
-        'PATH',
-        'TERM',
-    }
+	return {
+		'HOME',
+		'LANG',
+		'LC_ALL',
+		'LC_COLLATE',
+		'LC_CTYPE',
+		'LC_MESSAGES',
+		'LC_NUMERIC',
+		'LC_TIME',
+		'PATH',
+		'TERM',
+	}
 end
 
 function M.filter_env(env, allowlist)
-    if type(env) ~= 'table' then
-        return nil, 'filter_env expects env to be a table, got ' .. type(env)
-    end
-    if type(allowlist) ~= 'table' then
-        return nil, 'filter_env expects allowlist to be a table, got ' .. type(allowlist)
-    end
-    local filtered = {}
-    for index, name in ipairs(allowlist) do
-        if type(name) ~= 'string' then
-            return nil, 'filter_env allowlist[' .. index .. '] must be a string, got ' .. type(name)
-        end
-        local value = env[name]
-        if value ~= nil then
-            if type(value) ~= 'string' then
-                return nil, 'filter_env env[' .. name .. '] must be a string, got ' .. type(value)
-            end
-            filtered[name] = value
-        end
-    end
-    return filtered, nil
+	if type(env) ~= 'table' then
+		return nil, 'filter_env expects env to be a table, got ' .. type(env)
+	end
+	if type(allowlist) ~= 'table' then
+		return nil, 'filter_env expects allowlist to be a table, got ' .. type(allowlist)
+	end
+	local filtered = {}
+	for index, name in ipairs(allowlist) do
+		if type(name) ~= 'string' then
+			return nil, 'filter_env allowlist[' .. index .. '] must be a string, got ' .. type(name)
+		end
+		local value = env[name]
+		if value ~= nil then
+			if type(value) ~= 'string' then
+				return nil, 'filter_env env[' .. name .. '] must be a string, got ' .. type(value)
+			end
+			filtered[name] = value
+		end
+	end
+	return filtered, nil
 end
 
 ---Scrub secret-looking values from a string. Pure function: no I/O, no
@@ -124,17 +124,17 @@ end
 ---@return string|nil cleaned Redacted copy of s, or nil on bad input.
 ---@return string|nil err Human-readable reason on expected failure.
 function M.redact(s)
-    if type(s) ~= 'string' then
-        return nil, 'redact expects a string, got ' .. type(s)
-    end
-    local cleaned = s:gsub('Authorization:%s+Bearer%s+%S+', 'Authorization: Bearer ' .. REDACTED)
-    cleaned = cleaned:gsub('([A-Za-z_][%w_%-%.]*)(%s*[:=]%s*)(%S+)', function(key, sep, value)
-        if is_secret_key(key) then
-            return key .. sep .. REDACTED
-        end
-        return key .. sep .. value
-    end)
-    return cleaned, nil
+	if type(s) ~= 'string' then
+		return nil, 'redact expects a string, got ' .. type(s)
+	end
+	local cleaned = s:gsub('Authorization:%s+Bearer%s+%S+', 'Authorization: Bearer ' .. REDACTED)
+	cleaned = cleaned:gsub('([A-Za-z_][%w_%-%.]*)(%s*[:=]%s*)(%S+)', function(key, sep, value)
+		if is_secret_key(key) then
+			return key .. sep .. REDACTED
+		end
+		return key .. sep .. value
+	end)
+	return cleaned, nil
 end
 
 ---Decide whether dir is trusted enough to read .vscode/launch.json from.
@@ -157,28 +157,28 @@ end
 ---@return boolean trusted True only when every check passes.
 ---@return string reason Which check passed or failed.
 function M.trust_workspace(dir)
-    if type(dir) ~= 'string' or dir == '' then
-        return false, 'trust_workspace expects a non-empty directory string'
-    end
-    local home = vim.env.HOME
-    if type(home) ~= 'string' or home == '' then
-        return false, 'cannot determine $HOME'
-    end
-    if dir ~= home and dir:sub(1, #home + 1) ~= home .. '/' then
-        return false, 'workspace is not under $HOME'
-    end
-    local dir_stat = vim.uv.fs_stat(dir)
-    if dir_stat == nil or dir_stat.type ~= 'directory' then
-        return false, 'workspace is not an accessible directory'
-    end
-    if is_world_writable(dir_stat) then
-        return false, 'workspace directory is world-writable'
-    end
-    local launch_stat = vim.uv.fs_stat(dir .. '/.vscode/launch.json')
-    if launch_stat ~= nil and is_world_writable(launch_stat) then
-        return false, 'workspace .vscode/launch.json is world-writable'
-    end
-    return true, 'workspace is under $HOME, not world-writable, launch.json check passed'
+	if type(dir) ~= 'string' or dir == '' then
+		return false, 'trust_workspace expects a non-empty directory string'
+	end
+	local home = vim.env.HOME
+	if type(home) ~= 'string' or home == '' then
+		return false, 'cannot determine $HOME'
+	end
+	if dir ~= home and dir:sub(1, #home + 1) ~= home .. '/' then
+		return false, 'workspace is not under $HOME'
+	end
+	local dir_stat = vim.uv.fs_stat(dir)
+	if dir_stat == nil or dir_stat.type ~= 'directory' then
+		return false, 'workspace is not an accessible directory'
+	end
+	if is_world_writable(dir_stat) then
+		return false, 'workspace directory is world-writable'
+	end
+	local launch_stat = vim.uv.fs_stat(dir .. '/.vscode/launch.json')
+	if launch_stat ~= nil and is_world_writable(launch_stat) then
+		return false, 'workspace .vscode/launch.json is world-writable'
+	end
+	return true, 'workspace is under $HOME, not world-writable, launch.json check passed'
 end
 
 return M

@@ -26,14 +26,14 @@ local M = {}
 local did_setup = false
 
 function M.setup()
-    if did_setup then
-        return
-    end
-    did_setup = true
-    registry.register('tts-local', require('ai.media.tts_local').backend)
-    registry.register('image-openai', require('ai.media.image_provider').backend)
-    registry.register('video-probe', require('ai.media.video_probe').backend)
-    require('ai.media.commands').setup()
+	if did_setup then
+		return
+	end
+	did_setup = true
+	registry.register('tts-local', require('ai.media.tts_local').backend)
+	registry.register('image-openai', require('ai.media.image_provider').backend)
+	registry.register('video-probe', require('ai.media.video_probe').backend)
+	require('ai.media.commands').setup()
 end
 
 return M

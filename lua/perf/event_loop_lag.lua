@@ -70,8 +70,8 @@ local TOAST_WIDTH_COLS = 52
 
 ---@type EventLoopLagConfig
 local config = {
-    interval_ms = SAMPLE_INTERVAL_MS,
-    spike_multiplier = SPIKE_MULTIPLIER,
+	interval_ms = SAMPLE_INTERVAL_MS,
+	spike_multiplier = SPIKE_MULTIPLIER,
 }
 
 local generation = 0
@@ -92,18 +92,18 @@ local window_count = 0
 
 ---Close the toast float and release its resources. Idempotent.
 local function close_toast()
-    if toast_timer ~= nil then
-        pcall(vim.fn.timer_stop, toast_timer)
-        toast_timer = nil
-    end
-    if toast_win ~= nil and vim.api.nvim_win_is_valid(toast_win) then
-        pcall(vim.api.nvim_win_close, toast_win, true)
-    end
-    toast_win = nil
-    if toast_buf ~= nil and vim.api.nvim_buf_is_valid(toast_buf) then
-        pcall(vim.api.nvim_buf_delete, toast_buf, { force = true })
-    end
-    toast_buf = nil
+	if toast_timer ~= nil then
+		pcall(vim.fn.timer_stop, toast_timer)
+		toast_timer = nil
+	end
+	if toast_win ~= nil and vim.api.nvim_win_is_valid(toast_win) then
+		pcall(vim.api.nvim_win_close, toast_win, true)
+	end
+	toast_win = nil
+	if toast_buf ~= nil and vim.api.nvim_buf_is_valid(toast_buf) then
+		pcall(vim.api.nvim_buf_delete, toast_buf, { force = true })
+	end
+	toast_buf = nil
 end
 
 ---Show lines in a floating toast matching the lsp_health window shape.
@@ -111,65 +111,65 @@ end
 ---@param title string Window title, already padded (e.g. ' Event Loop Lag ')
 ---@param lines string[] Content lines
 local function show_toast(title, lines)
-    local ui = vim.api.nvim_list_uis()[1]
-    if ui == nil then
-        return
-    end
-    close_toast()
-    toast_buf = vim.api.nvim_create_buf(false, true)
-    assert(toast_buf ~= 0, 'failed to create toast buffer')
-    vim.api.nvim_buf_set_lines(toast_buf, 0, -1, false, lines)
-    vim.api.nvim_set_option_value('modifiable', false, { buf = toast_buf })
-    local height = math.max(TOAST_HEIGHT_MIN, math.min(TOAST_HEIGHT_MAX, #lines))
-    local row = math.floor((ui.height - height) / 2)
-    local col = math.floor((ui.width - TOAST_WIDTH_COLS) / 2)
-    toast_win = vim.api.nvim_open_win(toast_buf, false, {
-        border = 'rounded',
-        col = col,
-        height = height,
-        relative = 'editor',
-        row = row,
-        style = 'minimal',
-        title = title,
-        title_pos = 'center',
-        width = TOAST_WIDTH_COLS,
-    })
-    assert(toast_win ~= 0, 'failed to open toast window')
-    vim.keymap.set('n', 'q', close_toast, { buffer = toast_buf, silent = true })
-    vim.keymap.set('n', '<Esc>', close_toast, { buffer = toast_buf, silent = true })
-    toast_timer = vim.fn.timer_start(TOAST_DISMISS_MS, function()
-        close_toast()
-    end)
+	local ui = vim.api.nvim_list_uis()[1]
+	if ui == nil then
+		return
+	end
+	close_toast()
+	toast_buf = vim.api.nvim_create_buf(false, true)
+	assert(toast_buf ~= 0, 'failed to create toast buffer')
+	vim.api.nvim_buf_set_lines(toast_buf, 0, -1, false, lines)
+	vim.api.nvim_set_option_value('modifiable', false, { buf = toast_buf })
+	local height = math.max(TOAST_HEIGHT_MIN, math.min(TOAST_HEIGHT_MAX, #lines))
+	local row = math.floor((ui.height - height) / 2)
+	local col = math.floor((ui.width - TOAST_WIDTH_COLS) / 2)
+	toast_win = vim.api.nvim_open_win(toast_buf, false, {
+		border = 'rounded',
+		col = col,
+		height = height,
+		relative = 'editor',
+		row = row,
+		style = 'minimal',
+		title = title,
+		title_pos = 'center',
+		width = TOAST_WIDTH_COLS,
+	})
+	assert(toast_win ~= 0, 'failed to open toast window')
+	vim.keymap.set('n', 'q', close_toast, { buffer = toast_buf, silent = true })
+	vim.keymap.set('n', '<Esc>', close_toast, { buffer = toast_buf, silent = true })
+	toast_timer = vim.fn.timer_start(TOAST_DISMISS_MS, function()
+		close_toast()
+	end)
 end
 
 ---Record one lag sample in the ring buffer.
 ---@param lag_ms number Lag for this interval, >= 0
 local function record_sample(lag_ms)
-    sample_head = sample_head % SAMPLES_MAX + 1
-    if window_count == SAMPLES_MAX then
-        sum_ms = sum_ms - samples_ms[sample_head]
-    else
-        window_count = window_count + 1
-    end
-    samples_ms[sample_head] = lag_ms
-    sum_ms = sum_ms + lag_ms
-    total_samples = total_samples + 1
-    last_ms = lag_ms
-    if lag_ms > max_ms then
-        max_ms = lag_ms
-    end
+	sample_head = sample_head % SAMPLES_MAX + 1
+	if window_count == SAMPLES_MAX then
+		sum_ms = sum_ms - samples_ms[sample_head]
+	else
+		window_count = window_count + 1
+	end
+	samples_ms[sample_head] = lag_ms
+	sum_ms = sum_ms + lag_ms
+	total_samples = total_samples + 1
+	last_ms = lag_ms
+	if lag_ms > max_ms then
+		max_ms = lag_ms
+	end
 end
 
 ---Decide whether a sample is a spike against the current baseline.
 ---@param lag_ms number Lag sample to judge
 ---@return boolean is_spike
 local function is_spike(lag_ms)
-    if window_count < BASELINE_MIN_SAMPLES then
-        return false
-    end
-    local baseline_ms = sum_ms / window_count
-    local threshold_ms = math.max(baseline_ms * config.spike_multiplier, SPIKE_FLOOR_MS)
-    return lag_ms > threshold_ms
+	if window_count < BASELINE_MIN_SAMPLES then
+		return false
+	end
+	local baseline_ms = sum_ms / window_count
+	local threshold_ms = math.max(baseline_ms * config.spike_multiplier, SPIKE_FLOOR_MS)
+	return lag_ms > threshold_ms
 end
 
 ---Timer tick: measure drift, record the sample, toast on a spike.
@@ -177,44 +177,44 @@ end
 ---here; the toast itself is deferred through vim.schedule.
 ---@param gen integer Generation token captured at start
 local function on_tick(gen)
-    if gen ~= generation or timer == nil then
-        return
-    end
-    local interval_ms = config.interval_ms
-    local now_ns = vim.uv.hrtime()
-    local lag_ms = (now_ns - prev_fire_ns) / 1e6 - interval_ms
-    prev_fire_ns = now_ns
-    if lag_ms < 0 then
-        lag_ms = 0
-    end
-    record_sample(lag_ms)
-    if is_spike(lag_ms) then
-        spike_count = spike_count + 1
-        local now_ms = vim.uv.now()
-        if now_ms - last_toast_ms >= TOAST_COOLDOWN_MS then
-            last_toast_ms = now_ms
-            local baseline_ms = sum_ms / window_count
-            vim.schedule(function()
-                if gen == generation then
-                    show_toast(' Event Loop Lag ', {
-                        string.format('Lag spike: %.1f ms', lag_ms),
-                        string.format('Baseline: %.1f ms over %d samples', baseline_ms, window_count),
-                    })
-                end
-            end)
-        end
-    end
+	if gen ~= generation or timer == nil then
+		return
+	end
+	local interval_ms = config.interval_ms
+	local now_ns = vim.uv.hrtime()
+	local lag_ms = (now_ns - prev_fire_ns) / 1e6 - interval_ms
+	prev_fire_ns = now_ns
+	if lag_ms < 0 then
+		lag_ms = 0
+	end
+	record_sample(lag_ms)
+	if is_spike(lag_ms) then
+		spike_count = spike_count + 1
+		local now_ms = vim.uv.now()
+		if now_ms - last_toast_ms >= TOAST_COOLDOWN_MS then
+			last_toast_ms = now_ms
+			local baseline_ms = sum_ms / window_count
+			vim.schedule(function()
+				if gen == generation then
+					show_toast(' Event Loop Lag ', {
+						string.format('Lag spike: %.1f ms', lag_ms),
+						string.format('Baseline: %.1f ms over %d samples', baseline_ms, window_count),
+					})
+				end
+			end)
+		end
+	end
 end
 
 ---Show the current lag statistics in the toast.
 function M.report()
-    local stats = M.stats()
-    show_toast(' Event Loop Lag ', {
-        string.format('Baseline: %.2f ms   p95: %.2f ms', stats.baseline_ms, stats.p95_ms),
-        string.format('Last: %.2f ms   Max: %.2f ms', stats.last_ms, stats.max_ms),
-        string.format('Spikes: %d   Samples: %d (%d total)', stats.spike_count, stats.samples, stats.total_samples),
-        stats.running and 'Sampler: running' or 'Sampler: stopped',
-    })
+	local stats = M.stats()
+	show_toast(' Event Loop Lag ', {
+		string.format('Baseline: %.2f ms   p95: %.2f ms', stats.baseline_ms, stats.p95_ms),
+		string.format('Last: %.2f ms   Max: %.2f ms', stats.last_ms, stats.max_ms),
+		string.format('Spikes: %d   Samples: %d (%d total)', stats.spike_count, stats.samples, stats.total_samples),
+		stats.running and 'Sampler: running' or 'Sampler: stopped',
+	})
 end
 
 ---Configure the sampler and start it if it is not already running.
@@ -222,90 +222,90 @@ end
 ---@return boolean|nil ok True on success
 ---@return string|nil err Error message on invalid input
 function M.setup(opts)
-    if opts ~= nil then
-        if type(opts) ~= 'table' then
-            return nil, 'opts must be a table'
-        end
-        if opts.interval_ms ~= nil then
-            if type(opts.interval_ms) ~= 'number' or opts.interval_ms % 1 ~= 0 then
-                return nil, 'interval_ms must be an integer'
-            end
-            if opts.interval_ms < 10 or opts.interval_ms > 1000 then
-                return nil, 'interval_ms must be within 10..1000'
-            end
-            config.interval_ms = opts.interval_ms
-        end
-        if opts.spike_multiplier ~= nil then
-            if type(opts.spike_multiplier) ~= 'number' or opts.spike_multiplier <= 1 then
-                return nil, 'spike_multiplier must be a number greater than 1'
-            end
-            config.spike_multiplier = opts.spike_multiplier
-        end
-    end
-    M.start()
-    return true
+	if opts ~= nil then
+		if type(opts) ~= 'table' then
+			return nil, 'opts must be a table'
+		end
+		if opts.interval_ms ~= nil then
+			if type(opts.interval_ms) ~= 'number' or opts.interval_ms % 1 ~= 0 then
+				return nil, 'interval_ms must be an integer'
+			end
+			if opts.interval_ms < 10 or opts.interval_ms > 1000 then
+				return nil, 'interval_ms must be within 10..1000'
+			end
+			config.interval_ms = opts.interval_ms
+		end
+		if opts.spike_multiplier ~= nil then
+			if type(opts.spike_multiplier) ~= 'number' or opts.spike_multiplier <= 1 then
+				return nil, 'spike_multiplier must be a number greater than 1'
+			end
+			config.spike_multiplier = opts.spike_multiplier
+		end
+	end
+	M.start()
+	return true
 end
 
 ---Start the sampler. Safe to call when already running.
 ---@return boolean started True if this call started the sampler
 function M.start()
-    if timer ~= nil then
-        return false
-    end
-    local interval_ms = config.interval_ms
-    generation = generation + 1
-    local gen = generation
-    prev_fire_ns = vim.uv.hrtime()
-    local new_timer = vim.uv.new_timer()
-    assert(new_timer ~= nil, 'failed to allocate sampler timer')
-    local start_status = new_timer:start(interval_ms, interval_ms, function()
-        on_tick(gen)
-    end)
-    assert(start_status == 0, 'failed to start sampler timer')
-    timer = new_timer
-    return true
+	if timer ~= nil then
+		return false
+	end
+	local interval_ms = config.interval_ms
+	generation = generation + 1
+	local gen = generation
+	prev_fire_ns = vim.uv.hrtime()
+	local new_timer = vim.uv.new_timer()
+	assert(new_timer ~= nil, 'failed to allocate sampler timer')
+	local start_status = new_timer:start(interval_ms, interval_ms, function()
+		on_tick(gen)
+	end)
+	assert(start_status == 0, 'failed to start sampler timer')
+	timer = new_timer
+	return true
 end
 
 ---Return the current lag statistics.
 ---@return EventLoopLagStats stats
 function M.stats()
-    local baseline_ms = 0
-    local p95_ms = 0
-    if window_count > 0 then
-        baseline_ms = sum_ms / window_count
-        local sorted = {}
-        for slot = 1, window_count do
-            sorted[slot] = samples_ms[slot]
-        end
-        table.sort(sorted)
-        p95_ms = sorted[math.ceil(0.95 * window_count)] or 0
-    end
-    return {
-        baseline_ms = baseline_ms,
-        last_ms = last_ms,
-        max_ms = max_ms,
-        p95_ms = p95_ms,
-        running = timer ~= nil,
-        samples = window_count,
-        spike_count = spike_count,
-        total_samples = total_samples,
-    }
+	local baseline_ms = 0
+	local p95_ms = 0
+	if window_count > 0 then
+		baseline_ms = sum_ms / window_count
+		local sorted = {}
+		for slot = 1, window_count do
+			sorted[slot] = samples_ms[slot]
+		end
+		table.sort(sorted)
+		p95_ms = sorted[math.ceil(0.95 * window_count)] or 0
+	end
+	return {
+		baseline_ms = baseline_ms,
+		last_ms = last_ms,
+		max_ms = max_ms,
+		p95_ms = p95_ms,
+		running = timer ~= nil,
+		samples = window_count,
+		spike_count = spike_count,
+		total_samples = total_samples,
+	}
 end
 
 ---Stop the sampler and release the timer. Idempotent.
 ---@return boolean stopped True if this call stopped the sampler
 function M.stop()
-    if timer == nil then
-        return false
-    end
-    generation = generation + 1
-    local old_timer = timer
-    timer = nil
-    old_timer:stop()
-    if not old_timer:is_closing() then
-        old_timer:close()
-    end
-    return true
+	if timer == nil then
+		return false
+	end
+	generation = generation + 1
+	local old_timer = timer
+	timer = nil
+	old_timer:stop()
+	if not old_timer:is_closing() then
+		old_timer:close()
+	end
+	return true
 end
 
 return M

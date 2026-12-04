@@ -15,36 +15,36 @@ local util = require('dev.bsp.servers.util')
 local M = {}
 
 local ROOT_MARKERS = {
-    'build.sbt',
-    'project/build.properties',
+	'build.sbt',
+	'project/build.properties',
 }
 
 ---@param root string
 ---@param preferred_name? string
 ---@return QompassBspConnection|nil, string|nil
 function M.connection(root, preferred_name)
-    return util.find_connection(root, preferred_name)
+	return util.find_connection(root, preferred_name)
 end
 
 ---@param connection QompassBspConnection
 ---@return boolean, string|nil
 function M.executable(connection)
-    if type(connection) ~= 'table' or type(connection.argv) ~= 'table' then
-        return false, 'The BSP connection is malformed'
-    end
+	if type(connection) ~= 'table' or type(connection.argv) ~= 'table' then
+		return false, 'The BSP connection is malformed'
+	end
 
-    return util.executable_from_argv(connection.argv)
+	return util.executable_from_argv(connection.argv)
 end
 
 ---@return string[]
 function M.markers()
-    return vim.deepcopy(ROOT_MARKERS)
+	return vim.deepcopy(ROOT_MARKERS)
 end
 
 ---@param bufnr? integer
 ---@return string|nil
 function M.root(bufnr)
-    return util.root_from_markers(bufnr, ROOT_MARKERS)
+	return util.root_from_markers(bufnr, ROOT_MARKERS)
 end
 
 return M

@@ -13,7 +13,7 @@ local M = {}
 ---@param b integer byte value
 ---@return boolean true for [%w_] bytes
 local function is_word_byte(b)
-    return (b >= 48 and b <= 57) or (b >= 65 and b <= 90) or (b >= 97 and b <= 122) or b == 95
+	return (b >= 48 and b <= 57) or (b >= 65 and b <= 90) or (b >= 97 and b <= 122) or b == 95
 end
 
 --- The span of the word ending at byte column `col` (0-based, the
@@ -23,15 +23,15 @@ end
 ---@return integer word_start 0-based byte column
 ---@return string query the word text before the cursor
 function M.word_span(line, col)
-    local word_start = col
-    while word_start > 0 do
-        local b = line:byte(word_start)
-        if b == nil or not is_word_byte(b) then
-            break
-        end
-        word_start = word_start - 1
-    end
-    return word_start, line:sub(word_start + 1, col)
+	local word_start = col
+	while word_start > 0 do
+		local b = line:byte(word_start)
+		if b == nil or not is_word_byte(b) then
+			break
+		end
+		word_start = word_start - 1
+	end
+	return word_start, line:sub(word_start + 1, col)
 end
 
 --- Snapshot the context for `bufnr`'s current window cursor.
@@ -39,23 +39,23 @@ end
 ---@param trigger_char string|nil
 ---@return DiverCompletionContext
 function M.snapshot(bufnr, trigger_char)
-    local win = vim.api.nvim_get_current_win()
-    local cursor = vim.api.nvim_win_get_cursor(win)
-    local row = cursor[1]
-    local col = cursor[2]
-    local lines = vim.api.nvim_buf_get_lines(bufnr, row - 1, row, false)
-    local line = lines[1] or ''
-    local word_start, query = M.word_span(line, col)
-    return {
-        bufnr = bufnr,
-        col = col,
-        line_nr = row,
-        line_prefix = line:sub(1, word_start),
-        query = query,
-        tick = vim.api.nvim_buf_get_changedtick(bufnr),
-        trigger_char = trigger_char,
-        word_start = word_start,
-    }
+	local win = vim.api.nvim_get_current_win()
+	local cursor = vim.api.nvim_win_get_cursor(win)
+	local row = cursor[1]
+	local col = cursor[2]
+	local lines = vim.api.nvim_buf_get_lines(bufnr, row - 1, row, false)
+	local line = lines[1] or ''
+	local word_start, query = M.word_span(line, col)
+	return {
+		bufnr = bufnr,
+		col = col,
+		line_nr = row,
+		line_prefix = line:sub(1, word_start),
+		query = query,
+		tick = vim.api.nvim_buf_get_changedtick(bufnr),
+		trigger_char = trigger_char,
+		word_start = word_start,
+	}
 end
 
 return M

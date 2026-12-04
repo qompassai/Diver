@@ -3,11 +3,11 @@
 ---@module 'dev.apps.android.config'
 local M = {}
 M.group_order = {
-    'Build & deploy',
-    'Emulator',
-    'Android Studio',
-    'Device',
-    'Project',
+	'Build & deploy',
+	'Emulator',
+	'Android Studio',
+	'Device',
+	'Project',
 }
 
 M.max_recent = 3

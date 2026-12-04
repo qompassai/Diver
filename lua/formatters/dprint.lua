@@ -13,20 +13,20 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    local name = context.filename ~= '' and context.filename or 'Dockerfile'
-    return { 'fmt', '--stdin', name }
+	local name = context.filename ~= '' and context.filename or 'Dockerfile'
+	return { 'fmt', '--stdin', name }
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'dprint',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { 'dprint.json', '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'dockerfile',
+	cmd = 'dprint',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { 'dprint.json', '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'dockerfile',
 }

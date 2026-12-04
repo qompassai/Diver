@@ -25,8 +25,8 @@ M.util = util
 
 ---@param opts games.voidsprite.Options?
 function M.setup(opts)
-    util.configure(opts)
-    commands.setup()
+	util.configure(opts)
+	commands.setup()
 end
 M.run_action_by_id = actions.run_action_by_id
 

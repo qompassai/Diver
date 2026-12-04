@@ -31,40 +31,40 @@ M.PHLOW_API_VERSION = M.API_VERSION
 ---@return PhlowClient? client
 ---@return string? err
 function M.connect(opts)
-    opts = opts or {}
-    assert(type(opts) == 'table', 'opts must be a table')
-    local transports = require('ai.phlow.transports')
-    local errors = {}
-    local handle = nil
-    local function attempt(name, connect_fn, topts)
-        local h, err = connect_fn(topts)
-        if h ~= nil then
-            return h
-        end
-        errors[#errors + 1] = name .. ': ' .. tostring(err)
-        return nil
-    end
-    if opts.unix_path ~= nil then
-        handle = attempt('unix', transports.unix.connect, { path = opts.unix_path })
-    end
-    if handle == nil and opts.host ~= nil then
-        if opts.use_tls then
-            handle = attempt('tls', transports.tls.connect, { host = opts.host, port = opts.port })
-        else
-            handle = attempt('tcp', transports.tcp.connect, { host = opts.host, port = opts.port })
-        end
-    end
-    if handle == nil and opts.websocket_url ~= nil then
-        handle = attempt('websocket', transports.websocket.connect, { url = opts.websocket_url })
-    end
-    if handle == nil then
-        if #errors == 0 then
-            return nil, 'no transport configured: set unix_path, host/port, or websocket_url'
-        end
-        return nil, 'all transports failed: ' .. table.concat(errors, '; ')
-    end
-    local client = require('ai.phlow.client')
-    return client.new(handle, { timeout_ms = opts.timeout_ms }), nil
+	opts = opts or {}
+	assert(type(opts) == 'table', 'opts must be a table')
+	local transports = require('ai.phlow.transports')
+	local errors = {}
+	local handle = nil
+	local function attempt(name, connect_fn, topts)
+		local h, err = connect_fn(topts)
+		if h ~= nil then
+			return h
+		end
+		errors[#errors + 1] = name .. ': ' .. tostring(err)
+		return nil
+	end
+	if opts.unix_path ~= nil then
+		handle = attempt('unix', transports.unix.connect, { path = opts.unix_path })
+	end
+	if handle == nil and opts.host ~= nil then
+		if opts.use_tls then
+			handle = attempt('tls', transports.tls.connect, { host = opts.host, port = opts.port })
+		else
+			handle = attempt('tcp', transports.tcp.connect, { host = opts.host, port = opts.port })
+		end
+	end
+	if handle == nil and opts.websocket_url ~= nil then
+		handle = attempt('websocket', transports.websocket.connect, { url = opts.websocket_url })
+	end
+	if handle == nil then
+		if #errors == 0 then
+			return nil, 'no transport configured: set unix_path, host/port, or websocket_url'
+		end
+		return nil, 'all transports failed: ' .. table.concat(errors, '; ')
+	end
+	local client = require('ai.phlow.client')
+	return client.new(handle, { timeout_ms = opts.timeout_ms }), nil
 end
 
 return M

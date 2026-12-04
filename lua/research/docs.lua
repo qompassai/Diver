@@ -30,43 +30,43 @@ local QOMPASSAI_MARKER = '/qompassai/'
 ---@param bufnr integer?
 ---@return integer
 local function current_buf(bufnr)
-    return bufnr or api.nvim_get_current_buf()
+	return bufnr or api.nvim_get_current_buf()
 end
 ---@param bufnr integer?
 ---@return string
 local function filetype(bufnr)
-    local buf = current_buf(bufnr)
-    return bo[buf] and bo[buf].filetype or ''
+	local buf = current_buf(bufnr)
+	return bo[buf] and bo[buf].filetype or ''
 end
 ---@param filepath string absolute path of the file being created
 ---@return string path as shown in the header's first line
 local function header_relpath(filepath)
-    local idx = filepath:find(QOMPASSAI_MARKER, 1, true)
-    if idx ~= nil then
-        return filepath:sub(idx)
-    end
-    return fn.fnamemodify(filepath, ':~:.')
+	local idx = filepath:find(QOMPASSAI_MARKER, 1, true)
+	if idx ~= nil then
+		return filepath:sub(idx)
+	end
+	return fn.fnamemodify(filepath, ':~:.')
 end
 ---@return string
 function M.foldexpr()
-    local buf = api.nvim_get_current_buf()
-    if b[buf].ts_folds == nil then
-        local ft = filetype(buf)
-        if ft == '' then
-            return '0'
-        end
-        if ft:find('dashboard', 1, true) then
-            b[buf].ts_folds = false
-        else
-            b[buf].ts_folds = pcall(treesitter.get_parser, buf)
-        end
-    end
-    return b[buf].ts_folds and treesitter.foldexpr() or '0'
+	local buf = api.nvim_get_current_buf()
+	if b[buf].ts_folds == nil then
+		local ft = filetype(buf)
+		if ft == '' then
+			return '0'
+		end
+		if ft:find('dashboard', 1, true) then
+			b[buf].ts_folds = false
+		else
+			b[buf].ts_folds = pcall(treesitter.get_parser, buf)
+		end
+	end
+	return b[buf].ts_folds and treesitter.foldexpr() or '0'
 end
 ---@return string
 function M.foldtext()
-    local lines = api.nvim_buf_get_lines(0, v.lnum - 1, v.lnum, false)
-    return lines[1] or ''
+	local lines = api.nvim_buf_get_lines(0, v.lnum - 1, v.lnum, false)
+	return lines[1] or ''
 end
 ---Build the four-line comment header stamped into new files.
 ---
@@ -83,72 +83,72 @@ end
 ---@param comment string comment opener for the file's language
 ---@return string[] header_lines exactly four lines, ready for nvim_buf_set_lines
 function M.make_header(filepath, comment)
-    assert(type(filepath) == 'string' and filepath ~= '', 'make_header: filepath must be a non-empty string')
-    assert(type(comment) == 'string' and comment ~= '', 'make_header: comment must be a non-empty string')
-    local relpath = header_relpath(filepath)
-    local solid
-    if comment == '<!--' then
-        solid = '<!-- ' .. string.rep('-', HEADER_RULE_WIDTH) .. ' -->'
-        return {
-            '<!-- ' .. relpath .. ' -->',
-            '<!-- ' .. HEADER_DESCRIPTION .. ' -->',
-            '<!-- ' .. HEADER_COPYRIGHT .. ' -->',
-            solid,
-        }
-    elseif comment == '/*' then
-        solid = '/* ' .. string.rep('-', HEADER_RULE_WIDTH) .. ' */'
-        return {
-            '/* ' .. relpath .. ' */',
-            '/* ' .. HEADER_DESCRIPTION .. ' */',
-            '/* ' .. HEADER_COPYRIGHT .. ' */',
-            solid,
-        }
-    end
-    solid = comment .. ' ' .. string.rep('-', HEADER_RULE_WIDTH)
-    return {
-        comment .. ' ' .. relpath,
-        comment .. ' ' .. HEADER_DESCRIPTION,
-        comment .. ' ' .. HEADER_COPYRIGHT,
-        solid,
-    }
+	assert(type(filepath) == 'string' and filepath ~= '', 'make_header: filepath must be a non-empty string')
+	assert(type(comment) == 'string' and comment ~= '', 'make_header: comment must be a non-empty string')
+	local relpath = header_relpath(filepath)
+	local solid
+	if comment == '<!--' then
+		solid = '<!-- ' .. string.rep('-', HEADER_RULE_WIDTH) .. ' -->'
+		return {
+			'<!-- ' .. relpath .. ' -->',
+			'<!-- ' .. HEADER_DESCRIPTION .. ' -->',
+			'<!-- ' .. HEADER_COPYRIGHT .. ' -->',
+			solid,
+		}
+	elseif comment == '/*' then
+		solid = '/* ' .. string.rep('-', HEADER_RULE_WIDTH) .. ' */'
+		return {
+			'/* ' .. relpath .. ' */',
+			'/* ' .. HEADER_DESCRIPTION .. ' */',
+			'/* ' .. HEADER_COPYRIGHT .. ' */',
+			solid,
+		}
+	end
+	solid = comment .. ' ' .. string.rep('-', HEADER_RULE_WIDTH)
+	return {
+		comment .. ' ' .. relpath,
+		comment .. ' ' .. HEADER_DESCRIPTION,
+		comment .. ' ' .. HEADER_COPYRIGHT,
+		solid,
+	}
 end
 
 local function json_to_lua()
-    local lines = api.nvim_buf_get_lines(0, 0, -1, false)
-    local json = table.concat(lines, '\n')
-    json = json:gsub('//[^\n]*', '')
-    json = json:gsub('/%*.-%*/', '')
-    json = json:gsub(',(%s*[}%]])', '%1')
+	local lines = api.nvim_buf_get_lines(0, 0, -1, false)
+	local json = table.concat(lines, '\n')
+	json = json:gsub('//[^\n]*', '')
+	json = json:gsub('/%*.-%*/', '')
+	json = json:gsub(',(%s*[}%]])', '%1')
 
-    local ok, result = pcall(decode, json)
-    if not ok then
-        notify('Failed to parse JSON: ' .. tostring(result), levels.ERROR)
-        return
-    end
-    cmd('vnew')
-    api.nvim_buf_set_lines(0, 0, -1, false, split(inspect(result), '\n'))
-    bo[0].filetype = 'lua'
+	local ok, result = pcall(decode, json)
+	if not ok then
+		notify('Failed to parse JSON: ' .. tostring(result), levels.ERROR)
+		return
+	end
+	cmd('vnew')
+	api.nvim_buf_set_lines(0, 0, -1, false, split(inspect(result), '\n'))
+	bo[0].filetype = 'lua'
 end
 local function jsonc_to_lua()
-    local lines = api.nvim_buf_get_lines(0, 0, -1, false)
-    local jsonc = table.concat(lines, '\n')
+	local lines = api.nvim_buf_get_lines(0, 0, -1, false)
+	local jsonc = table.concat(lines, '\n')
 
-    jsonc = jsonc:gsub('//[^\n]*\n', '\n')
-    jsonc = jsonc:gsub('/%*.-%*/', '')
-    jsonc = jsonc:gsub(',(%s*[}%]])', '%1')
+	jsonc = jsonc:gsub('//[^\n]*\n', '\n')
+	jsonc = jsonc:gsub('/%*.-%*/', '')
+	jsonc = jsonc:gsub(',(%s*[}%]])', '%1')
 
-    local ok, result = pcall(decode, jsonc)
-    if not ok then
-        notify('JSON parse error: ' .. tostring(result), levels.ERROR)
-        cmd('vnew')
-        api.nvim_buf_set_lines(0, 0, -1, false, split(jsonc, '\n'))
-        bo[0].filetype = 'json'
-        return
-    end
-    cmd('vnew')
-    api.nvim_buf_set_lines(0, 0, -1, false, split('return ' .. inspect(result), '\n'))
-    bo[0].filetype = 'lua'
-    notify('Converted to Lua', levels.INFO)
+	local ok, result = pcall(decode, jsonc)
+	if not ok then
+		notify('JSON parse error: ' .. tostring(result), levels.ERROR)
+		cmd('vnew')
+		api.nvim_buf_set_lines(0, 0, -1, false, split(jsonc, '\n'))
+		bo[0].filetype = 'json'
+		return
+	end
+	cmd('vnew')
+	api.nvim_buf_set_lines(0, 0, -1, false, split('return ' .. inspect(result), '\n'))
+	bo[0].filetype = 'lua'
+	notify('Converted to Lua', levels.INFO)
 end
 --[[
 ---@param infile string
@@ -181,63 +181,63 @@ local function markdown_pdf(infile)
 end
 --]]
 function M.setup()
-    local group = api.nvim_create_augroup('docs', {
-        clear = true,
-    })
+	local group = api.nvim_create_augroup('docs', {
+		clear = true,
+	})
 
-    api.nvim_create_autocmd({
-        'BufEnter',
-        'CursorHold',
-        'CursorHoldI',
-        'FocusGained',
-    }, {
-        group = group,
-        callback = function(args)
-            if not args or not args.buf then
-                return
-            end
+	api.nvim_create_autocmd({
+		'BufEnter',
+		'CursorHold',
+		'CursorHoldI',
+		'FocusGained',
+	}, {
+		group = group,
+		callback = function(args)
+			if not args or not args.buf then
+				return
+			end
 
-            local ft = filetype(args.buf)
-            if ft ~= '' and ft ~= 'vim' and fn.mode() ~= 'c' then
-                cmd('checktime')
-            end
-        end,
-    })
+			local ft = filetype(args.buf)
+			if ft ~= '' and ft ~= 'vim' and fn.mode() ~= 'c' then
+				cmd('checktime')
+			end
+		end,
+	})
 
-    api.nvim_create_autocmd('CmdlineChanged', {
-        group = group,
-        pattern = {
-            '/',
-            ':',
-            '?',
-        },
-        callback = function()
-            fn.wildtrigger()
-        end,
-    })
-    api.nvim_create_user_command('Align', function(opts)
-        local buf = api.nvim_get_current_buf()
-        for lnum = opts.line1, opts.line2 do
-            local lines = api.nvim_buf_get_lines(buf, lnum - 1, lnum, false)
-            local line = lines[1] or ''
-            local annotation, description = line:match('^(%s*%-%-%-@%S+%s+%S+)%s+(.*)$')
-            if annotation and description then
-                api.nvim_buf_set_lines(buf, lnum - 1, lnum, false, {
-                    string.format('%-58s %s', annotation, description),
-                })
-            end
-        end
-    end, {
-        range = true,
-        desc = 'Align Lua annotation descriptions',
-    })
-    api.nvim_create_user_command('Json2Lua', json_to_lua, {
-        desc = 'Convert current JSON buffer to Lua',
-    })
-    api.nvim_create_user_command('JsonC2Lua', jsonc_to_lua, {
-        desc = 'Convert current JSONC buffer to Lua',
-    })
-    --[[
+	api.nvim_create_autocmd('CmdlineChanged', {
+		group = group,
+		pattern = {
+			'/',
+			':',
+			'?',
+		},
+		callback = function()
+			fn.wildtrigger()
+		end,
+	})
+	api.nvim_create_user_command('Align', function(opts)
+		local buf = api.nvim_get_current_buf()
+		for lnum = opts.line1, opts.line2 do
+			local lines = api.nvim_buf_get_lines(buf, lnum - 1, lnum, false)
+			local line = lines[1] or ''
+			local annotation, description = line:match('^(%s*%-%-%-@%S+%s+%S+)%s+(.*)$')
+			if annotation and description then
+				api.nvim_buf_set_lines(buf, lnum - 1, lnum, false, {
+					string.format('%-58s %s', annotation, description),
+				})
+			end
+		end
+	end, {
+		range = true,
+		desc = 'Align Lua annotation descriptions',
+	})
+	api.nvim_create_user_command('Json2Lua', json_to_lua, {
+		desc = 'Convert current JSON buffer to Lua',
+	})
+	api.nvim_create_user_command('JsonC2Lua', jsonc_to_lua, {
+		desc = 'Convert current JSONC buffer to Lua',
+	})
+	--[[
   api.nvim_create_user_command('MarkdownPdf', function(opts)
     local infile = opts.args ~= '' and opts.args or api.nvim_buf_get_name(0)
     markdown_pdf(infile)
@@ -247,15 +247,15 @@ function M.setup()
     desc = 'Convert current markdown file or given file to PDF',
   })
   --]]
-    map('n', '<leader>cj', json_to_lua, {
-        desc = 'Convert JSON to Lua',
-        silent = true,
-    })
-    map('n', '<leader>cJ', jsonc_to_lua, {
-        desc = 'Convert JSONC to Lua',
-        silent = true,
-    })
-    --[[
+	map('n', '<leader>cj', json_to_lua, {
+		desc = 'Convert JSON to Lua',
+		silent = true,
+	})
+	map('n', '<leader>cJ', jsonc_to_lua, {
+		desc = 'Convert JSONC to Lua',
+		silent = true,
+	})
+	--[[
   map('n', '<leader>cp', function()
     markdown_pdf(api.nvim_buf_get_name(0))
   end, {

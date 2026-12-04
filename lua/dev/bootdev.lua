@@ -29,69 +29,69 @@ local ARGV_MAX = 32
 
 ---@param extra string[] argv tail appended after the editor flags
 local function open_terminal(extra)
-    assert(type(extra) == 'table', 'open_terminal expects an argv table')
-    local argv = { 'bootdev-local', '-code-editor', 'nvim', '-md-editor', 'nvim' }
-    for _, token in ipairs(extra) do
-        argv[#argv + 1] = token
-    end
-    vim.cmd('botright split')
-    vim.fn.jobstart(argv, { term = true })
-    vim.cmd('startinsert')
+	assert(type(extra) == 'table', 'open_terminal expects an argv table')
+	local argv = { 'bootdev-local', '-code-editor', 'nvim', '-md-editor', 'nvim' }
+	for _, token in ipairs(extra) do
+		argv[#argv + 1] = token
+	end
+	vim.cmd('botright split')
+	vim.fn.jobstart(argv, { term = true })
+	vim.cmd('startinsert')
 end
 
 --- Split raw command args on whitespace into an argv tail.
 ---@param raw string command.args as given
 ---@return string[]|nil args, string|nil err
 local function split_args(raw)
-    local args = {}
-    for token in raw:gmatch('%S+') do
-        if #args >= ARGV_MAX then
-            return nil, 'too many arguments (max ' .. ARGV_MAX .. ')'
-        end
-        args[#args + 1] = token
-    end
-    return args, nil
+	local args = {}
+	for token in raw:gmatch('%S+') do
+		if #args >= ARGV_MAX then
+			return nil, 'too many arguments (max ' .. ARGV_MAX .. ')'
+		end
+		args[#args + 1] = token
+	end
+	return args, nil
 end
 
 local function register_commands()
-    api.nvim_create_user_command('Bootdev', function(command)
-        if vim.fn.executable('bootdev-local') ~= 1 then
-            vim.notify('Bootdev: `bootdev-local` not found on PATH (paru -S aur/bootdev-local)', vim.log.levels.ERROR)
-            return
-        end
-        local args, err = split_args(command.args)
-        if err ~= nil then
-            vim.notify('Bootdev: ' .. err, vim.log.levels.ERROR)
-            return
-        end
-        assert(args ~= nil, 'split_args returned no args without error')
-        open_terminal(args)
-    end, {
-        nargs = '*',
-        desc = 'Open bootdev-local (offline Boot.dev lessons) in a terminal split',
-    })
+	api.nvim_create_user_command('Bootdev', function(command)
+		if vim.fn.executable('bootdev-local') ~= 1 then
+			vim.notify('Bootdev: `bootdev-local` not found on PATH (paru -S aur/bootdev-local)', vim.log.levels.ERROR)
+			return
+		end
+		local args, err = split_args(command.args)
+		if err ~= nil then
+			vim.notify('Bootdev: ' .. err, vim.log.levels.ERROR)
+			return
+		end
+		assert(args ~= nil, 'split_args returned no args without error')
+		open_terminal(args)
+	end, {
+		nargs = '*',
+		desc = 'Open bootdev-local (offline Boot.dev lessons) in a terminal split',
+	})
 end
 
 -- Health check; run via require('dev.bootdev').check().
 function M.check()
-    local health = vim.health
+	local health = vim.health
 
-    health.start('bootdev: lesson runner')
-    if vim.fn.executable('bootdev-local') == 1 then
-        health.ok('bootdev-local found (:Bootdev <lesson-URL> opens a lesson)')
-    else
-        health.warn('bootdev-local not found on PATH; :Bootdev will refuse (paru -S aur/bootdev-local)')
-    end
+	health.start('bootdev: lesson runner')
+	if vim.fn.executable('bootdev-local') == 1 then
+		health.ok('bootdev-local found (:Bootdev <lesson-URL> opens a lesson)')
+	else
+		health.warn('bootdev-local not found on PATH; :Bootdev will refuse (paru -S aur/bootdev-local)')
+	end
 end
 
 ---@param opts? table Reserved for future options; currently unused.
 function M.setup(opts)
-    assert(opts == nil or type(opts) == 'table', 'bootdev.setup expects a table or nil')
-    if configured then
-        return
-    end
-    configured = true
-    register_commands()
+	assert(opts == nil or type(opts) == 'table', 'bootdev.setup expects a table or nil')
+	if configured then
+		return
+	end
+	configured = true
+	register_commands()
 end
 
 return M

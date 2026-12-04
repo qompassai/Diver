@@ -21,40 +21,40 @@ local OUTPUT_LENGTH_MAX = 16 * 1024 * 1024
 ---@param fallback integer
 ---@return integer
 local function integer(value, fallback)
-    assert(fallback >= 0)
+	assert(fallback >= 0)
 
-    local parsed = tonumber(value)
+	local parsed = tonumber(value)
 
-    if parsed == nil then
-        return fallback
-    end
+	if parsed == nil then
+		return fallback
+	end
 
-    return math.floor(parsed)
+	return math.floor(parsed)
 end
 
 ---@param path string
 ---@return boolean
 local function is_absolute(path)
-    assert(type(path) == 'string')
-    assert(path ~= '')
+	assert(type(path) == 'string')
+	assert(path ~= '')
 
-    return vim.fn.isabsolutepath(path) == 1
+	return vim.fn.isabsolutepath(path) == 1
 end
 
 local function belongs_to_buffer(path, filename, root)
-    assert(path ~= '')
-    assert(filename ~= '')
-    assert(root ~= '')
+	assert(path ~= '')
+	assert(filename ~= '')
+	assert(root ~= '')
 
-    local candidate
+	local candidate
 
-    if is_absolute(path) then
-        candidate = fs.normalize(path)
-    else
-        candidate = fs.normalize(fs.joinpath(root, path))
-    end
+	if is_absolute(path) then
+		candidate = fs.normalize(path)
+	else
+		candidate = fs.normalize(fs.joinpath(root, path))
+	end
 
-    return candidate == filename
+	return candidate == filename
 end
 
 ---@param violation CheckmakeViolation
@@ -62,123 +62,123 @@ end
 ---@param root string
 ---@return vim.Diagnostic.Set?
 local function diagnostic_from_violation(violation, filename, root)
-    local path = violation.file_name
+	local path = violation.file_name
 
-    if type(path) ~= 'string' or path == '' then
-        return nil
-    end
+	if type(path) ~= 'string' or path == '' then
+		return nil
+	end
 
-    if not belongs_to_buffer(path, filename, root) then
-        return nil
-    end
+	if not belongs_to_buffer(path, filename, root) then
+		return nil
+	end
 
-    local line = math.max(integer(violation.line_number, 1) - 1, 0)
+	local line = math.max(integer(violation.line_number, 1) - 1, 0)
 
-    local rule = violation.rule
-    local message = violation.violation
+	local rule = violation.rule
+	local message = violation.violation
 
-    if type(message) ~= 'string' or message == '' then
-        message = 'checkmake rule violation'
-    end
+	if type(message) ~= 'string' or message == '' then
+		message = 'checkmake rule violation'
+	end
 
-    if type(rule) ~= 'string' or rule == '' then
-        rule = nil
-    end
+	if type(rule) ~= 'string' or rule == '' then
+		rule = nil
+	end
 
-    return {
-        code = rule,
-        col = 0,
-        end_col = 1,
-        end_lnum = line,
-        lnum = line,
-        message = message,
-        severity = WARN,
-        source = 'checkmake',
-    }
+	return {
+		code = rule,
+		col = 0,
+		end_col = 1,
+		end_lnum = line,
+		lnum = line,
+		message = message,
+		severity = WARN,
+		source = 'checkmake',
+	}
 end
 
 ---@param output string
 ---@param context LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, context)
-    if output == '' then
-        return {}
-    end
+	if output == '' then
+		return {}
+	end
 
-    assert(type(context) == 'table', 'checkmake parser requires a LintContext')
+	assert(type(context) == 'table', 'checkmake parser requires a LintContext')
 
-    ---@cast context LintContext
+	---@cast context LintContext
 
-    assert(context.filename ~= '')
-    assert(context.root ~= '')
-    assert(#output <= OUTPUT_LENGTH_MAX, 'checkmake output exceeded maximum size')
+	assert(context.filename ~= '')
+	assert(context.root ~= '')
+	assert(#output <= OUTPUT_LENGTH_MAX, 'checkmake output exceeded maximum size')
 
-    local ok, decoded = pcall(vim.json.decode, output)
+	local ok, decoded = pcall(vim.json.decode, output)
 
-    if not ok or type(decoded) ~= 'table' then
-        return {}
-    end
+	if not ok or type(decoded) ~= 'table' then
+		return {}
+	end
 
-    ---@cast decoded CheckmakeViolation[]
+	---@cast decoded CheckmakeViolation[]
 
-    local filename = fs.normalize(context.filename)
-    local root = fs.normalize(context.root)
+	local filename = fs.normalize(context.filename)
+	local root = fs.normalize(context.root)
 
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
-    local diagnostics_count = 0
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
+	local diagnostics_count = 0
 
-    local violations_count = math.min(#decoded, DIAGNOSTICS_MAX)
+	local violations_count = math.min(#decoded, DIAGNOSTICS_MAX)
 
-    for index = 1, violations_count do
-        local violation = decoded[index]
+	for index = 1, violations_count do
+		local violation = decoded[index]
 
-        if type(violation) == 'table' then
-            local entry = diagnostic_from_violation(violation, filename, root)
+		if type(violation) == 'table' then
+			local entry = diagnostic_from_violation(violation, filename, root)
 
-            if entry ~= nil then
-                diagnostics_count = diagnostics_count + 1
+			if entry ~= nil then
+				diagnostics_count = diagnostics_count + 1
 
-                diagnostics[diagnostics_count] = entry
-            end
-        end
-    end
+				diagnostics[diagnostics_count] = entry
+			end
+		end
+	end
 
-    assert(diagnostics_count <= DIAGNOSTICS_MAX)
-    assert(diagnostics_count == #diagnostics)
+	assert(diagnostics_count <= DIAGNOSTICS_MAX)
+	assert(diagnostics_count == #diagnostics)
 
-    return diagnostics
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    append_fname = false,
-    args = function(context)
-        assert(context.filename ~= '')
+	append_fname = false,
+	args = function(context)
+		assert(context.filename ~= '')
 
-        return {
-            '--output',
-            'json',
-            context.filename,
-        }
-    end,
-    automatic = false,
-    cmd = 'checkmake',
-    cwd = function(context)
-        assert(context.root ~= '')
+		return {
+			'--output',
+			'json',
+			context.filename,
+		}
+	end,
+	automatic = false,
+	cmd = 'checkmake',
+	cwd = function(context)
+		assert(context.root ~= '')
 
-        return context.root
-    end,
-    ignore_exitcode = true,
-    parser = parse,
-    root_markers = {
-        'checkmake.ini',
-        'GNUmakefile',
-        'Makefile',
-        'makefile',
-        '.git',
-    },
-    stdin = false,
-    stream = 'stdout',
-    timeout = 30000,
+		return context.root
+	end,
+	ignore_exitcode = true,
+	parser = parse,
+	root_markers = {
+		'checkmake.ini',
+		'GNUmakefile',
+		'Makefile',
+		'makefile',
+		'.git',
+	},
+	stdin = false,
+	stream = 'stdout',
+	timeout = 30000,
 }

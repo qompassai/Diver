@@ -18,13 +18,13 @@ local M = {}
 M.binaries = { 'voidsprite' }
 
 M.env_names = {
-    'NVIM_VOIDSPRITE_BIN',
-    'VOIDSPRITE_BIN',
+	'NVIM_VOIDSPRITE_BIN',
+	'VOIDSPRITE_BIN',
 }
 
 M.group_order = {
-    'Editor',
-    'TIC-80',
+	'Editor',
+	'TIC-80',
 }
 
 M.output_filetype = 'voidsprite-output'
@@ -33,16 +33,16 @@ M.output_filetype = 'voidsprite-output'
 ---interchange format used for the TIC-80 sprite-sheet pipeline.
 ---@type string[]
 M.sprite_extensions = {
-    '.voidsn',
-    '.voidsnv3',
-    '.png',
+	'.voidsn',
+	'.voidsnv3',
+	'.png',
 }
 
 ---@param opts games.voidsprite.Options?
 ---@return string bin Resolved binary name or path (unvalidated).
 function M.resolve(opts)
-    opts = opts or {}
-    return opts.bin or 'voidsprite'
+	opts = opts or {}
+	return opts.bin or 'voidsprite'
 end
 
 return M

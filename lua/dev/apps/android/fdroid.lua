@@ -29,36 +29,36 @@ local M = {}
 ---@param relpath string Relative path.
 ---@return boolean
 local function path_exists(root_dir, relpath)
-    return vim.uv.fs_stat(root_dir .. '/' .. relpath) ~= nil
+	return vim.uv.fs_stat(root_dir .. '/' .. relpath) ~= nil
 end
 
 ---Check the Fastlane metadata paths matrix.fdroid requires.
 ---@param root_dir string Project root.
 ---@return AndroidFdroidCheck
 local function check_fastlane(root_dir)
-    local missing = {}
-    for i = 1, #matrix.fdroid.metadata_paths do
-        local path = matrix.fdroid.metadata_paths[i]
-        if not path_exists(root_dir, path) then
-            missing[#missing + 1] = path
-        end
-    end
+	local missing = {}
+	for i = 1, #matrix.fdroid.metadata_paths do
+		local path = matrix.fdroid.metadata_paths[i]
+		if not path_exists(root_dir, path) then
+			missing[#missing + 1] = path
+		end
+	end
 
-    if #missing == 0 then
-        return {
-            id = 'fastlane',
-            label = 'Fastlane store metadata',
-            ok = true,
-            detail = 'All required Fastlane files present.',
-        }
-    end
+	if #missing == 0 then
+		return {
+			id = 'fastlane',
+			label = 'Fastlane store metadata',
+			ok = true,
+			detail = 'All required Fastlane files present.',
+		}
+	end
 
-    return {
-        id = 'fastlane',
-        label = 'Fastlane store metadata',
-        ok = false,
-        detail = 'Missing: ' .. table.concat(missing, ', '),
-    }
+	return {
+		id = 'fastlane',
+		label = 'Fastlane store metadata',
+		ok = false,
+		detail = 'Missing: ' .. table.concat(missing, ', '),
+	}
 end
 
 ---Read a build file (bounded), trying .kts then .groovy.
@@ -66,8 +66,8 @@ end
 ---@param module string Module directory, e.g. 'app'.
 ---@return string? content
 local function read_module_build_file(root_dir, module)
-    return util.read_file(root_dir .. '/' .. module .. '/build.gradle.kts')
-        or util.read_file(root_dir .. '/' .. module .. '/build.gradle')
+	return util.read_file(root_dir .. '/' .. module .. '/build.gradle.kts')
+		or util.read_file(root_dir .. '/' .. module .. '/build.gradle')
 end
 
 ---Check that the fdroid build flavor's assemble task has a matching config.
@@ -75,27 +75,27 @@ end
 ---@param module string Module directory.
 ---@return AndroidFdroidCheck
 local function check_flavor(root_dir, module)
-    local content = read_module_build_file(root_dir, module)
-    if content == nil then
-        return { id = 'flavor', label = 'fdroid build flavor', ok = false, detail = 'No build file found.' }
-    end
+	local content = read_module_build_file(root_dir, module)
+	if content == nil then
+		return { id = 'flavor', label = 'fdroid build flavor', ok = false, detail = 'No build file found.' }
+	end
 
-    if content:find('fdroid', 1, true) ~= nil then
-        return {
-            id = 'flavor',
-            label = 'fdroid build flavor',
-            ok = true,
-            detail = 'A "fdroid" product flavor is declared.',
-        }
-    end
+	if content:find('fdroid', 1, true) ~= nil then
+		return {
+			id = 'flavor',
+			label = 'fdroid build flavor',
+			ok = true,
+			detail = 'A "fdroid" product flavor is declared.',
+		}
+	end
 
-    return {
-        id = 'flavor',
-        label = 'fdroid build flavor',
-        ok = false,
-        detail = 'No "fdroid" product flavor; F-Droid can still build the release variant, '
-            .. 'but a flavor keeps proprietary bits out.',
-    }
+	return {
+		id = 'flavor',
+		label = 'fdroid build flavor',
+		ok = false,
+		detail = 'No "fdroid" product flavor; F-Droid can still build the release variant, '
+			.. 'but a flavor keeps proprietary bits out.',
+	}
 end
 
 ---Scan for known proprietary dependency patterns.
@@ -103,39 +103,39 @@ end
 ---@param module string Module directory.
 ---@return AndroidFdroidCheck
 local function check_proprietary(root_dir, module)
-    local content = read_module_build_file(root_dir, module)
-    if content == nil then
-        return {
-            id = 'proprietary',
-            label = 'No proprietary dependencies',
-            ok = false,
-            detail = 'No build file found for module ' .. module .. '.',
-        }
-    end
+	local content = read_module_build_file(root_dir, module)
+	if content == nil then
+		return {
+			id = 'proprietary',
+			label = 'No proprietary dependencies',
+			ok = false,
+			detail = 'No build file found for module ' .. module .. '.',
+		}
+	end
 
-    local hits = {}
-    for i = 1, #matrix.fdroid.forbidden_patterns do
-        local pattern = matrix.fdroid.forbidden_patterns[i]
-        if content:find(pattern, 1, true) ~= nil then
-            hits[#hits + 1] = pattern
-        end
-    end
+	local hits = {}
+	for i = 1, #matrix.fdroid.forbidden_patterns do
+		local pattern = matrix.fdroid.forbidden_patterns[i]
+		if content:find(pattern, 1, true) ~= nil then
+			hits[#hits + 1] = pattern
+		end
+	end
 
-    if #hits == 0 then
-        return {
-            id = 'proprietary',
-            label = 'No proprietary dependencies',
-            ok = true,
-            detail = 'No known proprietary markers found.',
-        }
-    end
+	if #hits == 0 then
+		return {
+			id = 'proprietary',
+			label = 'No proprietary dependencies',
+			ok = true,
+			detail = 'No known proprietary markers found.',
+		}
+	end
 
-    return {
-        id = 'proprietary',
-        label = 'No proprietary dependencies',
-        ok = false,
-        detail = 'Found: ' .. table.concat(hits, ', ') .. ' — F-Droid rejects non-free SDKs.',
-    }
+	return {
+		id = 'proprietary',
+		label = 'No proprietary dependencies',
+		ok = false,
+		detail = 'Found: ' .. table.concat(hits, ', ') .. ' — F-Droid rejects non-free SDKs.',
+	}
 end
 
 ---Check reproducible-build flags in the module's lint/build configuration.
@@ -143,43 +143,43 @@ end
 ---@param module string Module directory.
 ---@return AndroidFdroidCheck
 local function check_reproducible(root_dir, module)
-    local content = read_module_build_file(root_dir, module)
-    if content == nil then
-        return {
-            id = 'reproducible',
-            label = 'Reproducible build configuration',
-            ok = false,
-            detail = 'No build file found for module ' .. module .. '.',
-        }
-    end
+	local content = read_module_build_file(root_dir, module)
+	if content == nil then
+		return {
+			id = 'reproducible',
+			label = 'Reproducible build configuration',
+			ok = false,
+			detail = 'No build file found for module ' .. module .. '.',
+		}
+	end
 
-    local missing = {}
-    for i = 1, #matrix.fdroid.reproducible_flags do
-        local flag = matrix.fdroid.reproducible_flags[i]
-        if content:find(flag, 1, true) == nil then
-            missing[#missing + 1] = flag
-        end
-    end
+	local missing = {}
+	for i = 1, #matrix.fdroid.reproducible_flags do
+		local flag = matrix.fdroid.reproducible_flags[i]
+		if content:find(flag, 1, true) == nil then
+			missing[#missing + 1] = flag
+		end
+	end
 
-    if #missing == 0 then
-        return {
-            id = 'reproducible',
-            label = 'Reproducible build configuration',
-            ok = true,
-            detail = 'vcsInfo/dependenciesInfo settings found in ' .. module .. '.',
-        }
-    end
+	if #missing == 0 then
+		return {
+			id = 'reproducible',
+			label = 'Reproducible build configuration',
+			ok = true,
+			detail = 'vcsInfo/dependenciesInfo settings found in ' .. module .. '.',
+		}
+	end
 
-    return {
-        id = 'reproducible',
-        label = 'Reproducible build configuration',
-        ok = false,
-        detail = 'Add to '
-            .. module
-            .. '/build.gradle.kts: '
-            .. table.concat(missing, ', ')
-            .. ' (see F-Droid reproducible-builds docs).',
-    }
+	return {
+		id = 'reproducible',
+		label = 'Reproducible build configuration',
+		ok = false,
+		detail = 'Add to '
+			.. module
+			.. '/build.gradle.kts: '
+			.. table.concat(missing, ', ')
+			.. ' (see F-Droid reproducible-builds docs).',
+	}
 end
 
 ---Run all F-Droid readiness checks for a project.
@@ -187,28 +187,28 @@ end
 ---@param module? string Module directory (default 'app').
 ---@return AndroidFdroidCheck[]
 function M.check(root_dir, module)
-    assert(type(root_dir) == 'string' and root_dir ~= '', 'root_dir must be non-empty')
-    module = module or 'app'
+	assert(type(root_dir) == 'string' and root_dir ~= '', 'root_dir must be non-empty')
+	module = module or 'app'
 
-    return {
-        check_fastlane(root_dir),
-        check_reproducible(root_dir, module),
-        check_proprietary(root_dir, module),
-        check_flavor(root_dir, module),
-    }
+	return {
+		check_fastlane(root_dir),
+		check_reproducible(root_dir, module),
+		check_proprietary(root_dir, module),
+		check_flavor(root_dir, module),
+	}
 end
 
 ---One-line summary for the doctor.
 ---@param checks AndroidFdroidCheck[]
 ---@return string
 function M.summarize(checks)
-    local ok_count = 0
-    for i = 1, #checks do
-        if checks[i].ok then
-            ok_count = ok_count + 1
-        end
-    end
+	local ok_count = 0
+	for i = 1, #checks do
+		if checks[i].ok then
+			ok_count = ok_count + 1
+		end
+	end
 
-    return ok_count .. '/' .. #checks .. ' F-Droid checks pass'
+	return ok_count .. '/' .. #checks .. ' F-Droid checks pass'
 end
 return M

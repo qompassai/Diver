@@ -41,125 +41,125 @@ local VALID_PROVIDERS = { pass = true, env = true, command = true }
 ---@param limit integer
 ---@return boolean
 local function is_bounded_string(value, limit)
-    return type(value) == 'string' and #value >= 1 and #value <= limit and value:find('%z') == nil
+	return type(value) == 'string' and #value >= 1 and #value <= limit and value:find('%z') == nil
 end
 
 ---@param argv string[]
 ---@return string? value first stdout line, trimmed
 ---@return string? err never includes command output
 local function run_capture(argv)
-    local completed = vim.system(argv, { text = true, timeout = RESOLVE_TIMEOUT_MS, stderr = false }):wait()
-    if completed.code ~= 0 then
-        return nil, 'exited with code ' .. tostring(completed.code)
-    end
-    local first = (completed.stdout or ''):match('([^\r\n]*)') or ''
-    first = first:gsub('^%s+', ''):gsub('%s+$', '')
-    if first == '' then
-        return nil, 'produced no output'
-    end
-    if #first > SECRET_VALUE_MAX then
-        return nil, 'secret exceeds max length'
-    end
-    return first, nil
+	local completed = vim.system(argv, { text = true, timeout = RESOLVE_TIMEOUT_MS, stderr = false }):wait()
+	if completed.code ~= 0 then
+		return nil, 'exited with code ' .. tostring(completed.code)
+	end
+	local first = (completed.stdout or ''):match('([^\r\n]*)') or ''
+	first = first:gsub('^%s+', ''):gsub('%s+$', '')
+	if first == '' then
+		return nil, 'produced no output'
+	end
+	if #first > SECRET_VALUE_MAX then
+		return nil, 'secret exceeds max length'
+	end
+	return first, nil
 end
 
 ---@param ref any
 ---@return boolean ok
 ---@return string? err
 local function validate_ref(ref)
-    if type(ref) ~= 'table' then
-        return false, 'secret ref must be a table'
-    end
-    if VALID_PROVIDERS[ref.provider] ~= true then
-        return false, "secret provider must be 'pass', 'env', or 'command'"
-    end
-    if ref.provider == 'command' then
-        if type(ref.argv) ~= 'table' or #ref.argv < 1 then
-            return false, 'command provider needs a non-empty argv array'
-        end
-        for index, arg in ipairs(ref.argv) do
-            if not is_bounded_string(arg, ARG_LENGTH_MAX) then
-                return false, ('command argv[%d] must be a 1..%d character string'):format(index, ARG_LENGTH_MAX)
-            end
-        end
-        if ref.argv[1]:sub(1, 1) ~= '/' then
-            return false, 'command argv[1] must be an absolute path'
-        end
-    else
-        if not is_bounded_string(ref.path, SECRET_PATH_MAX) then
-            return false, ('secret path must be a 1..%d character string'):format(SECRET_PATH_MAX)
-        end
-        if ref.path:sub(1, 1) == '-' then
-            return false, 'secret path must not start with a dash'
-        end
-    end
-    return true, nil
+	if type(ref) ~= 'table' then
+		return false, 'secret ref must be a table'
+	end
+	if VALID_PROVIDERS[ref.provider] ~= true then
+		return false, "secret provider must be 'pass', 'env', or 'command'"
+	end
+	if ref.provider == 'command' then
+		if type(ref.argv) ~= 'table' or #ref.argv < 1 then
+			return false, 'command provider needs a non-empty argv array'
+		end
+		for index, arg in ipairs(ref.argv) do
+			if not is_bounded_string(arg, ARG_LENGTH_MAX) then
+				return false, ('command argv[%d] must be a 1..%d character string'):format(index, ARG_LENGTH_MAX)
+			end
+		end
+		if ref.argv[1]:sub(1, 1) ~= '/' then
+			return false, 'command argv[1] must be an absolute path'
+		end
+	else
+		if not is_bounded_string(ref.path, SECRET_PATH_MAX) then
+			return false, ('secret path must be a 1..%d character string'):format(SECRET_PATH_MAX)
+		end
+		if ref.path:sub(1, 1) == '-' then
+			return false, 'secret path must not start with a dash'
+		end
+	end
+	return true, nil
 end
 
 ---@param secrets any
 ---@return boolean ok
 ---@return string? err
 function M.validate_refs(secrets)
-    if secrets == nil then
-        return true, nil
-    end
-    if type(secrets) ~= 'table' then
-        return false, 'secrets must be a variable-name -> ref table'
-    end
-    local count = 0
-    for var, ref in pairs(secrets) do
-        count = count + 1
-        if count > SECRET_COUNT_MAX then
-            return false, 'secrets exceeds ' .. SECRET_COUNT_MAX .. ' entries'
-        end
-        if not is_bounded_string(var, 128) or var:match('^[A-Za-z_][A-Za-z0-9_]*$') == nil then
-            return false, 'secret variable names must look like ENV_VAR names'
-        end
-        local ok, err = validate_ref(ref)
-        if not ok then
-            return false, var .. ': ' .. err
-        end
-    end
-    return true, nil
+	if secrets == nil then
+		return true, nil
+	end
+	if type(secrets) ~= 'table' then
+		return false, 'secrets must be a variable-name -> ref table'
+	end
+	local count = 0
+	for var, ref in pairs(secrets) do
+		count = count + 1
+		if count > SECRET_COUNT_MAX then
+			return false, 'secrets exceeds ' .. SECRET_COUNT_MAX .. ' entries'
+		end
+		if not is_bounded_string(var, 128) or var:match('^[A-Za-z_][A-Za-z0-9_]*$') == nil then
+			return false, 'secret variable names must look like ENV_VAR names'
+		end
+		local ok, err = validate_ref(ref)
+		if not ok then
+			return false, var .. ': ' .. err
+		end
+	end
+	return true, nil
 end
 
 ---@param entry table MCP server entry with optional secrets refs
 ---@return table? resolved variable name -> value
 ---@return string? err names server/variable/provider, never the value
 function M.resolve(entry)
-    local refs = entry.secrets
-    if refs == nil then
-        return {}, nil
-    end
-    local valid, verr = M.validate_refs(refs)
-    if not valid then
-        return nil, 'invalid secret refs for server ' .. tostring(entry.name) .. ': ' .. verr
-    end
-    local resolved = {}
-    for var, ref in pairs(refs) do
-        local value, err
-        if ref.provider == 'env' then
-            value = vim.env[ref.path]
-            if type(value) ~= 'string' or value == '' then
-                err = 'environment variable ' .. ref.path .. ' is not set'
-            end
-        elseif ref.provider == 'pass' then
-            value, err = run_capture({ 'pass', 'show', ref.path })
-        else -- command
-            value, err = run_capture(ref.argv)
-        end
-        if err ~= nil then
-            return nil,
-                ('server %s: cannot resolve secret %s (%s provider): %s'):format(
-                    tostring(entry.name),
-                    var,
-                    ref.provider,
-                    err
-                )
-        end
-        resolved[var] = value
-    end
-    return resolved, nil
+	local refs = entry.secrets
+	if refs == nil then
+		return {}, nil
+	end
+	local valid, verr = M.validate_refs(refs)
+	if not valid then
+		return nil, 'invalid secret refs for server ' .. tostring(entry.name) .. ': ' .. verr
+	end
+	local resolved = {}
+	for var, ref in pairs(refs) do
+		local value, err
+		if ref.provider == 'env' then
+			value = vim.env[ref.path]
+			if type(value) ~= 'string' or value == '' then
+				err = 'environment variable ' .. ref.path .. ' is not set'
+			end
+		elseif ref.provider == 'pass' then
+			value, err = run_capture({ 'pass', 'show', ref.path })
+		else -- command
+			value, err = run_capture(ref.argv)
+		end
+		if err ~= nil then
+			return nil,
+				('server %s: cannot resolve secret %s (%s provider): %s'):format(
+					tostring(entry.name),
+					var,
+					ref.provider,
+					err
+				)
+		end
+		resolved[var] = value
+	end
+	return resolved, nil
 end
 
 return M

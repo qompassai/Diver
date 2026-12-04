@@ -18,7 +18,7 @@ M.util = require('dev.apps.android.util')
 M.run_action_by_id = M.actions.run_action_by_id
 
 function M.setup()
-    M.commands.setup()
+	M.commands.setup()
 end
 
 M.show_menu = M.actions.show_menu

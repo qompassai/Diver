@@ -36,33 +36,33 @@ local M = {}
 
 ---@return AndroidSubsystemCheck
 local function check_android_lint()
-    local ok, linters = pcall(require, 'linters')
-    local present = false
-    if ok and type(linters) == 'table' and type(linters.get_definition) == 'function' then
-        local definition = linters.get_definition('android_lint')
-        present = type(definition) == 'table'
-    end
+	local ok, linters = pcall(require, 'linters')
+	local present = false
+	if ok and type(linters) == 'table' and type(linters.get_definition) == 'function' then
+		local definition = linters.get_definition('android_lint')
+		present = type(definition) == 'table'
+	end
 
-    return {
-        id = 'linter-android-lint',
-        name = 'Android Lint adapter',
-        present = present,
-        detail = present and 'linters/android_lint.lua registered (runs :app:lintDebug, parses SARIF).'
-            or 'linters/android_lint.lua not registered.',
-    }
+	return {
+		id = 'linter-android-lint',
+		name = 'Android Lint adapter',
+		present = present,
+		detail = present and 'linters/android_lint.lua registered (runs :app:lintDebug, parses SARIF).'
+			or 'linters/android_lint.lua not registered.',
+	}
 end
 
 ---@return AndroidSubsystemCheck
 local function check_dap()
-    local ok, dap_android = pcall(require, 'dap.android')
-    local present = ok and type(dap_android) == 'table' and type(dap_android.setup) == 'function'
-    return {
-        id = 'dap-android',
-        name = 'Android DAP',
-        present = present,
-        detail = present and 'dap.android loaded: lldb native attach + JDWP forwarding available.'
-            or 'dap.android module unavailable.',
-    }
+	local ok, dap_android = pcall(require, 'dap.android')
+	local present = ok and type(dap_android) == 'table' and type(dap_android.setup) == 'function'
+	return {
+		id = 'dap-android',
+		name = 'Android DAP',
+		present = present,
+		detail = present and 'dap.android loaded: lldb native attach + JDWP forwarding available.'
+			or 'dap.android module unavailable.',
+	}
 end
 
 ---@return AndroidSubsystemCheck
@@ -70,48 +70,48 @@ end
 ---@param name string Executable name.
 ---@return boolean
 local function has_executable(name)
-    return vim.fn.executable(name) == 1
+	return vim.fn.executable(name) == 1
 end
 
 local function check_java_lsp()
-    local present = has_executable('java-language-server')
-    return {
-        id = 'lsp-java',
-        name = 'Java LSP',
-        present = present,
-        detail = present and 'java-language-server on PATH.'
-            or 'java-language-server not on PATH; lsp/java_ls.lua cannot attach.',
-    }
+	local present = has_executable('java-language-server')
+	return {
+		id = 'lsp-java',
+		name = 'Java LSP',
+		present = present,
+		detail = present and 'java-language-server on PATH.'
+			or 'java-language-server not on PATH; lsp/java_ls.lua cannot attach.',
+	}
 end
 
 ---@return AndroidSubsystemCheck
 local function check_kotlin_lsp()
-    local present = has_executable('kotlin-language-server')
-    return {
-        id = 'lsp-kotlin',
-        name = 'Kotlin LSP',
-        present = present,
-        detail = present
-                and 'kotlin-language-server on PATH (fwcd server; upstream deprecated, see kotlin/kotlin-lsp).'
-            or 'kotlin-language-server not on PATH; lsp/kotlin_ls.lua cannot attach.',
-    }
+	local present = has_executable('kotlin-language-server')
+	return {
+		id = 'lsp-kotlin',
+		name = 'Kotlin LSP',
+		present = present,
+		detail = present
+				and 'kotlin-language-server on PATH (fwcd server; upstream deprecated, see kotlin/kotlin-lsp).'
+			or 'kotlin-language-server not on PATH; lsp/kotlin_ls.lua cannot attach.',
+	}
 end
 
 ---@return AndroidSubsystemCheck
 local function check_ktlint_formatter()
-    local ok, formatters = pcall(require, 'formatters')
-    local present = false
-    if ok and type(formatters) == 'table' and type(formatters.get_definition) == 'function' then
-        local definition = formatters.get_definition('ktlint')
-        present = type(definition) == 'table'
-    end
+	local ok, formatters = pcall(require, 'formatters')
+	local present = false
+	if ok and type(formatters) == 'table' and type(formatters.get_definition) == 'function' then
+		local definition = formatters.get_definition('ktlint')
+		present = type(definition) == 'table'
+	end
 
-    return {
-        id = 'formatter-ktlint',
-        name = 'ktlint formatter',
-        present = present,
-        detail = present and 'formatters/ktlint.lua registered for kotlin.' or 'formatters/ktlint.lua not registered.',
-    }
+	return {
+		id = 'formatter-ktlint',
+		name = 'ktlint formatter',
+		present = present,
+		detail = present and 'formatters/ktlint.lua registered for kotlin.' or 'formatters/ktlint.lua not registered.',
+	}
 end
 
 ---@return AndroidSubsystemCheck
@@ -119,44 +119,44 @@ end
 ---@param relpath string Path under a runtimepath entry, e.g. 'lua/scip/indexers/java.lua'.
 ---@return boolean
 local function has_runtime_file(relpath)
-    local found = vim.api.nvim_get_runtime_file(relpath, false)
-    return #found > 0
+	local found = vim.api.nvim_get_runtime_file(relpath, false)
+	return #found > 0
 end
 
 local function check_refactor()
-    local present = has_runtime_file('lua/refactor/lsp.lua')
-    return {
-        id = 'refactor-lsp',
-        name = 'Refactor via LSP',
-        present = present,
-        detail = present and 'refactor/lsp.lua present: rename/code-action flow through the Kotlin/Java LSP servers.'
-            or 'refactor/lsp.lua missing from runtimepath.',
-    }
+	local present = has_runtime_file('lua/refactor/lsp.lua')
+	return {
+		id = 'refactor-lsp',
+		name = 'Refactor via LSP',
+		present = present,
+		detail = present and 'refactor/lsp.lua present: rename/code-action flow through the Kotlin/Java LSP servers.'
+			or 'refactor/lsp.lua missing from runtimepath.',
+	}
 end
 
 ---@return AndroidSubsystemCheck
 local function check_scip()
-    local present = has_runtime_file('lua/scip/indexers/java.lua')
-    return {
-        id = 'scip-java',
-        name = 'SCIP indexer (java/kotlin)',
-        present = present,
-        detail = present and 'scip/indexers/java.lua present: indexes Gradle projects (incl. Kotlin) via scip-java.'
-            or 'scip/indexers/java.lua missing from runtimepath.',
-    }
+	local present = has_runtime_file('lua/scip/indexers/java.lua')
+	return {
+		id = 'scip-java',
+		name = 'SCIP indexer (java/kotlin)',
+		present = present,
+		detail = present and 'scip/indexers/java.lua present: indexes Gradle projects (incl. Kotlin) via scip-java.'
+			or 'scip/indexers/java.lua missing from runtimepath.',
+	}
 end
 
 ---Run every subsystem presence check.
 ---@return AndroidSubsystemCheck[]
 function M.check_all()
-    return {
-        check_kotlin_lsp(),
-        check_java_lsp(),
-        check_dap(),
-        check_android_lint(),
-        check_ktlint_formatter(),
-        check_scip(),
-        check_refactor(),
-    }
+	return {
+		check_kotlin_lsp(),
+		check_java_lsp(),
+		check_dap(),
+		check_android_lint(),
+		check_ktlint_formatter(),
+		check_scip(),
+		check_refactor(),
+	}
 end
 return M

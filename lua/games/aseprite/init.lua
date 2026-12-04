@@ -11,7 +11,7 @@ M.config = require('games.aseprite.config')
 M.util = require('games.aseprite.util')
 
 function M.setup()
-    M.commands.setup()
+	M.commands.setup()
 end
 M.run_action_by_id = M.actions.run_action_by_id
 

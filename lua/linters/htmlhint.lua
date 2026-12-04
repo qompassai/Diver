@@ -28,39 +28,39 @@ local baseline_cache = {}
 ---@param fallback integer
 ---@return integer
 local function integer(value, fallback)
-    assert(fallback >= 0)
+	assert(fallback >= 0)
 
-    local parsed = tonumber(value)
-    if parsed == nil then
-        return fallback
-    end
+	local parsed = tonumber(value)
+	if parsed == nil then
+		return fallback
+	end
 
-    return math.floor(parsed)
+	return math.floor(parsed)
 end
 
 ---@param path string
 ---@return boolean
 local function is_absolute(path)
-    assert(type(path) == 'string')
-    assert(path ~= '')
+	assert(type(path) == 'string')
+	assert(path ~= '')
 
-    return vim.fn.isabsolutepath(path) == 1
+	return vim.fn.isabsolutepath(path) == 1
 end
 
 local function belongs_to_buffer(path, filename, root)
-    assert(path ~= '')
-    assert(filename ~= '')
-    assert(root ~= '')
+	assert(path ~= '')
+	assert(filename ~= '')
+	assert(root ~= '')
 
-    local candidate
+	local candidate
 
-    if is_absolute(path) then
-        candidate = fs.normalize(path)
-    else
-        candidate = fs.normalize(fs.joinpath(root, path))
-    end
+	if is_absolute(path) then
+		candidate = fs.normalize(path)
+	else
+		candidate = fs.normalize(fs.joinpath(root, path))
+	end
 
-    return candidate == filename
+	return candidate == filename
 end
 
 ---@param finding HtmlhintFinding
@@ -68,37 +68,37 @@ end
 ---@param root string
 ---@return vim.Diagnostic.Set?
 local function diagnostic_from_finding(finding, filename, root)
-    local path = finding.filename
+	local path = finding.filename
 
-    if type(path) ~= 'string' or path == '' then
-        return nil
-    end
+	if type(path) ~= 'string' or path == '' then
+		return nil
+	end
 
-    if not belongs_to_buffer(path, filename, root) then
-        return nil
-    end
+	if not belongs_to_buffer(path, filename, root) then
+		return nil
+	end
 
-    local secret_type = finding.type
+	local secret_type = finding.type
 
-    if type(secret_type) ~= 'string' or secret_type == '' then
-        secret_type = 'Potential secret'
-    end
+	if type(secret_type) ~= 'string' or secret_type == '' then
+		secret_type = 'Potential secret'
+	end
 
-    local row = math.max(integer(finding.line_number, 1) - 1, 0)
+	local row = math.max(integer(finding.line_number, 1) - 1, 0)
 
-    return {
-        code = secret_type,
-        col = 0,
-        end_col = 1,
-        end_lnum = row,
-        lnum = row,
-        message = secret_type,
-        severity = ERROR,
-        source = 'detect-secrets',
-        user_data = {
-            is_verified = finding.is_verified,
-        },
-    }
+	return {
+		code = secret_type,
+		col = 0,
+		end_col = 1,
+		end_lnum = row,
+		lnum = row,
+		message = secret_type,
+		severity = ERROR,
+		source = 'detect-secrets',
+		user_data = {
+			is_verified = finding.is_verified,
+		},
+	}
 end
 
 ---@param value table
@@ -108,163 +108,163 @@ end
 ---@param diagnostics_count integer
 ---@return integer
 local function append_findings(value, filename, root, diagnostics, diagnostics_count)
-    assert(filename ~= '')
-    assert(root ~= '')
-    assert(diagnostics_count >= 0)
-    assert(diagnostics_count <= DIAGNOSTICS_MAX)
+	assert(filename ~= '')
+	assert(root ~= '')
+	assert(diagnostics_count >= 0)
+	assert(diagnostics_count <= DIAGNOSTICS_MAX)
 
-    local count = math.min(#value, RESULTS_PER_FILE_MAX)
+	local count = math.min(#value, RESULTS_PER_FILE_MAX)
 
-    for index = 1, count do
-        if diagnostics_count >= DIAGNOSTICS_MAX then
-            break
-        end
+	for index = 1, count do
+		if diagnostics_count >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        local finding = value[index]
+		local finding = value[index]
 
-        if type(finding) == 'table' then
-            ---@cast finding HtmlhintFinding
+		if type(finding) == 'table' then
+			---@cast finding HtmlhintFinding
 
-            local entry = diagnostic_from_finding(finding, filename, root)
+			local entry = diagnostic_from_finding(finding, filename, root)
 
-            if entry ~= nil then
-                diagnostics_count = diagnostics_count + 1
+			if entry ~= nil then
+				diagnostics_count = diagnostics_count + 1
 
-                diagnostics[diagnostics_count] = entry
-            end
-        end
-    end
+				diagnostics[diagnostics_count] = entry
+			end
+		end
+	end
 
-    return diagnostics_count
+	return diagnostics_count
 end
 
 ---@param path string
 ---@return boolean
 local function is_file(path)
-    assert(path ~= '')
+	assert(path ~= '')
 
-    local stat = uv.fs_stat(path)
+	local stat = uv.fs_stat(path)
 
-    return stat ~= nil and stat.type == 'file'
+	return stat ~= nil and stat.type == 'file'
 end
 
 ---@param root string
 ---@return string?
 local function baseline(root)
-    assert(root ~= '')
+	assert(root ~= '')
 
-    local cached = baseline_cache[root]
+	local cached = baseline_cache[root]
 
-    if cached ~= nil then
-        return cached ~= false and cached or nil
-    end
+	if cached ~= nil then
+		return cached ~= false and cached or nil
+	end
 
-    local path = fs.joinpath(root, '.secrets.baseline')
+	local path = fs.joinpath(root, '.secrets.baseline')
 
-    if is_file(path) then
-        baseline_cache[root] = path
-        return path
-    end
+	if is_file(path) then
+		baseline_cache[root] = path
+		return path
+	end
 
-    baseline_cache[root] = false
+	baseline_cache[root] = false
 
-    return nil
+	return nil
 end
 
 ---@param output string
 ---@param context LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, context)
-    if output == '' then
-        return {}
-    end
+	if output == '' then
+		return {}
+	end
 
-    assert(type(context) == 'table', 'detect-secrets parser requires a LintContext')
+	assert(type(context) == 'table', 'detect-secrets parser requires a LintContext')
 
-    ---@cast context LintContext
+	---@cast context LintContext
 
-    assert(context.filename ~= '')
-    assert(context.root ~= '')
+	assert(context.filename ~= '')
+	assert(context.root ~= '')
 
-    assert(#output <= OUTPUT_LENGTH_MAX, 'detect-secrets output exceeded maximum size')
+	assert(#output <= OUTPUT_LENGTH_MAX, 'detect-secrets output exceeded maximum size')
 
-    local ok, decoded = pcall(vim.json.decode, output)
+	local ok, decoded = pcall(vim.json.decode, output)
 
-    if not ok or type(decoded) ~= 'table' then
-        return {}
-    end
+	if not ok or type(decoded) ~= 'table' then
+		return {}
+	end
 
-    local filename = fs.normalize(context.filename)
+	local filename = fs.normalize(context.filename)
 
-    local root = context.root
+	local root = context.root
 
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
-    local diagnostics_count = 0
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
+	local diagnostics_count = 0
 
-    --
-    -- detect-secrets-hook --json may expose findings either as a
-    -- top-level list or grouped by filename. Support both shapes
-    -- defensively without guessing about secret values.
-    --
-    if #decoded > 0 then
-        diagnostics_count = append_findings(decoded, filename, root, diagnostics, diagnostics_count)
-    else
-        for _, findings in pairs(decoded) do
-            if diagnostics_count >= DIAGNOSTICS_MAX then
-                break
-            end
+	--
+	-- detect-secrets-hook --json may expose findings either as a
+	-- top-level list or grouped by filename. Support both shapes
+	-- defensively without guessing about secret values.
+	--
+	if #decoded > 0 then
+		diagnostics_count = append_findings(decoded, filename, root, diagnostics, diagnostics_count)
+	else
+		for _, findings in pairs(decoded) do
+			if diagnostics_count >= DIAGNOSTICS_MAX then
+				break
+			end
 
-            if type(findings) == 'table' then
-                diagnostics_count = append_findings(findings, filename, root, diagnostics, diagnostics_count)
-            end
-        end
-    end
+			if type(findings) == 'table' then
+				diagnostics_count = append_findings(findings, filename, root, diagnostics, diagnostics_count)
+			end
+		end
+	end
 
-    assert(diagnostics_count <= DIAGNOSTICS_MAX)
+	assert(diagnostics_count <= DIAGNOSTICS_MAX)
 
-    assert(diagnostics_count == #diagnostics)
+	assert(diagnostics_count == #diagnostics)
 
-    return diagnostics
+	return diagnostics
 end
 
 return ---@type Linter
 {
-    append_fname = false,
-    args = function(context)
-        assert(context.filename ~= '')
-        assert(context.root ~= '')
+	append_fname = false,
+	args = function(context)
+		assert(context.filename ~= '')
+		assert(context.root ~= '')
 
-        local args = {
-            '--json',
-            '--no-verify',
-        }
+		local args = {
+			'--json',
+			'--no-verify',
+		}
 
-        local baseline_path = baseline(context.root)
+		local baseline_path = baseline(context.root)
 
-        if baseline_path ~= nil then
-            args[#args + 1] = '--baseline'
-            args[#args + 1] = baseline_path
-        end
+		if baseline_path ~= nil then
+			args[#args + 1] = '--baseline'
+			args[#args + 1] = baseline_path
+		end
 
-        args[#args + 1] = context.filename
+		args[#args + 1] = context.filename
 
-        return args
-    end,
-    automatic = false,
-    cmd = 'detect-secrets-hook',
-    cwd = function(context)
-        assert(context.root ~= '')
+		return args
+	end,
+	automatic = false,
+	cmd = 'detect-secrets-hook',
+	cwd = function(context)
+		assert(context.root ~= '')
 
-        return context.root
-    end,
-    ignore_exitcode = true,
-    parser = parse,
-    root_markers = {
-        '.secrets.baseline',
-        '.git',
-    },
-    stdin = false,
-    stream = 'stdout',
-    timeout = 30000,
+		return context.root
+	end,
+	ignore_exitcode = true,
+	parser = parse,
+	root_markers = {
+		'.secrets.baseline',
+		'.git',
+	},
+	stdin = false,
+	stream = 'stdout',
+	timeout = 30000,
 }

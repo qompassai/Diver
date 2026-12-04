@@ -11,14 +11,14 @@
 
 ---@type FormatterSpec
 return {
-    cmd = 'gdformat',
-    args = { '-' },
-    mode = 'stdin',
-    output = 'stdout',
-    root_markers = { 'project.godot', '.git' },
-    env = { NO_COLOR = '1' },
-    exit_codes = { 0 },
-    automatic = true,
-    allow_empty = false,
-    extension = 'gd',
+	cmd = 'gdformat',
+	args = { '-' },
+	mode = 'stdin',
+	output = 'stdout',
+	root_markers = { 'project.godot', '.git' },
+	env = { NO_COLOR = '1' },
+	exit_codes = { 0 },
+	automatic = true,
+	allow_empty = false,
+	extension = 'gd',
 }

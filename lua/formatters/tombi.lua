@@ -12,27 +12,27 @@
 -- the file name) lets tombi match path-specific configuration.
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = function(context)
-        local args = { 'format' }
-        if context.filename ~= '' then
-            args[#args + 1] = '--stdin-filename'
-            args[#args + 1] = context.filename
-        end
-        args[#args + 1] = '-'
-        return args
-    end,
-    automatic = true,
-    cmd = 'tombi',
-    cwd = nil,
-    decode = nil,
-    description = 'TOML formatter; `format -` reads stdin and prints formatted stdout',
-    env = {},
-    exit_codes = { 0 },
-    extension = nil,
-    filetypes = { 'toml' },
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = {},
+	allow_empty = false,
+	args = function(context)
+		local args = { 'format' }
+		if context.filename ~= '' then
+			args[#args + 1] = '--stdin-filename'
+			args[#args + 1] = context.filename
+		end
+		args[#args + 1] = '-'
+		return args
+	end,
+	automatic = true,
+	cmd = 'tombi',
+	cwd = nil,
+	decode = nil,
+	description = 'TOML formatter; `format -` reads stdin and prints formatted stdout',
+	env = {},
+	exit_codes = { 0 },
+	extension = nil,
+	filetypes = { 'toml' },
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = {},
 }

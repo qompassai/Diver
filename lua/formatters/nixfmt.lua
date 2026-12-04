@@ -19,8 +19,8 @@ local NIXFMT_WIDTH = 100
 
 ---@type NixfmtConfig
 local CONFIG = {
-    width = NIXFMT_WIDTH,
-    strict = true,
+	width = NIXFMT_WIDTH,
+	strict = true,
 }
 
 assert(CONFIG.width > 0 and CONFIG.width <= 1000, 'nixfmt: width must be within 1..1000 columns')
@@ -28,45 +28,45 @@ assert(CONFIG.width > 0 and CONFIG.width <= 1000, 'nixfmt: width must be within 
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'nix' then
-        error('nixfmt requires the nix filetype')
-    end
+	if context.filetype ~= 'nix' then
+		error('nixfmt requires the nix filetype')
+	end
 
-    local args = {
-        '--width',
-        tostring(CONFIG.width),
-        '--indent',
-        tostring(NIXFMT_INDENT),
-    }
+	local args = {
+		'--width',
+		tostring(CONFIG.width),
+		'--indent',
+		tostring(NIXFMT_INDENT),
+	}
 
-    if CONFIG.strict then
-        args[#args + 1] = '--strict'
-    end
+	if CONFIG.strict then
+		args[#args + 1] = '--strict'
+	end
 
-    if context.filename ~= '' then
-        args[#args + 1] = '--filename'
-        args[#args + 1] = context.filename
-    end
+	if context.filename ~= '' then
+		args[#args + 1] = '--filename'
+		args[#args + 1] = context.filename
+	end
 
-    -- `-` selects stdin; a bare invocation is deprecated upstream.
-    args[#args + 1] = '-'
+	-- `-` selects stdin; a bare invocation is deprecated upstream.
+	args[#args + 1] = '-'
 
-    return args
+	return args
 end
 
 ---@type FormatterSpec
 return {
-    allow_empty = false,
-    args = build_args,
-    automatic = true,
-    cmd = 'nixfmt',
-    cwd = nil,
-    decode = nil,
-    env = {},
-    exit_codes = { 0 },
-    extension = nil,
-    mode = 'stdin',
-    output = 'stdout',
-    pre_transform = nil,
-    root_markers = { 'flake.nix', 'default.nix', 'shell.nix', '.git' },
+	allow_empty = false,
+	args = build_args,
+	automatic = true,
+	cmd = 'nixfmt',
+	cwd = nil,
+	decode = nil,
+	env = {},
+	exit_codes = { 0 },
+	extension = nil,
+	mode = 'stdin',
+	output = 'stdout',
+	pre_transform = nil,
+	root_markers = { 'flake.nix', 'default.nix', 'shell.nix', '.git' },
 }

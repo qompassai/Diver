@@ -3,10 +3,10 @@
 ---@module 'linters.lightning-flow-scanner'
 local ok, factory = pcall(require, 'linters._salesforce-code-analyzer')
 if not ok then
-    ---@type LinterUnavailable
-    return { unavailable = 'linters._salesforce-code-analyzer' }
+	---@type LinterUnavailable
+	return { unavailable = 'linters._salesforce-code-analyzer' }
 end
 return factory.new({
-    name = 'lightning-flow-scanner',
-    selector = 'flow:Recommended',
+	name = 'lightning-flow-scanner',
+	selector = 'flow:Recommended',
 })

@@ -39,12 +39,12 @@ local SOURCE = 'selene'
 local DEFAULT_CONFIG = fs.joinpath(vim.fn.stdpath('config'), 'lua', 'linters', 'selene-default.toml')
 
 local CONFIG_MARKERS = {
-    'selene.toml',
+	'selene.toml',
 }
 
 local SEVERITIES = {
-    Error = ERROR,
-    Warning = WARN,
+	Error = ERROR,
+	Warning = WARN,
 }
 
 ---@class SeleneSpan
@@ -63,221 +63,221 @@ local SEVERITIES = {
 ---@param minimum integer
 ---@return integer?
 local function integer_at_least(value, minimum)
-    assert(minimum >= 0)
+	assert(minimum >= 0)
 
-    if type(value) ~= 'number' or value ~= floor(value) then
-        return nil
-    end
+	if type(value) ~= 'number' or value ~= floor(value) then
+		return nil
+	end
 
-    if value < minimum then
-        return nil
-    end
+	if value < minimum then
+		return nil
+	end
 
-    ---@cast value integer
-    return value
+	---@cast value integer
+	return value
 end
 
 ---@param value any
 ---@return string?
 local function clean_message(value)
-    if type(value) ~= 'string' or value == '' then
-        return nil
-    end
+	if type(value) ~= 'string' or value == '' then
+		return nil
+	end
 
-    local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
+	local message = vim.trim(value:gsub('[%z\1-\8\11-\31\127]', ' '))
 
-    if message == '' then
-        return nil
-    end
+	if message == '' then
+		return nil
+	end
 
-    if #message > MESSAGE_LENGTH_MAX then
-        message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
-    end
+	if #message > MESSAGE_LENGTH_MAX then
+		message = message:sub(1, MESSAGE_LENGTH_MAX) .. '…'
+	end
 
-    return message
+	return message
 end
 
 ---@param line string
 ---@return vim.Diagnostic.Set?
 local function parse_line(line)
-    assert(type(line) == 'string')
+	assert(type(line) == 'string')
 
-    if line == '' or #line > LINE_LENGTH_MAX then
-        return nil
-    end
+	if line == '' or #line > LINE_LENGTH_MAX then
+		return nil
+	end
 
-    local ok, decoded = pcall(vim.json.decode, line)
-    if not ok or type(decoded) ~= 'table' then
-        -- The non-JSON `Results:` summary trailer lands here; skip it.
-        return nil
-    end
+	local ok, decoded = pcall(vim.json.decode, line)
+	if not ok or type(decoded) ~= 'table' then
+		-- The non-JSON `Results:` summary trailer lands here; skip it.
+		return nil
+	end
 
-    ---@cast decoded SeleneFinding
+	---@cast decoded SeleneFinding
 
-    local message = clean_message(decoded.message)
-    local severity = SEVERITIES[decoded.severity]
-    local label = decoded.primary_label
-    local span = type(label) == 'table' and label.span or nil
+	local message = clean_message(decoded.message)
+	local severity = SEVERITIES[decoded.severity]
+	local label = decoded.primary_label
+	local span = type(label) == 'table' and label.span or nil
 
-    if message == nil or severity == nil or type(span) ~= 'table' then
-        return nil
-    end
+	if message == nil or severity == nil or type(span) ~= 'table' then
+		return nil
+	end
 
-    local start_row = integer_at_least(span.start_line, 0)
-    local start_column = integer_at_least(span.start_column, 0)
-    local end_row = integer_at_least(span.end_line, 0)
-    local end_column = integer_at_least(span.end_column, 0)
+	local start_row = integer_at_least(span.start_line, 0)
+	local start_column = integer_at_least(span.start_column, 0)
+	local end_row = integer_at_least(span.end_line, 0)
+	local end_column = integer_at_least(span.end_column, 0)
 
-    if start_row == nil or start_column == nil or end_row == nil or end_column == nil then
-        return nil
-    end
+	if start_row == nil or start_column == nil or end_row == nil or end_column == nil then
+		return nil
+	end
 
-    if end_row < start_row or (end_row == start_row and end_column < start_column) then
-        end_row = start_row
-        end_column = start_column
-    end
+	if end_row < start_row or (end_row == start_row and end_column < start_column) then
+		end_row = start_row
+		end_column = start_column
+	end
 
-    local label_message = clean_message(type(label) == 'table' and label.message or nil)
-    if label_message ~= nil then
-        message = message .. ' ' .. label_message
-    end
+	local label_message = clean_message(type(label) == 'table' and label.message or nil)
+	if label_message ~= nil then
+		message = message .. ' ' .. label_message
+	end
 
-    local code = type(decoded.code) == 'string' and decoded.code ~= '' and decoded.code or nil
+	local code = type(decoded.code) == 'string' and decoded.code ~= '' and decoded.code or nil
 
-    return {
-        lnum = start_row,
-        end_lnum = end_row,
-        col = start_column,
-        end_col = max(end_column, start_column),
-        severity = severity,
-        source = SOURCE,
-        code = code,
-        message = message,
-    }
+	return {
+		lnum = start_row,
+		end_lnum = end_row,
+		col = start_column,
+		end_col = max(end_column, start_column),
+		severity = severity,
+		source = SOURCE,
+		code = code,
+		message = message,
+	}
 end
 
 ---@param output string
 ---@param _ LintContext|integer
 ---@return vim.Diagnostic.Set[]
 local function parse(output, _)
-    ---@type vim.Diagnostic.Set[]
-    local diagnostics = {}
+	---@type vim.Diagnostic.Set[]
+	local diagnostics = {}
 
-    if output == '' then
-        return diagnostics
-    end
+	if output == '' then
+		return diagnostics
+	end
 
-    assert(#output <= OUTPUT_BYTES_MAX, 'selene output exceeded maximum size')
+	assert(#output <= OUTPUT_BYTES_MAX, 'selene output exceeded maximum size')
 
-    for line in output:gmatch('[^\r\n]+') do
-        if #diagnostics >= DIAGNOSTICS_MAX then
-            break
-        end
+	for line in output:gmatch('[^\r\n]+') do
+		if #diagnostics >= DIAGNOSTICS_MAX then
+			break
+		end
 
-        local item = parse_line(line)
-        if item ~= nil then
-            diagnostics[#diagnostics + 1] = item
-        end
-    end
+		local item = parse_line(line)
+		if item ~= nil then
+			diagnostics[#diagnostics + 1] = item
+		end
+	end
 
-    assert(#diagnostics <= DIAGNOSTICS_MAX)
+	assert(#diagnostics <= DIAGNOSTICS_MAX)
 
-    return diagnostics
+	return diagnostics
 end
 
 ---@param path string
 ---@param cwd string
 ---@return string
 local function absolute(path, cwd)
-    if path:sub(1, 1) ~= '/' and not path:match('^%a:[/\\]') then
-        path = fs.joinpath(cwd, path)
-    end
-    return fs.normalize(path)
+	if path:sub(1, 1) ~= '/' and not path:match('^%a:[/\\]') then
+		path = fs.joinpath(cwd, path)
+	end
+	return fs.normalize(path)
 end
 
 ---@param filename string absolute path of the linted file
 ---@return boolean true when the file's directory tree provides selene configuration
 local function has_project_config(filename)
-    return fs.root(filename, CONFIG_MARKERS) ~= nil
+	return fs.root(filename, CONFIG_MARKERS) ~= nil
 end
 
 ---@return string? absolute path of the bundled fallback config, or nil when absent
 local function default_config()
-    if vim.fn.filereadable(DEFAULT_CONFIG) == 1 then
-        return DEFAULT_CONFIG
-    end
-    return nil
+	if vim.fn.filereadable(DEFAULT_CONFIG) == 1 then
+		return DEFAULT_CONFIG
+	end
+	return nil
 end
 
 ---@param context LintContext
 ---@return string[]
 local function args(context)
-    assert(context.filename ~= '')
-    assert(context.root ~= '')
+	assert(context.filename ~= '')
+	assert(context.root ~= '')
 
-    local argv = {
-        -- One JSON object per line; the default rich text is not parsed.
-        '--display-style',
-        'json',
-        -- Read the buffer from stdin.
-        '-',
-    }
+	local argv = {
+		-- One JSON object per line; the default rich text is not parsed.
+		'--display-style',
+		'json',
+		-- Read the buffer from stdin.
+		'-',
+	}
 
-    -- Precedence: explicit env override > project selene.toml (selene
-    -- auto-discovers it from the working directory; no flag needed) >
-    -- bundled fallback.
-    local config = vim.env.NVIM_SELENE_CONFIG
-    if type(config) == 'string' and config ~= '' then
-        argv[#argv + 1] = '--config'
-        argv[#argv + 1] = config
-    else
-        local document = absolute(context.filename, context.root)
-        if not has_project_config(document) then
-            local fallback = default_config()
-            if fallback then
-                argv[#argv + 1] = '--config'
-                argv[#argv + 1] = fallback
-            end
-        end
-    end
+	-- Precedence: explicit env override > project selene.toml (selene
+	-- auto-discovers it from the working directory; no flag needed) >
+	-- bundled fallback.
+	local config = vim.env.NVIM_SELENE_CONFIG
+	if type(config) == 'string' and config ~= '' then
+		argv[#argv + 1] = '--config'
+		argv[#argv + 1] = config
+	else
+		local document = absolute(context.filename, context.root)
+		if not has_project_config(document) then
+			local fallback = default_config()
+			if fallback then
+				argv[#argv + 1] = '--config'
+				argv[#argv + 1] = fallback
+			end
+		end
+	end
 
-    return argv
+	return argv
 end
 
 ---@param context LintContext
 ---@return string
 local function cwd(context)
-    assert(context.root ~= '')
+	assert(context.root ~= '')
 
-    return fs.normalize(context.root)
+	return fs.normalize(context.root)
 end
 
 return ---@type Linter
 {
 
-    append_fname = false,
+	append_fname = false,
 
-    args = args,
-    automatic = true,
+	args = args,
+	automatic = true,
 
-    cmd = 'selene',
+	cmd = 'selene',
 
-    cwd = cwd,
+	cwd = cwd,
 
-    -- Selene exits nonzero when it found problems; that is the normal
-    -- diagnostic path.
-    ignore_exitcode = true,
+	-- Selene exits nonzero when it found problems; that is the normal
+	-- diagnostic path.
+	ignore_exitcode = true,
 
-    parser = parse,
+	parser = parse,
 
-    root_markers = {
-        'selene.toml',
-        '.git',
-    },
+	root_markers = {
+		'selene.toml',
+		'.git',
+	},
 
-    stdin = true,
+	stdin = true,
 
-    stream = 'stdout',
+	stream = 'stdout',
 
-    timeout = TIMEOUT_MS,
+	timeout = TIMEOUT_MS,
 }

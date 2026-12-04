@@ -10,30 +10,30 @@ local FIND_GRADLEW_MAX_DEPTH = 32
 ---@param dir string Directory to inspect (no recursion).
 ---@return string? path Wrapper script path, or nil.
 local function wrapper_in(dir)
-    local candidates = { dir .. '/gradlew', dir .. '/gradlew.bat' }
+	local candidates = { dir .. '/gradlew', dir .. '/gradlew.bat' }
 
-    for i = 1, #candidates do
-        if vim.uv.fs_stat(candidates[i]) ~= nil then
-            return candidates[i]
-        end
-    end
+	for i = 1, #candidates do
+		if vim.uv.fs_stat(candidates[i]) ~= nil then
+			return candidates[i]
+		end
+	end
 
-    return nil
+	return nil
 end
 
 function M.android_cli_cmd(args)
-    local cmd = { 'android' }
-    local sdk = M.get_android_sdk()
+	local cmd = { 'android' }
+	local sdk = M.get_android_sdk()
 
-    if sdk then
-        cmd[#cmd + 1] = '--sdk=' .. sdk
-    end
+	if sdk then
+		cmd[#cmd + 1] = '--sdk=' .. sdk
+	end
 
-    for i = 1, #args do
-        cmd[#cmd + 1] = args[i]
-    end
+	for i = 1, #args do
+		cmd[#cmd + 1] = args[i]
+	end
 
-    return cmd
+	return cmd
 end
 
 ---Find the Gradle wrapper by ascending from a directory (bounded).
@@ -42,34 +42,34 @@ end
 ---@param directory? string Starting directory (defaults to the current working directory).
 ---@return { cwd: string, gradlew: string }? found Wrapper location, or nil.
 function M.find_gradlew(directory)
-    local cwd = directory or vim.fn.getcwd()
+	local cwd = directory or vim.fn.getcwd()
 
-    for _ = 1, FIND_GRADLEW_MAX_DEPTH do
-        local gradlew = wrapper_in(cwd)
-        if gradlew ~= nil then
-            return {
-                cwd = cwd,
-                gradlew = gradlew,
-            }
-        end
+	for _ = 1, FIND_GRADLEW_MAX_DEPTH do
+		local gradlew = wrapper_in(cwd)
+		if gradlew ~= nil then
+			return {
+				cwd = cwd,
+				gradlew = gradlew,
+			}
+		end
 
-        local parent = vim.fn.fnamemodify(cwd, ':h')
-        if parent == cwd then
-            return nil
-        end
+		local parent = vim.fn.fnamemodify(cwd, ':h')
+		if parent == cwd then
+			return nil
+		end
 
-        cwd = parent
-    end
+		cwd = parent
+	end
 
-    return nil
+	return nil
 end
 
 function M.get_android_sdk()
-    local sdk = vim.fn.expand(vim.env.ANDROID_HOME or vim.env.ANDROID_SDK_ROOT or vim.g.android_sdk or '')
-    if sdk == '' then
-        return nil
-    end
-    return sdk
+	local sdk = vim.fn.expand(vim.env.ANDROID_HOME or vim.env.ANDROID_SDK_ROOT or vim.g.android_sdk or '')
+	if sdk == '' then
+		return nil
+	end
+	return sdk
 end
 
 ---Build an argv for the Gradle wrapper that also runs on Windows.
@@ -80,43 +80,43 @@ end
 ---@param args string[] Gradle arguments.
 ---@return string[] argv
 function M.gradle_argv(gradlew, args)
-    assert(type(gradlew) == 'string' and gradlew ~= '', 'gradlew path must be non-empty')
-    vim.validate('args', args, 'table')
+	assert(type(gradlew) == 'string' and gradlew ~= '', 'gradlew path must be non-empty')
+	vim.validate('args', args, 'table')
 
-    local argv = {}
-    if M.is_windows() then
-        argv[1] = 'cmd.exe'
-        argv[2] = '/c'
-        argv[3] = gradlew
-    else
-        argv[1] = gradlew
-    end
+	local argv = {}
+	if M.is_windows() then
+		argv[1] = 'cmd.exe'
+		argv[2] = '/c'
+		argv[3] = gradlew
+	else
+		argv[1] = gradlew
+	end
 
-    for i = 1, #args do
-        argv[#argv + 1] = args[i]
-    end
+	for i = 1, #args do
+		argv[#argv + 1] = args[i]
+	end
 
-    return argv
+	return argv
 end
 
 ---True when Neovim runs on Windows.
 ---@return boolean
 function M.is_windows()
-    return vim.fn.has('win32') == 1
+	return vim.fn.has('win32') == 1
 end
 
 function M.read_file(path)
-    local file = io.open(path, 'r')
-    if not file then
-        return nil
-    end
+	local file = io.open(path, 'r')
+	if not file then
+		return nil
+	end
 
-    local content = file:read('*all')
-    file:close()
-    return content
+	local content = file:read('*all')
+	file:close()
+	return content
 end
 
 function M.trim(s)
-    return (s or ''):gsub('^%s*(.-)%s*$', '%1')
+	return (s or ''):gsub('^%s*(.-)%s*$', '%1')
 end
 return M

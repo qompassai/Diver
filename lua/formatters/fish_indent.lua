@@ -12,26 +12,26 @@
 ---@param context FormatterContext
 ---@return string[]
 local function build_args(context)
-    if context.filetype ~= 'fish' then
-        error('fish_indent requires the fish filetype')
-    end
+	if context.filetype ~= 'fish' then
+		error('fish_indent requires the fish filetype')
+	end
 
-    return {}
+	return {}
 end
 
 ---@type FormatterSpec
 return {
-    cmd = 'fish_indent',
-    args = build_args,
-    mode = 'stdin',
-    output = 'stdout',
-    cwd = nil,
-    env = {},
-    root_markers = { '.git' },
-    exit_codes = { 0 },
-    allow_empty = false,
-    automatic = true,
-    extension = nil,
-    decode = nil,
-    pre_transform = nil,
+	cmd = 'fish_indent',
+	args = build_args,
+	mode = 'stdin',
+	output = 'stdout',
+	cwd = nil,
+	env = {},
+	root_markers = { '.git' },
+	exit_codes = { 0 },
+	allow_empty = false,
+	automatic = true,
+	extension = nil,
+	decode = nil,
+	pre_transform = nil,
 }

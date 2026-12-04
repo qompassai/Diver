@@ -33,79 +33,79 @@ local FANOUT_TIMEOUT_MS = 600000
 ---@param opts? { timeout_ms?: integer }
 ---@param on_done fun(results: A2aFanoutResult[]) Called once, spec order.
 function M.run(specs, opts, on_done)
-    assert(type(specs) == 'table' and #specs >= 1, 'specs must be a nonempty list')
-    assert(#specs <= FANOUT_MAX_SPECS, 'fanout spec bound exceeded')
-    assert(type(on_done) == 'function', 'on_done must be a function')
-    opts = opts or {}
+	assert(type(specs) == 'table' and #specs >= 1, 'specs must be a nonempty list')
+	assert(#specs <= FANOUT_MAX_SPECS, 'fanout spec bound exceeded')
+	assert(type(on_done) == 'function', 'on_done must be a function')
+	opts = opts or {}
 
-    local results = {}
-    local settled = 0
-    local finished = false
-    local ids = {}
-    local timer = uv.new_timer()
+	local results = {}
+	local settled = 0
+	local finished = false
+	local ids = {}
+	local timer = uv.new_timer()
 
-    local function finish()
-        if finished then
-            return
-        end
-        finished = true
-        timer:stop()
-        timer:close()
-        local ordered = {}
-        for i = 1, #specs do
-            ordered[i] = results[i]
-        end
-        vim.schedule(function()
-            on_done(ordered)
-        end)
-    end
+	local function finish()
+		if finished then
+			return
+		end
+		finished = true
+		timer:stop()
+		timer:close()
+		local ordered = {}
+		for i = 1, #specs do
+			ordered[i] = results[i]
+		end
+		vim.schedule(function()
+			on_done(ordered)
+		end)
+	end
 
-    local function maybe_finish()
-        if settled == #specs then
-            finish()
-        end
-    end
+	local function maybe_finish()
+		if settled == #specs then
+			finish()
+		end
+	end
 
-    timer:start(opts.timeout_ms or FANOUT_TIMEOUT_MS, 0, function()
-        vim.schedule(function()
-            for _, id in ipairs(ids) do
-                tasks.cancel(id, 'fanout timeout')
-            end
-            -- Each cancel settles its task, which drives maybe_finish.
-        end)
-    end)
+	timer:start(opts.timeout_ms or FANOUT_TIMEOUT_MS, 0, function()
+		vim.schedule(function()
+			for _, id in ipairs(ids) do
+				tasks.cancel(id, 'fanout timeout')
+			end
+			-- Each cancel settles its task, which drives maybe_finish.
+		end)
+	end)
 
-    for i, spec in ipairs(specs) do
-        assert(type(spec) == 'table', 'each spec must be a table')
-        local id, err = tasks.submit({
-            agent = spec.agent,
-            message = spec.message,
-            on_done = function(task)
-                settled = settled + 1
-                results[i] = {
-                    agent = task.agent,
-                    ok = task.state == 'completed',
-                    state = task.state,
-                    artifacts = task.artifacts,
-                    error = task.error,
-                }
-                maybe_finish()
-            end,
-        })
-        if id then
-            ids[#ids + 1] = id
-        else
-            settled = settled + 1
-            results[i] = {
-                agent = type(spec.agent) == 'string' and spec.agent or '?',
-                ok = false,
-                state = 'failed',
-                artifacts = {},
-                error = err,
-            }
-            maybe_finish()
-        end
-    end
+	for i, spec in ipairs(specs) do
+		assert(type(spec) == 'table', 'each spec must be a table')
+		local id, err = tasks.submit({
+			agent = spec.agent,
+			message = spec.message,
+			on_done = function(task)
+				settled = settled + 1
+				results[i] = {
+					agent = task.agent,
+					ok = task.state == 'completed',
+					state = task.state,
+					artifacts = task.artifacts,
+					error = task.error,
+				}
+				maybe_finish()
+			end,
+		})
+		if id then
+			ids[#ids + 1] = id
+		else
+			settled = settled + 1
+			results[i] = {
+				agent = type(spec.agent) == 'string' and spec.agent or '?',
+				ok = false,
+				state = 'failed',
+				artifacts = {},
+				error = err,
+			}
+			maybe_finish()
+		end
+	end
 end
 
 return M
