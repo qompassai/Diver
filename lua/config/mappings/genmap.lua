@@ -35,6 +35,14 @@ local function completion(next_item, fallback)
 	end
 end
 
+-- Cmdline arrows: <Up>/<Down> are plain mappings to <C-p>/<C-n>,
+-- whose builtin cmdline meaning is already context-correct — they
+-- navigate the completion menu while it is open and walk
+-- prefix-matched history while it is not. Two traps avoided: an expr
+-- mapping that returns its own lhs is swallowed by the cmdline, and
+-- dismissing the menu first (an earlier 2026-10-12 attempt) makes
+-- the arrows useless for menu navigation, which is their main job.
+
 local function directory()
 	local win = api.nvim_get_current_win()
 	vim.ui.input({ prompt = 'Window directory: ', default = vim.fn.getcwd(), completion = 'dir' }, function(path)
@@ -102,6 +110,18 @@ function M.setup()
 			rhs = completion('<C-p>', '<C-k>'),
 			desc = 'Previous command completion',
 		},
+		{
+			lhs = '<Down>',
+			mode = 'c',
+			rhs = '<C-n>',
+			desc = 'Next completion, or next command history',
+		},
+		{
+			lhs = '<Up>',
+			mode = 'c',
+			rhs = '<C-p>',
+			desc = 'Previous completion, or previous command history',
+		},
 		-- Displaces the builtin <C-L> (clear/redraw) so all four directions
 		-- navigate symmetrically; redraw moves to <leader>L below.
 		{
@@ -132,13 +152,20 @@ function M.setup()
 		{ lhs = '<Leader>bd', rhs = '<Cmd>bdelete<CR>', desc = 'Close buffer without force' },
 		{ lhs = '<Leader>cd', rhs = directory, desc = 'Change window directory' },
 		{
-			lhs = '<Leader>e',
+			lhs = '<Leader>E',
 			rhs = function()
 				local count = vim.v.count > 0 and tostring(vim.v.count) or ''
 				local keys = api.nvim_replace_termcodes(count .. '<Plug>(nvim-dir-up)', true, false, true)
 				api.nvim_feedkeys(keys, 'm', false)
 			end,
 			desc = 'Browse parent directory (native dir)',
+		},
+		{
+			lhs = '<Leader>e',
+			rhs = function()
+				require('config.nav.nt').toggle()
+			end,
+			desc = 'Toggle native explorer',
 		},
 		{ lhs = '<Leader>ff', rhs = ':find ', desc = 'Find file using path and wildmenu' },
 		{ lhs = '<Leader>fh', rhs = ':help ', desc = 'Find help' },
