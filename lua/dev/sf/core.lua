@@ -397,6 +397,19 @@ function M.notify(message, level)
 	})
 end
 
+---@param title string
+---@param lines string[]
+function M.open_scratch(title, lines)
+    vim.cmd('enew')
+    local bufnr = api.nvim_get_current_buf()
+    api.nvim_set_option_value('buftype', 'nofile', { buf = bufnr })
+    api.nvim_set_option_value('bufhidden', 'wipe', { buf = bufnr })
+    api.nvim_set_option_value('swapfile', false, { buf = bufnr })
+    pcall(api.nvim_buf_set_name, bufnr, title)
+    api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
+    api.nvim_set_option_value('modifiable', false, { buf = bufnr })
+end
+
 ---@param command string|string[]
 ---@param height? integer
 ---@param opts? SfTermOpts
