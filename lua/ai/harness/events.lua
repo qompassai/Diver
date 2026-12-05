@@ -29,6 +29,7 @@ local SINK_EVENTS_MAX = 100000
 ---@field append fun(self: AiHarnessSink, run_id: string, kind: string, payload?: table, opts?: table): AiHarnessEvent?, string?
 ---@field events fun(self: AiHarnessSink, run_id?: string): AiHarnessEvent[]
 ---@field count fun(self: AiHarnessSink): integer
+---@field on_append fun(self: AiHarnessSink, fn: fun(event: AiHarnessEvent))
 
 ---Build and validate one envelope without appending it.
 ---@param run_id string
@@ -70,6 +71,7 @@ end
 ---@return AiHarnessSink
 function M.new_sink()
 	local stored = {} ---@type AiHarnessEvent[]
+	local subscribers = {} ---@type fun(event: AiHarnessEvent)[]
 	local seq = 0
 
 	local sink = {}
@@ -92,6 +94,9 @@ function M.new_sink()
 			return nil, err
 		end
 		stored[#stored + 1] = event
+		for _, fn in ipairs(subscribers) do
+			pcall(fn, event)
+		end
 		return event
 	end
 
@@ -111,6 +116,14 @@ function M.new_sink()
 	---@return integer
 	function sink:count()
 		return #stored
+	end
+
+	---Register a subscriber invoked (in pcall) after every append.
+	---Subscribers observe; a raising subscriber never breaks an append.
+	---@param fn fun(event: AiHarnessEvent)
+	function sink:on_append(fn)
+		assert(type(fn) == 'function', 'on_append subscriber must be a function')
+		subscribers[#subscribers + 1] = fn
 	end
 
 	return sink

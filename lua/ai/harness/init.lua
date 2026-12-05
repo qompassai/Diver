@@ -66,6 +66,8 @@ function M.setup(opts)
 		sink = sink,
 		supervisor = sup,
 	}
+	-- Thin :Harness* commands; a no-op outside Neovim (tests, plain Lua).
+	require('ai.harness.commands').register()
 	return true
 end
 
@@ -85,7 +87,15 @@ function M.run(spec)
 	end
 	local ok, start_err = supervisor.start_run(M._state.supervisor, run.id, spec.adapter)
 	if not ok then
-		supervisor.finish(M._state.supervisor, run.id, 'failed', 'invalid_adapter: ' .. tostring(start_err))
+		-- Fix 5: finish only from 'queued' (the one state where the
+		-- failure is still ours to record). From 'created' a finish
+		-- would be an illegal transition and emit a spurious
+		-- invalid_transition diagnostic; from a terminal state the
+		-- launch path already recorded the outcome.
+		local current = supervisor.get(M._state.supervisor, run.id)
+		if current ~= nil and current.state == 'queued' then
+			supervisor.finish(M._state.supervisor, run.id, 'failed', 'invalid_adapter: ' .. tostring(start_err))
+		end
 		return nil, start_err
 	end
 	return run.id

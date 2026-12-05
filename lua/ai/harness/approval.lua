@@ -24,10 +24,16 @@ local PENDING_MAX = 128
 ---@field deadline_ns integer
 ---@field decided_by? string
 
----Create an approval queue.
+---Create an approval queue. `opts.on_request` / `opts.on_decide` are
+---optional hooks invoked (in pcall by the call sites) with the
+---approval entry; the supervisor uses them to arm and cancel the
+---expiry one-shot. Without hooks the queue is timer-free.
+---@param opts? table {on_request?: fun(entry: AiHarnessApproval), on_decide?: fun(entry: AiHarnessApproval)}
 ---@return table
-function M.new()
-	return { by_id = {}, pending = {} }
+function M.new(opts)
+	opts = opts or {}
+	assert(type(opts) == 'table', 'approval opts must be a table when given')
+	return { by_id = {}, on_decide = opts.on_decide, on_request = opts.on_request, pending = {} }
 end
 
 ---@param queue table
@@ -74,6 +80,9 @@ function M.request(queue, run_id, request, opts)
 	}
 	queue.by_id[approval.id] = approval
 	queue.pending[#queue.pending + 1] = approval.id
+	if queue.on_request ~= nil then
+		pcall(queue.on_request, approval)
+	end
 	return approval.id
 end
 
@@ -98,6 +107,9 @@ function M.decide(queue, id, decision, by)
 	end
 	approval.state = decision
 	approval.decided_by = by
+	if queue.on_decide ~= nil then
+		pcall(queue.on_decide, approval)
+	end
 	return true
 end
 

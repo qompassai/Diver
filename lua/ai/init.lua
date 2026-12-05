@@ -66,6 +66,13 @@ function M.setup(opts)
 	require('ai.dataaccess').setup()
 	require('ai.recon').setup()
 	require('ai.huggingface').setup()
+	-- Agent harness: deny-all by default. The documented one-line opt-in
+	-- example ships beside it (lua/ai/harness/policy_example.lua) and is
+	-- never enabled implicitly.
+	require('ai.harness').setup({
+		default_timeout_ms = 600000,
+		policy = { default = 'deny', rules = {} },
+	})
 	require('dev.sf.mcp').setup()
 end
 

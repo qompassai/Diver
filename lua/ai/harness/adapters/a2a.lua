@@ -58,15 +58,31 @@ function M.start(run, sink)
 	local task_id, err = tasks.submit({
 		agent = ext.agent,
 		message = run.goal,
-		on_done = function(result, task_err)
+		on_done = function(task)
 			if my_generation ~= handle.generation or handle.closed then
 				return
 			end
+			-- The ai.a2a.tasks contract is on_done(task): one argument.
+			-- Derive the outcome from the task's kebab-case state,
+			-- fail-closed: an unrecognized state is a failure, never a
+			-- silent completion.
+			local state = type(task) == 'table' and task.state or nil
+			local outcome = 'failed'
+			local state_err = 'unknown a2a task state: ' .. tostring(state)
+			if state == 'completed' then
+				outcome = 'completed'
+				state_err = nil
+			elseif state == 'canceled' then
+				outcome = 'cancelled'
+				state_err = nil
+			elseif state == 'failed' or state == 'rejected' then
+				state_err = 'a2a task ' .. state
+			end
 			sink:append(run.id, 'model.completed', {
 				adapter = 'a2a',
-				outcome = task_err == nil and 'completed' or 'failed',
-				error = task_err,
-				result = result,
+				error = state_err,
+				outcome = outcome,
+				result = task,
 			}, { source = 'a2a' })
 		end,
 		timeout_ms = ext.timeout_ms,

@@ -5,8 +5,9 @@
 -- Owns all asynchronous run work: structured parent/child ownership,
 -- cooperative cancellation, per-run deadlines, concurrency limits, bounded
 -- retry with backoff, idempotent finish, and generation tokens that discard
--- stale callbacks. No vim.wait() anywhere; progress is driven by tick(),
--- which Neovim calls from a timer or which tests call directly. Also owns
+-- stale callbacks. No vim.wait() anywhere and no polling loop: supervision
+-- is event-driven (sink-append wakes plus per-run one-shot libuv timers),
+-- and tick() is retained as the deterministic test driver. Also owns
 -- the tool dispatch path: the only route from a registered tool name to
 -- its run function, gated by policy on every call.
 
@@ -30,6 +31,165 @@ local RETRY_BASE_MS = 1000
 local RETRY_MAX_MS = 60000
 local RUNS_MAX = 256
 
+---The libuv handle factory, or nil outside Neovim / in tests. Looked up
+---on every call so tests can stub timer creation.
+---@return table? uv
+local function vim_uv()
+	if vim == nil then
+		return nil
+	end
+	return vim.uv or vim.loop
+end
+
+---Stop and close a timer handle; safe on nil and on closing handles.
+---@param handle? table
+local function cancel_timer(handle)
+	if handle == nil then
+		return
+	end
+	pcall(handle.stop, handle)
+	pcall(handle.close, handle)
+end
+
+---Arm a one-shot timer that closes itself, runs `on_fire`, then wakes
+---the supervisor. Returns nil when no timer facility exists (plain Lua,
+---busted): supervision then advances only via explicit tick()/wake().
+---@param sup table
+---@param at integer|fun(): integer? deadline instant, or a getter for it
+---@param reason string
+---@param on_fire? fun()
+---@return table? handle
+local function new_oneshot(sup, at, reason, on_fire)
+	local uv = vim_uv()
+	if uv == nil or type(uv.new_timer) ~= 'function' then
+		return nil
+	end
+	local function target_ns()
+		if type(at) == 'function' then
+			return at()
+		end
+		return at
+	end
+	if type(target_ns()) ~= 'number' then
+		return nil
+	end
+	local handle = uv.new_timer()
+	if handle == nil then
+		return nil
+	end
+	-- libuv may deliver a timer slightly before the requested instant
+	-- (the delay is floored to whole milliseconds, and the timer clock
+	-- is not the hrtime clock), so an early delivery re-arms for the
+	-- remainder instead of waking early: a one-shot that fired before
+	-- its instant would otherwise be spent with nothing re-armed.
+	local fire, deliver
+	fire = function()
+		local target = target_ns()
+		local remaining_ns = type(target) == 'number' and (target - types.now_ns()) or 0
+		if remaining_ns > 0 then
+			handle:start(math.max(1, math.ceil(remaining_ns / 1000000)), 0, deliver)
+			return
+		end
+		cancel_timer(handle)
+		if on_fire ~= nil then
+			on_fire()
+		end
+		M.wake(sup, types.now_ns(), reason)
+	end
+	if vim ~= nil and type(vim.schedule_wrap) == 'function' then
+		deliver = vim.schedule_wrap(fire)
+	elseif vim ~= nil and type(vim.schedule) == 'function' then
+		deliver = function()
+			vim.schedule(fire)
+		end
+	else
+		deliver = fire
+	end
+	local delay_ms = math.max(0, math.floor((target_ns() - types.now_ns()) / 1000000))
+	handle:start(delay_ms, 0, deliver)
+	return handle
+end
+
+---Cancel every timer tracked on a run. Called on terminal entry: a
+---leaked libuv handle keeps the event loop alive, so terminal runs must
+---hold zero live handles.
+---@param run AiHarnessRun
+local function cancel_run_timers(run)
+	if run._timers == nil then
+		return
+	end
+	for _, handle in ipairs(run._timers) do
+		cancel_timer(handle)
+	end
+	run._timers = {}
+end
+
+---Arm a one-shot tracked on the run (deadline, retry). The handle
+---removes itself from the tracking table when it fires.
+---@param sup table
+---@param run AiHarnessRun
+---@param at_ns integer?|fun(): integer?
+---@param reason string
+local function schedule_run_oneshot(sup, run, at_ns, reason)
+	if type(at_ns) ~= 'number' and type(at_ns) ~= 'function' then
+		return
+	end
+	if run._timers == nil then
+		run._timers = {}
+	end
+	local handle
+	handle = new_oneshot(sup, at_ns, reason, function()
+		for i, tracked in ipairs(run._timers) do
+			if tracked == handle then
+				table.remove(run._timers, i)
+				break
+			end
+		end
+	end)
+	if handle ~= nil then
+		run._timers[#run._timers + 1] = handle
+	end
+end
+
+---Ask for a supervision pass without running one inline. The pass is
+---armed as a zero-delay one-shot, so it runs on a later event-loop turn,
+---never inside the append that requested it (a pass interleaved into a
+---half-finished lifecycle operation could, for example, time out a run
+---between its queued and running transitions). Appends that land during
+---a pass only set the pending flag (the pass earns one trailing pass);
+---appends outside a pass coalesce into the one armed pass. Without a
+---timer facility (plain Lua, busted) the request is dropped and tests
+---drive wake()/tick() directly, per the Phase 2 spec.
+---@param sup table
+local function request_wake(sup)
+	if sup._waking then
+		sup._wake_pending = true
+		return
+	end
+	if sup._wake_scheduled then
+		return
+	end
+	local uv = vim_uv()
+	if uv == nil or type(uv.new_timer) ~= 'function' then
+		return
+	end
+	local handle = uv.new_timer()
+	if handle == nil then
+		return
+	end
+	sup._wake_scheduled = true
+	local function fire()
+		cancel_timer(handle)
+		sup._wake_scheduled = false
+		M.wake(sup, types.now_ns(), 'sink')
+	end
+	if vim ~= nil and type(vim.schedule_wrap) == 'function' then
+		handle:start(0, 0, vim.schedule_wrap(fire))
+	else
+		handle:start(0, 0, fire)
+	end
+end
+
 ---@class AiHarnessRun
 ---@field id string
 ---@field parent_id? string
@@ -37,6 +197,7 @@ local RUNS_MAX = 256
 ---@field workflow string
 ---@field adapter string
 ---@field workspace string
+---@field goal string
 ---@field state string
 ---@field attempt integer
 ---@field created_ns integer
@@ -49,6 +210,7 @@ local RUNS_MAX = 256
 ---@field generation integer
 ---@field handle? table
 ---@field retry_at_ns? integer
+---@field _timers table[]
 
 ---Create a supervisor. `opts.registry` and `opts.sink` are required;
 ---policy/approvals/store/telemetry are optional collaborators.
@@ -65,8 +227,10 @@ function M.new(opts)
 	if type(opts.sink) ~= 'table' then
 		return nil, 'supervisor opts.sink is required'
 	end
-	return {
-		approvals = opts.approvals or approval.new(),
+	local sup = {
+		_wake_pending = false,
+		_wake_scheduled = false,
+		_waking = false,
 		default_timeout_ms = opts.default_timeout_ms or DEFAULT_TIMEOUT_MS,
 		last_seq = 0,
 		last_tick_ns = types.now_ns(),
@@ -78,7 +242,42 @@ function M.new(opts)
 		sink = opts.sink,
 		store = opts.store,
 		telemetry = opts.telemetry,
+		wake_count = 0,
 	}
+	if opts.approvals ~= nil then
+		sup.approvals = opts.approvals
+	else
+		-- The supervisor's own queue arms an expiry one-shot per request
+		-- and cancels it on decision (Decision 3).
+		sup.approvals = approval.new({
+			on_decide = function(entry)
+				cancel_timer(entry._timer)
+				entry._timer = nil
+			end,
+			on_request = function(entry)
+				local handle
+				handle = new_oneshot(
+					sup,
+					function()
+						return entry.deadline_ns
+					end,
+					'approval',
+					function()
+						if entry._timer == handle then
+							entry._timer = nil
+						end
+					end
+				)
+				entry._timer = handle
+			end,
+		})
+	end
+	if type(sup.sink.on_append) == 'function' then
+		sup.sink:on_append(function(_event)
+			request_wake(sup)
+		end)
+	end
+	return sup
 end
 
 ---Move a run to a new state. Invalid transitions become diagnostic events,
@@ -101,6 +300,9 @@ local function transition(sup, run, to, payload)
 	end
 	local from = run.state
 	run.state = to
+	if types.is_terminal(to) then
+		cancel_run_timers(run)
+	end
 	sup.sink:append(run.id, 'run.state_changed', {
 		from = from,
 		to = to,
@@ -161,6 +363,7 @@ function M.create(sup, spec)
 		workflow = spec.workflow,
 		adapter = spec.adapter,
 		workspace = spec.workspace,
+		goal = spec.goal,
 		state = 'created',
 		attempt = 1,
 		created_ns = now_ns,
@@ -171,6 +374,7 @@ function M.create(sup, spec)
 		generation = 0,
 		children = {},
 		_terminal_emitted = false,
+		_timers = {},
 	}
 	if run.root_id == nil then
 		run.root_id = run.id
@@ -185,6 +389,9 @@ function M.create(sup, spec)
 		parent_id = run.parent_id,
 		workspace = run.workspace,
 	}, { source = 'supervisor' })
+	schedule_run_oneshot(sup, run, function()
+		return run.deadline_ns
+	end, 'deadline')
 	---@cast run AiHarnessRun
 	return run
 end
@@ -199,7 +406,7 @@ end
 local function launch(sup, run, adapter_name)
 	local registry = require('ai.harness.registry')
 	local name = adapter_name or run.adapter
-	local chosen = nil
+	local chosen
 	if name ~= nil then
 		chosen = registry.get_adapter(sup.registry, name)
 		if chosen == nil then
@@ -218,9 +425,33 @@ local function launch(sup, run, adapter_name)
 		name = chosen.name
 	end
 	run.adapter = name
-	local handle, start_err = chosen.start(run, sup.sink)
+	-- Policy gate (Fix 3): classify risk from the adapter's probe
+	-- attestation and consult policy before any start. Classification
+	-- fails closed: only a probe that succeeds and attests
+	-- remote == false classifies as 'process'; every other outcome
+	-- (remote, raising probe, malformed caps, no probe) is 'network'.
+	local policy_mod = require('ai.harness.policy')
+	local probe_ok, caps = pcall(chosen.probe)
+	local risk = 'network'
+	if probe_ok and type(caps) == 'table' and caps.remote == false then
+		risk = 'process'
+	end
+	local decision = policy_mod.decide(sup.policy, {
+		adapter = name,
+		paths = { run.workspace },
+		risk = risk,
+		workspace = run.workspace,
+	})
+	if decision.decision ~= 'allow' then
+		transition(sup, run, 'failed', { reason = 'policy denied: ' .. decision.reason })
+		return nil, 'policy denied: ' .. tostring(decision.reason)
+	end
+	local start_ok, handle, start_err = pcall(chosen.start, run, sup.sink)
+	if not start_ok then
+		handle, start_err = nil, handle
+	end
 	if handle == nil then
-		transition(sup, run, 'failed', { reason = tostring(start_err) })
+		transition(sup, run, 'failed', { reason = 'invalid_adapter: ' .. tostring(start_err) })
 		return nil, tostring(start_err)
 	end
 	run.handle = handle
@@ -336,6 +567,14 @@ function M.resume(sup, run_id)
 	if not types.is_terminal(run.state) then
 		return nil, 'resume requires a terminal run'
 	end
+	-- Validate before mutating (Fix 4): a run whose state cannot
+	-- re-queue (completed) is rejected with its record untouched.
+	if not types.can_transition(run.state, 'queued') then
+		if run.state == 'completed' then
+			return nil, 'completed runs are not resumable: re-run the spec with run() instead'
+		end
+		return nil, 'run cannot be resumed from state: ' .. run.state
+	end
 	run.attempt = run.attempt + 1
 	run.generation = run.generation + 1
 	run._terminal_emitted = false
@@ -344,6 +583,9 @@ function M.resume(sup, run_id)
 	if not ok then
 		return nil, err
 	end
+	schedule_run_oneshot(sup, run, function()
+		return run.deadline_ns
+	end, 'deadline')
 	return launch(sup, run, run.adapter)
 end
 
@@ -371,6 +613,9 @@ function M.retry_run(sup, run_id, reason)
 	local backoff_ms = math.min(RETRY_BASE_MS * (2 ^ (run.attempt - 2)), RETRY_MAX_MS)
 	local jitter_ms = math.random(0, RETRY_BASE_MS)
 	run.retry_at_ns = types.now_ns() + ((backoff_ms + jitter_ms) * 1000000)
+	schedule_run_oneshot(sup, run, function()
+		return run.retry_at_ns
+	end, 'retry')
 	return true
 end
 
@@ -595,8 +840,34 @@ function M.tick(sup, now_ns)
 	assert(sup ~= nil, 'supervisor required')
 	assert(type(now_ns) == 'number', 'now_ns required')
 	local acted = 0
+	local overdue = {}
+	for _, entry in ipairs(approval.pending(sup.approvals)) do
+		if now_ns >= entry.deadline_ns then
+			overdue[#overdue + 1] = entry
+		end
+	end
 	local expired = approval.sweep_expired(sup.approvals, now_ns)
 	acted = acted + expired
+	for _, entry in ipairs(overdue) do
+		if entry.state == 'expired' then
+			-- Expiry means denied, never a silent drop: one outcome
+			-- event, and a run still waiting on the approval is
+			-- settled (waiting_approval has no 'failed' edge, so the
+			-- denial lands as cancelled with the reason recorded).
+			sup.sink:append(entry.run_id, 'security.denied', {
+				approval_id = entry.id,
+				reason = 'approval expired',
+				tool = entry.tool,
+			}, { source = 'supervisor' })
+			local waiting = sup.runs[entry.run_id]
+			if waiting ~= nil and waiting.state == 'waiting_approval' then
+				local ok, _ = transition(sup, waiting, 'cancelled', { reason = 'approval expired: denied' })
+				if ok then
+					acted = acted + 1
+				end
+			end
+		end
+	end
 	local elapsed_ms = math.floor((now_ns - sup.last_tick_ns) / 1000000)
 	sup.last_tick_ns = now_ns
 	for _, run in pairs(sup.runs) do
@@ -621,6 +892,35 @@ function M.tick(sup, now_ns)
 		end
 	end
 	acted = acted + drain_completions(sup)
+	return acted
+end
+
+---Event-driven supervision: run the tick body once under a reentrancy
+---guard. A wake that lands during a pass sets the pending flag and earns
+---exactly one trailing pass, so append storms coalesce instead of
+---recursing. Sink appends and one-shot timers call this; tick() stays
+---the deterministic test driver.
+---@param sup table
+---@param now_ns integer
+---@param reason? string
+---@return integer acted
+function M.wake(sup, now_ns, reason)
+	assert(sup ~= nil, 'supervisor required')
+	assert(type(now_ns) == 'number', 'now_ns required')
+	if sup._waking then
+		sup._wake_pending = true
+		return 0
+	end
+	sup._waking = true
+	sup._last_wake_reason = reason
+	sup.wake_count = sup.wake_count + 1
+	local acted = M.tick(sup, now_ns)
+	sup._waking = false
+	if sup._wake_pending then
+		sup._wake_pending = false
+		sup.wake_count = sup.wake_count + 1
+		acted = acted + M.tick(sup, now_ns)
+	end
 	return acted
 end
 
