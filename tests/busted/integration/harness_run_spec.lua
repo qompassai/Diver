@@ -53,7 +53,7 @@ end
 
 local function state()
 	if harness._state == nil then
-		assert(harness.setup())
+		assert(harness.setup({ policy = { default = 'allow' } }))
 	end
 	local reg = harness._state.registry
 	if registry.get_adapter(reg, 'istub') == nil then
@@ -252,7 +252,9 @@ describe('harness run adversarial #integration', function()
 		assert(supervisor.get(st.supervisor, id).state == 'completed')
 		local ok, err = harness.resume(id)
 		assert(ok == nil)
-		assert(err:find('invalid transition', 1, true) ~= nil)
+		-- Fix 4: rejection is validated before any mutation, so the
+		-- error is the resumability contract, not a transition failure.
+		assert(err:find('completed runs are not resumable', 1, true) ~= nil)
 	end)
 
 	it('run with an empty spec is rejected #integration', function()

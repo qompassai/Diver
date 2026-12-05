@@ -3,6 +3,7 @@
 -- 16 validation + 16 adversarial. Deterministic, no network.
 
 local events = require('ai.harness.events')
+local policy = require('ai.harness.policy')
 local registry = require('ai.harness.registry')
 local supervisor = require('ai.harness.supervisor')
 local types = require('ai.harness.types')
@@ -54,7 +55,12 @@ local function new_sup(opts)
 	local reg = registry.new()
 	assert(registry.register_adapter(reg, 'stub', stub_adapter('stub', test_caps())))
 	assert(registry.register_workflow(reg, 'code_change', { adapter = 'stub' }))
-	local sup, err = supervisor.new({ registry = reg, sink = sink, runs_max = opts.runs_max })
+	local sup, err = supervisor.new({
+		policy = assert(policy.new({ default = 'allow' })),
+		registry = reg,
+		sink = sink,
+		runs_max = opts.runs_max,
+	})
 	assert(sup ~= nil, err)
 	return sup, sink, reg
 end

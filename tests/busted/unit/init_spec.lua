@@ -62,7 +62,7 @@ end
 ---Ensure harness state exists and the stub adapter is registered.
 local function ensure_harness()
 	if harness._state == nil then
-		assert(harness.setup())
+		assert(harness.setup({ policy = { default = 'allow' } }))
 	end
 	local reg = harness._state.registry
 	if registry.get_adapter(reg, 'stub') == nil then
@@ -83,7 +83,7 @@ end
 
 describe('harness setup', function()
 	it('setup initializes state with all collaborators', function()
-		assert(harness.setup())
+		assert(harness.setup({ policy = { default = 'allow' } }))
 		local st = harness._state
 		assert(st ~= nil)
 		assert(st.sink ~= nil and st.registry ~= nil)
@@ -91,9 +91,9 @@ describe('harness setup', function()
 	end)
 
 	it('double setup keeps the first state', function()
-		assert(harness.setup())
+		assert(harness.setup({ policy = { default = 'allow' } }))
 		local first = harness._state
-		assert(harness.setup())
+		assert(harness.setup({ policy = { default = 'allow' } }))
 		assert(harness._state == first, 'second setup must not replace state')
 	end)
 
