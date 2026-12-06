@@ -352,6 +352,8 @@ function M.rust_cfg(_opts)
 	M.rust_crates()
 end
 
+M.setup = M.rust_cfg -- loader entry point: config.lang.init calls setup() on first Rust FileType
+
 ---Set up crates.io helpers for Rust dependencies.
 ---Cured 2026-12-06 (clean-room programme): the previous body called
 ---`crates.setup{...}` for crates.nvim, which is not installed, so the
