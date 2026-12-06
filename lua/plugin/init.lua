@@ -40,11 +40,6 @@ local plugins = {
         data = nil,
     },
     {
-        src = gh('MunifTanjim/nui.nvim'),
-        version = 'main',
-        data = nil,
-    },
-    {
         src = gh('nvim-neotest/neotest'),
         version = '27bf921498043f7ecd821d6db68d05de244bbd02',
         data = nil,
@@ -93,8 +88,6 @@ local lazy_plugins = {
 
 -- Post-install setup, keyed by spec src. Each entry runs after vim.pack.add
 -- has loaded the plugin (see M.setup_plugins). Sorted alphabetically by src.
--- NOTE: md-pdf.nvim and live-preview.nvim have setup entries but no matching
--- specs in `plugins`/`lazy_plugins`, so these two never run (kept as-is).
 local plugin_setup = {}
 plugin_setup[gh('nvim-neotest/neotest')] = function()
     require('dev.neotest').setup()

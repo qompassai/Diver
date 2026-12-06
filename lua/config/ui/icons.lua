@@ -235,21 +235,6 @@ M.nonicons = {
 		zig = "  ",
 	},
 }
-function M.icons_devicons()
-	local ok, devicons = pcall(require, "nvim-web-devicons")
-	if not ok then
-		vim.notify("nvim-web-devicons not available", vim.log.levels.WARN)
-		return
-	end
-	devicons.setup(M.devicons)
-	vim.cmd([[
-    augroup DevIconsRefresh
-      autocmd!
-      autocmd BufEnter * lua require('nvim-web-devicons').refresh()
-    augroup END
-  ]])
-end
-
 function M.icons_nonicons()
 	local ok, nonicons = pcall(require, "nvim-nonicons")
 	if not ok then
@@ -5043,7 +5028,6 @@ M.create_default_hl = function()
 end
 
 function M.icons_cfg()
-	M.icons_devicons()
 	M.icons_nonicons()
 	M.icons_highlights()
 	M.lsp_icons()
