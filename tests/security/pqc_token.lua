@@ -23,7 +23,7 @@ local function check(ok, name)
 	end
 end
 
-local pqc = require('ai.security.pqc')
+local pqc = require('security.pqc')
 
 -- 1. Backend ------------------------------------------------------
 check(pqc.backend() == 'liboqs+openssl', 'backend is liboqs+openssl, got ' .. pqc.backend())
@@ -73,7 +73,7 @@ for _, strength in ipairs({ 'classic', 'hybrid', 'quantum' }) do
 end
 
 -- 4. Tokens --------------------------------------------------------
-local token = require('ai.security.token')
+local token = require('security.token')
 
 local t, terr = token.mint('bridge', 3600)
 check(t ~= nil, 'mint works' .. (terr and (': ' .. terr) or ''))

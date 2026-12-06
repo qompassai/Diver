@@ -166,7 +166,7 @@ H.test('live: request round-trips against a local TCP server', false, function()
 	local uv = vim.uv
 	local server = uv.new_tcp()
 	server:bind('127.0.0.1', 0)
-	local _, bound_port = server:getsockname()
+	local bound_port = server:getsockname().port
 	server:listen(1, function()
 		local client = uv.new_tcp()
 		server:accept(client)
@@ -199,7 +199,7 @@ H.test('live: silent server triggers the timeout, not a hang', true, function()
 	local uv = vim.uv
 	local server = uv.new_tcp()
 	server:bind('127.0.0.1', 0)
-	local _, bound_port = server:getsockname()
+	local bound_port = server:getsockname().port
 	server:listen(1, function()
 		local client = uv.new_tcp()
 		server:accept(client) -- accept and never reply

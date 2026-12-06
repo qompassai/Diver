@@ -36,7 +36,7 @@ local function val_check(cond, msg)
 	end
 end
 
-local tmux = require('tmux')
+local tmux = require('utils.tmux')
 
 local fakebin = '/tmp/tmux_fakebin'
 local fake_log = '/tmp/tmux_fake.log'

@@ -36,7 +36,7 @@ local function val_check(cond, msg)
 	end
 end
 
-local calendar = require('calendar')
+local calendar = require('utils.calendar')
 
 local EXPECTED_COMMANDS = { 'Cal', 'CalNew', 'CalDocs', 'CalValidate', 'CalUpdateCheck' }
 

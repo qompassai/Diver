@@ -1,6 +1,6 @@
 -- tests/comms/email_clients.lua
--- Balanced suite for the email client modules (email.clients.neomutt,
--- email.clients.aerc, email.clients): exactly half adversarial and half
+-- Balanced suite for the email client modules (comms.clients.neomutt,
+-- comms.clients.aerc, comms.clients): exactly half adversarial and half
 -- validation (7 checks each, 14 total). Run from the repo root with the
 -- FULL config (never -u NONE, never --clean):
 --   ~/workspace/tools/neovim-nightly/bin/nvim --headless -i NONE \
@@ -38,10 +38,10 @@ local function val_check(cond, msg)
 	end
 end
 
-local aerc = require('email.clients.aerc')
-local clients = require('email.clients')
-local email = require('email')
-local neomutt = require('email.clients.neomutt')
+local aerc = require('comms.clients.aerc')
+local clients = require('comms.clients')
+local email = require('comms')
+local neomutt = require('comms.clients.neomutt')
 
 local fakebin = '/tmp/email_test_bin'
 local fake_log = '/tmp/email_fake.log'
@@ -352,10 +352,20 @@ do
 		msmtp_config = fixture_dir .. '/msmtp_config',
 		aerc_dir = dir,
 		select_impl = function(_, _, on_choice)
-			on_choice(1) -- Write configs
+			-- Real vim.ui.select answers asynchronously; a synchronous
+			-- answer would drag the module's ERROR-level failure notify
+			-- inside the :AercGenerate execution, where stock Neovim
+			-- propagates it as a command error. Defer like the real thing.
+			vim.schedule(function()
+				on_choice(1) -- Write configs
+			end)
 		end,
 	})
 	local ok = pcall(vim.cmd, 'AercGenerate')
+	-- Pump the loop so the deferred choice (and its notify) actually runs.
+	vim.wait(500, function()
+		return false
+	end)
 	close_floats()
 	adv_check(ok, 'A7 AercGenerate into /dev/null: no throw; failure is a notify, not an error')
 end

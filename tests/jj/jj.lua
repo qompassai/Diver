@@ -36,7 +36,7 @@ local function val_check(cond, msg)
 	end
 end
 
-local jj = require('jj')
+local jj = require('dev.jj')
 
 local EXPECTED_COMMANDS = {
 	'Jj',
