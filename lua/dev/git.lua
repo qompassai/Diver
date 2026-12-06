@@ -1086,4 +1086,8 @@ function xet.transfer_for_remote(remote_url)
 	return 'basic'
 end
 
+---The folded git-xet submodule (defined above), exported so callers
+---can reach it as require('dev.git').xet.
+M.xet = xet
+
 return M

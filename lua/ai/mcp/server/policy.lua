@@ -14,7 +14,7 @@
 --
 -- Refusals return (nil, { code, message }) and never raise: code -32602
 -- for malformed/out-of-scope input, -32000 for policy denials. Audit
--- logging never throws and never hard-depends on ai.security.auditlog.
+-- logging never throws and never hard-depends on security.auditlog.
 
 local M = {}
 
@@ -354,14 +354,14 @@ function M.check_command(argv, cwd)
 end
 
 -- Append one audit record. Never throws and never hard-depends on
--- ai.security.auditlog: a missing or broken audit module degrades to a
+-- security.auditlog: a missing or broken audit module degrades to a
 -- false return, never a failed tool call.
 ---@param tool string
 ---@param target string?
 ---@param decision string?
 ---@return boolean recorded
 function M.audit(tool, target, decision)
-	local ok, auditlog = pcall(require, 'ai.security.auditlog')
+	local ok, auditlog = pcall(require, 'security.auditlog')
 	if not ok or type(auditlog) ~= 'table' or type(auditlog.append) ~= 'function' then
 		return false
 	end

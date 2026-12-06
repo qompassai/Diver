@@ -93,18 +93,18 @@ local function log_quarantine(path)
 	end
 end
 
----Quarantine an artifact path via ai.security for the scanbreak stop
+---Quarantine an artifact path via security for the scanbreak stop
 ---hook. Without this the hook kills a flagged session but reports
 ---"no artifact quarantined: ctx.quarantine_fn missing".
 ---@param path string
 ---@return string? dest, string? err
 local function quarantine_artifact(path)
-	local security, err = bridge_module('ai.security')
+	local security, err = bridge_module('security')
 	if security == nil then
-		return nil, err or 'ai.security unavailable'
+		return nil, err or 'security unavailable'
 	end
 	if type(security.quarantine) ~= 'function' then
-		return nil, 'ai.security has no quarantine()'
+		return nil, 'security has no quarantine()'
 	end
 	local ok, dest, qerr = pcall(security.quarantine, path)
 	if not ok then
@@ -362,7 +362,7 @@ local function set_breakpoint(file, line)
 	vim.notify('breakpoint set: ' .. file .. ':' .. tostring(line), vim.log.levels.INFO)
 end
 
----Quarantine a path through ai.security and log it.
+---Quarantine a path through security and log it.
 ---@param path string Absolute path to quarantine.
 local function quarantine_path(path)
 	local valid, verr = validate_path(path)
@@ -370,13 +370,13 @@ local function quarantine_path(path)
 		vim.notify('DbgQuarantine: ' .. tostring(verr), vim.log.levels.ERROR)
 		return
 	end
-	local security, err = bridge_module('ai.security')
+	local security, err = bridge_module('security')
 	if security == nil then
 		vim.notify('DbgQuarantine: ' .. (err or '?'), vim.log.levels.ERROR)
 		return
 	end
 	if type(security.quarantine) ~= 'function' then
-		vim.notify('DbgQuarantine: ai.security has no quarantine()', vim.log.levels.ERROR)
+		vim.notify('DbgQuarantine: security has no quarantine()', vim.log.levels.ERROR)
 		return
 	end
 	local ok, dest = pcall(security.quarantine, path)

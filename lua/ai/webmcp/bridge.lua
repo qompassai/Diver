@@ -84,7 +84,7 @@ local function try_auth(client_id, token)
 	if type(token) ~= 'string' or token == '' then
 		return nil, 'params.token must be a non-empty string'
 	end
-	local ok, token_mod = pcall(require, 'ai.security.token')
+	local ok, token_mod = pcall(require, 'security.token')
 	if not ok then
 		return nil, 'token module unavailable'
 	end

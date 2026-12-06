@@ -184,11 +184,50 @@ do
 end
 
 -- Fake-khal read path: the fake answers list/printcalendars/--version.
+-- The suite builds its own fixtures (the sibling pattern: tmux/email
+-- suites): the fake binary and a fixture khal config live in suite
+-- scratch under /tmp and are removed at the end of the run. Nothing on
+-- the host is presumed -- no pre-existing fakebin, no dotfiles checkout.
 local fakebin = '/tmp/calendar_fakebin'
+local fake_config = fakebin .. '/khal-config'
 local saved_path = vim.env.PATH or ''
-vim.env.PATH = fakebin .. ':' .. saved_path
 local fake_list_path = '/tmp/calendar_fake_list.json'
 local fake_argv_log = '/tmp/calendar_fake_argv.log'
+local function write_file(path, text)
+    local f = io.open(path, 'w')
+    assert(f ~= nil, 'cannot write ' .. path)
+    f:write(text)
+    f:close()
+end
+os.execute('mkdir -p ' .. fakebin)
+-- Fake `khal-fake-diver-test`: logs every argv to fake_argv_log, answers
+-- --version as 0.14.1, printcalendars with the suite's 3 names, list with
+-- the JSON fixture the suite writes to fake_list_path; `new` succeeds.
+write_file(
+    fakebin .. '/khal-fake-diver-test',
+    [=[
+#!/bin/sh
+printf 'khal-fake %s\n' "$*" >> /tmp/calendar_fake_argv.log
+for a in "$@"; do
+  if [ "$a" = "--version" ]; then echo "khal, version 0.14.1"; exit 0; fi
+done
+skip=0
+for a in "$@"; do
+  if [ "$skip" = "1" ]; then skip=0; continue; fi
+  if [ "$a" = "-c" ]; then skip=1; continue; fi
+  case "$a" in
+    printcalendars) printf "qompass\nfoamedmapgm\nmap26gm\n"; exit 0 ;;
+    list) cat /tmp/calendar_fake_list.json; exit 0 ;;
+    new) exit 0 ;;
+  esac
+done
+exit 0
+]=]
+)
+os.execute('chmod +x ' .. fakebin .. '/khal-fake-diver-test')
+-- Fixture khal config: checks() requires only that the file exists.
+write_file(fake_config, '[calendars]\n[[qompass]]\npath = /tmp/calendar_fakebin\n')
+vim.env.PATH = fakebin .. ':' .. saved_path
 do
 	local f = io.open(fake_list_path, 'w')
 	assert(f ~= nil, 'cannot write fake list fixture')
@@ -196,7 +235,7 @@ do
 	f:close()
 	calendar.setup({
 		khal_bin = 'khal-fake-diver-test',
-		khal_config = vim.fn.expand('~/workspace/repos/dotfiles/.config/khal/config'),
+		khal_config = fake_config,
 	})
 	local got_items, got_err = nil, 'pending'
 	calendar.fetch_agenda(nil, function(items, err)
@@ -243,7 +282,7 @@ do
 	end
 	calendar.setup({
 		khal_bin = 'khal-fake-diver-test',
-		khal_config = vim.fn.expand('~/workspace/repos/dotfiles/.config/khal/config'),
+		khal_config = fake_config,
 		select_impl = chooser(2),
 	})
 	local cancel_status, cancel_err = 'pending', 'pending'
@@ -256,7 +295,7 @@ do
 	end
 	calendar.setup({
 		khal_bin = 'khal-fake-diver-test',
-		khal_config = vim.fn.expand('~/workspace/repos/dotfiles/.config/khal/config'),
+		khal_config = fake_config,
 		select_impl = chooser(1),
 	})
 	local create_status, create_err = 'pending', 'pending'
@@ -410,6 +449,7 @@ calendar.setup()
 vim.env.PATH = saved_path
 os.remove(fake_argv_log)
 os.remove(fake_list_path)
+os.execute('rm -rf ' .. fakebin)
 
 emit(string.format('adversarial: %d passed, %d failed', adv_passed, adv_failed))
 emit(string.format('validation: %d passed, %d failed', val_passed, val_failed))
