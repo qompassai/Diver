@@ -353,43 +353,19 @@ function M.rust_cfg(_opts)
 end
 
 ---Set up crates.io helpers for Rust dependencies.
+---Cured 2026-12-06 (clean-room programme): the previous body called
+---`crates.setup{...}` for crates.nvim, which is not installed, so the
+---pcall failed and every Rust session warned while the setup was dead
+---code. The surface now comes from diver's own `dev.crates` module
+---(lua/dev/crates.lua), which needs no external plugin.
 ---@return nil
 function M.rust_crates()
-	local ok, crates = pcall(require, 'crates')
+	local ok, crates = pcall(require, 'dev.crates')
 	if not ok then
-		vim.notify('crates.nvim not available, skipping crates setup', vim.log.levels.WARN)
+		vim.notify('dev.crates not available, skipping crates setup', vim.log.levels.WARN)
 		return
 	end
-	crates.setup({
-		autoload = true,
-		autoupdate = true,
-		autoupdate_throttle = 250,
-		smart_insert = true,
-		insert_closing_quote = true,
-		loading_indicator = true,
-		date_format = '%Y-%m-%d',
-		thousands_separator = '.',
-		notification_title = 'crates.nvim',
-		popup = {
-			autofocus = false,
-			hide_on_select = false,
-			border = 'none',
-			show_version_date = true,
-		},
-		lsp = {
-			enabled = true,
-			name = 'crates.nvim',
-			actions = true,
-			completion = true,
-		},
-	})
-	api.nvim_create_autocmd('BufRead', {
-		group = group,
-		pattern = 'Cargo.toml',
-		callback = function()
-			vim.defer_fn(crates.show, 300)
-		end,
-	})
+	crates.setup()
 end
 
 ---Configure the codelldb debug adapter and Rust launch configurations.
