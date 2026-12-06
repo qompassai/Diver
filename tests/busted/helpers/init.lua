@@ -5,6 +5,16 @@
 -- Deliberately does NOT load Test.More: Busted and lua-TestMore stay
 -- separate frameworks with separate assertion lifecycles.
 
+-- Under a real Neovim a real vim global already exists: install nothing,
+-- or the stub would clobber nvim's own loader (the neotest-busted adapter
+-- runs specs through `nvim -l`). The stub is only for plain-lua busted
+-- runs where no vim global exists. (Neotest trial, 2026-12-06.)
+-- selene: allow(global_usage)
+local existing_vim = rawget(_G, 'vim')
+if type(existing_vim) == 'table' and type(existing_vim.api) == 'table' and existing_vim.api.nvim_get_current_buf then
+    return {}
+end
+
 -- Content-sensitive stub hash so artifact dedup tests stay meaningful.
 -- Portable arithmetic only: no bitwise operators (LuaJIT compat).
 local function stub_sha256(s)

@@ -48,6 +48,24 @@ local plugins = {
 		data = nil,
 	},
 	{
+		src = gh('nvim-neotest/neotest'),
+		name = 'neotest',
+		version = '27bf921498043f7ecd821d6db68d05de244bbd02',
+		data = nil,
+	},
+	{
+		src = gh('MisanthropicBit/neotest-busted'),
+		name = 'neotest-busted',
+		version = '9efddcee53d255cef8937541808eccd464772f80',
+		data = nil,
+	},
+	{
+		src = gh('nvim-neotest/nvim-nio'),
+		name = 'nvim-nio',
+		version = 'edcc181a875301dd21840189aa2f2f9ad69fc172',
+		data = nil,
+	},
+	{
 		src = gh('nvim-treesitter/nvim-treesitter'),
 		name = 'nvim-treesitter',
 		version = 'main',
@@ -80,6 +98,10 @@ local lazy_plugins = {
 -- Post-install setup, keyed by spec src. Each entry runs after vim.pack.add
 -- has loaded the plugin (see M.setup_plugins). Sorted alphabetically by src.
 local plugin_setup = {}
+plugin_setup[gh('nvim-neotest/neotest')] = function()
+	require('dev.neotest').setup()
+end
+
 plugin_setup[gh('nvim-treesitter/nvim-treesitter')] = function()
 	require('config.core.tree').treesitter()
 end

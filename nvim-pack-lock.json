@@ -5,6 +5,16 @@
       "src": "https://github.com/vyfor/cord.nvim",
       "version": "'master'"
     },
+    "neotest": {
+      "rev": "27bf921498043f7ecd821d6db68d05de244bbd02",
+      "src": "https://github.com/nvim-neotest/neotest",
+      "version": "'27bf921498043f7ecd821d6db68d05de244bbd02'"
+    },
+    "neotest-busted": {
+      "rev": "9efddcee53d255cef8937541808eccd464772f80",
+      "src": "https://github.com/MisanthropicBit/neotest-busted",
+      "version": "'9efddcee53d255cef8937541808eccd464772f80'"
+    },
     "nightfox.nvim": {
       "rev": "4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a",
       "src": "https://github.com/EdenEast/nightfox.nvim",
@@ -14,6 +24,11 @@
       "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
       "src": "https://github.com/MunifTanjim/nui.nvim",
       "version": "'main'"
+    },
+    "nvim-nio": {
+      "rev": "edcc181a875301dd21840189aa2f2f9ad69fc172",
+      "src": "https://github.com/nvim-neotest/nvim-nio",
+      "version": "'edcc181a875301dd21840189aa2f2f9ad69fc172'"
     },
     "nvim-treesitter": {
       "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
