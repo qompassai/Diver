@@ -42,12 +42,6 @@ local plugins = {
 		data = nil,
 	},
 	{
-		src = gh('MunifTanjim/nui.nvim'),
-		name = 'nui.nvim',
-		version = 'main',
-		data = nil,
-	},
-	{
 		src = gh('nvim-neotest/neotest'),
 		name = 'neotest',
 		version = '27bf921498043f7ecd821d6db68d05de244bbd02',
