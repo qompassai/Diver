@@ -162,8 +162,14 @@
       "version": "3.0.0 - 4.0.0"
     },
     "neotest": {
-      "rev": "deadfb1af5ce458742671ad3a013acb9a6b41178",
-      "src": "https://github.com/nvim-neotest/neotest"
+      "rev": "27bf921498043f7ecd821d6db68d05de244bbd02",
+      "src": "https://github.com/nvim-neotest/neotest",
+      "version": "'27bf921498043f7ecd821d6db68d05de244bbd02'"
+    },
+    "neotest-busted": {
+      "rev": "9efddcee53d255cef8937541808eccd464772f80",
+      "src": "https://github.com/MisanthropicBit/neotest-busted",
+      "version": "'9efddcee53d255cef8937541808eccd464772f80'"
     },
     "nightfox.nvim": {
       "rev": "4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a",
@@ -187,6 +193,11 @@
     "nvim": {
       "rev": "05e8787020dcfdb937bf2ff23855ea2415b4e072",
       "src": "https://github.com/catppuccin/nvim"
+    },
+    "nvim-nio": {
+      "rev": "edcc181a875301dd21840189aa2f2f9ad69fc172",
+      "src": "https://github.com/nvim-neotest/nvim-nio",
+      "version": "'edcc181a875301dd21840189aa2f2f9ad69fc172'"
     },
     "nvim-notify": {
       "rev": "8701bece920b38ea289b457f902e2ad184131a5d",

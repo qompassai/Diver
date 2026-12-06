@@ -45,6 +45,21 @@ local plugins = {
         data = nil,
     },
     {
+        src = gh('nvim-neotest/neotest'),
+        version = '27bf921498043f7ecd821d6db68d05de244bbd02',
+        data = nil,
+    },
+    {
+        src = gh('MisanthropicBit/neotest-busted'),
+        version = '9efddcee53d255cef8937541808eccd464772f80',
+        data = nil,
+    },
+    {
+        src = gh('nvim-neotest/nvim-nio'),
+        version = 'edcc181a875301dd21840189aa2f2f9ad69fc172',
+        data = nil,
+    },
+    {
         src = gh('nvim-treesitter/nvim-treesitter'),
         version = 'main',
         data = nil,
@@ -81,6 +96,10 @@ local lazy_plugins = {
 -- NOTE: md-pdf.nvim and live-preview.nvim have setup entries but no matching
 -- specs in `plugins`/`lazy_plugins`, so these two never run (kept as-is).
 local plugin_setup = {}
+plugin_setup[gh('nvim-neotest/neotest')] = function()
+    require('dev.neotest').setup()
+end
+
 plugin_setup[gh('nvim-treesitter/nvim-treesitter')] = function()
     require('config.core.tree').treesitter()
 end
