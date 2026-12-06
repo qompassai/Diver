@@ -37,7 +37,7 @@ local function val_check(cond, msg)
     end
 end
 
-local sync = require('sync')
+local sync = require('utils.sync')
 
 local EXPECTED_COMMANDS = {
     'SyncStatus',

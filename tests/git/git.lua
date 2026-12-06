@@ -34,7 +34,7 @@ local function val_check(cond, msg)
     end
 end
 
-local git = require('git')
+local git = require('dev.git')
 local xet = require('git.xet')
 
 local EXPECTED_COMMANDS = {
