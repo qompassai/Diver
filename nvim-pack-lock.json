@@ -35,6 +35,11 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
       "version": "'main'"
     },
+    "octo.nvim": {
+      "rev": "4b229445735c394ad9659ab28dc9285a26782356",
+      "src": "https://github.com/pwntester/octo.nvim",
+      "version": "'master'"
+    },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim",
