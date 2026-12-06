@@ -142,15 +142,15 @@ local function build_backend(sessions, scanbreak, bsp)
     assert(type(sessions) == 'table', 'build_backend requires the sessions module')
     assert(type(scanbreak) == 'table', 'build_backend requires the scanbreak module')
     assert(type(bsp) == 'table', 'build_backend requires the bsp module')
-    ---Quarantine an artifact path via ai.security for the scanbreak
+    ---Quarantine an artifact path via security for the scanbreak
     ---stop hook. Without this the hook kills a flagged session but
     ---reports "no artifact quarantined: ctx.quarantine_fn missing".
     ---@param path string
     ---@return string? dest, string? err
     local function quarantine_artifact(path)
-        local ok, sec = pcall(require, 'ai.security')
+        local ok, sec = pcall(require, 'security')
         if not ok or type(sec) ~= 'table' or type(sec.quarantine) ~= 'function' then
-            return nil, 'ai.security quarantine unavailable'
+            return nil, 'security quarantine unavailable'
         end
         local qok, dest, qerr = pcall(sec.quarantine, path)
         if not qok then
@@ -243,9 +243,9 @@ local function build_backend(sessions, scanbreak, bsp)
             if path == nil then
                 return false, perr
             end
-            local ok, sec = pcall(require, 'ai.security')
+            local ok, sec = pcall(require, 'security')
             if not ok or type(sec) ~= 'table' or type(sec.quarantine) ~= 'function' then
-                return false, 'ai.security quarantine unavailable'
+                return false, 'security quarantine unavailable'
             end
             local qok, dest, qerr = pcall(sec.quarantine, path)
             if not qok then

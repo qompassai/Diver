@@ -1,6 +1,6 @@
 -- Purpose: the :Bidi* user commands. Thin wrappers over the bidi
 -- session API. :BidiEval never runs without explicit per-invocation
--- confirmation, mirroring ai/mcp/tools.lua: the ai.security policy module
+-- confirmation, mirroring ai/mcp/tools.lua: the security policy module
 -- gets first say, otherwise vim.ui.select names the exact expression.
 -- The only bypass is an exact match in config.eval_allowlist.
 
@@ -20,7 +20,7 @@ function M._allowlisted(expression)
     return false
 end
 
----Per-invocation confirmation for :BidiEval. Consults ai.security when
+---Per-invocation confirmation for :BidiEval. Consults security when
 ---present (same pattern as ai/mcp/tools.lua); otherwise asks explicitly.
 ---@param expression string
 ---@param on_decision fun(allowed: boolean, reason: string)
@@ -30,7 +30,7 @@ function M._confirm_eval(expression, on_decision)
         on_decision(true, 'eval allowlist')
         return
     end
-    local ok, security = pcall(require, 'ai.security')
+    local ok, security = pcall(require, 'security')
     if ok and type(security) == 'table' and type(security.confirm_tool_call) == 'function' then
         local sok, serr = pcall(security.confirm_tool_call, 'bidi', 'script.evaluate', {
             expression = expression,

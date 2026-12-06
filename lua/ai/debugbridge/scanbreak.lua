@@ -243,12 +243,12 @@ local function read_bounded(path)
     return data, nil
 end
 
---- Load ai.security, refusing to proceed when it is absent or broken.
+--- Load security, refusing to proceed when it is absent or broken.
 --- A gate that cannot scan must not launch anything unscanned.
 ---@return table? security
 ---@return string? err
 local function load_security()
-    local ok, security = pcall(require, 'ai.security')
+    local ok, security = pcall(require, 'security')
     if not ok or type(security) ~= 'table' or type(security.scan_file) ~= 'function' then
         return nil, 'security module unavailable: refusing to launch unscanned'
     end
