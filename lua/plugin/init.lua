@@ -69,6 +69,28 @@ local plugins = {
         version = 'main',
         data = nil,
     },
+    -- octo.nvim and the three already-locked plugins it requires at load
+    -- time (plenary, fzf-lua as its picker, nvim-web-devicons for the
+    -- file panel). Their revisions are the nvim-pack-lock.json entries;
+    -- version is omitted where the lock records none (default branch).
+    {
+        src = gh('ibhagwan/fzf-lua'),
+        data = nil,
+    },
+    {
+        src = gh('nvim-lua/plenary.nvim'),
+        version = 'master',
+        data = nil,
+    },
+    {
+        src = gh('nvim-tree/nvim-web-devicons'),
+        data = nil,
+    },
+    {
+        src = gh('pwntester/octo.nvim'),
+        version = 'master',
+        data = nil,
+    },
 }
 
 -- Lazy-loaded plugins: deferred until after startup to reduce init time.
@@ -99,6 +121,14 @@ end
 
 plugin_setup[gh('nvim-treesitter/nvim-treesitter-textobjects')] = function()
     require('config.core.tree').textobjects()
+end
+
+-- Octo's setup lives in dev.octo (config, D-1304 merge governance,
+-- :OctoMerge, <leader>o* browse maps). It is driven from here, not from
+-- dev.setup(): init.lua runs dev.setup() before require('plugin'), when
+-- octo is not on the runtimepath yet.
+plugin_setup[gh('pwntester/octo.nvim')] = function()
+    require('dev.octo').setup()
 end
 
 function M.bootstrap()
