@@ -291,12 +291,15 @@ M.shell = require('utils.shell')
 ---Wire the eager utils suites. Called once from the top-level init.lua;
 ---kept here (rather than scattered leaf requires) so utils owns its children.
 function M.setup()
+    require('utils.autopairs').setup()
     require('utils.calendar').setup()
     require('utils.notify').setup()
+    require('utils.outline').setup()
     require('utils.snippets').setup()
     require('utils.sync').setup()
     require('utils.table_toggle').setup({ auto_expand_on_save = true })
     require('utils.tmux').setup({ keymaps_enabled = false })
+    require('utils.yankring').setup()
 end
 
 return M
