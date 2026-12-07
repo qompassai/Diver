@@ -2,12 +2,14 @@
 -- Balanced suite for the git + git-xet module: exactly half adversarial
 -- and half validation (7 checks each, 14 total). Run from the repo root
 -- with the FULL config (never -u NONE, never --clean):
---   ~/workspace/tools/neovim-nightly/bin/nvim --headless -i NONE \
---     -u ~/workspace/repos/diver/init.lua -l tests/git/git.lua
+--   nvim --headless -i NONE -u <checkout>/init.lua -l tests/git/git.lua
 -- Exit 0 when every check behaves, 1 otherwise. Report goes to
 -- $GIT_REPORT (default /tmp/git_report.txt).
--- This machine has git 2.43.0 + gpg; pass, git-lfs and git-xet are
--- absent, so the suite asserts the graceful "unavailable" paths for them.
+-- Host expectations are derived at run time, never hard-coded: the
+-- checks() verdicts are asserted against a probe of the PATH this
+-- process actually sees, and repo_root() is asserted against the
+-- checkout containing this file. The suite passes on a host with
+-- pass/git-xet installed and under a bare PATH shim alike.
 local report_path = os.getenv('GIT_REPORT') or '/tmp/git_report.txt'
 local log_lines = {}
 local function emit(line)
@@ -65,6 +67,58 @@ local function check_by_name(checks, name)
 	return nil
 end
 
+local function compare_versions(a, b)
+	local parts_a = vim.split(a, '.', { plain = true })
+	local parts_b = vim.split(b, '.', { plain = true })
+	for index = 1, math.max(#parts_a, #parts_b) do
+		local num_a = tonumber(parts_a[index]) or 0
+		local num_b = tonumber(parts_b[index]) or 0
+		if num_a ~= num_b then
+			return num_a < num_b and -1 or 1
+		end
+	end
+	return 0
+end
+
+---Predict one tool's git.Check status from this host alone, following
+---the contract lua/dev/git.lua documents for utils.toolmgr: absent
+---from PATH -> 'unavailable'; present but with an unreadable version
+---or one below the configured minimum -> 'below minimum'; otherwise
+---'ok'. Re-derived from primitives on purpose: importing the module's
+---own probe would let a module regression move the expectation too.
+local function host_status(name, version_argv, min_version)
+	if vim.fn.executable(name) ~= 1 then
+		return 'unavailable'
+	end
+	local argv = version_argv or { name, '--version' }
+	local ran_ok, ran = pcall(function()
+		return vim.system(argv, { text = true }):wait()
+	end)
+	local version = nil
+	if ran_ok and ran ~= nil then
+		version = (ran.stdout or ''):sub(1, 4096):match('%d+%.%d+%.?%d*')
+	end
+	if version == nil then
+		return 'below minimum'
+	end
+	if min_version == nil or compare_versions(version, min_version) >= 0 then
+		return 'ok'
+	end
+	return 'below minimum'
+end
+
+---Predict the 'repo' check's status for the current directory, the
+---same way the module derives it: a git toplevel here means 'ok'.
+local function repo_status_here()
+	local ran_ok, ran = pcall(function()
+		return vim.system({ 'git', 'rev-parse', '--show-toplevel' }, { text = true }):wait()
+	end)
+	if ran_ok and ran ~= nil and ran.code == 0 and vim.trim(ran.stdout or '') ~= '' then
+		return 'ok'
+	end
+	return 'unavailable'
+end
+
 -- Validation ------------------------------------------------------------
 do
 	local commands = user_commands()
@@ -110,23 +164,57 @@ end
 
 do
 	local checks = git.checks()
-	local git_check = check_by_name(checks, 'git')
-	local xet_check = check_by_name(checks, 'git-xet')
-	local gpg_check = check_by_name(checks, 'gpg')
-	local pass_check = check_by_name(checks, 'pass')
-	local repo_check = check_by_name(checks, 'repo')
+	local cfg = git.config
+	local expected = {
+		git = host_status('git', nil, cfg.git_version_min),
+		repo = repo_status_here(),
+		gpg = host_status('gpg', nil, nil),
+		pass = host_status('pass', nil, nil),
+		['git-lfs'] = host_status('git-lfs', nil, cfg.lfs_version_min),
+		['git-xet'] = host_status('git-xet', { 'git', 'xet', '--version' }, cfg.xet_version_min),
+	}
+	local parts = {}
+	local host_ok = true
+	for _, name in ipairs({ 'git', 'repo', 'gpg', 'pass', 'git-lfs', 'git-xet' }) do
+		local check = check_by_name(checks, name)
+		if check == nil or check.status ~= expected[name] then
+			host_ok = false
+		end
+		parts[#parts + 1] = name .. '=' .. expected[name]
+	end
+	-- Adversarial arm: a fake pass that exists on PATH but errors on
+	-- --version is present-but-unreadable, which the module's contract
+	-- classifies 'below minimum' -- never 'ok', never 'unavailable'.
+	-- PATH is restored before the verdict is read, and the restored
+	-- verdict must match the host probe again (the arm must not leak).
+	local fake_ok = false
+	local fakebin = vim.fn.tempname()
+	if vim.fn.mkdir(fakebin, 'p') == 1 then
+		local fake = io.open(fakebin .. '/pass', 'w')
+		if fake ~= nil then
+			fake:write('#!/bin/sh\necho fake-pass-refuses >&2\nexit 1\n')
+			fake:close()
+			vim.fn.setfperm(fakebin .. '/pass', 'rwxr-xr-x')
+			local real_path = vim.env.PATH
+			vim.env.PATH = fakebin .. ':' .. real_path
+			local ran_ok, under_fake = pcall(git.checks)
+			vim.env.PATH = real_path
+			if ran_ok then
+				local fake_pass = check_by_name(under_fake, 'pass')
+				local restored_pass = check_by_name(git.checks(), 'pass')
+				fake_ok = fake_pass ~= nil
+					and fake_pass.status == 'below minimum'
+					and restored_pass ~= nil
+					and restored_pass.status == expected.pass
+			end
+		end
+		vim.fn.delete(fakebin, 'rf')
+	end
 	val_check(
-		git_check ~= nil
-			and git_check.status == 'ok'
-			and xet_check ~= nil
-			and xet_check.status == 'unavailable'
-			and gpg_check ~= nil
-			and gpg_check.status == 'ok'
-			and pass_check ~= nil
-			and pass_check.status == 'unavailable'
-			and repo_check ~= nil
-			and repo_check.status == 'ok',
-		'checks(): git ok, git-xet unavailable, gpg ok, pass unavailable, repo ok'
+		host_ok and fake_ok,
+		'checks() matches the host probe ('
+			.. table.concat(parts, ', ')
+			.. '); a fake pass on PATH classifies below minimum'
 	)
 end
 
@@ -171,10 +259,19 @@ val_check(
 )
 
 do
+	-- Anchor on this file, not on a name: the suite lives at
+	-- <root>/tests/git/git.lua, so repo_root() must return exactly
+	-- the checkout containing this file, whatever it is called.
+	local source = debug.getinfo(1, 'S').source:gsub('^@', '')
+	local suite_root = vim.fn.fnamemodify(source, ':p:h:h:h')
 	local root, root_err = git.repo_root()
 	val_check(
-		git.in_repo() and root ~= nil and root_err == nil and root:match('diver$') ~= nil,
-		'in_repo()/repo_root() detect the diver work tree from cwd'
+		git.in_repo()
+			and root ~= nil
+			and root_err == nil
+			and vim.fn.resolve(root) == vim.fn.resolve(suite_root)
+			and vim.fn.filereadable(root .. '/tests/git/git.lua') == 1,
+		'in_repo()/repo_root() detect the work tree containing this suite'
 	)
 end
 
