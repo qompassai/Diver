@@ -32,7 +32,7 @@ return {
     },
     {
         name = 'eigenstyle',
-        command = '/home/phaedrus/.local/share/pax/mcpb-stage-1.0/eigenstyle/eigenstyle',
+        command = '/opt/eigenstyle/bin/eigenstyle',
         args = {},
         enabled = true,
     },
