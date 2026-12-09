@@ -3,16 +3,16 @@
 ---@source https://github.com/daiyousei-qz/glsld
 return ---@type vim.lsp.Config
 {
-	cmd = {
-		'/home/phaedrus/.local/share/theodolite/bin/glsl-lsp',
-	},
-	filetypes = {
-		'comp',
-		'glsl',
-		'vert',
-		'frag',
-		'geom',
-		'tesc',
-		'tese',
-	},
+    cmd = {
+        '/home/phaedrus/.work/toolchains/theodolite/bin/glsl-lsp',
+    },
+    filetypes = {
+        'comp',
+        'glsl',
+        'vert',
+        'frag',
+        'geom',
+        'tesc',
+        'tese',
+    },
 }
