@@ -71,6 +71,14 @@ local plugins = {
 		version = 'main',
 		data = nil,
 	},
+	-- markdown-preview.nvim: restored from the live surface (migration
+	-- step M-2) — buffer-local :MarkdownPreview* on markdown buffers.
+	{
+		src = gh('iamcco/markdown-preview.nvim'),
+		name = 'markdown-preview.nvim',
+		version = 'master',
+		data = nil,
+	},
 	-- octo.nvim and the three already-locked plugins it requires at load
 	-- time (plenary, fzf-lua as its picker, nvim-web-devicons for the
 	-- file panel). Their revisions are the nvim-pack-lock.json entries;
@@ -120,6 +128,16 @@ local lazy_plugins = {
 -- Post-install setup, keyed by spec src. Each entry runs after vim.pack.add
 -- has loaded the plugin (see M.setup_plugins). Sorted alphabetically by src.
 local plugin_setup = {}
+plugin_setup[gh('iamcco/markdown-preview.nvim')] = function()
+	-- The preview server is a prebuilt binary the plugin fetches on
+	-- demand via mkdp#util#install(); vim.pack specs have no build hook,
+	-- so fetch it here, once, on the first startup after the spec lands.
+	local bin = vim.fn.stdpath('data') .. '/site/pack/core/opt/markdown-preview.nvim/app/bin/markdown-preview-linux'
+	if vim.fn.filereadable(bin) == 0 then
+		pcall(vim.fn['mkdp#util#install'], true)
+	end
+end
+
 plugin_setup[gh('nvim-neotest/neotest')] = function()
 	require('dev.neotest').setup()
 end
