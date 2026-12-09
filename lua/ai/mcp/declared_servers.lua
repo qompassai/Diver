@@ -162,7 +162,7 @@ return {
     {
         name = 'slipway',
         command = '/opt/slipway/bin/slipway',
-        args = { '--config', '/opt/slipway/config/config.example.toml' },
+        args = { '--config', '/opt/slipway/config/config.toml' },
         enabled = true,
     },
     {
