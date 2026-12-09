@@ -236,8 +236,7 @@ function M.setup()
         -- math.tointeger does not exist on LuaJIT; tonumber plus the integrality
         -- check preserves its nil-on-non-integer contract.
         local raw_num = tonumber(page)
-        local page_num = raw_num and raw_num % 1 == 0 and raw_num --[[@as integer?]]
-            or nil
+        local page_num = raw_num and raw_num % 1 == 0 and raw_num --[[@as integer?]] or nil
         if not page_num then
             vim.notify('Invalid page number.', vim.log.levels.ERROR)
             return
