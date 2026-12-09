@@ -28,3 +28,8 @@ docs/book/.last-build
 /luarocks/research/
 /luarocks/security/
 /luarocks/utils/
+
+# Reconciliation scratch classes (Owner ruling 2026-12-08) — runtime
+# scratch / generated state living inside the config tree; not source.
+/.hp_tmp/
+/.ruby-lsp/
