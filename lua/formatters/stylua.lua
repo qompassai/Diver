@@ -39,7 +39,7 @@ return {
 		'--space-after-function-names',
 		'Never',
 		'--syntax',
-		'All',
+		'Lua54',
 		'-',
 	},
 	automatic = true,

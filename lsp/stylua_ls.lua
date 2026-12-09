@@ -12,7 +12,7 @@ return ---@type vim.lsp.Config
 		'--search-parent-directories',
 		'--sort-requires',
 		'--respect-ignores',
-		'--syntax=All',
+		'--syntax=Lua54',
 	},
 	filetypes = {
 		'lua',
@@ -37,7 +37,7 @@ return ---@type vim.lsp.Config
 			sort_requires = {
 				enabled = true,
 			},
-			syntax = 'All',
+			syntax = 'Lua54',
 		},
 	},
 	on_attach = function(client)
