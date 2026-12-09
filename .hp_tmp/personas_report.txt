@@ -1,0 +1,16 @@
+ok [V] - all 4 :Personas* commands registered; setup() idempotent, still exactly 4
+ok [V] - config fully explicit; overrides apply, nil restores, default_config never mutated
+ok [V] - load_personas: 4 valid entries (alpha/builder/licensed/sage, frontmatter exact), 6 named parse errors
+ok [V] - list_personas: sorted summaries with one-line descriptions
+ok [V] - render_prompt: --- header + body, deterministic, nil for unknown; pick_persona picks the chosen name
+ok [V] - with_persona: persona+task combined, either side alone, nil when both blank
+ok [A] - load_personas on a missing dir reports errors, never throws
+ok [A] - missing frontmatter delimiters reported, never thrown
+ok [A] - frontmatter line without colon reported
+ok [A] - frontmatter without 'name' reported
+ok [A] - empty body reported
+ok [A] - oversized file reported as exceeding body_bytes_max
+ok [A] - bad frontmatter key reported; setup() rejects a non-table config and a mistyped option
+ok [V] - diff_index: new file added, appended file changed, deleted file removed
+adversarial: 7 passed, 0 failed
+validation: 7 passed, 0 failed

@@ -37,7 +37,7 @@ trust_level = "trusted"
 [projects."/home/phaedrus/.config"]
 trust_level = "trusted"
 
-[projects."/home/phaedrus/workspace/repos/phlow"]
+[projects."/home/phaedrus/.local/share/pax/repos/phlow"]
 trust_level = "trusted"
 
 [tui]

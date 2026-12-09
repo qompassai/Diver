@@ -1,0 +1,14 @@
+lua/dev/docs/bin/lua_introspect.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/ai/ai_cache_retrieval_adversarial.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/ai/ai_cache_tiered.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/ai/ai_inference_adversarial.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/ai/ai_inference_kv_policy.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/ai/ai_inference_speculative.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/ai/ai_retrieval_two_stage.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/ai/personas.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/bidi/bidi/bidi_session.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/bidi/bidi/harness.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/cdp/cdp/run.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/cdp/cdp/test_actions.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/cdp/cdp/test_init.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0
+tests/cdp/cdp/test_security.lua attached=true pre_delivered=false canary_seen=true canary_diags=1 count=0

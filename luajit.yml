@@ -1,0 +1,267 @@
+# #################################################################
+# luajit.yml — selene standard-library addon: LuaJIT runtime
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Qompass AI
+# #################################################################
+#
+# ELI5: selene only knows the globals its standard library names.
+# The vendored lua51.yml models Lua 5.1: it declares `bit`, `jit`,
+# and the `io.std*` handles as bare read-only values, so every real
+# LuaJIT use — bit.band(...), io.stderr:write(...), jit.status() —
+# warns as incorrect_standard_library_use ("global `bit` does not
+# contain the field `band`"). This file models the LuaJIT surface
+# the config actually runs on (Neovim embeds LuaJIT 2.1), so those
+# uses check out precisely instead of demoting the lint.
+#
+# It is a pure addon like busted.yml / vim.yml: no `base:`, it only
+# adds or refines names.
+#
+# Chain order (selene.toml): busted+luajit+lua51+vim. Chained std
+# files are first-wins on duplicate globals, so luajit sits BEFORE
+# lua51: its `load` (the four-argument LuaJIT form) and its fielded
+# `bit` / `jit` / `io.std*` models replace lua51's bare ones. It
+# sits after busted, which owns the `assert` re-model.
+#
+# Curation, same discipline as busted.yml: the bit library and the
+# jit table are modeled in full (they are small, closed APIs);
+# string.pack / string.unpack / table.unpack / string.dump's strip
+# argument are the LuaJIT 2.1 facilities the estate uses, and
+# package.searchers is the LuaJIT name for lua51's package.loaders.
+# Anything not named here (jit.util, the FFI surface beyond these
+# names) is modeled on first use, not speculatively.
+#
+# Known format limit, recorded honestly: selene's std format cannot
+# type a plain string-valued global, so method calls on the two the
+# estate uses - _VERSION:match(...) and package.config:sub(...) -
+# still warn as incorrect_standard_library_use. They are left
+# unmodeled rather than faked with dotted pseudo-fields.
+
+---
+lua_versions:
+  - luajit
+globals:
+  bit.arshift:
+    args:
+      - type: number
+      - type: number
+  bit.band:
+    args:
+      - type: number
+      - required: false
+        type: "..."
+  bit.bnot:
+    args:
+      - type: number
+  bit.bor:
+    args:
+      - type: number
+      - required: false
+        type: "..."
+  bit.bswap:
+    args:
+      - type: number
+  bit.bxor:
+    args:
+      - type: number
+      - required: false
+        type: "..."
+  bit.lshift:
+    args:
+      - type: number
+      - type: number
+  bit.rol:
+    args:
+      - type: number
+      - type: number
+  bit.ror:
+    args:
+      - type: number
+      - type: number
+  bit.rshift:
+    args:
+      - type: number
+      - type: number
+  bit.tobit:
+    args:
+      - type: number
+  bit.tohex:
+    args:
+      - type: number
+      - required: false
+        type: number
+  io.stderr.close:
+    method: true
+    args: []
+  io.stderr.flush:
+    method: true
+    args: []
+  io.stderr.lines:
+    method: true
+    args:
+      - required: false
+        type: "..."
+  io.stderr.read:
+    method: true
+    args:
+      - required: false
+        type: "..."
+  io.stderr.seek:
+    method: true
+    args:
+      - required: false
+        type: string
+      - required: false
+        type: number
+  io.stderr.setvbuf:
+    method: true
+    args:
+      - type: string
+      - required: false
+        type: number
+  io.stderr.write:
+    method: true
+    args:
+      - type: "..."
+  io.stdin.close:
+    method: true
+    args: []
+  io.stdin.flush:
+    method: true
+    args: []
+  io.stdin.lines:
+    method: true
+    args:
+      - required: false
+        type: "..."
+  io.stdin.read:
+    method: true
+    args:
+      - required: false
+        type: "..."
+  io.stdin.seek:
+    method: true
+    args:
+      - required: false
+        type: string
+      - required: false
+        type: number
+  io.stdin.setvbuf:
+    method: true
+    args:
+      - type: string
+      - required: false
+        type: number
+  io.stdin.write:
+    method: true
+    args:
+      - type: "..."
+  io.stdout.close:
+    method: true
+    args: []
+  io.stdout.flush:
+    method: true
+    args: []
+  io.stdout.lines:
+    method: true
+    args:
+      - required: false
+        type: "..."
+  io.stdout.read:
+    method: true
+    args:
+      - required: false
+        type: "..."
+  io.stdout.seek:
+    method: true
+    args:
+      - required: false
+        type: string
+      - required: false
+        type: number
+  io.stdout.setvbuf:
+    method: true
+    args:
+      - type: string
+      - required: false
+        type: number
+  io.stdout.write:
+    method: true
+    args:
+      - type: "..."
+  jit.arch:
+    property: read-only
+  jit.attach:
+    args:
+      - type: any
+      - required: false
+        type: any
+  jit.flush:
+    args:
+      - required: false
+        type: any
+      - required: false
+        type: bool
+  jit.off:
+    args:
+      - required: false
+        type: any
+      - required: false
+        type: bool
+  jit.on:
+    args:
+      - required: false
+        type: any
+      - required: false
+        type: bool
+  jit.opt.start:
+    args:
+      - required: false
+        type: "..."
+  jit.os:
+    property: read-only
+  jit.status:
+    args: []
+  jit.version:
+    property: read-only
+  jit.version_num:
+    property: read-only
+  load:
+    args:
+      - type: any
+      - required: false
+        type: string
+      - required: false
+        type: string
+      - required: false
+        type: table
+  os.exit:
+    args:
+      - required: false
+        type: any
+      - required: false
+        type: bool
+  package.searchers:
+    property: read-only
+  string.dump:
+    args:
+      - type: function
+      - required: false
+        type: bool
+  string.pack:
+    args:
+      - type: string
+      - required: false
+        type: "..."
+  string.unpack:
+    args:
+      - type: string
+      - type: string
+      - required: false
+        type: number
+  table.unpack:
+    args:
+      - type: table
+      - required: false
+        type: number
+      - required: false
+        type: number

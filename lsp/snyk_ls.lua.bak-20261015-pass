@@ -1,0 +1,70 @@
+-- /qompassai/Diver/lsp/snyk_ls.lua
+-- Qompass AI Snyk LSP Spec
+-- Copyright (C) 2026 Qompass AI, All rights reserved
+-- ---------------------------------------------------
+---@type vim.lsp.Config
+return {
+    cmd = { ---@type string[]
+        'snyk',
+        'language-server',
+        '-l',
+        'info',
+    },
+    filetypes = { ---@type string[]
+        'apex',
+        'apexcode',
+        'c',
+        'cpp',
+        'cs',
+        'dart',
+        'dockerfile',
+        'elixir',
+        'eelixir',
+        'go',
+        'gomod',
+        'groovy',
+        'helm',
+        'java',
+        'javascript',
+        'json',
+        'kotlin',
+        'objc',
+        'objcpp',
+        'php',
+        'python',
+        'requirements',
+        'ruby',
+        'rust',
+        'scala',
+        'swift',
+        'terraform',
+        'terraform-vars',
+        'typescript',
+        'yaml',
+    },
+    init_options = {
+        -- nvim-lspconfig ships activateSnykCode = 'false'; diver turns SAST
+        -- ON: this server exists to pre-audit code to the same bar an
+        -- external Snyk assessment applies, not to watch dependencies only.
+        activateSnykCode = 'true',
+        activateSnykIac = 'true',
+        activateSnykOpenSource = 'true',
+        integrationName = 'Neovim',
+        integrationVersion = tostring(vim.version()),
+        -- Token auth is the only auth snyk-ls supports in Neovim. Get the
+        -- token at https://app.snyk.io/account; it is read from the
+        -- environment at startup and never hardcoded here.
+        token = os.getenv('SNYK_TOKEN') or vim.NIL,
+        -- Scanning executes package managers against the tree, so snyk-ls
+        -- scans trusted folders only. Trust the roots that hold Matt's
+        -- repositories, per Snyk's guidance; anything outside them prompts.
+        trustedFolders = { ---@type string[]
+            vim.fn.expand('~/.GH/Qompass'),
+            vim.fn.expand('~/workspace'),
+        },
+    },
+    root_markers = { ---@type string[]
+        '.git',
+        '.snyk',
+    },
+}
