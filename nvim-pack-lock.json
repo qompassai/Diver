@@ -5,6 +5,15 @@
       "src": "https://github.com/vyfor/cord.nvim",
       "version": "'master'"
     },
+    "fzf-lua": {
+      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
+      "src": "https://github.com/ibhagwan/fzf-lua"
+    },
+    "markdown-preview.nvim": {
+      "rev": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee",
+      "src": "https://github.com/iamcco/markdown-preview.nvim",
+      "version": "'master'"
+    },
     "neotest": {
       "rev": "27bf921498043f7ecd821d6db68d05de244bbd02",
       "src": "https://github.com/nvim-neotest/neotest",
@@ -35,9 +44,18 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
       "version": "'main'"
     },
+    "nvim-web-devicons": {
+      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
+      "src": "https://github.com/nvim-tree/nvim-web-devicons"
+    },
     "octo.nvim": {
       "rev": "4b229445735c394ad9659ab28dc9285a26782356",
       "src": "https://github.com/pwntester/octo.nvim",
+      "version": "'master'"
+    },
+    "plenary.nvim": {
+      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+      "src": "https://github.com/nvim-lua/plenary.nvim",
       "version": "'master'"
     },
     "which-key.nvim": {
