@@ -31,6 +31,7 @@ local startup_modules = {
 	-- 'nerd' deferred: 10k-line icon table loads lazily via facade on first
 	-- access (saves ~8ms startup). See facade_names metatable below.
 	'padding',
+	'site',
 	'startup_profile',
 	'themes',
 	'w3m',
