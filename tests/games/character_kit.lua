@@ -303,6 +303,8 @@ end
 local many_ok = pcall(character.add_palette, ch, { name = 'many', colors = many_colors })
 check('add_palette rejects 257 colors (bound 256)', many_ok == false, true)
 
+-- Deliberately ill-typed loop value: the check is that the runtime rejects it.
+---@diagnostic disable-next-line: assign-type-mismatch
 local bad_l = pcall(character.add_timeline, ch, 'badl', { loop = 'bounce', fps = 12, duration_sec = 2 })
 local bad_f = pcall(character.add_timeline, ch, 'badf', { loop = false, fps = 0, duration_sec = 2 })
 local bad_d = pcall(character.add_timeline, ch, 'badd', { loop = false, fps = 12, duration_sec = -1 })
@@ -449,6 +451,8 @@ local bad_ver = {
 	skeleton = { joints = {}, root = '' },
 }
 local bv_ch, bv_err = character.from_table(bad_ver)
+-- Deliberately ill-typed input: the check is that the runtime rejects it.
+---@diagnostic disable-next-line: param-type-mismatch
 local nt2_ch, nt2_err = character.from_table('not a table')
 check(
 	'from_table rejects unknown versions and non-tables',

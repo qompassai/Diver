@@ -48,6 +48,9 @@ local function sample_project(name)
 end
 
 local function sha256(path)
+    -- False positive: other workspace test files stub vim.system in fake vim tables, and
+    -- LuaLS merges those globals; the runtime declares vim.system -> vim.SystemObj.
+    ---@diagnostic disable-next-line: param-type-mismatch
 	local done = vim.system({ 'sha256sum', path }, { text = true }):wait()
 	return (done.stdout or ''):match('^%x+')
 end
@@ -148,6 +151,8 @@ local ok_big, err_big = package.validate_project(big_proj, { 'main.lua', 'conf.l
 check('validate_project rejects a file over the 100 MiB cap', not ok_big and err_big ~= nil, true)
 
 local link_proj = sample_project('link')
+-- False positive: same workspace-merged vim.system stubs as in sha256() above.
+---@diagnostic disable-next-line: param-type-mismatch
 vim.system({ 'ln', '-s', '/etc/hostname', link_proj .. '/sneaky.lua' }):wait()
 local link_out = tmpbase .. '/link.love'
 local link_path, link_info = package.package(link_proj, link_out)
@@ -163,6 +168,7 @@ local vok = versions.verify_artifact(tamper, ('0'):rep(64))
 check('verify_artifact rejects a checksum mismatch', vok == false, true)
 
 local bad_shapes = 0
+---@param mod any hostile adapter value under test: any shape, any type
 local function expect_invalid(mod)
 	local ok_bad = adapters.validate_adapter(mod)
 	if not ok_bad then

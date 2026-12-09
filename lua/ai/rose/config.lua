@@ -390,14 +390,14 @@ local function mcp_defaults(workspace)
 		},
 		-- Theodolite 0.2.2: headless LSP bridge; read-only by design.
 		-- The bridge config pins rust-analyzer (deployed 2026-11-03,
-		-- ~/.local/share/theodolite/bridge.toml). session_restart
+		-- ~/.work/toolchains/theodolite/bridge.toml). session_restart
 		-- mutates session state and stays ungated. First calls start
 		-- the pinned language server, hence the longer timeout.
 		theodolite = {
 			cmd = {
 				vim.fs.joinpath(home, '.local/bin/theodolite'),
 				'--config',
-				vim.fs.joinpath(home, '.local/share/theodolite/bridge.toml'),
+				vim.fs.joinpath(home, '.work/toolchains/theodolite/bridge.toml'),
 			},
 			trusted = true,
 			readonly = true,
