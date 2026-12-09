@@ -1,270 +1,100 @@
 -- /qompassai/Diver/lsp/snyk_ls.lua
 -- Qompass AI Snyk LSP Spec
--- Copyright (C) 2025 Qompass AI, All rights reserved
--- -------------------------------------------------
-return ---@type vim.lsp.Config
-{
-	cmd = {
-		'snyk-ls',
-	},
-	filetypes = {
-		'apex',
-		'apexcode',
-		'c',
-		'cpp',
-		'cs',
-		'dart',
-		'dockerfile',
-		'eelixir',
-		'elixir',
-		'groovy',
-		'java',
-		'kotlin',
-		'objc',
-		'objcpp',
-		'php',
-		'ruby',
-		'rust',
-		'scala',
-		'swift',
-	},
-	root_markers = {
-		'.git',
-	},
-	init_options = {
-		hoverVerbosity = 3,
-		outputFormat = 'md',
-		requiredProtocolVersion = '25',
-		settings = {
-			additional_environment = {
-				changed = true,
-				value = '',
-			},
-			additional_parameters = {
-				changed = true,
-				value = '',
-			},
-			ambient_canary_autonomy = {
-				changed = true,
-				value = '',
-			},
-			api_endpoint = {
-				changed = true,
-				value = 'https://api.snyk.io',
-			},
-			authentication_method = {
-				changed = true,
-				value = 'oauth',
-			},
-			auto_configure_mcp_server = {
-				changed = true,
-				value = '',
-			},
-			auto_determined_org = {
-				changed = true,
-				value = '',
-			},
-			automatic_authentication = {
-				changed = true,
-				value = true,
-			},
-			automatic_download = {
-				changed = true,
-				value = true,
-			},
-			base_branch = {
-				changed = true,
-				value = '',
-			},
-			binary_base_url = {
-				changed = true,
-				value = '',
-			},
-			cli_additional_oss_parameters = {
-				changed = true,
-				value = '',
-			},
-			cli_release_channel = {
-				changed = true,
-				value = '',
-			},
-			code_endpoint = {
-				changed = true,
-				value = '',
-			},
-			cve_ids = {
-				changed = true,
-				value = '',
-			},
-			cwe_ids = {
-				changed = true,
-				value = '',
-			},
-			enable_snyk_learn_code_actions = {
-				changed = true,
-				value = true,
-			},
-			enable_snyk_open_browser_actions = {
-				changed = true,
-				value = false,
-			},
-			enable_snyk_oss_quick_fix_code_actions = {
-				changed = true,
-				value = false,
-			},
-			format = {
-				changed = true,
-				value = 'md',
-			},
-			hover_verbosity = {
-				changed = true,
-				value = 3,
-			},
-			issue_view_ignored_issues = {
-				changed = true,
-				value = false,
-			},
-			issue_view_open_issues = {
-				changed = true,
-				value = true,
-			},
-			llm_base_url = {
-				changed = true,
-				value = '',
-			},
-			llm_model = {
-				changed = true,
-				value = '',
-			},
-			llm_provider = {
-				changed = true,
-				value = '',
-			},
-			local_branches = {
-				changed = true,
-				value = '',
-			},
-			offline = {
-				changed = true,
-				value = false,
-			},
-			org_set_by_user = {
-				changed = true,
-				value = false,
-			},
-			organization = {
-				changed = true,
-				value = '',
-			},
-			preferred_org = {
-				changed = true,
-				value = '',
-			},
-			proxy_http = {
-				changed = true,
-				value = '',
-			},
-			proxy_https = {
-				changed = true,
-				value = '',
-			},
-			proxy_insecure = {
-				changed = true,
-				value = false,
-			},
-			proxy_no_proxy = {
-				changed = true,
-				value = '',
-			},
-			publish_security_at_inception_rules = {
-				changed = true,
-				value = '',
-			},
-			reference_branch = {
-				changed = true,
-				value = '',
-			},
-			reference_folder = {
-				changed = true,
-				value = '',
-			},
-			risk_score_threshold = {
-				changed = true,
-				value = 0,
-			},
-			rule_ids = {
-				changed = true,
-				value = '',
-			},
-			sast_settings = {
-				changed = true,
-				value = '',
-			},
-			scan_automatic = {
-				changed = true,
-				value = true,
-			},
-			scan_command_config = {
-				changed = true,
-				value = '',
-			},
-			scan_net_new = {
-				changed = true,
-				value = '',
-			},
-			secure_at_inception_execution_frequency = {
-				changed = true,
-				value = '',
-			},
-			send_error_reports = {
-				changed = true,
-				value = true,
-			},
-			severity_filter_critical = {
-				changed = true,
-				value = true,
-			},
-			severity_filter_high = {
-				changed = true,
-				value = true,
-			},
-			severity_filter_low = {
-				changed = true,
-				value = true,
-			},
-			severity_filter_medium = {
-				changed = true,
-				value = true,
-			},
-			snyk_advisor_enabled = {
-				changed = true,
-				value = false,
-			},
-			snyk_code_enabled = {
-				changed = true,
-				value = false,
-			},
-			snyk_iac_enabled = {
-				changed = true,
-				value = true,
-			},
-			snyk_oss_enabled = {
-				changed = true,
-				value = true,
-			},
-			snyk_secrets_enabled = {
-				changed = true,
-				value = false,
-			},
-			trust_enabled = {
-				changed = true,
-				value = true,
-			},
-			trusted_folders = {
-				changed = true,
-				value = {},
-			},
-		},
-	},
-	workspace_required = true,
+-- Token resolution: SNYK_TOKEN from the environment wins; otherwise the
+-- scoped personal access token is read from Matt's pass store (snyk/pat),
+-- falling back to the classic API token (snyk/api). A locked agent or a
+-- missing entry yields nil, and the server then reports its usual
+-- unauthenticated state instead of the config erroring. Resolution runs
+-- in before_init, at server start, never at config load: evaluating it
+-- here made every nvim startup pay the pass lookup.
+---@return string|nil
+local function snyk_token()
+    local from_env = os.getenv('SNYK_TOKEN')
+    if from_env ~= nil and from_env ~= '' then
+        return from_env
+    end
+    if vim.system == nil then
+        return nil
+    end
+    for _, entry in ipairs({ 'snyk/pat', 'snyk/api' }) do
+        local result = vim.system({ 'pass', 'show', entry }, { text = true, timeout = 4000 }):wait()
+        if result ~= nil and result.code == 0 and result.stdout ~= nil then
+            local token = vim.trim(result.stdout)
+            if token ~= '' then
+                return token
+            end
+        end
+    end
+    return nil
+end
+
+---@type vim.lsp.Config
+return {
+    before_init = function(params, _config)
+        -- Inject the token into the initialize params at server start;
+        -- init_options below stays token-free (see header).
+        params.initializationOptions.token = snyk_token() or vim.NIL
+    end,
+    cmd = { ---@type string[]
+        'snyk',
+        'language-server',
+        '-l',
+        'info',
+    },
+    filetypes = { ---@type string[]
+        'apex',
+        'apexcode',
+        'c',
+        'cpp',
+        'cs',
+        'dart',
+        'dockerfile',
+        'elixir',
+        'eelixir',
+        'go',
+        'gomod',
+        'groovy',
+        'helm',
+        'java',
+        'javascript',
+        'json',
+        'kotlin',
+        'objc',
+        'objcpp',
+        'php',
+        'python',
+        'requirements',
+        'ruby',
+        'rust',
+        'scala',
+        'swift',
+        'terraform',
+        'terraform-vars',
+        'typescript',
+        'yaml',
+    },
+    init_options = {
+        -- nvim-lspconfig ships activateSnykCode = 'false'; diver turns SAST
+        -- ON: this server exists to pre-audit code to the same bar an
+        -- external Snyk assessment applies, not to watch dependencies only.
+        activateSnykCode = 'true',
+        activateSnykIac = 'true',
+        activateSnykOpenSource = 'true',
+        integrationName = 'Neovim',
+        integrationVersion = tostring(vim.version()),
+        -- Token auth is the only auth snyk-ls supports in Neovim. The
+        -- token is injected by before_init above (snyk_token():
+        -- environment, then the pass store) and never hardcoded here.
+        -- Scanning executes package managers against the tree, so snyk-ls
+        -- scans trusted folders only. Trust the roots that hold Matt's
+        -- repositories, per Snyk's guidance; anything outside them prompts.
+        trustedFolders = { ---@type string[]
+            vim.fn.expand('~/.GH/Qompass'),
+            vim.fn.expand('~/workspace'),
+        },
+    },
+    root_markers = { ---@type string[]
+        '.git',
+        '.snyk',
+    },
 }
