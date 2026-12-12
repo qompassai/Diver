@@ -256,7 +256,7 @@ local servers = {
     'shopifytheme_ls', ---:TODO validate
     'slint_ls',
     'smithy_ls',
-    'snyk_ls',
+    --'snyk_ls', --- disabled 2026-12-12 (Matt): auto-load ran the pass token lookup in before_init and threw a gpg pinentry prompt on file open; enable manually when wanted
     'solang_ls',
     'solargraph_ls',
     'solc_ls',
