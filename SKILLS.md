@@ -10,6 +10,10 @@ Repo-scoped Agent Skills live in `.agents/skills/<name>/SKILL.md` — the cross-
 discovery path. The directory name matches the skill's frontmatter `name`. This
 playbook is not a skill; the root `skills/` tree holds the broader per-language set.
 
+Claude Code does not read `.agents/`. The same skills are linked from
+`.claude/skills/` — symlinks into `.agents/skills/`; edit the `.agents/`
+copies, never the links.
+
 - **Layering:** for each language, the `tiger-style-<lang>` base guide applies first.
   A specific skill nests under it and opens with a prerequisite line pointing at the
   parent guide, so the base applies even when the specific skill is discovered
