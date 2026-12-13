@@ -1,8 +1,12 @@
-# agents/
+# .agents/ — CLI config store
 
 Versioned configuration for the external agent CLIs Owner drives from this
 environment. These are the *safe* subsets — config and standing instructions
 only. Nothing secret, nothing generated, nothing bulky.
+
+This README covers only the four CLI directories below. The rest of
+`.agents/` is not part of this store: `memory/` is the repo's bloch memory
+tree and `skills/` holds the repo-scoped Agent Skills.
 
 ## Layout
 
@@ -33,9 +37,9 @@ only. Nothing secret, nothing generated, nothing bulky.
 
 ```sh
 mkdir -p ~/.config/opencode ~/.codex ~/.claude
-cp agents/opencode/* ~/.config/opencode/
-cp agents/codex/* ~/.codex/
-cp agents/claude-code/* ~/.claude/
+cp .agents/opencode/* ~/.config/opencode/
+cp .agents/codex/* ~/.codex/
+cp .agents/claude-code/* ~/.claude/
 export OPENCODE_API_KEY="..."   # or wire it into your secret store
 (cd ~/.config/opencode && npm install)
 ```
