@@ -50,11 +50,7 @@ local function alt_leader(lhs)
 	if rest == lhs then
 		return lhs
 	end
-	local first, remainder = rest:match('^(.)(.*)$')
-	if not first then
-		return lhs
-	end
-	return '<M-' .. first .. '>' .. remainder
+	return (vim.g.mapleader or '\\') .. rest
 end
 
 ---@param lhs string
@@ -95,7 +91,14 @@ end
 local function conflict(scope, mode, key)
 	for _, existing in ipairs(mappings(scope, mode)) do
 		local other = keys(existing.lhs)
-		if key:sub(1, #other) == other or other:sub(1, #key) == key then
+		-- A <Nop> mapping on a proper prefix is a leader guard: it exists
+		-- only to hold the prefix key, so it occupies nothing beneath it.
+		local rhs = type(existing.rhs) == 'string' and existing.rhs:lower() or ''
+		local guard = existing.callback == nil
+			and (rhs == '' or rhs == '<nop>')
+			and #other < #key
+			and key:sub(1, #other) == other
+		if not guard and (key:sub(1, #other) == other or other:sub(1, #key) == key) then
 			return existing.lhs
 		end
 	end
@@ -175,7 +178,7 @@ function M.install(owner, scope, definitions)
 	for _, entry in ipairs(ordered) do
 		assert(type(entry.rhs) == 'string' or type(entry.rhs) == 'function')
 		local modes = resolve_modes(entry.mode)
-		-- Resolve <Leader> to its Alt-wrapped form once; <LocalLeader>
+		-- Resolve <Leader> to the configured mapleader once; <LocalLeader>
 		-- still expands natively (via vim.g.maplocalleader) inside
 		-- vim.keymap.set itself, exactly as before.
 		local resolved_lhs = alt_leader(entry.lhs)
