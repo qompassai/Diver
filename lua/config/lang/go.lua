@@ -40,10 +40,6 @@ M.mcp_servers = {
 	},
 }
 
-local function go_dap()
-	return require('dap')
-end
-
 ---@param argv string[] command and arguments to run with gvm on PATH
 ---@return string|nil trimmed stdout, or nil when the command fails
 local function run_cached_gvm(argv)
@@ -379,39 +375,13 @@ end
 ---@param _opts table|nil
 function M.go_cfg(_opts) end
 
-function M.go_dap()
-	-- uses the module-level cached run_cached_gvm; the old nested copy
-	-- was a global _G assignment shadowing nothing (outer callers hold
-	-- the local upvalue) and spawned a fresh bash on every call.
-	local function get_dlv_bin() ---@return string
-		return run_cached_gvm({ 'which', 'dlv' }) or 'dlv'
-	end
-	local dap_go_ok, dap_go = pcall(require, 'dap-go')
-	if dap_go_ok then
-		dap_go.setup({
-			delve = {
-				path = get_dlv_bin(),
-				initialize_timeout_sec = 20,
-				port = '${port}',
-			},
-		})
-	end
-	local dapui_ok, dapui = pcall(require, 'dapui')
-	if dapui_ok then
-		dapui.setup()
-		local dap = go_dap()
-		local before = dap.listeners.before
-		dap.listeners.after.event_initialized['dapui_config'] = function()
-			dapui.open()
-		end
-		before.event_terminated['dapui_config'] = function()
-			dapui.close()
-		end
-		before.event_exited['dapui_config'] = function()
-			dapui.close()
-		end
-	end
-end
+-- Go debugging is provided by the DAP core: its catalog (lua/dap/init.lua)
+-- loads the 'go' module (lua/dap/go.lua) on the Go FileType and registers
+-- its adapter and configurations. The nvim-dap-era go_dap() that probed
+-- for the dap-go plugin and wired nvim-dap-ui listeners here was retired
+-- 2026-12-12: the dap module exposes no listeners surface, so the dapui
+-- block could only error if nvim-dap-ui were ever installed, and go_dap()
+-- had no callers.
 
 ---Modernize deprecated go syntax in the current buffer.
 function M.modernize()
