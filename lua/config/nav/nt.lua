@@ -1818,13 +1818,21 @@ function M.open(path)
 	vim.wo[window].winfixwidth = true
 end
 
+---Toggle the explorer: with no pane, open it; with a pane and an explicit
+---path, focus and retarget it; with a focused pane, close it; with an
+---unfocused pane, focus it (so getting back never costs a close+reopen).
 ---@param path? string
 ---@return nil
 function M.toggle(path)
-	if pane() then
+	local item = pane()
+	if not item then
+		M.open(path)
+	elseif path and path ~= '' then
+		M.open(path)
+	elseif item.window == api.nvim_get_current_win() then
 		M.close()
 	else
-		M.open(path)
+		api.nvim_set_current_win(item.window)
 	end
 end
 
