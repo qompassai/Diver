@@ -5,7 +5,10 @@ description: Map of how Diver's Neovim config is organized and loaded, for agent
 
 # Diver layout
 
-Depth: `README.md`. Rules: `AGENTS.md`, `SKILLS.md`. Memory: `.ai/memory/INDEX.md`.
+**References index:** none — body-only skill; there is no `references/`
+directory and nothing further to load.
+
+Depth: `README.md`. Rules: `AGENTS.md`, `SKILLS.md`. Memory: `.agents/memory/INDEX.md`.
 
 ## Load order (`init.lua`)
 

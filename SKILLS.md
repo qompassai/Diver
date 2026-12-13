@@ -4,6 +4,23 @@ This plural `SKILLS.md` is a repository playbook referenced explicitly by `AGENT
 and `CLAUDE.md`, not an automatically installed Agent Skill.
 Do not source the user's entire configuration just to validate a small change.
 
+## Repo skills (`.agents/skills/`)
+
+Repo-scoped Agent Skills live in `.agents/skills/<name>/SKILL.md` — the cross-tool
+discovery path. The directory name matches the skill's frontmatter `name`. This
+playbook is not a skill; the root `skills/` tree holds the broader per-language set.
+
+- **Layering:** for each language, the `tiger-style-<lang>` base guide applies first.
+  A specific skill nests under it and opens with a prerequisite line pointing at the
+  parent guide, so the base applies even when the specific skill is discovered
+  standalone.
+- **Disclosure:** every `SKILL.md` head carries a references index naming what each
+  file under its `references/` holds, or stating that the skill is body-only. Load
+  the body first; open references on demand, never by default. Bulky material
+  belongs in `references/`, not the body.
+- **Skill first:** a capability starts as a skill. It graduates to an MCP server
+  only on demonstrated need for state, enforcement, a daemon, or multi-client reach.
+
 ## Lua implementation or nil-safety fix
 
 1. Inspect the affected module, caller, scoped instructions and existing diagnostics.

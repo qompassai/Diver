@@ -5,6 +5,9 @@ description: Working rules and validation gates for agents editing Diver's Neovi
 
 # Tiger Style Lua — Diver
 
+**References index:** none — body-only skill; there is no `references/`
+directory and nothing further to load.
+
 Diver is a native-first Neovim Lua config. Prefer native Neovim APIs over plugins.
 Authority: the repo's `AGENTS.md` and `SKILLS.md` win over this file. Read them first.
 
@@ -49,4 +52,6 @@ Report each gate's exact command and result. A skipped or unavailable gate is no
   mirrored into this repo only after Owner validates them.
 - Agents never commit or push. Owner authorizes each push by naming exact files.
 - Never reconstruct lost WIP files; leave others' dirty files untouched.
-- Durable discoveries go to `.ai/memory/inbox/`, never curated memory.
+- Durable discoveries are filed with bloch `memory_propose` (birth metadata:
+  `origin_lane`, `content_label`, evidence) into `.agents/memory/inbox/`;
+  never edit curated memory directly.
