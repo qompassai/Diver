@@ -9,6 +9,10 @@ Do not source the user's entire configuration just to validate a small change.
 Repo-scoped Agent Skills live in `.agents/skills/<name>/SKILL.md` — the cross-tool
 discovery path. The directory name matches the skill's frontmatter `name`. This
 playbook is not a skill; the root `skills/` tree holds the broader per-language set.
+Every skill in that tree is also linked by name into both `.agents/skills/` and
+`.claude/skills/`, so every tool discovers them; edit the root copies, never the
+links. One name is taken: the repo's own `tiger-style-lua` in `.agents/skills/`
+shadows the root tree's language skill of the same name.
 
 Claude Code does not read `.agents/`. The same skills are linked from
 `.claude/skills/` — symlinks into `.agents/skills/`; edit the `.agents/`
