@@ -180,6 +180,62 @@ function M.setup()
 			desc = 'Review package updates',
 		},
 		{ lhs = '<Leader>ya', rhs = '<Cmd>%yank +<CR>', desc = 'Copy buffer to clipboard' },
+		{
+			lhs = '<Leader>fm',
+			mode = { 'n', 'x' },
+			desc = 'Format buffer or selection',
+			rhs = core.command('Format'),
+		},
+		{
+			lhs = '<Leader>fM',
+			desc = 'Format buffer via LSP',
+			rhs = core.command('FormatLsp'),
+		},
+		{
+			lhs = '<Leader>fb',
+			desc = 'Pick buffer (fzf)',
+			rhs = core.command('NativeFzfBuffers'),
+		},
+		{
+			lhs = '<Leader>fc',
+			desc = 'Pick command (fzf)',
+			rhs = core.command('NativeFzfCommands'),
+		},
+		{
+			lhs = '<Leader>fg',
+			desc = 'Grep workspace (fzf)',
+			rhs = core.command('NativeFzfGrep'),
+		},
+		{
+			lhs = '<Leader>fs',
+			desc = 'Pick workspace symbol (fzf)',
+			rhs = core.command('NativeFzfWorkspaceSymbols'),
+		},
+		{
+			lhs = '<Leader>fB',
+			desc = 'Pick git branch (fzf)',
+			rhs = core.command('NativeFzfGitBranches'),
+		},
+		{
+			lhs = '<Leader>fp',
+			desc = 'Pick project (fzf)',
+			rhs = core.command('NativeFzfProjects'),
+		},
+		{
+			lhs = '<Leader>tt',
+			desc = 'Run test',
+			rhs = core.command('DiverTest'),
+		},
+		{
+			lhs = '<Leader>tT',
+			desc = 'Run all tests',
+			rhs = core.command('DiverTestAll'),
+		},
+		{
+			lhs = '<Leader>tn',
+			desc = 'Neotest',
+			rhs = core.command('Neotest'),
+		},
 	})
 end
 

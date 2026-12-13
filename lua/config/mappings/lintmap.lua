@@ -159,6 +159,18 @@ function M.setup()
 			end,
 		},
 		{
+			lhs = '<Leader>xx',
+			desc = 'Diagnostics to quickfix, focus the list',
+			rhs = function()
+				vim.diagnostic.setqflist()
+				if #vim.fn.getqflist() == 0 then
+					core.notify('No diagnostics')
+					return
+				end
+				vim.cmd.copen()
+			end,
+		},
+		{
 			lhs = '<Leader>xt',
 			desc = 'Toggle diagnostics for current buffer',
 			rhs = function()

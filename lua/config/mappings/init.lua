@@ -13,6 +13,7 @@ local MODULES = {
 	'ddxmap',
 	'disable',
 	'genmap',
+	'gitmap',
 	'langmap',
 	'lintmap',
 	'lspmap',
