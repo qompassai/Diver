@@ -348,7 +348,6 @@ end
 ---@return nil
 function M.rust_cfg(_opts)
 	M.rust_autocmds()
-	M.rust_dap()
 	M.rust_crates()
 end
 
@@ -370,42 +369,12 @@ function M.rust_crates()
 	crates.setup()
 end
 
----Configure the codelldb debug adapter and Rust launch configurations.
----@return nil
-function M.rust_dap()
-	local dap = require('dap')
-	local ok, dapui = pcall(require, 'dapui')
-	if not ok then
-		vim.notify('nvim-dap-ui not available, skipping dapui setup', vim.log.levels.WARN)
-		return
-	end
-	dap.adapters.codelldb = {
-		type = 'server',
-		port = '${port}',
-		executable = {
-			command = fn.exepath('codelldb') or '/usr/bin/codelldb',
-			args = {
-				'--port',
-				'${port}',
-			},
-		},
-	}
-	dap.configurations.rust = {
-		{
-			name = 'Launch',
-			type = 'codelldb',
-			request = 'launch',
-			program = function()
-				return fn.input('Path to executable: ' .. fn.getcwd() .. '/')
-			end,
-			cwd = '${workspaceFolder}',
-			stopOnEntry = false,
-			args = {},
-		},
-	}
-	dap.listeners.after.event_exited.dapui_config = function()
-		dapui.close()
-	end
-end
+-- Rust debugging is provided by the DAP core: its catalog (lua/dap/init.lua)
+-- loads the 'rust' module (lua/dap/rust.lua) on the Rust FileType and
+-- registers its adapter and configurations. The nvim-dap-era rust_dap()
+-- that hand-registered a codelldb adapter here was retired 2026-12-12:
+-- the dap module exposes no flat adapters/configurations/listeners
+-- surface, and its only live effect was a spurious nvim-dap-ui warning
+-- on every Rust file.
 
 return M
