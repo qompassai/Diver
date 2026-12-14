@@ -1,5 +1,5 @@
 ---
-name: internal-comms
+name: local-internal-comms
 description: Internal communications for Qompass AI in Matt's plain, evidence-based voice. Covers 3P updates (Progress/Plans/Problems), project status reports, incident reports, program briefs, leadership updates, and FAQs. Reach for this whenever Matt asks for a weekly 3P, a status report on a repo or program, an incident writeup for his security-sensitive infrastructure, a concise leadership-style brief, or a set of answered FAQs — or whenever raw notes, git history, Gmail threads, or calendar events need shaping into a disciplined, attributed comms format. Gathers evidence from Gmail, Google Calendar, repo state, and memory before drafting; every claim is attributed to a source and no numbers are invented.
 license: Apache-2.0
 compatibility: Works standalone from user-supplied notes. For evidence gathering it pairs with the gmail and google-calendar skills plus local repo state (git log) and memory files (~/MEMORY.md, ~/memory/, goal workspaces); those are soft dependencies — when unavailable, say so and draft from what the user provides instead of inventing sources.
