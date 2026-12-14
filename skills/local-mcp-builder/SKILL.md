@@ -1,5 +1,5 @@
 ---
-name: mcp-builder
+name: local-mcp-builder
 description: >-
   Build and harden MCP (Model Context Protocol) servers and clients for a Neovim-first stack: the phlow agent runtime's MCP server (Python now, Rust nightly port), the rose Lua stdio client, and new servers in Rust (rmcp), TypeScript (MCP SDK v2), or Python (FastMCP). Protocol-first: verify claims against the current spec, target 2025-11-25 while designing for 2026-07-28, and never break the rose/phlow wire format. Covers tool design (naming, inputSchema, outputSchema with structuredContent, annotations as untrusted hints), stdio vs Streamable HTTP transports, and adversarial security review as a first-class phase — RCE via tool arguments, command injection, credential leakage, prompt injection smuggled in tool output, zombie processes from bad teardown, supply-chain poisoning via third-party servers. Testing splits evenly between validation and adversarial cases.
 license: Apache-2.0
