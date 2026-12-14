@@ -1,5 +1,5 @@
 ---
-name: frontend-design
+name: local-frontend-design
 description: Distinctive visual design for Matt's HTML report briefs, review packs, and rose UI surfaces — the artifacts he reads on his phone. Replaces templated AI-slop defaults (purple gradients, stock Inter, identical rounded cards, centered-everything layouts) with deliberate, opinionated choices in palette, typography, and layout grounded in the subject matter. Covers typefaces with personality, phone-first readability, self-contained offline single-file HTML, dark-mode sensibility, and a restraint-and-self-critique pass. Reach for it whenever an HTML artifact or UI surface needs aesthetic direction, a generated page looks generic, or type and layout choices need a second opinion.
 license: Apache-2.0
 compatibility: No toolchain required. Review the result in any browser or on a phone — a screenshot is enough to critique it. If the artifact must open offline (email attachment, zip, phone), keep it fully self-contained.

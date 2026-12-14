@@ -1,5 +1,5 @@
 ---
-name: skill-creator
+name: local-skill-creator
 description: Guides the creation, modification, and improvement of Agent Skills for a Neovim-centered workflow. Reach for it when drafting a new SKILL.md from scratch, when an existing skill needs sharper triggering or clearer instructions, when skills-ref or skill-validator reports errors or warnings that need fixing, or when a skill's description fails to fire on prompts it should catch. Covers the full loop from capturing intent through drafting against the Agent Skills spec, validating with both structural and quality gates, adversarial testing, and shipping through the live-first install path into the versioned repo.
 license: Apache-2.0
 compatibility: Requires skills-ref (the official Agent Skills reference validator) and skill-validator 1.6.2 or newer; validation commands run in a POSIX shell.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # check-self-contained.sh — verify a single-file HTML artifact is truly
-# self-contained and phone-sane, per the frontend-design skill.
+# self-contained and phone-sane, per the local-frontend-design skill.
 #
 # Hard checks (exit 1 on failure):
 #   1. No external fetches: no http(s):// in src=/href=/@import/url()
