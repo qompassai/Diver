@@ -33,3 +33,7 @@ docs/book/.last-build
 # scratch / generated state living inside the config tree; not source.
 /.hp_tmp/
 /.ruby-lsp/
+
+# SCIP index (generated on demand by `just scip`; never committed)
+index.scip
+.scip/
