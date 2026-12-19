@@ -502,7 +502,7 @@ reference resolves · bundled scripts pass syntax checks
 <summary style="font-size: 1.2em; font-weight: bold; padding: 12px; background: #667eea; color: white; border-radius: 8px; cursor: pointer; margin: 8px 0;"><strong>internal-comms</strong> <em>(incoming — draft, not yet validated)</em></summary>
 <blockquote style="font-size: 1em; line-height: 1.7; padding: 20px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 12px 0;">
 <ul><li><code>skills/internal-comms/SKILL.md</code> (draft at <code>~/workspace/skill-drafts/internal-comms/</code>)</li></ul>
-<p>Qompass AI communications in Owner's plain, evidence-based voice: 3P updates, project status reports, incident reports, program briefs, FAQs. Gathers evidence from Gmail, Calendar, repo state, and memory before drafting; every claim attributed, no invented numbers.</p>
+<p>Qompass AI communications in Matt's plain, evidence-based voice: 3P updates, project status reports, incident reports, program briefs, FAQs. Gathers evidence from Gmail, Calendar, repo state, and memory before drafting; every claim attributed, no invented numbers.</p>
 <p><strong>license:</strong> Apache-2.0 ·
 <strong>allowed-tools:</strong> Read Edit Bash ·
 <strong>metadata:</strong> domain=communications, org=Qompass AI, formats=3p-updates/status-report/incident-report/…</p>
@@ -532,10 +532,10 @@ live tree at `~/.config/nvim/skills/<name>/`, mirrored to Diver under
 <summary style="font-size: 1.2em; font-weight: bold; padding: 12px; background: #667eea; color: white; border-radius: 8px; cursor: pointer; margin: 8px 0;"><strong>diver-dap-adapter</strong> <em>(incoming — draft, not yet validated)</em></summary>
 <blockquote style="font-size: 1em; line-height: 1.7; padding: 20px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 12px 0;">
 <ul><li><code>skills/diver-dap-adapter/SKILL.md</code> (draft at <code>~/workspace/skill-drafts/nvim-mined/diver-dap-adapter/</code>)</li></ul>
-<p>Wire a new native DAP debug adapter into diver: vet the candidate package against its own upstream source under the adapter-verdicts protocol, implement the DebugModule contract in <code>lua/dap/</code>, register it in the MODULES catalog, and promote it through the readiness registry from discovered to validated.</p>
+<p>Wire a new native DAP debug adapter into diver: vet the candidate package against its own upstream source under the adapter-verdicts protocol, implement the DebugModule contract in <code>lua/config/core/dap/</code>, register it in the MODULES catalog, and promote it through the readiness registry from discovered to validated.</p>
 <p><strong>license:</strong> Apache-2.0 ·
 <strong>allowed-tools:</strong> Read Edit Bash ·
-<strong>metadata:</strong> domain=debugging, area=lua/dap, registry=lua/dap/init.lua</p>
+<strong>metadata:</strong> domain=debugging, area=lua/config/core/dap, registry=lua/config/core/dap/init.lua</p>
 <p>Status: draft under review — validation pending.</p>
 </blockquote>
 </details>
@@ -544,7 +544,7 @@ live tree at `~/.config/nvim/skills/<name>/`, mirrored to Diver under
 <summary style="font-size: 1.2em; font-weight: bold; padding: 12px; background: #667eea; color: white; border-radius: 8px; cursor: pointer; margin: 8px 0;"><strong>diver-formatter-adapter</strong> <em>(incoming — draft, not yet validated)</em></summary>
 <blockquote style="font-size: 1em; line-height: 1.7; padding: 20px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 12px 0;">
 <ul><li><code>skills/diver-formatter-adapter/SKILL.md</code> (draft at <code>~/workspace/skill-drafts/nvim-mined/diver-formatter-adapter/</code>)</li></ul>
-<p>Teach a new external formatter to diver: verify its real CLI flags against upstream docs, choose the stdin-vs-tempfile I/O mode, write the adapter in <code>lua/formatters/</code> with an ELI5 header per flag, and register it — never a one-off BufWritePre autocmd.</p>
+<p>Teach a new external formatter to diver: verify its real CLI flags against upstream docs, choose the stdin-vs-tempfile I/O mode, write the adapter in the language's <code>lua/config/lang/&lt;lang&gt;/formatters/</code> dir with an ELI5 header per flag, and register it — never a one-off BufWritePre autocmd.</p>
 <p><strong>license:</strong> Apache-2.0 ·
 <strong>allowed-tools:</strong> Read Edit Bash ·
 <strong>metadata:</strong> domain=formatters, area=lua/formatters, registry=lua/formatters/init.lua</p>

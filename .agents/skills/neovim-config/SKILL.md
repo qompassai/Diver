@@ -39,9 +39,11 @@ There is no `lua/config/lsp/`; LSP wiring is `lua/config/core/lsp.lua`.
 
 - `lsp/*_ls.lua` — one native `vim.lsp.config` file per server.
   `lsp/lua_ls.lua` is the strict LuaLS profile.
-- `lua/dap/` — `init.lua`, per-language adapters, `adapters/`, `registry/`, `ui/`.
-- `lua/formatters/`, `lua/linters/` — native format/lint adapters
-  (`docs/native-lint-api.md`).
+- `lua/config/core/dap/` — `init.lua`, per-language adapters, `adapters/`, `registry/`, `ui/`.
+- `lua/formatters/`, `lua/linters/` — the native format/lint engines and
+  their infrastructure; the per-tool adapter definitions live with each
+  tool's primary language in `lua/config/lang/<lang>/formatters/` and
+  `lua/config/lang/<lang>/linters/` (`docs/native-lint-api.md`).
 - `lua/ai/`, `lua/dev/`, `lua/security/`, `lua/utils/`, `lua/plugin/` — feature stacks.
 - `skills/` — repo agent skills (`diver-*` adapters, per-language).
 

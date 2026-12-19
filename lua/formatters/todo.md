@@ -186,7 +186,7 @@ configuration and are modern, canonical, or very actively maintained.
 
 - [x] `pg_format.lua` — pgFormatter
   - Module name is `pg_format` to match the existing `init.lua` registry
-    (`['pg_format'] = 'formatters.pg_format'`) and the `sql` filetype chain.
+    (`['pg_format'] = 'config.lang.sql.formatters.pg_format'`) and the `sql` filetype chain.
   - Tiger-style SQL profile pinned in flags: 4-space indent, wrap-limit 100,
     `--no-rcfile` for deterministic output (pgFormatter v5.11).
   - Prefer for PostgreSQL-specific repositories.
@@ -699,7 +699,7 @@ roadmap:
 
 A formatter should not be marked complete merely because the executable runs.
 
-For every new `lua/formatters/<name>.lua` adapter:
+For every new `lua/config/lang/<lang>/formatters/<name>.lua` adapter:
 
 - [ ] Explicit command/executable.
 - [ ] Explicit supported filetypes.

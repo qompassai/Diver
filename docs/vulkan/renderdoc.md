@@ -10,7 +10,7 @@ which draw call went wrong.
 
 ## How it was done
 
-`lua/dap/renderdoc.lua` already wrapped `renderdoccmd` (capture, list,
+`lua/config/core/dap/renderdoc.lua` already wrapped `renderdoccmd` (capture, list,
 open) as argv-built subprocess calls. This workstream added one
 Vulkan-specific entry point:
 

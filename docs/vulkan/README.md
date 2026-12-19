@@ -27,7 +27,7 @@ frame capture, language servers, and AI-assisted shader review.
 | `lua/dev/vulkan/lsp.lua` | glsl_analyzer / clangd presence + version report |
 | `lua/dev/vulkan/prompts.lua` | Vulkan-aware prompt templates (pure Lua) |
 | `lua/dev/vulkan/init.lua` | Wires it all: `:Vulkan*` commands |
-| `lua/dap/renderdoc.lua` | `:VulkanCapture` — RenderDoc capture, API validation on |
+| `lua/config/core/dap/renderdoc.lua` | `:VulkanCapture` — RenderDoc capture, API validation on |
 
 ## Commands
 

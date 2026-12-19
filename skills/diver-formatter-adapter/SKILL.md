@@ -1,11 +1,11 @@
 ---
 name: diver-formatter-adapter
-description: "Teach a new external formatter to Owner's diver Neovim config — writing the native adapter in lua/formatters/, verifying its real CLI flags against upstream docs, choosing the stdin-vs-tempfile I/O mode, registering it in the formatter registry and the filetype fallback chain, and running the validation gates. Reach for it whenever a language or tool needs format-on-save support in diver: a brand-new adapter, new flags on an existing tool, or a save-time stage that must go through the centralized pipeline instead of a raw BufWritePre autocmd."
+description: "Teach a new external formatter to Matt's diver Neovim config — writing the native adapter in the language's own lua/config/lang/<lang>/formatters/ dir, verifying its real CLI flags against upstream docs, choosing the stdin-vs-tempfile I/O mode, registering it in the formatter registry and the filetype fallback chain, and running the validation gates. Reach for it whenever a language or tool needs format-on-save support in diver: a brand-new adapter, new flags on an existing tool, or a save-time stage that must go through the centralized pipeline instead of a raw BufWritePre autocmd."
 license: Apache-2.0
 compatibility: Diver live tree (~/.config/nvim) or repo checkout; the formatter binary installed for smoke testing; luac, luacheck, and stylua available (all on primo).
 metadata:
   domain: formatters
-  area: lua/formatters
+  area: lua/config/lang/<lang>/formatters
   registry: lua/formatters/init.lua
 allowed-tools: Read Edit Bash
 ---
@@ -33,7 +33,8 @@ it — never a one-off autocmd.
    - `mode = 'tempfile'`: the tool needs a real filename on disk.
    - `output = 'file'` **requires** `mode = 'tempfile'` — `M.register`
      asserts this and rejects the spec otherwise.
-4. Write `lua/formatters/<name>.lua` following the `black.lua` pattern:
+4. Write `lua/config/lang/<lang>/formatters/<name>.lua` in the tool's primary
+   language dir, following the `lua/config/lang/python/formatters/black.lua` pattern:
    - Header block with `---@source <upstream URL>` and an ELI5 docstring
      explaining **each flag** (what it does, why it's set).
    - Module-local `build_args(context)` / `working_directory(context)`

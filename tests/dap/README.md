@@ -16,7 +16,7 @@ Debug Adapter Protocol configurations.
 <summary>Test files</summary>
 
 - `dap/dap_ansible_role_breakpoints.lua` — Tests for dap.ansible role-entry breakpoint seeding.
-- `dap/dap_ruby_rdbg.lua` — Tests for the upstream-faithful rdbg rework in lua/dap/ruby.lua, plus
+- `dap/dap_ruby_rdbg.lua` — Tests for the upstream-faithful rdbg rework in lua/config/core/dap/ruby.lua, plus
 
 </details>
 
@@ -27,9 +27,9 @@ What each test exercises:
 
 ```
 dap/dap_ansible_role_breakpoints.lua
-  └──▶ lua/dap/ansible
+  └──▶ lua/config/core/dap/ansible
 dap/dap_ruby_rdbg.lua
-  └──▶ lua/dap/backend, lua/dap/ruby
+  └──▶ lua/config/core/dap/backend, lua/config/core/dap/ruby
 ```
 
 </details>

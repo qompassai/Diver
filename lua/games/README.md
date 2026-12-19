@@ -112,7 +112,7 @@ back to `$PATH`:
 | Unreal   | `NVIM_UNREAL_ENGINE_ROOT`, `UNREAL_ENGINE_ROOT`, `UE_ENGINE_ROOT`, `UE_ROOT` (project: `NVIM_UNREAL_PROJECT`) | scans `~/UnrealEngine*`, `/opt/UnrealEngine`, `/opt/unreal-engine` |
 
 The Unreal env var names intentionally match the ones already used by
-`lua/dap/unreal.lua`, so a single `NVIM_UNREAL_ENGINE_ROOT` covers
+`lua/config/core/dap/unreal.lua`, so a single `NVIM_UNREAL_ENGINE_ROOT` covers
 both build/package tooling here and native (`lldb-dap`/GDB DAP)
 source debugging there -- this module does not duplicate the debug
 adapter. Godot already has LSP (`lsp/gdscript_ls.lua`,
@@ -140,7 +140,7 @@ same GDScript LSP/linters since its scripting language is unchanged.
       alongside the existing GDScript LSP.
       (`export_dry_run` in `shared/godot_engine.lua`. DAP wiring is an
       honest partial: Godot/Redot have no general-purpose DAP server
-      the way Unreal has `lldb-dap`/GDB in `lua/dap/unreal.lua` --
+      the way Unreal has `lldb-dap`/GDB in `lua/config/core/dap/unreal.lua` --
       there is nothing to wire a DAP client to. `remote_debug_launch`
       instead wires up Godot's actual remote-debug protocol,
       `--remote-debug tcp://host:port`, the closest real capability to
