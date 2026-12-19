@@ -1,5 +1,6 @@
+-- /qompassai/Diver/lua/linters/latex.lua
+-- Qompass AI Diver Latex
 -- /qompassai/lua/linters/latex.lua
--- Qompass AI Latex
 ---@module 'linters.latex'
 -- #################################################################
 -- /qompassai/lua/scip/indexers/latex.lua
@@ -29,28 +30,28 @@
 ---installed or implemented.
 ---@type ScipIndexer
 local indexer = {
-    args = {
-        'index',
-        '.',
-    },
+	args = {
+		'index',
+		'.',
+	},
 
-    command = 'scip-latex',
+	command = 'scip-latex',
 
-    enabled = false,
+	enabled = false,
 
-    filetypes = {
-        bib = true,
-        latex = true,
-        plaintex = true,
-        tex = true,
-    },
+	filetypes = {
+		bib = true,
+		latex = true,
+		plaintex = true,
+		tex = true,
+	},
 
-    markers = {
-        '.git',
-        '.latexmkrc',
-        'latexmkrc',
-        'texmf.cnf',
-    },
+	markers = {
+		'.git',
+		'.latexmkrc',
+		'latexmkrc',
+		'texmf.cnf',
+	},
 }
 
 return indexer

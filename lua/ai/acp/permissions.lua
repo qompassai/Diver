@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/ai/acp/permissions.lua
--- Qompass AI ACP Permission Prompts (Tiger Style)
+-- Qompass AI Diver ACP Permission Prompts (Tiger Style)
 ---@module 'ai.acp.permissions'
 -- ACP agents request permission before running tools (file writes, shell
 -- commands, etc.) via the agent -> client `permission/request` method.
@@ -17,34 +17,34 @@ local PROMPT_TIMEOUT_MS = 60000
 ---@param request table Must include a human-readable `title`/`description`.
 ---@return table outcome { outcome: 'allowed'|'denied' }
 function M.prompt(request)
-    assert(type(request) == 'table', 'permission request must be a table')
+	assert(type(request) == 'table', 'permission request must be a table')
 
-    local description = type(request.title) == 'string' and request.title
-        or type(request.description) == 'string' and request.description
-        or '(no description provided)'
+	local description = type(request.title) == 'string' and request.title
+		or type(request.description) == 'string' and request.description
+		or '(no description provided)'
 
-    local choice
-    local done = false
+	local choice
+	local done = false
 
-    vim.ui.select({ 'Allow', 'Deny' }, {
-        prompt = 'ACP permission request: ' .. description,
-    }, function(selected)
-        choice = selected
-        done = true
-    end)
+	vim.ui.select({ 'Allow', 'Deny' }, {
+		prompt = 'ACP permission request: ' .. description,
+	}, function(selected)
+		choice = selected
+		done = true
+	end)
 
-    local completed = vim.wait(PROMPT_TIMEOUT_MS, function()
-        return done
-    end, 20)
+	local completed = vim.wait(PROMPT_TIMEOUT_MS, function()
+		return done
+	end, 20)
 
-    if not completed or choice ~= 'Allow' then
-        return {
-            outcome = 'denied',
-        }
-    end
-    return {
-        outcome = 'allowed',
-    }
+	if not completed or choice ~= 'Allow' then
+		return {
+			outcome = 'denied',
+		}
+	end
+	return {
+		outcome = 'allowed',
+	}
 end
 
 return M

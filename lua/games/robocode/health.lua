@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/robocode/health.lua
--- Qompass AI Robocode Health (:checkhealth games.robocode)
+-- Qompass AI Diver Robocode Health (:checkhealth games.robocode)
 ---@module 'games.robocode.health'
 -- checkhealth provider for games.robocode: Java/JDK presence, Robocode
 -- install-root resolution, launcher-wrapper sanity (the AUR 1.11.1
@@ -12,72 +12,69 @@
 local M = {}
 
 function M.check()
-    local robocode = require('games.robocode')
-    local health = vim.health
-    health.start('games.robocode')
+	local robocode = require('games.robocode')
+	local health = vim.health
+	health.start('games.robocode')
 
-    if robocode.find_java() ~= nil then
-        health.ok('java on PATH')
-    else
-        health.error(
-            'java not found on PATH',
-            'Install a JDK: the AUR package needs java-environment.'
-        )
-    end
+	if robocode.find_java() ~= nil then
+		health.ok('java on PATH')
+	else
+		health.error('java not found on PATH', 'Install a JDK: the AUR package needs java-environment.')
+	end
 
-    if robocode.find_javac() ~= nil then
-        health.ok('javac on PATH (robot compilation available)')
-    else
-        health.warn(
-            'javac not found on PATH',
-            'Install a JDK to compile robots; GUI and precompiled battles still work.'
-        )
-    end
+	if robocode.find_javac() ~= nil then
+		health.ok('javac on PATH (robot compilation available)')
+	else
+		health.warn(
+			'javac not found on PATH',
+			'Install a JDK to compile robots; GUI and precompiled battles still work.'
+		)
+	end
 
-    local root = robocode.find_install_root()
-    if root == nil then
-        health.error(
-            'Robocode install root not found',
-            'Install aur/robocode, or point $ROBOCODE_HOME at a tree holding libs/robocode.jar.'
-        )
-        return
-    end
-    health.ok('install root: ' .. root)
+	local root = robocode.find_install_root()
+	if root == nil then
+		health.error(
+			'Robocode install root not found',
+			'Install aur/robocode, or point $ROBOCODE_HOME at a tree holding libs/robocode.jar.'
+		)
+		return
+	end
+	health.ok('install root: ' .. root)
 
-    local wrapper = robocode.find_binary()
-    if wrapper ~= nil then
-        health.ok('launcher wrapper usable: ' .. wrapper)
-    elseif vim.fn.executable('robocode') == 1 then
-        health.error(
-            'robocode wrapper on PATH is a zero-byte stub',
-            'aur/robocode 1.11.1-1 ships a broken /usr/bin/robocode; '
-                .. 'this module launches via java from '
-                .. root
-                .. ' instead, so battles still work.'
-        )
-    else
-        health.warn(
-            'no robocode wrapper on PATH',
-            'Not required: this module launches via java from ' .. root .. ' directly.'
-        )
-    end
+	local wrapper = robocode.find_binary()
+	if wrapper ~= nil then
+		health.ok('launcher wrapper usable: ' .. wrapper)
+	elseif vim.fn.executable('robocode') == 1 then
+		health.error(
+			'robocode wrapper on PATH is a zero-byte stub',
+			'aur/robocode 1.11.1-1 ships a broken /usr/bin/robocode; '
+				.. 'this module launches via java from '
+				.. root
+				.. ' instead, so battles still work.'
+		)
+	else
+		health.warn(
+			'no robocode wrapper on PATH',
+			'Not required: this module launches via java from ' .. root .. ' directly.'
+		)
+	end
 
-    local dev_dir = robocode.dev_robots_dir()
-    if vim.fn.isdirectory(dev_dir) == 1 then
-        health.ok('robot dev dir: ' .. dev_dir)
-    else
-        health.warn(
-            'robot dev dir missing: ' .. dev_dir,
-            'Created automatically by :RobocodeNew; battles need compiled robots there.'
-        )
-    end
+	local dev_dir = robocode.dev_robots_dir()
+	if vim.fn.isdirectory(dev_dir) == 1 then
+		health.ok('robot dev dir: ' .. dev_dir)
+	else
+		health.warn(
+			'robot dev dir missing: ' .. dev_dir,
+			'Created automatically by :RobocodeNew; battles need compiled robots there.'
+		)
+	end
 
-    local config_dir = robocode.config_dir()
-    if vim.fn.isdirectory(config_dir) == 1 then
-        health.ok('config dir: ' .. config_dir)
-    else
-        health.info('config dir not created yet: ' .. config_dir .. ' (created on first launch)')
-    end
+	local config_dir = robocode.config_dir()
+	if vim.fn.isdirectory(config_dir) == 1 then
+		health.ok('config dir: ' .. config_dir)
+	else
+		health.info('config dir not created yet: ' .. config_dir .. ' (created on first launch)')
+	end
 end
 
 return M

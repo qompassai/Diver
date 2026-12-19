@@ -32,12 +32,6 @@ pnpm add -g \
   rokucommunity/bslint@latest \
   rescript/language-server@latest \
   sap/cds-lsp@latest \
-  sf-agentscript/lsp-server@latest \
-  sf-agentscript/agentforce-dialect@latest \
-  sf-agentscript/agentscript-dialect@latest \
-  sf-agentscript/language@latest \
-  sf-agentscript/parser-tree-sitter@latest \
-  sf-agentscript/types@latest \
   shopify/theme-check-common@latest \
   shopify/liquid-html-parser@latest \
   shopify/theme-check-browser@latest \

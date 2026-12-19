@@ -7,7 +7,7 @@
 
 return ---@type vim.lsp.Config
 {
-    cmd = { 'ron-lsp' },
-    filetypes = { 'ron' },
-    root_markers = { 'Cargo.toml', '.git' },
+	cmd = { 'ron-lsp' },
+	filetypes = { 'ron' },
+	root_markers = { 'Cargo.toml', '.git' },
 }

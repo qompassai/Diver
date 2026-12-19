@@ -256,9 +256,6 @@
 | `roslynator` | [dotnet/roslynator](https://github.com/dotnet/roslynator) | 2026-08-07 | `TODO` | — |
 | `ruff-format` | [astral-sh/ruff](https://github.com/astral-sh/ruff) | 2026-08-11 | `TODO` | — |
 | `secretlint` | [secretlint/secretlint](https://github.com/secretlint/secretlint) | 2026-08-11 | `DONE` | [`secretlint.lua`](./secretlint.lua) |
-| `sfdx-scanner-apex` | [forcedotcom/code-analyzer](https://github.com/forcedotcom/code-analyzer) | 2026-06-29 | `DONE` | [`code_analyzer.lua`](./code_analyzer.lua) |
-| `sfdx-scanner-aura` | [forcedotcom/code-analyzer](https://github.com/forcedotcom/code-analyzer) | 2026-06-29 | `DONE` | [`code_analyzer.lua`](./code_analyzer.lua) |
-| `sfdx-scanner-lwc` | [forcedotcom/code-analyzer](https://github.com/forcedotcom/code-analyzer) | 2026-06-29 | `DONE` | [`code_analyzer.lua`](./code_analyzer.lua) |
 | `shfmt` | [mvdan/sh](https://github.com/mvdan/sh) | 2026-07-28 | `TODO` | — |
 | `snakefmt` | [snakemake/snakefmt](https://github.com/snakemake/snakefmt) | 2026-05-22 | `TODO` | — |
 | `standard` | [standard/standard](https://github.com/standard/standard) | 2025-07-11 | `TODO` | — |
@@ -297,7 +294,6 @@ current nvim-lint or MegaLinter source inventories above.
 | [`gdscript-linter.lua`](./gdscript-linter.lua) | `DONE` |
 | [`html_validate.lua`](./html_validate.lua) | `DONE` |
 | [`latex.lua`](./latex.lua) | `DONE` |
-| [`lightning-flow-scanner.lua`](./lightning-flow-scanner.lua) | `DONE` |
 | [`llvm-mc.lua`](./llvm-mc.lua) | `DONE` |
 | [`lua.lua`](./lua.lua) | `DONE` |
 | [`mdl.lua`](./mdl.lua) | `DONE` |

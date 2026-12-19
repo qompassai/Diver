@@ -16,18 +16,18 @@ local pass_count, fail_count = 0, 0
 local adversarial_pass, adversarial_fail = 0, 0
 
 local function check(name, cond, adversarial)
-    if cond then
-        pass_count = pass_count + 1
-        if adversarial then
-            adversarial_pass = adversarial_pass + 1
-        end
-    else
-        fail_count = fail_count + 1
-        if adversarial then
-            adversarial_fail = adversarial_fail + 1
-        end
-        print('FAIL: ' .. name)
-    end
+	if cond then
+		pass_count = pass_count + 1
+		if adversarial then
+			adversarial_pass = adversarial_pass + 1
+		end
+	else
+		fail_count = fail_count + 1
+		if adversarial then
+			adversarial_fail = adversarial_fail + 1
+		end
+		print('FAIL: ' .. name)
+	end
 end
 
 local tmpbase = vim.fn.tempname() .. '-love2d-libs'
@@ -37,12 +37,12 @@ local saved_tools_root = vim.env.LOVE2D_TOOLS_ROOT
 vim.env.LOVE2D_TOOLS_ROOT = vim.fn.expand('~/workspace/tools/love2d')
 
 local function real_tarball(key)
-    local entry = assert(libs.get(key), 'test setup: unknown catalog key ' .. key)
-    local glob = vim.fn.expand('~/workspace/tools/love2d/11.5/libsrc') .. '/' .. key .. '-*.tar.gz'
-    local found = vim.fn.glob(glob, false, true)
-    assert(#found == 1, 'test setup: pinned tarball missing for ' .. key)
-    assert(found[1]:find(entry.pin, 1, true) ~= nil, 'test setup: tarball name lacks the pin')
-    return found[1]
+	local entry = assert(libs.get(key), 'test setup: unknown catalog key ' .. key)
+	local glob = vim.fn.expand('~/workspace/tools/love2d/11.5/libsrc') .. '/' .. key .. '-*.tar.gz'
+	local found = vim.fn.glob(glob, false, true)
+	assert(#found == 1, 'test setup: pinned tarball missing for ' .. key)
+	assert(found[1]:find(entry.pin, 1, true) ~= nil, 'test setup: tarball name lacks the pin')
+	return found[1]
 end
 
 -- ============ validation ============
@@ -57,13 +57,13 @@ check('get() returns pinned entries', bump ~= nil and #bump.pin == 40 and libs.g
 local tarball = real_tarball('bump')
 local vendored, verr = libs.vendor('bump', tmpbase .. '/vendor', { artifact_path = tarball })
 check(
-    'vendor() unpacks the pinned tarball after checksum verification',
-    vendored ~= nil
-        and #vendored == 1
-        and vendored[1] == 'bump.lua'
-        and vim.fn.filereadable(tmpbase .. '/vendor/bump.lua') == 1
-        and verr == nil,
-    false
+	'vendor() unpacks the pinned tarball after checksum verification',
+	vendored ~= nil
+		and #vendored == 1
+		and vendored[1] == 'bump.lua'
+		and vim.fn.filereadable(tmpbase .. '/vendor/bump.lua') == 1
+		and verr == nil,
+	false
 )
 
 local vok, verr2 = libs.verify_artifact(tarball, bump.sha256)
@@ -74,36 +74,36 @@ check('dev.stop() is safe when idle; nothing running', not dev.is_running(), fal
 
 local bin = versions.find_binary()
 check(
-    'find_binary resolves the managed binary via LOVE2D_TOOLS_ROOT',
-    type(bin) == 'string' and bin:find('11.5', 1, true) ~= nil,
-    false
+	'find_binary resolves the managed binary via LOVE2D_TOOLS_ROOT',
+	type(bin) == 'string' and bin:find('11.5', 1, true) ~= nil,
+	false
 )
 check('installed_version reports 11.5', versions.installed_version() == '11.5', false)
 
 local groups_ok = true
 for _, want in ipairs({ 'Run', 'Develop', 'Package', 'Release', 'Library', 'Setup' }) do
-    local found = false
-    for _, have in ipairs(config.group_order) do
-        if have == want then
-            found = true
-        end
-    end
-    if not found then
-        groups_ok = false
-    end
+	local found = false
+	for _, have in ipairs(config.group_order) do
+		if have == want then
+			found = true
+		end
+	end
+	if not found then
+		groups_ok = false
+	end
 end
 check('config group_order covers the dev loop', groups_ok, false)
 
 local minimal_ok = adapters.validate_adapter({
-    engine_key = 'minimal',
-    label = 'Minimal',
-    love_version_requirement = '>=11.0',
-    libraries = {},
-    asset_interchange = {
-        capabilities = { 'x' },
-        limits = { 'y' },
-        runtime_interop = false,
-    },
+	engine_key = 'minimal',
+	label = 'Minimal',
+	love_version_requirement = '>=11.0',
+	libraries = {},
+	asset_interchange = {
+		capabilities = { 'x' },
+		limits = { 'y' },
+		runtime_interop = false,
+	},
 })
 check('validate_adapter accepts a minimal adapter', minimal_ok, false)
 
@@ -117,9 +117,9 @@ fh:write('tamper bytes')
 fh:close()
 local tvendored, tverr = libs.vendor('bump', tmpbase .. '/tampered-out', { artifact_path = tampered })
 check(
-    'vendor() refuses a tampered tarball (checksum mismatch)',
-    tvendored == nil and tverr ~= nil and tverr:find('checksum mismatch') ~= nil,
-    true
+	'vendor() refuses a tampered tarball (checksum mismatch)',
+	tvendored == nil and tverr ~= nil and tverr:find('checksum mismatch') ~= nil,
+	true
 )
 
 local uvendored, uverr = libs.vendor('no-such-lib', tmpbase .. '/unknown-out')
@@ -147,9 +147,9 @@ libs.CATALOG[#libs.CATALOG + 1] = { key = 'bad-injected' }
 local bad_ok, bad_problems = libs.catalog_integrity()
 libs.CATALOG[#libs.CATALOG] = nil
 check(
-    'catalog_integrity catches a malformed injected entry',
-    not bad_ok and #bad_problems > 0 and #libs.CATALOG == 11,
-    true
+	'catalog_integrity catches a malformed injected entry',
+	not bad_ok and #bad_problems > 0 and #libs.CATALOG == 11,
+	true
 )
 
 local ok_assert = pcall(libs.verify_artifact, tarball, 'not-hex')
@@ -161,13 +161,13 @@ check('vendor() rejects a directory as artifact_path', dvendored == nil and dver
 vim.env.LOVE2D_TOOLS_ROOT = saved_tools_root
 vim.fn.delete(tmpbase, 'rf')
 print(
-    ('love2d_libs_dev: %d/%d passed (%d/%d adversarial)'):format(
-        pass_count,
-        pass_count + fail_count,
-        adversarial_pass,
-        adversarial_pass + adversarial_fail
-    )
+	('love2d_libs_dev: %d/%d passed (%d/%d adversarial)'):format(
+		pass_count,
+		pass_count + fail_count,
+		adversarial_pass,
+		adversarial_pass + adversarial_fail
+	)
 )
 if fail_count > 0 then
-    error(('love2d_libs_dev: %d failures'):format(fail_count))
+	error(('love2d_libs_dev: %d failures'):format(fail_count))
 end

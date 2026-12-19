@@ -141,7 +141,6 @@ Generated 2026-10-06; updated 2026-10-10 (glsl, opencl, shader, wgsl, xml, yara 
 | `smithy` | smithy | |
 | `sml` | millet | |
 | `solidity` | solang, solc, solidity | |
-| `soql` | soql | |
 | `sql` | postgres, sqruff | |
 | `starlark` | bzl, starlark | |
 | `svelte` | svelte | |
@@ -163,14 +162,12 @@ Generated 2026-10-06; updated 2026-10-10 (glsl, opencl, shader, wgsl, xml, yara 
 | `vhdl` | ghdl, vhdl | |
 | `vim` | vim | |
 | `vimdoc` | vimdoc | |
-| `visualforce` | visualforce | |
 | `vue` | vue | |
 | `yaml` | yaml | |
 | `yang` | yang | |
 
 ## Covered
 
-- `apex` -> `sf.lua`
 - `arduino` -> `arduino.lua`
 - `bash` -> `bash.lua`
 - `c` -> `c.lua`

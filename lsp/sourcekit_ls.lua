@@ -2,56 +2,56 @@
 -- Qompass AI Sourcekit Ls
 
 local LANGUAGE_IDS = {
-    objc = 'objective-c',
-    objcpp = 'objective-cpp',
+	objc = 'objective-c',
+	objcpp = 'objective-cpp',
 }
 
 return ---@type vim.lsp.Config
 {
-    capabilities = {
-        textDocument = {
-            diagnostic = {
-                dynamicRegistration = true,
-                relatedDocumentSupport = true,
-            },
-        },
 
-        workspace = {
-            didChangeWatchedFiles = {
-                dynamicRegistration = true,
-            },
-        },
-    },
+	cmd = {
+		'sourcekit-lsp',
+	},
 
-    cmd = {
-        'sourcekit-lsp',
-    },
+	filetypes = {
+		'c',
+		'cpp',
+		'objc',
+		'objcpp',
+		'swift',
+	},
 
-    filetypes = {
-        'c',
-        'cpp',
-        'objc',
-        'objcpp',
-        'swift',
-    },
+	root_markers = {
+		'buildServer.json',
 
-    get_language_id = function(_, filetype)
-        return LANGUAGE_IDS[filetype] or filetype
-    end,
+		{
+			'*.xcodeproj',
+			'*.xcworkspace',
+		},
 
-    root_markers = {
-        'buildServer.json',
+		{
+			'compile_commands.json',
+			'Package.swift',
+		},
 
-        {
-            '*.xcodeproj',
-            '*.xcworkspace',
-        },
+		'.git',
+	},
+	capabilities = {
+		textDocument = {
+			diagnostic = {
+				dynamicRegistration = true,
+				relatedDocumentSupport = true,
+			},
+		},
 
-        {
-            'compile_commands.json',
-            'Package.swift',
-        },
+		workspace = {
+			didChangeWatchedFiles = {
+				dynamicRegistration = true,
+			},
+		},
+	},
 
-        '.git',
-    },
+	get_language_id = function(_, filetype)
+		return LANGUAGE_IDS[filetype] or filetype
+	end,
 }

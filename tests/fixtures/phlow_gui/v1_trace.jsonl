@@ -1,0 +1,3 @@
+{"action":{"action_type":"drag","end_coordinate":[500.0,508.0],"start_coordinate":[500.0,16.0]},"gen_s":8.77,"predicate_satisfied":false,"step":1,"summary":"Open the notification shade from the top edge."}
+{"action":{"action_type":"click","coordinate":[262.0,84.0]},"gen_s":1.86,"predicate_satisfied":false,"step":2,"summary":"Open the Internet connection settings to enable Wi-Fi."}
+{"action":{"action_type":"click","coordinate":[806.0,576.0]},"gen_s":1.67,"predicate_satisfied":true,"step":3,"summary":"Tap the Wi-Fi switch to turn it on."}

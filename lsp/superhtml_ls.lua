@@ -2,17 +2,17 @@
 -- Qompass AI SuperHTML LSP Config
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'superhtml',
-        'lsp',
-    },
-    filetypes = {
-        'htm',
-        'html',
-        'shtml',
-    },
-    root_markers = {
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'superhtml',
+		'lsp',
+	},
+	filetypes = {
+		'htm',
+		'html',
+		'shtml',
+	},
+	root_markers = {
+		'.git',
+	},
+	settings = {},
 }

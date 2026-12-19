@@ -153,7 +153,6 @@ limitations under the License.
 │   ├── abaplint_ls.lua
 │   ├── ada_ls.lua
 │   ├── agda_ls.lua
-│   ├── agentscript_ls.lua
 │   ├── aiken_ls.lua
 │   ├── ai_ls.lua
 │   ├── air_ls.lua
@@ -161,7 +160,6 @@ limitations under the License.
 │   ├── angular_ls.lua
 │   ├── ansible_ls.lua
 │   ├── antlers_ls.lua
-│   ├── apex_ls.lua
 │   ├── arduino_ls.lua
 │   ├── asm_ls.lua
 │   ├── astgrep_ls.lua
@@ -320,7 +318,6 @@ limitations under the License.
 │   ├── ltexplus_ls.lua
 │   ├── lua_ls.lua
 │   ├── luau_ls.lua
-│   ├── lwc_ls.lua
 │   ├── m68k_ls.lua
 │   ├── markdownoxide_ls.lua
 │   ├── markojs_ls.lua
@@ -385,7 +382,7 @@ limitations under the License.
 │   ├── phan_ls.lua
 │   ├── phpactor_ls.lua
 │   ├── pico8_ls.lua
-│   ├── platuml_ls.lua
+│   ├── plantuml_ls.lua
 │   ├── please_ls.lua
 │   ├── pli_ls.lua
 │   ├── poryscript_ls.lua
@@ -439,7 +436,6 @@ limitations under the License.
 │   ├── solidity_ls.lua
 │   ├── solidnomic_ls.lua
 │   ├── somesass_ls.lua
-│   ├── soql_ls.lua
 │   ├── sorbet_ls.lua
 │   ├── spyglass_ls.lua
 │   ├── sq_ls.lua
@@ -499,7 +495,6 @@ limitations under the License.
 │   ├── vhdl_ls.lua
 │   ├── vimdoc_ls.lua
 │   ├── vim_ls.lua
-│   ├── visualforce_ls.lua
 │   ├── vscode
 │   │   ├── lsp-export
 │   │   │   ├── manifest.source.json
@@ -517,7 +512,7 @@ limitations under the License.
 │   ├── yang_ls.lua
 │   ├── y_ls.lua
 │   ├── ziggy_ls.lua
-│   ├── ziggyschema_ls.lua
+│   ├── ziggy_schema_ls.lua
 │   ├── zizmor_ls.lua
 │   ├── zk_ls.lua
 │   ├── z_ls.lua
@@ -583,7 +578,6 @@ limitations under the License.
 │   │   │   ├── ruby.lua
 │   │   │   ├── rust.lua
 │   │   │   ├── scala.lua
-│   │   │   ├── sf.lua
 │   │   │   ├── toml.lua
 │   │   │   ├── ts.lua
 │   │   │   ├── xml.lua
@@ -774,30 +768,6 @@ limitations under the License.
 │       │   │   ├── ui.lua
 │       │   │   └── util.lua
 │       │   ├── init.lua
-│       │   └── sf
-│       │       ├── agent.lua
-│       │       ├── analyzer.lua
-│       │       ├── apex.lua
-│       │       ├── auth.lua
-│       │       ├── autocmds.lua
-│       │       ├── cmdutil.lua
-│       │       ├── commands.lua
-│       │       ├── community.lua
-│       │       ├── data.lua
-│       │       ├── files.lua
-│       │       ├── flow.lua
-│       │       ├── init.lua
-│       │       ├── limits.lua
-│       │       ├── mappings.lua
-│       │       ├── org.lua
-│       │       ├── package.lua
-│       │       ├── picker.lua
-│       │       ├── query.lua
-│       │       ├── README.md
-│       │       ├── schema.lua
-│       │       ├── tests.lua
-│       │       ├── user.lua
-│       │       └── util.lua
 │       ├── docs
 │       │   ├── bounty.lua
 │       │   ├── clipboard.lua
@@ -906,7 +876,6 @@ limitations under the License.
 │   └── shell
 │       ├── api.sh
 │       ├── generate
-│       └── sf.sh
 ├── snippets
 ├── spell
 │   └── en.utf-8.add

@@ -8,8 +8,12 @@ import requests
 import os
 from pathlib import Path
 
+def lua_quote(value):
+    # Escape a value for a Lua single-quoted string literal.
+    return value.replace("\\", "\\\\").replace("'", "\\'")
+
 script_dir = Path(__file__).parent
-config_root = script_dir.parent  # Go up one level from scripts/ to nvim/
+config_root = script_dir.parent.parent  # Go up two levels from scripts/python/ to the repo root
 target_path = config_root / "lua" / "config" / "ui" / "nerd.lua"
 
 with open(target_path, "w") as target:
@@ -21,11 +25,11 @@ with open(target_path, "w") as target:
     response = requests.get(url)
     data = response.json()
 
-    indent = "    "
+    indent = "\t"
     for i in data:
         if i != "METADATA":
             code = str(data[i]["code"])
             char = str(data[i]["char"])
-            target.write(f'{indent}{{ name = "{i}", code = "{code}", char = "{char}" }},\n')
+            target.write(f"{indent}{{ name = '{lua_quote(i)}', code = '{lua_quote(code)}', char = '{lua_quote(char)}' }},\n")
 
-    target.write("}")
+    target.write("}\n")

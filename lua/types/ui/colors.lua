@@ -1,7 +1,8 @@
 #!/usr/bin/env luajit
----@version >5.1
 -- /qompassai/Diver/lua/types/ui/colors.lua
 -- Qompass AI Diver UI Color Types
+---@module 'types.ui.colors'
+---@version >5.1
 ---@class HlOpts
 ---@field bg?                                              string
 ---@field bold?                                            boolean

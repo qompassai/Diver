@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/robocode/config.lua
--- Qompass AI Robocode Platform Config
+-- Qompass AI Diver Robocode Platform Config
 ---@module 'games.robocode.config'
 -- Central knobs for the Robocode engine module: install-root discovery,
 -- the user-owned robot development tree, headless battle defaults, and
@@ -37,19 +37,19 @@ M.battle_timeout_ms = 300000
 M.battle_tps = 30
 
 M.binaries = {
-    'robocode',
+	'robocode',
 }
 M.compile_timeout_ms = 60000
 
 M.dev_robots_dir = '~/robocode/robots'
 
 M.env_names = {
-    'ROBOCODE_HOME',
-    'NVIM_ROBOCODE_HOME',
+	'ROBOCODE_HOME',
+	'NVIM_ROBOCODE_HOME',
 }
 
 M.install_roots = {
-    '/opt/robocode',
+	'/opt/robocode',
 }
 M.jvm_heap = '512m'
 M.output_lines_max = 40

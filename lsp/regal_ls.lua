@@ -2,19 +2,19 @@
 -- Qompass AI Regal LSP Spec
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'regal',
-        'language-server',
-    },
-    filetypes = {
-        'rego',
-    },
-    root_markers = {
-        '.git',
-    },
-    settings = {
-        regal = {
-            formatter = 'regal fix',
-        },
-    },
+	cmd = {
+		'regal',
+		'language-server',
+	},
+	filetypes = {
+		'rego',
+	},
+	root_markers = {
+		'.git',
+	},
+	settings = {
+		regal = {
+			formatter = 'regal fix',
+		},
+	},
 }

@@ -19,7 +19,7 @@
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/aiken_fmt.lua">aiken_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/aiken/formatters/aiken_fmt.lua">aiken_fmt</a>
       </li>
     </ul>
     <p>
@@ -45,7 +45,7 @@ cargo install aiken
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/air.lua">air</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/r/formatters/air.lua">air</a>
       </li>
     </ul>
     <p>
@@ -71,7 +71,7 @@ cargo install air
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/alejandra.lua">alejandra</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/nix/formatters/alejandra.lua">alejandra</a>
       </li>
     </ul>
     <p>
@@ -97,7 +97,7 @@ cargo install alejandra
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/autopep8.lua">autopep8</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/formatters/autopep8.lua">autopep8</a>
       </li>
     </ul>
     <p>
@@ -123,7 +123,7 @@ pip install autopep8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/bean_format.lua">bean_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/beancount/formatters/bean_format.lua">bean_format</a>
       </li>
     </ul>
     <p>
@@ -142,7 +142,7 @@ pip install autopep8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/bibtex-tidy.lua">bibtex-tidy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bib/formatters/bibtex-tidy.lua">bibtex-tidy</a>
       </li>
     </ul>
     <p>
@@ -161,7 +161,7 @@ pip install autopep8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/bibtex_tidy.lua">bibtex_tidy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bib/formatters/bibtex_tidy.lua">bibtex_tidy</a>
       </li>
     </ul>
     <p>
@@ -187,7 +187,7 @@ pnpm add -g bibtex-tidy
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/bicep_format.lua">bicep_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bicep/formatters/bicep_format.lua">bicep_format</a>
       </li>
     </ul>
     <p>
@@ -206,7 +206,7 @@ pnpm add -g bibtex-tidy
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/biome.lua">biome</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/js/formatters/biome.lua">biome</a>
       </li>
     </ul>
     <p>
@@ -232,7 +232,7 @@ pnpm add -g @biomejs/biome
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/black.lua">black</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/formatters/black.lua">black</a>
       </li>
     </ul>
     <p>
@@ -258,7 +258,7 @@ pip install black
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/blackd.lua">blackd</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/formatters/blackd.lua">blackd</a>
       </li>
     </ul>
     <p>
@@ -277,7 +277,7 @@ pip install black
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/brittany.lua">brittany</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/haskell/formatters/brittany.lua">brittany</a>
       </li>
     </ul>
     <p>
@@ -296,7 +296,7 @@ pip install black
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/buf_format.lua">buf_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/proto/formatters/buf_format.lua">buf_format</a>
       </li>
     </ul>
     <p>
@@ -322,7 +322,7 @@ go install github.com/bufbuild/buf/cmd/buf@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/buildifier.lua">buildifier</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bzl/formatters/buildifier.lua">buildifier</a>
       </li>
     </ul>
     <p>
@@ -348,7 +348,7 @@ go install github.com/bazelbuild/buildtools/buildifier@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/cabal_fmt.lua">cabal_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cabal/formatters/cabal_fmt.lua">cabal_fmt</a>
       </li>
     </ul>
     <p>
@@ -374,7 +374,7 @@ cabal install cabal-fmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/cl_format.lua">cl_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/commonlisp/formatters/cl_format.lua">cl_format</a>
       </li>
     </ul>
     <p>
@@ -393,7 +393,7 @@ cabal install cabal-fmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/clang_format.lua">clang_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/c/formatters/clang_format.lua">clang_format</a>
       </li>
     </ul>
     <p>
@@ -419,7 +419,7 @@ paru -S clang
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/cljfmt.lua">cljfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/clojure/formatters/cljfmt.lua">cljfmt</a>
       </li>
     </ul>
     <p>
@@ -438,7 +438,7 @@ paru -S clang
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/cmake_format.lua">cmake_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cmake/formatters/cmake_format.lua">cmake_format</a>
       </li>
     </ul>
     <p>
@@ -464,7 +464,7 @@ pip install cmakelang
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/cookstyle.lua">cookstyle</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/ruby/formatters/cookstyle.lua">cookstyle</a>
       </li>
     </ul>
     <p>
@@ -490,7 +490,7 @@ gem install cookstyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/crystal_format.lua">crystal_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/crystal/formatters/crystal_format.lua">crystal_format</a>
       </li>
     </ul>
     <p>
@@ -509,7 +509,7 @@ gem install cookstyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/csharpier.lua">csharpier</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/csharp/formatters/csharpier.lua">csharpier</a>
       </li>
     </ul>
     <p>
@@ -535,7 +535,7 @@ dotnet tool install -g csharpier
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/cue_fmt.lua">cue_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cue/formatters/cue_fmt.lua">cue_fmt</a>
       </li>
     </ul>
     <p>
@@ -580,7 +580,7 @@ go install cuelang.org/go/cmd/cue@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/dart_format.lua">dart_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/dart/formatters/dart_format.lua">dart_format</a>
       </li>
     </ul>
     <p>
@@ -599,7 +599,7 @@ go install cuelang.org/go/cmd/cue@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/deno_fmt.lua">deno_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/js/formatters/deno_fmt.lua">deno_fmt</a>
       </li>
     </ul>
     <p>
@@ -618,7 +618,7 @@ go install cuelang.org/go/cmd/cue@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/dfmt.lua">dfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/d/formatters/dfmt.lua">dfmt</a>
       </li>
     </ul>
     <p>
@@ -637,7 +637,7 @@ go install cuelang.org/go/cmd/cue@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/dhall_format.lua">dhall_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/dhall/formatters/dhall_format.lua">dhall_format</a>
       </li>
     </ul>
     <p>
@@ -656,7 +656,7 @@ go install cuelang.org/go/cmd/cue@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/dioxus.lua">dioxus</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rust/formatters/dioxus.lua">dioxus</a>
       </li>
     </ul>
     <p>
@@ -675,7 +675,7 @@ go install cuelang.org/go/cmd/cue@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/djlint.lua">djlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/jinja/formatters/djlint.lua">djlint</a>
       </li>
     </ul>
     <p>
@@ -701,7 +701,7 @@ pip install djlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/docstrfmt.lua">docstrfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rst/formatters/docstrfmt.lua">docstrfmt</a>
       </li>
     </ul>
     <p>
@@ -720,7 +720,7 @@ pip install djlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/dprint.lua">dprint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/dockerfile/formatters/dprint.lua">dprint</a>
       </li>
     </ul>
     <p>
@@ -739,7 +739,7 @@ pip install djlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/efmt.lua">efmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/erlang/formatters/efmt.lua">efmt</a>
       </li>
     </ul>
     <p>
@@ -765,7 +765,7 @@ cargo install efmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/elm_format.lua">elm_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/elm/formatters/elm_format.lua">elm_format</a>
       </li>
     </ul>
     <p>
@@ -784,7 +784,7 @@ cargo install efmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/erb_formatter.lua">erb_formatter</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/eruby/formatters/erb_formatter.lua">erb_formatter</a>
       </li>
     </ul>
     <p>
@@ -803,7 +803,7 @@ cargo install efmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/erlfmt.lua">erlfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/erlang/formatters/erlfmt.lua">erlfmt</a>
       </li>
     </ul>
     <p>
@@ -822,7 +822,7 @@ cargo install efmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/fantomas.lua">fantomas</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/fsharp/formatters/fantomas.lua">fantomas</a>
       </li>
     </ul>
     <p>
@@ -848,7 +848,7 @@ dotnet tool install -g fantomas
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/findent.lua">findent</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/fortran/formatters/findent.lua">findent</a>
       </li>
     </ul>
     <p>
@@ -867,7 +867,7 @@ dotnet tool install -g fantomas
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/fish_indent.lua">fish_indent</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/fish/formatters/fish_indent.lua">fish_indent</a>
       </li>
     </ul>
     <p>
@@ -886,7 +886,7 @@ dotnet tool install -g fantomas
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/fnlfmt.lua">fnlfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/fennel/formatters/fnlfmt.lua">fnlfmt</a>
       </li>
     </ul>
     <p>
@@ -912,7 +912,7 @@ cargo install fnlfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/forge_fmt.lua">forge_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/solidity/formatters/forge_fmt.lua">forge_fmt</a>
       </li>
     </ul>
     <p>
@@ -931,7 +931,7 @@ cargo install fnlfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/fourmolu.lua">fourmolu</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/haskell/formatters/fourmolu.lua">fourmolu</a>
       </li>
     </ul>
     <p>
@@ -950,7 +950,7 @@ cargo install fnlfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/fprettify.lua">fprettify</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/fortran/formatters/fprettify.lua">fprettify</a>
       </li>
     </ul>
     <p>
@@ -976,7 +976,7 @@ pip install fprettify
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/gdformat.lua">gdformat</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/gdscript/formatters/gdformat.lua">gdformat</a>
       </li>
     </ul>
     <p>
@@ -1002,7 +1002,7 @@ pip install gdtoolkit
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/gersemi.lua">gersemi</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cmake/formatters/gersemi.lua">gersemi</a>
       </li>
     </ul>
     <p>
@@ -1028,7 +1028,7 @@ pip install gersemi
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/gleam_format.lua">gleam_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/gleam/formatters/gleam_format.lua">gleam_format</a>
       </li>
     </ul>
     <p>
@@ -1047,7 +1047,7 @@ pip install gersemi
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/gofmt.lua">gofmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/go/formatters/gofmt.lua">gofmt</a>
       </li>
     </ul>
     <p>
@@ -1066,7 +1066,7 @@ pip install gersemi
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/gofumpt.lua">gofumpt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/go/formatters/gofumpt.lua">gofumpt</a>
       </li>
     </ul>
     <p>
@@ -1092,7 +1092,7 @@ go install mvdan.cc/gofumpt@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/goimports.lua">goimports</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/go/formatters/goimports.lua">goimports</a>
       </li>
     </ul>
     <p>
@@ -1118,7 +1118,7 @@ go install golang.org/x/tools/cmd/goimports@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/google_java_format.lua">google_java_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/java/formatters/google_java_format.lua">google_java_format</a>
       </li>
     </ul>
     <p>
@@ -1137,7 +1137,7 @@ go install golang.org/x/tools/cmd/goimports@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/grain_format.lua">grain_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/grain/formatters/grain_format.lua">grain_format</a>
       </li>
     </ul>
     <p>
@@ -1156,7 +1156,7 @@ go install golang.org/x/tools/cmd/goimports@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/hclfmt.lua">hclfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/hcl/formatters/hclfmt.lua">hclfmt</a>
       </li>
     </ul>
     <p>
@@ -1175,7 +1175,7 @@ go install golang.org/x/tools/cmd/goimports@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/hledger_fmt.lua">hledger_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/hledger/formatters/hledger_fmt.lua">hledger_fmt</a>
       </li>
     </ul>
     <p>
@@ -1194,7 +1194,7 @@ go install golang.org/x/tools/cmd/goimports@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/htmlbeautify.lua">htmlbeautify</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/eruby/formatters/htmlbeautify.lua">htmlbeautify</a>
       </li>
     </ul>
     <p>
@@ -1213,7 +1213,7 @@ go install golang.org/x/tools/cmd/goimports@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/janet_format.lua">janet_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/janet/formatters/janet_format.lua">janet_format</a>
       </li>
     </ul>
     <p>
@@ -1232,7 +1232,7 @@ go install golang.org/x/tools/cmd/goimports@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/jq.lua">jq</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/json/formatters/jq.lua">jq</a>
       </li>
     </ul>
     <p>
@@ -1258,7 +1258,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/jsonnetfmt.lua">jsonnetfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/jsonnet/formatters/jsonnetfmt.lua">jsonnetfmt</a>
       </li>
     </ul>
     <p>
@@ -1284,7 +1284,7 @@ go install github.com/google/go-jsonnet/cmd/jsonnetfmt@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/julia_formatter.lua">julia_formatter</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/julia/formatters/julia_formatter.lua">julia_formatter</a>
       </li>
     </ul>
     <p>
@@ -1303,7 +1303,7 @@ go install github.com/google/go-jsonnet/cmd/jsonnetfmt@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/just_fmt.lua">just_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/just/formatters/just_fmt.lua">just_fmt</a>
       </li>
     </ul>
     <p>
@@ -1329,7 +1329,7 @@ cargo install just
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/kcl_fmt.lua">kcl_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/kcl/formatters/kcl_fmt.lua">kcl_fmt</a>
       </li>
     </ul>
     <p>
@@ -1348,7 +1348,7 @@ cargo install just
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/ktfmt.lua">ktfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/kotlin/formatters/ktfmt.lua">ktfmt</a>
       </li>
     </ul>
     <p>
@@ -1367,7 +1367,7 @@ cargo install just
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/ktlint.lua">ktlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/kotlin/formatters/ktlint.lua">ktlint</a>
       </li>
     </ul>
     <p>
@@ -1386,7 +1386,7 @@ cargo install just
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/kulala_fmt.lua">kulala_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/http/formatters/kulala_fmt.lua">kulala_fmt</a>
       </li>
     </ul>
     <p>
@@ -1405,7 +1405,7 @@ cargo install just
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/latexindent.lua">latexindent</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/latex/formatters/latexindent.lua">latexindent</a>
       </li>
     </ul>
     <p>
@@ -1424,7 +1424,7 @@ cargo install just
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/mago_format.lua">mago_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/formatters/mago_format.lua">mago_format</a>
       </li>
     </ul>
     <p>
@@ -1443,7 +1443,7 @@ cargo install just
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/mbake.lua">mbake</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/make/formatters/mbake.lua">mbake</a>
       </li>
     </ul>
     <p>
@@ -1462,7 +1462,7 @@ cargo install just
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/mdformat.lua">mdformat</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/formatters/mdformat.lua">mdformat</a>
       </li>
     </ul>
     <p>
@@ -1488,7 +1488,7 @@ pip install mdformat
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/mh_style.lua">mh_style</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/matlab/formatters/mh_style.lua">mh_style</a>
       </li>
     </ul>
     <p>
@@ -1507,7 +1507,7 @@ pip install mdformat
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/mix_format.lua">mix_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/elixir/formatters/mix_format.lua">mix_format</a>
       </li>
     </ul>
     <p>
@@ -1526,7 +1526,7 @@ pip install mdformat
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/muon_fmt.lua">muon_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/meson/formatters/muon_fmt.lua">muon_fmt</a>
       </li>
     </ul>
     <p>
@@ -1545,7 +1545,7 @@ pip install mdformat
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/nginxfmt.lua">nginxfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/nginx/formatters/nginxfmt.lua">nginxfmt</a>
       </li>
     </ul>
     <p>
@@ -1571,7 +1571,7 @@ pip install nginxfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/nickel_format.lua">nickel_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/nickel/formatters/nickel_format.lua">nickel_format</a>
       </li>
     </ul>
     <p>
@@ -1590,7 +1590,7 @@ pip install nginxfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/nimpretty.lua">nimpretty</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/nim/formatters/nimpretty.lua">nimpretty</a>
       </li>
     </ul>
     <p>
@@ -1609,7 +1609,7 @@ pip install nginxfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/nixfmt.lua">nixfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/nix/formatters/nixfmt.lua">nixfmt</a>
       </li>
     </ul>
     <p>
@@ -1635,7 +1635,7 @@ paru -S nixfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/nomad_fmt.lua">nomad_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/nomad/formatters/nomad_fmt.lua">nomad_fmt</a>
       </li>
     </ul>
     <p>
@@ -1654,7 +1654,7 @@ paru -S nixfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/nufmt.lua">nufmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/nushell/formatters/nufmt.lua">nufmt</a>
       </li>
     </ul>
     <p>
@@ -1673,7 +1673,7 @@ paru -S nixfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/ocamlformat.lua">ocamlformat</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/ocaml/formatters/ocamlformat.lua">ocamlformat</a>
       </li>
     </ul>
     <p>
@@ -1699,7 +1699,7 @@ opam install ocamlformat
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/opa_fmt.lua">opa_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rego/formatters/opa_fmt.lua">opa_fmt</a>
       </li>
     </ul>
     <p>
@@ -1725,7 +1725,7 @@ paru -S opa
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/ormolu.lua">ormolu</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/haskell/formatters/ormolu.lua">ormolu</a>
       </li>
     </ul>
     <p>
@@ -1744,7 +1744,7 @@ paru -S opa
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/packer_fmt.lua">packer_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/hcl/formatters/packer_fmt.lua">packer_fmt</a>
       </li>
     </ul>
     <p>
@@ -1763,7 +1763,7 @@ paru -S opa
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/panache.lua">panache</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/formatters/panache.lua">panache</a>
       </li>
     </ul>
     <p>
@@ -1782,7 +1782,7 @@ paru -S opa
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/perltidy.lua">perltidy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/perl/formatters/perltidy.lua">perltidy</a>
       </li>
     </ul>
     <p>
@@ -1808,7 +1808,7 @@ paru -S perltidy
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/pg_format.lua">pg_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/sql/formatters/pg_format.lua">pg_format</a>
       </li>
     </ul>
     <p>
@@ -1834,7 +1834,7 @@ paru -S pgformatter
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/phpcbf.lua">phpcbf</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/formatters/phpcbf.lua">phpcbf</a>
       </li>
     </ul>
     <p>
@@ -1853,7 +1853,7 @@ paru -S pgformatter
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/phpcsfixer.lua">phpcsfixer</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/formatters/phpcsfixer.lua">phpcsfixer</a>
       </li>
     </ul>
     <p>
@@ -1879,7 +1879,7 @@ composer global require friendsofphp/php-cs-fixer
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/pint.lua">pint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/formatters/pint.lua">pint</a>
       </li>
     </ul>
     <p>
@@ -1905,7 +1905,7 @@ composer global require laravel/pint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/powershell_formatter.lua">powershell_formatter</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/ps1/formatters/powershell_formatter.lua">powershell_formatter</a>
       </li>
     </ul>
     <p>
@@ -1924,7 +1924,7 @@ composer global require laravel/pint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/prettier.lua">prettier</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/js/formatters/prettier.lua">prettier</a>
       </li>
     </ul>
     <p>
@@ -1950,7 +1950,7 @@ pnpm add -g prettier
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/prettierd.lua">prettierd</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/js/formatters/prettierd.lua">prettierd</a>
       </li>
     </ul>
     <p>
@@ -1995,7 +1995,7 @@ pnpm add -g @fsouza/prettierd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/puppet_lint_fix.lua">puppet_lint_fix</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/puppet/formatters/puppet_lint_fix.lua">puppet_lint_fix</a>
       </li>
     </ul>
     <p>
@@ -2014,7 +2014,7 @@ pnpm add -g @fsouza/prettierd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/purs_tidy.lua">purs_tidy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/purescript/formatters/purs_tidy.lua">purs_tidy</a>
       </li>
     </ul>
     <p>
@@ -2040,7 +2040,7 @@ pnpm add -g purty
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/qmlformat.lua">qmlformat</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/qml/formatters/qmlformat.lua">qmlformat</a>
       </li>
     </ul>
     <p>
@@ -2059,7 +2059,7 @@ pnpm add -g purty
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/raco_fmt.lua">raco_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/racket/formatters/raco_fmt.lua">raco_fmt</a>
       </li>
     </ul>
     <p>
@@ -2078,7 +2078,7 @@ pnpm add -g purty
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/refmt.lua">refmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/reason/formatters/refmt.lua">refmt</a>
       </li>
     </ul>
     <p>
@@ -2097,7 +2097,7 @@ pnpm add -g purty
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/rescript_format.lua">rescript_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rescript/formatters/rescript_format.lua">rescript_format</a>
       </li>
     </ul>
     <p>
@@ -2116,7 +2116,7 @@ pnpm add -g purty
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/robotidy.lua">robotidy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/robot/formatters/robotidy.lua">robotidy</a>
       </li>
     </ul>
     <p>
@@ -2142,7 +2142,7 @@ pip install robotframework-tidy
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/rubocop.lua">rubocop</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/ruby/formatters/rubocop.lua">rubocop</a>
       </li>
     </ul>
     <p>
@@ -2168,7 +2168,7 @@ gem install rubocop
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/rubyfmt.lua">rubyfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/ruby/formatters/rubyfmt.lua">rubyfmt</a>
       </li>
     </ul>
     <p>
@@ -2187,7 +2187,7 @@ gem install rubocop
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/ruff_format.lua">ruff_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/formatters/ruff_format.lua">ruff_format</a>
       </li>
     </ul>
     <p>
@@ -2213,7 +2213,7 @@ pip install ruff
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/rumdl_fmt.lua">rumdl_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/formatters/rumdl_fmt.lua">rumdl_fmt</a>
       </li>
     </ul>
     <p>
@@ -2232,7 +2232,7 @@ pip install ruff
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/rustfmt.lua">rustfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rust/formatters/rustfmt.lua">rustfmt</a>
       </li>
     </ul>
     <p>
@@ -2258,7 +2258,7 @@ rustup component add rustfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/scalafmt.lua">scalafmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/scala/formatters/scalafmt.lua">scalafmt</a>
       </li>
     </ul>
     <p>
@@ -2277,7 +2277,7 @@ rustup component add rustfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/schemat.lua">schemat</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/scheme/formatters/schemat.lua">schemat</a>
       </li>
     </ul>
     <p>
@@ -2296,7 +2296,7 @@ rustup component add rustfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/shellharden.lua">shellharden</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bash/formatters/shellharden.lua">shellharden</a>
       </li>
     </ul>
     <p>
@@ -2322,7 +2322,7 @@ cargo install shellharden
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/shfmt.lua">shfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bash/formatters/shfmt.lua">shfmt</a>
       </li>
     </ul>
     <p>
@@ -2348,7 +2348,7 @@ go install mvdan.cc/sh/v3/cmd/shfmt@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/snakefmt.lua">snakefmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/snakemake/formatters/snakefmt.lua">snakefmt</a>
       </li>
     </ul>
     <p>
@@ -2367,7 +2367,7 @@ go install mvdan.cc/sh/v3/cmd/shfmt@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/sqlfluff.lua">sqlfluff</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/sql/formatters/sqlfluff.lua">sqlfluff</a>
       </li>
     </ul>
     <p>
@@ -2393,7 +2393,7 @@ pip install sqlfluff
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/sqruff.lua">sqruff</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/sql/formatters/sqruff.lua">sqruff</a>
       </li>
     </ul>
     <p>
@@ -2419,7 +2419,7 @@ cargo install sqruff
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/standardrb.lua">standardrb</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/ruby/formatters/standardrb.lua">standardrb</a>
       </li>
     </ul>
     <p>
@@ -2445,7 +2445,7 @@ gem install standardrb
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/styler.lua">styler</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/r/formatters/styler.lua">styler</a>
       </li>
     </ul>
     <p>
@@ -2464,7 +2464,7 @@ gem install standardrb
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/stylua.lua">stylua</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/lua/formatters/stylua.lua">stylua</a>
       </li>
     </ul>
     <p>
@@ -2490,7 +2490,7 @@ cargo install stylua
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/superhtml.lua">superhtml</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/html/formatters/superhtml.lua">superhtml</a>
       </li>
     </ul>
     <p>
@@ -2509,7 +2509,7 @@ cargo install stylua
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/swift_format.lua">swift_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/swift/formatters/swift_format.lua">swift_format</a>
       </li>
     </ul>
     <p>
@@ -2528,7 +2528,7 @@ cargo install stylua
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/swiftformat.lua">swiftformat</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/swift/formatters/swiftformat.lua">swiftformat</a>
       </li>
     </ul>
     <p>
@@ -2547,7 +2547,7 @@ cargo install stylua
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/taplo.lua">taplo</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/toml/formatters/taplo.lua">taplo</a>
       </li>
     </ul>
     <p>
@@ -2573,7 +2573,7 @@ cargo install taplo-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/templ_fmt.lua">templ_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/templ/formatters/templ_fmt.lua">templ_fmt</a>
       </li>
     </ul>
     <p>
@@ -2592,7 +2592,7 @@ cargo install taplo-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/terraform_fmt.lua">terraform_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/terraform/formatters/terraform_fmt.lua">terraform_fmt</a>
       </li>
     </ul>
     <p>
@@ -2611,7 +2611,7 @@ cargo install taplo-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/tex_fmt.lua">tex_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/latex/formatters/tex_fmt.lua">tex_fmt</a>
       </li>
     </ul>
     <p>
@@ -2630,7 +2630,7 @@ cargo install taplo-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/tofu_fmt.lua">tofu_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/terraform/formatters/tofu_fmt.lua">tofu_fmt</a>
       </li>
     </ul>
     <p>
@@ -2649,7 +2649,7 @@ cargo install taplo-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/tombi.lua">tombi</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/toml/formatters/tombi.lua">tombi</a>
       </li>
     </ul>
     <p>
@@ -2668,7 +2668,7 @@ cargo install taplo-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/twig_cs_fixer.lua">twig_cs_fixer</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/twig/formatters/twig_cs_fixer.lua">twig_cs_fixer</a>
       </li>
     </ul>
     <p>
@@ -2687,7 +2687,7 @@ cargo install taplo-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/typstfmt.lua">typstfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/typst/formatters/typstfmt.lua">typstfmt</a>
       </li>
     </ul>
     <p>
@@ -2713,7 +2713,7 @@ cargo install typstfmt
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/typstyle.lua">typstyle</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/typst/formatters/typstyle.lua">typstyle</a>
       </li>
     </ul>
     <p>
@@ -2739,7 +2739,7 @@ cargo install typstyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/uncrustify.lua">uncrustify</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/c/formatters/uncrustify.lua">uncrustify</a>
       </li>
     </ul>
     <p>
@@ -2758,7 +2758,7 @@ cargo install typstyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/v_fmt.lua">v_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/v/formatters/v_fmt.lua">v_fmt</a>
       </li>
     </ul>
     <p>
@@ -2777,7 +2777,7 @@ cargo install typstyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/verible_verilog_format.lua">verible_verilog_format</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/systemverilog/formatters/verible_verilog_format.lua">verible_verilog_format</a>
       </li>
     </ul>
     <p>
@@ -2796,7 +2796,7 @@ cargo install typstyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/vsg.lua">vsg</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/vhdl/formatters/vsg.lua">vsg</a>
       </li>
     </ul>
     <p>
@@ -2815,7 +2815,7 @@ cargo install typstyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/wgslfmt.lua">wgslfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/shader/formatters/wgslfmt.lua">wgslfmt</a>
       </li>
     </ul>
     <p>
@@ -2834,7 +2834,7 @@ cargo install typstyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/xmlformat.lua">xmlformat</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/xml/formatters/xmlformat.lua">xmlformat</a>
       </li>
     </ul>
     <p>
@@ -2860,7 +2860,7 @@ pip install xmlformat
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/xmllint.lua">xmllint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/xml/formatters/xmllint.lua">xmllint</a>
       </li>
     </ul>
     <p>
@@ -2886,7 +2886,7 @@ paru -S libxml2
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/yamlfmt.lua">yamlfmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/yaml/formatters/yamlfmt.lua">yamlfmt</a>
       </li>
     </ul>
     <p>
@@ -2912,7 +2912,7 @@ go install github.com/google/yamlfmt/cmd/yamlfmt@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/yapf.lua">yapf</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/formatters/yapf.lua">yapf</a>
       </li>
     </ul>
     <p>
@@ -2938,7 +2938,7 @@ pip install yapf
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/zig_fmt.lua">zig_fmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/zig/formatters/zig_fmt.lua">zig_fmt</a>
       </li>
     </ul>
     <p>
@@ -2957,7 +2957,7 @@ pip install yapf
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/formatters/zprint.lua">zprint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/clojure/formatters/zprint.lua">zprint</a>
       </li>
     </ul>
     <p>

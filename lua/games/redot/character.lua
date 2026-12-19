@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/redot/character.lua
--- Qompass AI Redot Character Builder
+-- Qompass AI Diver Redot Character Builder
 ---@module 'games.redot.character'
 -- Redot character interchange artifacts. Thin wrapper over the
 -- shared factory (games.shared.godot_character): this file supplies
@@ -16,9 +16,9 @@
 ---@field content string file text
 
 return require('games.shared.godot_character').build({
-    binaries = { 'redot4', 'redot', 'Redot', 'Redot_v4' },
-    display = 'Redot',
-    env_names = { 'NVIM_REDOT_BIN', 'REDOT_BIN', 'REDOT4_BIN' },
-    manifest_format = 'diver-character-redot',
-    module_path = 'games/redot/character.lua',
+	binaries = { 'redot4', 'redot', 'Redot', 'Redot_v4' },
+	display = 'Redot',
+	env_names = { 'NVIM_REDOT_BIN', 'REDOT_BIN', 'REDOT4_BIN' },
+	manifest_format = 'diver-character-redot',
+	module_path = 'games/redot/character.lua',
 })

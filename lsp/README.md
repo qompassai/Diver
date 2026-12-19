@@ -4674,32 +4674,6 @@ cp luau-lsp ~/.local/bin
 <details>
   <summary style="font-size: 1.4em; font-weight: bold; padding: 15px; background: #667eea; color: white; border-radius: 10px; cursor: pointer; margin: 10px 0; display: flex; align-items: center; gap: 8px;">
     <div class="icon-row" style="display: flex; align-items: center; gap: 6px;">
-      <img src="https://raw.githubusercontent.com/qompassai/svg/refs/heads/main/assets/icons/lwc/lwc.svg"
-           alt="lwc" width="60" height="60" title="LWC" />
-    </div>
-    <strong>LWC</strong>
-  </summary>
-  <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-    <ul>
-      <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/lwc_ls.lua">lwc_ls</a>
-      </li>
-       <p>
-      <a href="https://github.com/forcedotcom/lightning-language-server/">LWC LSP Reference</a>
-    </p>
- <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 10px; font-family: monospace;">
-
-```bash
-pnpm add -g @salesforce/lwc-language-server@latest
-```
-
-   </div>
-    </ul>
-  </blockquote>
-</details>
-<details>
-  <summary style="font-size: 1.4em; font-weight: bold; padding: 15px; background: #667eea; color: white; border-radius: 10px; cursor: pointer; margin: 10px 0; display: flex; align-items: center; gap: 8px;">
-    <div class="icon-row" style="display: flex; align-items: center; gap: 6px;">
       <img src="https://raw.githubusercontent.com/qompassai/svg/refs/heads/main/assets/icons/make/make.svg"
            alt="make" width="60" height="60" title="Make" />
     </div>
@@ -5516,7 +5490,7 @@ cargo install pico8-ls
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/platuml_ls.lua">platuml_ls</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lsp/plantuml_ls.lua">plantuml_ls</a>
       </li>
     </ul>
      <p>
@@ -6373,92 +6347,6 @@ cargo install --git https://github.com/pest-parser/pest-ide-tools
 ```bash
 cargo install --git https://github.com/rust-lang/rust-analyzer rust-analyzer \
 xtask proc-macro-srv-cli ungrammar2json
-```
-
-   </div>
-  </blockquote>
-</details>
-<details>
-  <summary style="font-size: 1.4em; font-weight: bold; padding: 15px; background: #667eea; color: white; border-radius: 10px; cursor: pointer; margin: 10px 0; display: flex; align-items: center; gap: 8px;">
-    <div class="icon-row" style="display: flex; align-items: center; gap: 6px;">
-      <img src="https://raw.githubusercontent.com/qompassai/svg/refs/heads/main/assets/icons/sf/sf.svg"
-           alt="python" width="60" height="60" title="Python" />
-    </div>
-    <strong>Salesforce: Apex, AgentScript, LWC, SOQL</strong>
-  </summary>
-  <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-    <ul>
-      <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/agentscript_ls.lua">agentscript_ls</a>
-      </li>
-      <p>
-      <a href="https://github.com/salesforce/agentscript">AgentScript Reference</a>
-    </p>
- <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 10px; font-family: monospace;">
-
-```bash
-cargo install busbar-sf-agentscript-lsp
-```
-
-# OR
-
-```bash
-pnpm add -g -g @agentscript/lsp-server
-```
-
-   </div>
-      <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/apex_ls.lua">apex_ls</a>
-      </li>
-             <p>
-      <a
-href="https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/apex-language-server.html">Apex LSP Reference</a>
-    </p>
- <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 10px; font-family: monospace;">
-
-```bash
-mkdir -p "${XDG_DATA_HOME}"/apex
-cd "${XDG_DATA_HOME}"/apex
-wget 'https://github.com/forcedotcom/salesforcedx-vscode/raw/main/packages/salesforcedx-vscode-apex/jars/apex-jorje-lsp.jar' -O apex-jorje-lsp.jar
-```
-
-   </div>
-      <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/lwc_ls.lua">lwc_ls</a>
-      </li>
-             <p>
-      <a href="https://developer.salesforce.com/docs/platform/lwc/guide/get-started-introduction.html">LWC LSP Reference</a>
-    </p>
- <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 10px; font-family: monospace;">
-
-```bash
-:TODO
-```
-
-   </div>
-         <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/soql_ls.lua">soql_ls</a>
-      </li>
-    </ul>
-       <p>
-      <a href="https://github.com/forcedotcom/soql-language-server">SOQL LSP Reference</a>
-    </p>
- <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 10px; font-family: monospace;">
-
-```bash
-: "${XDG_DATA_HOME:=$HOME/.local/share}"
-mkdir -p "$XDG_DATA_HOME/pnpm"
-export PNPM_HOME="$XDG_DATA_HOME/pnpm"
-export PATH="$PNPM_HOME/bin:$PATH"
-pnpm config set global-bin-dir "$PNPM_HOME/bin"
-pnpm add -g @salesforce/soql-language-server
-```
-
-# OR
-
-```bash
-npm install @salesforce/soql-language-server
-
 ```
 
    </div>
@@ -8061,22 +7949,6 @@ pnpm add -g vim-language-server@latest
 </details>
 <details>
 <summary style="font-size: 1.4em; font-weight: bold; padding: 15px; background: #667eea; color: white; border-radius: 10px; cursor: pointer; margin: 10px 0; display: flex; align-items: center; gap: 8px;">
-    <strong>Visualforce</strong>
-  </summary>
-  <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-    <ul>
-      <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/visualforce_ls.lua">visualforce_ls</a>
-      </li>
-    </ul>
-    <p>
-      <!-- VERIFY: upstream URL for Visualforce -->
-    </p>
-    <!-- VERIFY: install command for Visualforce -->
-  </blockquote>
-</details>
-<details>
-<summary style="font-size: 1.4em; font-weight: bold; padding: 15px; background: #667eea; color: white; border-radius: 10px; cursor: pointer; margin: 10px 0; display: flex; align-items: center; gap: 8px;">
     <strong>vtsls</strong>
   </summary>
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
@@ -8340,7 +8212,7 @@ git clone https://github.com/kristoff-it/ziggy.git && cd ziggy && zig build -Dop
 ```
 
 </div>
-        <a href="https://github.com/qompassai/diver/blob/main/lsp/ziggyschema_ls.lua">ziggyschema_ls</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lsp/ziggy_schema_ls.lua">ziggy_schema_ls</a>
        <p>
       <a href="https://ziggy-lang.io/documentation/ziggy-lsp/">Ziggy LSP Reference</a>
     </p>

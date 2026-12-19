@@ -13,13 +13,13 @@ vim.opt.runtimepath:prepend(bundle)
 local failures = 0
 local count = 0
 local function check(value, label)
-    count = count + 1
-    if value then
-        print('PASS: ' .. label)
-    else
-        print('FAIL: ' .. label)
-        failures = failures + 1
-    end
+	count = count + 1
+	if value then
+		print('PASS: ' .. label)
+	else
+		print('FAIL: ' .. label)
+		failures = failures + 1
+	end
 end
 
 vim.notify = function(_, _) end
@@ -27,8 +27,8 @@ vim.notify = function(_, _) end
 local ok, mask = pcall(require, 'security.mask')
 check(ok and mask ~= nil, 'require(security.mask) loads')
 if not ok then
-    print(('mask: %d checks, %d failures'):format(count, failures))
-    os.exit(1)
+	print(('mask: %d checks, %d failures'):format(count, failures))
+	os.exit(1)
 end
 
 mask.setup()
@@ -40,10 +40,10 @@ check(NS ~= nil, 'mask namespace created on setup')
 local buf = api.nvim_create_buf(false, true)
 api.nvim_buf_set_name(buf, '/tmp/test-mask/.env')
 api.nvim_buf_set_lines(buf, 0, -1, false, {
-    'API_KEY=supersecret123',
-    'DATABASE_URL=postgres://user:pass@host/db',
-    '# just a comment',
-    'PLAIN=hello',
+	'API_KEY=supersecret123',
+	'DATABASE_URL=postgres://user:pass@host/db',
+	'# just a comment',
+	'PLAIN=hello',
 })
 api.nvim_set_current_buf(buf)
 local before = api.nvim_buf_get_lines(buf, 0, -1, false)
@@ -58,7 +58,7 @@ check(#marks >= 2, ('secret values overlaid (%d extmarks)'):format(#marks))
 local after = api.nvim_buf_get_lines(buf, 0, -1, false)
 local same = #before == #after
 for i = 1, #before do
-    same = same and before[i] == after[i]
+	same = same and before[i] == after[i]
 end
 check(same, 'buffer text unchanged by masking (screen-only)')
 check(after[1] == 'API_KEY=supersecret123', 'secret still in buffer (honest model: mask hides, not redacts)')
@@ -83,7 +83,7 @@ api.nvim_buf_delete(buf2, { force = true })
 local buf3 = api.nvim_create_buf(false, true)
 api.nvim_buf_set_name(buf3, '/tmp/test-mask/config.json')
 api.nvim_buf_set_lines(buf3, 0, -1, false, {
-    '{ "api_key": "shhh", "name": "visible" }',
+	'{ "api_key": "shhh", "name": "visible" }',
 })
 mask.toggle(buf3)
 local marks3 = api.nvim_buf_get_extmarks(buf3, NS, 0, -1, { details = true })
@@ -91,14 +91,14 @@ check(#marks3 >= 1, 'JSON secret value overlaid')
 -- The overlay must not cover the "name" value: check extmark columns.
 local covers_name = false
 for _, m in ipairs(marks3) do
-    local row, col, det = m[2], m[3], m[4]
-    if row == 0 and det and det.end_col then
-        local line = '{ "api_key": "shhh", "name": "visible" }'
-        local covered = line:sub(col + 1, det.end_col)
-        if covered:find('visible') then
-            covers_name = true
-        end
-    end
+	local row, col, det = m[2], m[3], m[4]
+	if row == 0 and det and det.end_col then
+		local line = '{ "api_key": "shhh", "name": "visible" }'
+		local covered = line:sub(col + 1, det.end_col)
+		if covered:find('visible') then
+			covers_name = true
+		end
+	end
 end
 check(not covers_name, 'non-secret JSON value not covered')
 api.nvim_buf_delete(buf3, { force = true })

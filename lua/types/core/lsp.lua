@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/types/core/lsp.lua
+-- Qompass AI Diver Core LSP
 --- Core LSP option types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
 --- (type annotations) for the lua-language-server type checker, so the editor can offer completions and catch
 --- mistakes while you edit. Think of it as the answer key the teacher uses, not a lesson.
 ---@module 'types.core.lsp'
--- /qompassai/Diver/lua/types/core/lsp.lua
--- Qompass AI Diver Core LSP
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -- --------------------------------------------------
 ---@meta
 ---@alias HlsMode
@@ -119,22 +118,6 @@
 ---@field ansible.completion.provideModuleOptions?         boolean
 ---@field ansible.completion.provideModuleParameters?      boolean
 ---@field ansible.completion.provideRedirectModules?       boolean
----@field apex.enable_completion_statistics?               boolean
----@field apex.enable_semantic_errors?                     boolean
----@field apex.diagnostics?                                table
----@field apex.diagnostics.severity?                       'all'|'warning'|'error'
----@field apex.diagnostics.enableSemantic?                 boolean
----@field apex.restartBehavior?                            'prompt'|'restart'|'reset'
----@field apex.jvm?                                        table
----@field apex.jvm.maxHeap?                                string
----@field apex.jvm.debugInternalErrors?                    boolean
----@field apex.jvm.debugSemanticErrors?                    boolean
----@field apex.jvm.completionStatistics?                   boolean
----@field apex.jvm.disableLwcTypeGeneration?               boolean
----@field apex_ls.apexJarPath?                             string
----@field apex_ls.javaHome?                                string
----@field apex_ls.enableSObjectRefreshOnStartup?           boolean
----@field apex_ls.projectRootMarkers?                      string[]
 ---@field basedpyright.analysis.stubPath?                  string
 ---@field basedpyright.analysis.typeshedPaths?             string[]
 ---@field basedpyright.analysis.autoFormatStrings?         boolean

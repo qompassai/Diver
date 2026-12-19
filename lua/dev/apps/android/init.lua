@@ -1,5 +1,7 @@
+-- /qompassai/Diver/lua/dev/apps/android/init.lua
+-- Qompass AI Diver Init
+---@module 'dev.apps.android'
 -- /qompassai/lua/dev/apps/android/init.lua
--- Qompass AI Init
 local M = {}
 M.actions = require('dev.apps.android.actions')
 M.bsp = require('dev.apps.android.bsp')
@@ -18,7 +20,7 @@ M.util = require('dev.apps.android.util')
 M.run_action_by_id = M.actions.run_action_by_id
 
 function M.setup()
-    M.commands.setup()
+	M.commands.setup()
 end
 
 M.show_menu = M.actions.show_menu

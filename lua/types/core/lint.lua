@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/types/core/lint.lua
 -- Qompass AI Diver Native Linter Types
+---@module 'types.core.lint'
 ---@meta
 
 ---@class LintContext

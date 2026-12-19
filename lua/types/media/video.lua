@@ -1,5 +1,7 @@
+-- /qompassai/Diver/lua/types/media/video.lua
+-- Qompass AI Diver Media Video Types Config
+---@module 'types.media.video'
 -- /home/phaedrus/.config/nvim/lua/types/utils/media/video.lua
--- Qompass AI Media Video Types Config
 ---@version JIT
 ---@meta
 ---@class media.FT_Bitmap

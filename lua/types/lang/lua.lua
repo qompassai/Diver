@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/types/lang/lua.lua
 -- Qompass AI Diver Lua Lang Types
+---@module 'types.lang.lua'
 ---@meta
 ---@class Lua.Module
 ---@field lua_cmp                                          fun(): table
@@ -11,7 +12,6 @@
 ---@field lua_version?                                     fun(): string, string
 ---@class Lua.Globals
 ---@field lazydev_enabled?                                 boolean
----@field use_blink_cmp?                                   boolean
 ---@type Lua.Module
 ---@alias luarocks.arch
 ---| 'aarch64'

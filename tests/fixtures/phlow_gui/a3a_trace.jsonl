@@ -1,0 +1,5 @@
+{"action":{"action_type":"drag","end_coordinate":[500.0,273.0],"start_coordinate":[500.0,930.0]},"gen_s":2.85,"predicate_satisfied":false,"step":1,"summary":"Open the app drawer by swiping up from the bottom of the screen to locate the Calculator app."}
+{"action":{"action_type":"scroll","direction":"down"},"gen_s":1.61,"predicate_satisfied":false,"step":2,"summary":"Scroll down in the app drawer to locate the Calculator app."}
+{"action":{"action_type":"scroll","direction":"down"},"gen_s":1.65,"predicate_satisfied":false,"step":3,"summary":"Scroll down in the app drawer to find the Calculator app."}
+{"action":{"action_type":"scroll","direction":"down"},"gen_s":1.46,"predicate_satisfied":false,"step":4,"summary":"Scroll down in the app drawer to find the Calculator app."}
+{"action":{"action_type":"scroll","direction":"down"},"gen_s":1.36,"loop_broken":{"at_step":5,"pattern":"scroll:down","rule":"identical_streak"},"predicate_satisfied":false,"step":5,"summary":"Scroll down in the app drawer to find the Calculator app."}

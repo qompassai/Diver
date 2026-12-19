@@ -1,4 +1,6 @@
 #!/usr/bin/env lua5.1, JIT
+-- /qompassai/Diver/lua/types/nvim.lua
+-- Qompass AI Diver Nvim Types
 --- Neovim API type extensions — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
@@ -15,9 +17,6 @@
 --- vim.diagnostic, vim.fs functions, or vim.pack.Spec — those are native, complete, and generated from source.
 --- Redefining them would silently union (not override) field types, creating confusing A|B hovers.
 ---@module 'types.nvim'
--- /qompassai/Diver/lua/types/nvim.lua
--- Qompass AI Diver Nvim Types
--- Copyright (C) 2025 Qompass AI, All rights reserved
 ------------------------------------------------------
 ---@meta
 
@@ -114,7 +113,6 @@ function _G.gh(repo, opts) end
 ---@field table_mode_separator? string
 ---@field table_mode_syntax? integer
 ---@field table_mode_update_time? integer
----@field use_blink_cmp? boolean
 ---@field vim_markdown_folding_disabled? integer
 ---@field vim_markdown_follow_anchor? integer
 ---@field vim_markdown_frontmatter? integer

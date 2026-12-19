@@ -2,27 +2,28 @@
 -- Qompass AI Diver Ada LSP Config
 -- Copyright (C) 2025 Qompass AI, All rights reserved
 -- --------------------------------------------------
+---@type vim.lsp.Config
 return {
-    cmd = {
-        'ada_language_server',
-    },
-    filetypes = {
-        'ada',
-    },
-    root_markers = {
-        '*.adc',
-        'alire.toml',
-        '.git',
-        '*.gpr',
-        'Makefile',
-    },
-    settings = {
-        ada = {
-            projectFile = 'project.gpr',
-            scenarioVariables = {
-                Mode = 'debug',
-                Target = 'native',
-            },
-        },
-    },
+	cmd = {
+		'ada_language_server',
+	},
+	filetypes = {
+		'ada',
+	},
+	root_markers = {
+		'*.adc',
+		'alire.toml',
+		'.git',
+		'*.gpr',
+		'Makefile',
+	},
+	settings = {
+		ada = {
+			projectFile = 'project.gpr',
+			scenarioVariables = {
+				Mode = 'debug',
+				Target = 'native',
+			},
+		},
+	},
 }

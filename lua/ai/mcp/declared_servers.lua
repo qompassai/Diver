@@ -20,19 +20,19 @@
 return {
     {
         name = 'bloch',
-        command = '/home/phaedrus/.cargo/bin/bloch',
+        command = '/opt/bloch/bin/bloch',
         args = { 'serve' },
         enabled = true,
     },
     {
         name = 'broadside',
-        command = '/home/phaedrus/.cargo/bin/broadside-mcp',
+        command = '/opt/broadside/bin/broadside-mcp',
         args = {},
         enabled = true,
     },
     {
         name = 'eigenstyle',
-        command = '/home/phaedrus/.local/share/pax/mcpb-stage-1.0/eigenstyle/eigenstyle',
+        command = '/opt/eigenstyle/bin/eigenstyle',
         args = {},
         enabled = true,
     },
@@ -61,7 +61,7 @@ return {
         -- tools). The full catalog is 192 tools at the D-1355
         -- census. No credentials required.
         name = 'fathom',
-        command = '/home/phaedrus/.GH/Qompass/fathom/target/release/fathom',
+        command = '/opt/fathom/bin/fathom',
         args = { 'serve', '--profile', 'full' },
         enabled = true,
     },
@@ -79,14 +79,20 @@ return {
         enabled = true,
     },
     {
+        name = 'gunsmith',
+        command = '/opt/gunsmith/bin/gunsmith',
+        args = { 'serve' },
+        enabled = true,
+    },
+    {
         name = 'lumen',
-        command = '/home/phaedrus/.local/bin/lumen',
+        command = '/opt/lumen/bin/lumen',
         args = {},
         enabled = true,
     },
     {
         name = 'lupin',
-        command = '/home/phaedrus/.local/share/pax/mcpb-stage-1.0/lupin/lupin',
+        command = '/opt/lupin/bin/lupin',
         args = {},
         enabled = true,
     },
@@ -113,7 +119,7 @@ return {
     },
     {
         name = 'phaedrus',
-        command = '/home/phaedrus/.cargo/bin/phaedrus',
+        command = '/opt/phaedrus/bin/phaedrus',
         args = {},
         enabled = true,
     },
@@ -125,7 +131,7 @@ return {
         -- gate itself is configured in ~/.config/phlow/config.toml,
         -- not here. No credentials required.
         name = 'phlow',
-        command = '/home/phaedrus/.local/bin/phlow',
+        command = '/opt/phlow/bin/phlow',
         args = { 'serve' },
         enabled = true,
     },
@@ -161,14 +167,14 @@ return {
     },
     {
         name = 'slipway',
-        command = '/home/phaedrus/.local/share/pax/mcpb-stage-1.0/slipway/slipway',
-        args = { '--config', '/home/phaedrus/.local/share/pax/mcpb-stage-1.0/slipway/config.toml' },
+        command = '/opt/slipway/bin/slipway',
+        args = { '--config', '/opt/slipway/config/config.toml' },
         enabled = true,
     },
     {
         name = 'theodolite',
-        command = '/home/phaedrus/.local/bin/theodolite',
-        args = { '--config', '/home/phaedrus/.local/share/theodolite/bridge.toml' },
+        command = '/opt/theodolite/bin/theodolite',
+        args = { '--config', '/home/phaedrus/.work/toolchains/theodolite/bridge.toml' },
         enabled = true,
     },
     {

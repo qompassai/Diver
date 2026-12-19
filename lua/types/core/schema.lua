@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/types/core/schema.lua
 -- Qompass AI Diver Schema Types
+---@module 'types.core.schema'
 ---@meta
 ---@class vim.Schema
 ---@field catalog?                   table

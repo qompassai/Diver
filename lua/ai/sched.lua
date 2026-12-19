@@ -1,6 +1,7 @@
 -- /qompassai/Diver/lua/ai/sched.lua
+-- Qompass AI Diver Ai Sched
+---@module 'ai.sched'
 -- Control-first request pump shared by the ai/ socket servers (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved.
 -- ----------------------------------------
 --
 -- Plain words: the herd/debugbridge socket servers used to serve
@@ -43,37 +44,37 @@ AiSched.__index = AiSched
 ---@param self AiSched
 ---@param item AiSchedItem
 local function serve(self, item)
-    local ok, err = pcall(self.handle, item.client, item.state, item.line)
-    if not ok then
-        local msg = 'ai.sched: handler error: ' .. tostring(err)
-        vim.notify(msg, vim.log.levels.ERROR)
-    end
+	local ok, err = pcall(self.handle, item.client, item.state, item.line)
+	if not ok then
+		local msg = 'ai.sched: handler error: ' .. tostring(err)
+		vim.notify(msg, vim.log.levels.ERROR)
+	end
 end
 
 ---Ask the main loop for one more pump turn, unless one is already
 ---waiting. Chained through vim.schedule, never real recursion.
 ---@param self AiSched
 local function kick(self)
-    if self.scheduled then
-        return
-    end
-    self.scheduled = true
-    vim.schedule(function()
-        self.scheduled = false
-        -- Control first: drain every waiting control request, then
-        -- serve exactly one bulk request and yield. Serving one bulk
-        -- item per turn lets newly arrived control requests jump ahead
-        -- of the bulk backlog instead of waiting behind it.
-        while #self.control > 0 do
-            serve(self, table.remove(self.control, 1))
-        end
-        if #self.bulk > 0 then
-            serve(self, table.remove(self.bulk, 1))
-        end
-        if #self.control > 0 or #self.bulk > 0 then
-            kick(self)
-        end
-    end)
+	if self.scheduled then
+		return
+	end
+	self.scheduled = true
+	vim.schedule(function()
+		self.scheduled = false
+		-- Control first: drain every waiting control request, then
+		-- serve exactly one bulk request and yield. Serving one bulk
+		-- item per turn lets newly arrived control requests jump ahead
+		-- of the bulk backlog instead of waiting behind it.
+		while #self.control > 0 do
+			serve(self, table.remove(self.control, 1))
+		end
+		if #self.bulk > 0 then
+			serve(self, table.remove(self.bulk, 1))
+		end
+		if #self.control > 0 or #self.bulk > 0 then
+			kick(self)
+		end
+	end)
 end
 
 ---Create a control-first pump. classify maps one framed request line
@@ -85,15 +86,15 @@ end
 ---@param handle fun(client: uv.uv_pipe_t, state: table, line: string)
 ---@return AiSched
 function M.new(classify, handle)
-    assert(type(classify) == 'function', 'classify must be a function')
-    assert(type(handle) == 'function', 'handle must be a function')
-    return setmetatable({
-        bulk = {},
-        classify = classify,
-        control = {},
-        handle = handle,
-        scheduled = false,
-    }, AiSched)
+	assert(type(classify) == 'function', 'classify must be a function')
+	assert(type(handle) == 'function', 'handle must be a function')
+	return setmetatable({
+		bulk = {},
+		classify = classify,
+		control = {},
+		handle = handle,
+		scheduled = false,
+	}, AiSched)
 end
 
 ---Queue one framed request line for a future pump turn. Returns
@@ -104,17 +105,17 @@ end
 ---@param line string
 ---@return boolean accepted
 function AiSched:enqueue(client, state, line)
-    assert(type(line) == 'string', 'line must be a string')
-    if #self.control + #self.bulk >= PENDING_COUNT_MAX then
-        return false
-    end
-    local queue = self.control
-    if self.classify(line) == 'bulk' then
-        queue = self.bulk
-    end
-    queue[#queue + 1] = { client = client, state = state, line = line }
-    kick(self)
-    return true
+	assert(type(line) == 'string', 'line must be a string')
+	if #self.control + #self.bulk >= PENDING_COUNT_MAX then
+		return false
+	end
+	local queue = self.control
+	if self.classify(line) == 'bulk' then
+		queue = self.bulk
+	end
+	queue[#queue + 1] = { client = client, state = state, line = line }
+	kick(self)
+	return true
 end
 
 return M

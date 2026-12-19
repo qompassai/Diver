@@ -1,9 +1,11 @@
 #!/usr/bin/env lua5.1, JIT
 -- /qompassai/Diver/lua/types/init.lua
 -- Qompass AI Diver Types
+---@module 'types'
+-- Require order in this file is load order, not alphabetical (S-11 exception):
+-- the sequence is semantic composition order; do not sort it.
 local M = {} ---@version JIT
 require('types.core.autocmds')
-require('types.core.cmp')
 require('types.core.fixer')
 require('types.core.lazy')
 require('types.core.lint')
@@ -13,7 +15,6 @@ require('types.core.quickfix')
 require('types.core.schema')
 require('types.core.tree')
 require('types.lang.c')
-require('types.lang.cmp')
 require('types.lang.cpp')
 require('types.lang.lua')
 require('types.lang.python')

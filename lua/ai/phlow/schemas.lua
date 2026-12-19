@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/phlow/schemas.lua
+-- /qompassai/Diver/lua/ai/phlow/schemas.lua
+-- Qompass AI Diver Ai Phlow Schemas
 -- Versioned Phlow API schemas: command names, required params, event names.
 --
 -- Plain words: this is the menu of everything Diver is allowed to ask
@@ -11,13 +12,13 @@ local M = {}
 
 ---Command name constants (API v1).
 M.CMD = {
-    APPROVAL_REQUEST = 'approval.request',
-    ARTIFACT_GET = 'artifact.get',
-    DEBUG_EVENT = 'debug.event',
-    DEBUG_START = 'debug.start',
-    SESSION_START = 'session.start',
-    SESSION_STOP = 'session.stop',
-    WORKFLOW_SUBMIT = 'workflow.submit',
+	APPROVAL_REQUEST = 'approval.request',
+	ARTIFACT_GET = 'artifact.get',
+	DEBUG_EVENT = 'debug.event',
+	DEBUG_START = 'debug.start',
+	SESSION_START = 'session.start',
+	SESSION_STOP = 'session.stop',
+	WORKFLOW_SUBMIT = 'workflow.submit',
 }
 
 ---@class PhlowCommandSchema
@@ -26,26 +27,26 @@ M.CMD = {
 ---Validation table: command name -> schema. Mirrors schemas/commands.
 ---@type table<string, PhlowCommandSchema>
 M.COMMANDS = {
-    ['approval.request'] = { required = { 'session_id', 'prompt' } },
-    ['artifact.get'] = { required = { 'session_id', 'name' } },
-    ['debug.event'] = { required = { 'session_id', 'event' } },
-    ['debug.start'] = { required = { 'session_id' } },
-    ['session.start'] = { required = { 'task' } },
-    ['session.stop'] = { required = { 'session_id' } },
-    ['workflow.submit'] = { required = { 'workflow' } },
+	['approval.request'] = { required = { 'session_id', 'prompt' } },
+	['artifact.get'] = { required = { 'session_id', 'name' } },
+	['debug.event'] = { required = { 'session_id', 'event' } },
+	['debug.start'] = { required = { 'session_id' } },
+	['session.start'] = { required = { 'task' } },
+	['session.stop'] = { required = { 'session_id' } },
+	['workflow.submit'] = { required = { 'workflow' } },
 }
 
 ---Event name constants (API v1). Mirrors schemas/events.
 M.EVENT = {
-    APPROVAL_REQUESTED = 'approval.requested',
-    APPROVAL_RESOLVED = 'approval.resolved',
-    ARTIFACT_READY = 'artifact.ready',
-    DEBUG_EVENT = 'debug.event',
-    ERROR = 'error',
-    SESSION_OUTPUT = 'session.output',
-    SESSION_STARTED = 'session.started',
-    SESSION_STOPPED = 'session.stopped',
-    WORKFLOW_COMPLETED = 'workflow.completed',
+	APPROVAL_REQUESTED = 'approval.requested',
+	APPROVAL_RESOLVED = 'approval.resolved',
+	ARTIFACT_READY = 'artifact.ready',
+	DEBUG_EVENT = 'debug.event',
+	ERROR = 'error',
+	SESSION_OUTPUT = 'session.output',
+	SESSION_STARTED = 'session.started',
+	SESSION_STOPPED = 'session.stopped',
+	WORKFLOW_COMPLETED = 'workflow.completed',
 }
 
 ---Check a command's params against its schema, before sending.
@@ -54,20 +55,20 @@ M.EVENT = {
 ---@return boolean ok
 ---@return string? err
 function M.validate(cmd, params)
-    assert(type(cmd) == 'string', 'cmd must be a string')
-    local schema = M.COMMANDS[cmd]
-    if schema == nil then
-        return false, 'unknown command: ' .. cmd
-    end
-    if type(params) ~= 'table' then
-        return false, 'params must be a table for command: ' .. cmd
-    end
-    for _, name in ipairs(schema.required) do
-        if params[name] == nil then
-            return false, 'missing required param "' .. name .. '" for command: ' .. cmd
-        end
-    end
-    return true, nil
+	assert(type(cmd) == 'string', 'cmd must be a string')
+	local schema = M.COMMANDS[cmd]
+	if schema == nil then
+		return false, 'unknown command: ' .. cmd
+	end
+	if type(params) ~= 'table' then
+		return false, 'params must be a table for command: ' .. cmd
+	end
+	for _, name in ipairs(schema.required) do
+		if params[name] == nil then
+			return false, 'missing required param "' .. name .. '" for command: ' .. cmd
+		end
+	end
+	return true, nil
 end
 
 return M

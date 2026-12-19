@@ -11,15 +11,15 @@ local M = {}
 --- Phase 1 (early): buffer-local options and global variables.
 --- Safe to call once per session; idempotent.
 function M.setup_early()
-    require('utils.options.buffer').setup()
-    require('utils.options.globals').setup()
+	require('utils.options.buffer').setup()
+	require('utils.options.globals').setup()
 end
 
 --- Phase 2 (late): global options and window-local options.
 --- Safe to call once per session; idempotent.
 function M.setup_late()
-    require('utils.options.global').setup()
-    require('utils.options.window').setup()
+	require('utils.options.global').setup()
+	require('utils.options.window').setup()
 end
 
 return M

@@ -4,19 +4,19 @@
 -- cargo install glasgow
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'glasgow',
-    },
-    filetypes = {
-        'wgsl',
-    },
-    root_markers = {
-        'Cargo.toml',
-        '.git',
-        'package.json',
-        'package.jsonc',
-        'pnpm-lock.yaml',
-        'yarn.lock',
-    },
-    settings = {},
+	cmd = { ---@type string[]
+		'glasgow',
+	},
+	filetypes = {
+		'wgsl',
+	},
+	root_markers = {
+		'Cargo.toml',
+		'.git',
+		'package.json',
+		'package.jsonc',
+		'pnpm-lock.yaml',
+		'yarn.lock',
+	},
+	settings = {},
 }

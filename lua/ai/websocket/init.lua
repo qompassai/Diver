@@ -1,4 +1,5 @@
--- /qompassai/Diver/lua/websocket/init.lua
+-- /qompassai/Diver/lua/ai/websocket/init.lua
+-- Qompass AI Diver Ai Websocket
 -- Native WebSocket for Neovim (no FFI, no external plugin).
 --
 -- Plain words: this is the front door of the native WebSocket
@@ -15,15 +16,15 @@ local M = {}
 ---Initialize the websocket modules. Safe to call more than once.
 ---@param opts? WebsocketSetupOpts
 function M.setup(opts)
-    opts = opts or {}
-    assert(type(opts) == 'table', 'opts must be a table')
-    if opts.random_seed ~= nil then
-        assert(type(opts.random_seed) == 'number', 'random_seed must be a number')
-        math.randomseed(opts.random_seed)
-    else
-        math.randomseed(vim.uv.hrtime())
-    end
-    M._setup_done = true
+	opts = opts or {}
+	assert(type(opts) == 'table', 'opts must be a table')
+	if opts.random_seed ~= nil then
+		assert(type(opts.random_seed) == 'number', 'random_seed must be a number')
+		math.randomseed(opts.random_seed)
+	else
+		math.randomseed(vim.uv.hrtime())
+	end
+	M._setup_done = true
 end
 
 return M

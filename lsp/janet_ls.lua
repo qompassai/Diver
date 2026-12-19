@@ -2,16 +2,16 @@
 -- Qompass AI Diver Janet LSP Spec
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'janet-lsp',
-        '--stdio',
-    },
-    filetypes = {
-        'janet',
-    },
-    root_markers = {
-        'project.janet',
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'janet-lsp',
+		'--stdio',
+	},
+	filetypes = {
+		'janet',
+	},
+	root_markers = {
+		'project.janet',
+		'.git',
+	},
+	settings = {},
 }

@@ -1,13 +1,12 @@
 #!/usr/bin/env lua
+-- /qompassai/Diver/lua/types/lang/python.lua
+-- Qompass AI Diver Python Lang Types
 --- Python language option types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
 --- (type annotations) for the lua-language-server type checker, so the editor can offer completions and catch
 --- mistakes while you edit. Think of it as the answer key the teacher uses, not a lesson.
 ---@module 'types.lang.python'
--- /qompassai/Diver/lua/types/lang/python.lua
--- Qompass AI Diver Python Lang Types
--- Copyright (C) 2025 Qompass AI, All rights reserved
 ------------------------------------------------------
 ---@meta
 ---@class Python.Module

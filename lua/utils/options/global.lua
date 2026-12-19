@@ -27,17 +27,17 @@ local M = {}
 --- Neovim's own defaults, written out so nothing is implicit.
 function M.setup()
 	o.aleph = 224
-	o.allowrevins = true          -- custom
-	o.ambiwidth = 'single'        -- custom
+	o.allowrevins = true -- custom
+	o.ambiwidth = 'single' -- custom
 	o.arabicshape = true
-	o.autochdir = true            -- custom
-	o.autocompletedelay = 0       -- custom
-	o.autocompletetimeout = 80    -- custom
-	o.autowrite = true            -- custom
-	o.autowriteall = true         -- custom
-	o.background = 'dark'         -- custom
+	o.autochdir = true -- custom
+	o.autocompletedelay = 0 -- custom
+	o.autocompletetimeout = 80 -- custom
+	o.autowrite = true -- custom
+	o.autowriteall = true -- custom
+	o.background = 'dark' -- custom
 	o.backspace = 'indent,eol,start' -- custom
-	o.backup = false              -- custom
+	o.backup = false -- custom
 	o.backupext = '~'
 	o.backupskip = '/tmp/*'
 	o.belloff = 'all'
@@ -50,14 +50,14 @@ function M.setup()
 	o.charconvert = ''
 	o.chistory = 10
 	o.clipboard = 'unnamedplus' -- custom
-	o.cmdheight = 0          -- custom: hidden, floating cmdline used instead
+	o.cmdheight = 0 -- custom: hidden, floating cmdline used instead
 	o.cmdwinheight = 7
 	o.compatible = false
 	o.completeitemalign = 'abbr,kind,menu' -- custom
-	o.completetimeout = 150             -- custom
-	o.confirm = true                    -- custom
+	o.completetimeout = 150 -- custom
+	o.confirm = true -- custom
 	o.cpoptions = 'aABceFs_'
-	o.debug = 'msg'                     -- custom
+	o.debug = 'msg' -- custom
 	o.delcombine = false
 	o.diffexpr = ''
 	o.diffopt = 'internal,filler,closeoff,algorithm:histogram,indent-heuristic,linematch:60' -- custom
@@ -71,9 +71,9 @@ function M.setup()
 	o.errorbells = false -- custom
 	o.errorfile = 'errors.err'
 	o.eventignore = ''
-	o.exrc = true                          -- custom
+	o.exrc = true -- custom
 	o.fileencodings = 'ucs-bom,utf-8,default' -- custom
-	o.fileformats = 'unix,dos,mac'         -- custom
+	o.fileformats = 'unix,dos,mac' -- custom
 	o.fileignorecase = false
 	o.foldclose = ''
 	o.foldlevelstart = -1
@@ -102,30 +102,30 @@ function M.setup()
 	o.hkmap = false
 	o.hkmapp = false
 	o.hlsearch = true -- custom
-	o.icon = false   -- custom
+	o.icon = false -- custom
 	o.iconstring = ''
 	o.ignorecase = true -- custom
 	o.imcmdline = false
 	o.imdisable = false
 	o.inccommand = 'split' -- custom
-	o.incsearch = true  -- custom
+	o.incsearch = true -- custom
 	o.insertmode = false
 	o.isfname = '@,48-57,/,.,-,_,+,,,#,$,%,~,='
 	o.isident = '@,48-57,_,192-255'
 	o.isprint = '@,161-255' -- custom
-	o.joinspaces = true  -- custom
+	o.joinspaces = true -- custom
 	o.jumpoptions = 'clean' -- custom
 	o.keymodel = ''
 	o.langmap = ''
 	o.langmenu = ''
 	o.langnoremap = true -- custom
 	o.langremap = false -- custom
-	o.laststatus = 3  -- custom
+	o.laststatus = 3 -- custom
 	o.lazyredraw = true -- custom
-	o.linespace = 0   -- custom
-	o.magic = true    -- custom
+	o.linespace = 0 -- custom
+	o.magic = true -- custom
 	o.makeef = ''
-	o.matchtime = 2   -- custom
+	o.matchtime = 2 -- custom
 	o.maxcombine = 6
 	o.maxfuncdepth = 100
 	o.maxmapdepth = 1000
@@ -179,11 +179,11 @@ function M.setup()
 	o.sessionoptions = 'curdir,folds,help,tabpages,terminal,winsize' -- custom
 	o.shada = "!,'100,<50,s10,h,r/tmp/,r/private/"
 	o.shadafile = ''
-	o.shellcmdflag = '-c'  -- custom
+	o.shellcmdflag = '-c' -- custom
 	o.shellpipe = '2>&1| tee' -- custom
-	o.shellquote = ''      -- custom
+	o.shellquote = '' -- custom
 	o.shellredir = '>%s 2>&1' -- custom
-	o.shellslash = true    -- custom
+	o.shellslash = true -- custom
 	o.shelltemp = false
 	o.shellxescape = ''
 	o.shellxquote = '' -- custom
@@ -193,15 +193,15 @@ function M.setup()
 	o.showcmdloc = 'last'
 	o.showfulltag = false
 	o.showmatch = false
-	o.showmode = false   -- custom
-	o.showtabline = 2    -- custom
-	o.sidescroll = 1     -- custom
-	o.smartcase = true   -- custom
-	o.smarttab = true    -- custom
+	o.showmode = false -- custom
+	o.showtabline = 2 -- custom
+	o.sidescroll = 1 -- custom
+	o.smartcase = true -- custom
+	o.smarttab = true -- custom
 	o.spellsuggest = 'best'
-	o.splitbelow = true  -- custom
+	o.splitbelow = true -- custom
 	o.splitkeep = 'cursor'
-	o.splitright = true  -- custom
+	o.splitright = true -- custom
 	o.startofline = false -- custom
 	o.suffixes = '.bak,~,.o,.h,.info,.swp,.obj'
 	o.switchbuf = 'uselast' -- custom
@@ -221,13 +221,13 @@ function M.setup()
 	o.tildeop = false
 	o.timeout = true -- custom
 	o.timeoutlen = 300 -- custom
-	o.title = true  -- custom
+	o.title = true -- custom
 	o.titlelen = 85
 	o.titleold = ''
 	o.titlestring = ''
 	o.ttimeout = true
-	o.ttimeoutlen = 10                         -- custom
-	o.ttyfast = true                           -- custom
+	o.ttimeoutlen = 10 -- custom
+	o.ttyfast = true -- custom
 	o.undodir = vim.fn.stdpath('data') .. '/undo' -- custom
 	o.undoreload = 10000
 	o.updatecount = 200
@@ -242,7 +242,7 @@ function M.setup()
 	o.wildcharm = 0
 	o.wildignore = '*.a' -- custom
 	o.wildignorecase = true -- custom
-	o.wildmenu = true    -- custom
+	o.wildmenu = true -- custom
 	o.wildmode = 'noselect' -- custom
 	o.wildoptions = 'pum,tagfile'
 	o.winaltkeys = 'menu'
@@ -263,11 +263,11 @@ function M.setup()
 	-- local side lives in buffer.lua / window.lua, these lines restore the
 	-- global side so buffers/windows opened later inherit init.lua's choice.
 	-- (go.expandtab is covered by the go_set tail in buffer.lua.)
-	vim.go.autocomplete = false                     -- custom
-	vim.go.autoread = true                          -- custom
+	vim.go.autocomplete = false -- custom
+	vim.go.autoread = true -- custom
 	vim.go.completeopt = 'menu,menuone,noselect,fuzzy' -- custom
-	vim.go.scrolloff = 8                            -- custom
-	vim.go.tags = './tags;,tags'                    -- custom
+	vim.go.scrolloff = 8 -- custom
+	vim.go.tags = './tags;,tags' -- custom
 	-- Windows shell: pwsh when available, powershell as fallback.
 	-- Kept conditional exactly as in init.lua; `shell` itself is never
 	-- given a literal outside this branch (see the note at the top).

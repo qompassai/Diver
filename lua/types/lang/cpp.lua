@@ -1,8 +1,8 @@
 #!/usr/bin/env lua
-
 -- /qompassai/Diver/lua/types/lang/cpp.lua
--- Qompass AI CPP Types Config
--- Copyright (C) 2026 Qompass AI, All rights reserved
+-- Qompass AI Diver CPP Types Config
+---@module 'types.lang.cpp'
+
 -- ----------------------------------------
 ---@version 5.1, JIT
 ---@meta

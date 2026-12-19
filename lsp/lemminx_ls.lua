@@ -4,81 +4,91 @@
 -- --------------------------------------------------
 ---@type vim.lsp.Config
 return {
-    cmd = {
-        'lemminx',
-    },
-    filetypes = {
-        'atom',
-        'csproj',
-        'rss',
-        'svg',
-        'xaml',
-        'xml',
-        'xsd',
-        'xsl',
-        'xslt',
-    },
-    root_markers = {
-        'AndroidManifest.xml',
-        'build.gradle',
-        'build.gradle.kts',
-        'build.xml',
-        '*.csproj',
-        'Directory.Build.props',
-        'Directory.Packages.props',
-        '.git',
-        'ivy.xml',
-        'pom.xml',
-        'settings.gradle',
-        '*.sln',
-    },
-    settings = {
-        xml = {
-            capabilities = {
-                formatting = true,
-            },
-            catalogs = {
-                vim.fn.expand('~/.config/lemminx/catalog.xml'),
-            },
-            completion = {
-                autoCloseTags = true,
-            },
-            fileAssociations = {
-                {
-                    pattern = '*.xaml',
-                    systemId = vim.fn.expand('~/.local/share/schemas/xaml/xaml2006.xsd'),
-                },
-                {
-                    pattern = '*.xml',
-                    systemId = 'https://www.w3.org/2001/XMLSchema.xsd',
-                },
-                {
-                    pattern = '*.xsd',
-                    systemId = 'https://www.w3.org/2001/XMLSchema.xsd',
-                },
-            },
-            format = {
-                enabled = true,
-                formatComments = true,
-                joinCDATALines = false,
-                joinCommentLines = false,
-                joinContentLines = false,
-                spaceBeforeEmptyCloseTag = true,
-                splitAttributes = false,
-            },
-            logs = {
-                client = true,
-                file = vim.fn.expand('~/.local/state/lemminx/lemminx.log'),
-            },
-            trace = {
-                server = 'verbose',
-            },
-            useCache = true,
-            validation = {
-                enabled = true,
-                noGrammar = 'hint',
-                schema = true,
-            },
-        },
-    },
+	cmd = {
+		'lemminx',
+	},
+	filetypes = {
+		'atom',
+		'csproj',
+		'rss',
+		'svg',
+		'xaml',
+		'xml',
+		'xsd',
+		'xsl',
+		'xslt',
+	},
+	root_markers = {
+		'AndroidManifest.xml',
+		'build.gradle',
+		'build.gradle.kts',
+		'build.xml',
+		'*.csproj',
+		'Directory.Build.props',
+		'Directory.Packages.props',
+		'.git',
+		'ivy.xml',
+		'pom.xml',
+		'settings.gradle',
+		'*.sln',
+	},
+	settings = {
+		xml = {
+			capabilities = {
+				formatting = true,
+			},
+			catalogs = {
+				vim.fn.expand('~/.config/lemminx/catalog.xml'),
+			},
+			completion = {
+				autoCloseTags = true,
+			},
+			fileAssociations = {
+				{
+					pattern = '*.xaml',
+					systemId = vim.fn.expand('~/.local/share/schemas/xaml/xaml2006.xsd'),
+				},
+				{
+					pattern = '*.xml',
+					systemId = 'https://www.w3.org/2001/XMLSchema.xsd',
+				},
+				{
+					pattern = '*.xsd',
+					systemId = 'https://www.w3.org/2001/XMLSchema.xsd',
+				},
+			},
+			format = {
+				enabled = true,
+				formatComments = true,
+				joinCDATALines = false,
+				joinCommentLines = false,
+				joinContentLines = false,
+				spaceBeforeEmptyCloseTag = true,
+				splitAttributes = false,
+			},
+			logs = {
+				client = true,
+				file = vim.fn.expand('~/.local/state/lemminx/lemminx.log'),
+			},
+			server = {
+				workDir = vim.fn.expand('~/.cache/lemminx'),
+			},
+			trace = {
+				server = 'verbose',
+			},
+			useCache = true,
+			validation = {
+				enabled = true,
+				noGrammar = 'hint',
+				schema = true,
+			},
+		},
+	},
+	on_attach = function(client, bufnr)
+		-- 0.14 Capability framework: live-probed 2026-12-18 advertising
+		-- inlineCompletion; opt this server in per-server. Config on_attach
+		-- runs after core's defensive global default, which stays off
+		-- for unmeasured servers.
+		vim.lsp.inline_completion.enable(true, { bufnr = bufnr })
+	end,
 }

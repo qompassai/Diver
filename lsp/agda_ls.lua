@@ -4,14 +4,14 @@
 -- --------------------------------------------------
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'als',
-    },
-    filetypes = {
-        'agda',
-    },
-    root_markers = {
-        '*.agda_lib',
-        '.git',
-    },
+	cmd = {
+		'als',
+	},
+	filetypes = {
+		'agda',
+	},
+	root_markers = {
+		'*.agda_lib',
+		'.git',
+	},
 }

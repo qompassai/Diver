@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/mcp/init.lua
--- Qompass AI MCP Manager Entry Point (Tiger Style)
+-- Qompass AI Diver MCP Manager Entry Point (Tiger Style)
+---@module 'ai.mcp'
 -- Native MCP (Model Context Protocol) server manager, mcphub.nvim-like,
 -- zero plugins. Requiring this module has no side effects; setup() is
 -- idempotent and spawns nothing -- server processes start lazily on first
@@ -31,18 +32,18 @@ local M = {}
 local setup_done = false
 
 function M.setup()
-    if setup_done then
-        return
-    end
-    setup_done = true
-    require('ai.mcp.commands')
-    local group = vim.api.nvim_create_augroup('diver-mcp', { clear = true })
-    vim.api.nvim_create_autocmd('VimLeavePre', {
-        group = group,
-        callback = function()
-            require('ai.mcp.client').stop_all()
-        end,
-    })
+	if setup_done then
+		return
+	end
+	setup_done = true
+	require('ai.mcp.commands')
+	local group = vim.api.nvim_create_augroup('DiverMcp', { clear = true })
+	vim.api.nvim_create_autocmd('VimLeavePre', {
+		group = group,
+		callback = function()
+			require('ai.mcp.client').stop_all()
+		end,
+	})
 end
 
 return M

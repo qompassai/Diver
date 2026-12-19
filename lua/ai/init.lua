@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/ai/init.lua
--- Qompass AI Agent Protocols Entry Point (Tiger Style)
+-- Qompass AI Diver Agent Protocols Entry Point (Tiger Style)
+---@module 'ai'
 -- Top-level entry for Diver's agent-protocol integrations. Wires the
 -- subprotocol modules into one setup() call. Nothing in this file does
 -- I/O at require-time; each submodule spawns its sessions lazily and
@@ -44,28 +45,42 @@
 --               Agent Context Protocol: the markdown knowledge convention
 --               (agent/commands, agent/patterns, ...) an agent reads.
 --               No wire protocol, no RPC, no process.
+--   ai/agents.lua
+--               The harness section: pick, launch, and configure the
+--               agent harness CLIs (Claude Code, Codex, OpenCode,
+--               OpenShell) from inside Neovim -- :AiAgent* commands,
+--               <Leader>a keys, per-harness presence checks. A terminal
+--               launcher and config signpost, not a protocol; ACP
+--               above remains the in-editor session surface.
 
 local M = {}
 
 ---@param opts? table Reserved for future options; currently unused.
 function M.setup(opts)
-    assert(opts == nil or type(opts) == 'table', 'ai.setup expects a table or nil')
+	assert(opts == nil or type(opts) == 'table', 'ai.setup expects a table or nil')
 
-    require('ai.herd.personas').setup()
-    require('ai.acp').setup()
-    require('ai.a2a').setup()
-    require('ai.a2a.orchestrator').setup()
-    require('ai.agx').setup()
-    require('ai.rose').setup()
-    require('ai.mcp').setup()
-    require('ai.builder').setup()
-    require('ai.media').setup()
-    require('ai.herd').setup()
-    require('ai.debugbridge').setup()
-    require('ai.dataaccess').setup()
-    require('ai.recon').setup()
-    require('ai.huggingface').setup()
-    require('salesforce.mcp').setup()
+	require('ai.herd.personas').setup()
+	require('ai.acp').setup()
+	require('ai.agents').setup()
+	require('ai.a2a').setup()
+	require('ai.a2a.orchestrator').setup()
+	require('ai.agx').setup()
+	require('ai.rose').setup()
+	require('ai.mcp').setup()
+	require('ai.builder').setup()
+	require('ai.media').setup()
+	require('ai.herd').setup()
+	require('ai.debugbridge').setup()
+	require('ai.dataaccess').setup()
+	require('ai.recon').setup()
+	require('ai.huggingface').setup()
+	-- Agent harness: deny-all by default. The documented one-line opt-in
+	-- example ships beside it (lua/ai/harness/policy_example.lua) and is
+	-- never enabled implicitly.
+	require('ai.harness').setup({
+		default_timeout_ms = 600000,
+		policy = { default = 'deny', rules = {} },
+	})
 end
 
 return M

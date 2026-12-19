@@ -1,0 +1,267 @@
+{
+  "ai": {
+    "tests": [
+      {
+        "dst": "tests/busted/helpers/init.lua",
+        "src": "tests/busted/helpers/init.lua"
+      },
+      {
+        "dst": "tests/busted/integration/adapters_native_spec.lua",
+        "src": "tests/busted/integration/adapters_native_spec.lua"
+      },
+      {
+        "dst": "tests/busted/integration/harness_run_spec.lua",
+        "src": "tests/busted/integration/harness_run_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/adapter_spec.lua",
+        "src": "tests/busted/unit/adapter_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/approval_spec.lua",
+        "src": "tests/busted/unit/approval_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/budget_spec.lua",
+        "src": "tests/busted/unit/budget_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/context_spec.lua",
+        "src": "tests/busted/unit/context_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/dispatch_spec.lua",
+        "src": "tests/busted/unit/dispatch_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/events_spec.lua",
+        "src": "tests/busted/unit/events_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/health_spec.lua",
+        "src": "tests/busted/unit/health_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/init_spec.lua",
+        "src": "tests/busted/unit/init_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/mcp_declared_spec.lua",
+        "src": "tests/busted/unit/mcp_declared_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/mcp_secrets_spec.lua",
+        "src": "tests/busted/unit/mcp_secrets_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/policy_spec.lua",
+        "src": "tests/busted/unit/policy_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/registry_spec.lua",
+        "src": "tests/busted/unit/registry_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/sandbox_spec.lua",
+        "src": "tests/busted/unit/sandbox_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/store_spec.lua",
+        "src": "tests/busted/unit/store_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/supervisor_spec.lua",
+        "src": "tests/busted/unit/supervisor_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/telemetry_spec.lua",
+        "src": "tests/busted/unit/telemetry_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/types_spec.lua",
+        "src": "tests/busted/unit/types_spec.lua"
+      },
+      {
+        "dst": "tests/busted/unit/verdict_spec.lua",
+        "src": "tests/busted/unit/verdict_spec.lua"
+      }
+    ]
+  },
+  "comms": {
+    "tests": []
+  },
+  "config": {
+    "tests": []
+  },
+  "dap": {
+    "tests": [
+      {
+        "dst": "tests/lua/dap_ansible_role_breakpoints.lua",
+        "src": "tests/lua/dap_ansible_role_breakpoints.lua"
+      },
+      {
+        "dst": "tests/lua/dap_ruby_rdbg.lua",
+        "src": "tests/lua/dap_ruby_rdbg.lua"
+      }
+    ]
+  },
+  "dev": {
+    "tests": [
+      {
+        "dst": "tests/bsp/bsp_registry.lua",
+        "src": "tests/bsp/bsp_registry.lua"
+      },
+      {
+        "dst": "tests/fixtures/bsp/bazel/MODULE.bazel",
+        "src": "tests/fixtures/bsp/bazel/MODULE.bazel"
+      },
+      {
+        "dst": "tests/fixtures/bsp/bloop/.bloop/bloop.json",
+        "src": "tests/fixtures/bsp/bloop/.bloop/bloop.json"
+      },
+      {
+        "dst": "tests/fixtures/bsp/cargo/.bsp/cargo.json",
+        "src": "tests/fixtures/bsp/cargo/.bsp/cargo.json"
+      },
+      {
+        "dst": "tests/fixtures/bsp/cargo/Cargo.toml",
+        "src": "tests/fixtures/bsp/cargo/Cargo.toml"
+      },
+      {
+        "dst": "tests/fixtures/bsp/gradle/.bsp/gradle.json",
+        "src": "tests/fixtures/bsp/gradle/.bsp/gradle.json"
+      },
+      {
+        "dst": "tests/fixtures/bsp/gradle/build.gradle",
+        "src": "tests/fixtures/bsp/gradle/build.gradle"
+      },
+      {
+        "dst": "tests/fixtures/bsp/gradle/settings.gradle",
+        "src": "tests/fixtures/bsp/gradle/settings.gradle"
+      },
+      {
+        "dst": "tests/fixtures/bsp/mill/build.mill",
+        "src": "tests/fixtures/bsp/mill/build.mill"
+      },
+      {
+        "dst": "tests/fixtures/bsp/pants-nogroups/pants.toml",
+        "src": "tests/fixtures/bsp/pants-nogroups/pants.toml"
+      },
+      {
+        "dst": "tests/fixtures/bsp/pants/.bsp/pants.json",
+        "src": "tests/fixtures/bsp/pants/.bsp/pants.json"
+      },
+      {
+        "dst": "tests/fixtures/bsp/pants/bsp-groups.toml",
+        "src": "tests/fixtures/bsp/pants/bsp-groups.toml"
+      },
+      {
+        "dst": "tests/fixtures/bsp/pants/pants.toml",
+        "src": "tests/fixtures/bsp/pants/pants.toml"
+      },
+      {
+        "dst": "tests/fixtures/bsp/sbt/.bsp/bad.json",
+        "src": "tests/fixtures/bsp/sbt/.bsp/bad.json"
+      },
+      {
+        "dst": "tests/fixtures/bsp/sbt/build.sbt",
+        "src": "tests/fixtures/bsp/sbt/build.sbt"
+      },
+      {
+        "dst": "tests/fixtures/bsp/sbt/project/build.properties",
+        "src": "tests/fixtures/bsp/sbt/project/build.properties"
+      },
+      {
+        "dst": "tests/fixtures/bsp/scalacli/project.scala",
+        "src": "tests/fixtures/bsp/scalacli/project.scala"
+      },
+      {
+        "dst": "tests/fixtures/bsp/swift/Package.swift",
+        "src": "tests/fixtures/bsp/swift/Package.swift"
+      },
+      {
+        "dst": "tests/fixtures/bsp/unknown/README.txt",
+        "src": "tests/fixtures/bsp/unknown/README.txt"
+      },
+      {
+        "dst": "tests/fixtures/bsp/weak/.bsp/gradle.json",
+        "src": "tests/fixtures/bsp/weak/.bsp/gradle.json"
+      }
+    ]
+  },
+  "games": {
+    "tests": [
+      {
+        "dst": "tests/games/character_engines.lua",
+        "src": "tests/games/character_engines.lua"
+      },
+      {
+        "dst": "tests/games/character_kit.lua",
+        "src": "tests/games/character_kit.lua"
+      },
+      {
+        "dst": "tests/games/love2d_core.lua",
+        "src": "tests/games/love2d_core.lua"
+      }
+    ]
+  },
+  "lintfmt": {
+    "tests": []
+  },
+  "research": {
+    "data": [
+      {
+        "dst": "lua/research/dictionary/words.txt",
+        "src": "lua/research/dictionary/words.txt"
+      }
+    ],
+    "tests": [
+      {
+        "dst": "tests/research/research_journal_workflow.lua",
+        "src": "tests/research/research_journal_workflow.lua"
+      }
+    ]
+  },
+  "security": {
+    "data": [
+      {
+        "dst": "lua/security/ghidra/DiverExportAnalysis.java",
+        "src": "lua/security/ghidra/DiverExportAnalysis.java"
+      }
+    ],
+    "tests": [
+      {
+        "dst": "tests/fixtures/ghidra/Ghidra/application.properties",
+        "src": "tests/fixtures/ghidra/Ghidra/application.properties"
+      },
+      {
+        "dst": "tests/fixtures/ghidra/support/analyzeHeadless",
+        "src": "tests/fixtures/ghidra/support/analyzeHeadless"
+      },
+      {
+        "dst": "tests/security/ghidra.lua",
+        "src": "tests/security/ghidra.lua"
+      },
+      {
+        "dst": "tests/security/ghidra_adversarial.lua",
+        "src": "tests/security/ghidra_adversarial.lua"
+      },
+      {
+        "dst": "tests/security/guard.lua",
+        "src": "tests/security/guard.lua"
+      },
+      {
+        "dst": "tests/security/mask.lua",
+        "src": "tests/security/mask.lua"
+      }
+    ]
+  },
+  "utils": {
+    "tests": [
+      {
+        "dst": "tests/lua/research_docs_make_header.lua",
+        "src": "tests/research/research_docs_make_header.lua"
+      }
+    ]
+  }
+}

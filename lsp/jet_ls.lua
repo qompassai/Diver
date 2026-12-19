@@ -15,17 +15,17 @@
 --- To update it, run the same command again
 
 local cmd = {
-    'jetls',
-    'serve',
+	'jetls',
+	'serve',
 }
 
 ---@type vim.lsp.Config
 return {
-    cmd = cmd,
-    filetypes = {
-        'julia',
-    },
-    root_markers = {
-        'Project.toml',
-    },
+	cmd = cmd,
+	filetypes = {
+		'julia',
+	},
+	root_markers = {
+		'Project.toml',
+	},
 }

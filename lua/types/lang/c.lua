@@ -1,14 +1,12 @@
 #!/usr/bin/env lua
+-- /qompassai/Diver/lua/types/lang/c.lua
+-- Qompass AI Diver - C Lang Type Definitions
 --- C language option types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
 --- (type annotations) for the lua-language-server type checker, so the editor can offer completions and catch
 --- mistakes while you edit. Think of it as the answer key the teacher uses, not a lesson.
 ---@module 'types.lang.c'
--- /qompassai/Diver/lua/types/lang/c.lua
--- Qompass AI - C Lang Type Definitions
--- Copyright (C) 2026 Qompass AI, All rights reserved
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- ----------------------------------------
 ---@meta
 ---@class                    Clangd.Position

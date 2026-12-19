@@ -1,9 +1,16 @@
-# busted FIRST: chained std files are first-wins on duplicate globals, and
-# busted.yml re-models assert() with an optional message (luassert behavior),
-# replacing lua51's two-required-args model. See busted.yml for the full
-# story, including why lua51 is a vendored file (selene 0.31 cannot chain a
-# builtin name with file stds).
-std = "busted+lua51+vim"
+# Chain order is load-bearing: chained std files are first-wins on
+# duplicate globals.
+# - busted FIRST: it re-models assert() with an optional message
+#   (luassert behavior), replacing lua51's two-required-args model,
+#   and carries the dotted luassert chains (assert.is_true, ...).
+# - luajit SECOND: it models the LuaJIT surface lua51 gets wrong -
+#   fielded bit.* / jit.*, the io.std* handle methods, the
+#   four-argument load, string.pack/unpack, table.unpack - and must
+#   precede lua51 so its models win over lua51's bare ones.
+# - lua51 is a vendored file (selene 0.31 cannot chain a builtin
+#   name with file stds); see busted.yml for the full story.
+# - vim LAST: the catch-all `vim` global (any: true).
+std = "busted+luajit+lua51+vim"
 
 [lints]
 undefined_variable = "deny"
@@ -11,9 +18,11 @@ undefined_variable = "deny"
 # vararg packs ({ n = select("#", ...), ... }), vim.cmd tables.
 # Deny would tax every spec; warn keeps genuinely confusing cases visible.
 mixed_table = "warn"
-# selene 0.31 models lua51, not LuaJIT: assert(v) with one arg is legal,
-# table.unpack exists on LuaJIT, io.stdout:write is legal. ~99.9% of
-# hits are std-modeling false positives; warn avoids alert fatigue.
+# The LuaJIT surface is modeled in luajit.yml (2026-10-13), which
+# cleared the historical std-modeling false positives (bit.*,
+# io.std* methods, table.unpack, 4-arg load, luassert chains).
+# Kept at warn pending a census of what remains; hits now deserve
+# a look rather than reflexive dismissal.
 incorrect_standard_library_use = "warn"
 # _G is idiomatic in Neovim config: foldexpr globals (Vim API requirement),
 # cross-reload state (timers), intentional module exposure (_G.Icons),

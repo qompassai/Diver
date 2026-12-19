@@ -2,27 +2,28 @@
 -- Qompass AI PureScript LSP Spec
 --Reference: https://github.com/nwolverson/purescript-language-server
 --pnpm add -g purescript-language-server@latest
+---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'purescript-language-server',
-        '--stdio',
-    },
-    filetypes = { ---@type string[]
-        'purescript',
-    },
-    root_markers = { ---@type string[]
-        'bower.json',
-        'flake.nix',
-        'psc-package.json',
-        'shell.nix',
-        'spago.dhall',
-        'spago.yaml',
-    },
-    settings = {
-        purescript = {
-            addSpagoSources = true,
-            addNpmPath = true,
-            formatter = 'purs-tidy',
-        },
-    },
+	cmd = { ---@type string[]
+		'purescript-language-server',
+		'--stdio',
+	},
+	filetypes = { ---@type string[]
+		'purescript',
+	},
+	root_markers = { ---@type string[]
+		'bower.json',
+		'flake.nix',
+		'psc-package.json',
+		'shell.nix',
+		'spago.dhall',
+		'spago.yaml',
+	},
+	settings = {
+		purescript = {
+			addSpagoSources = true,
+			addNpmPath = true,
+			formatter = 'purs-tidy',
+		},
+	},
 }

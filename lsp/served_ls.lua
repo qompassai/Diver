@@ -17,19 +17,19 @@
 --- and 'dcd-server' by name, so both must be on PATH.
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'serve-d',
-    },
-    filetypes = {
-        'd',
-        'di',
-        'dpp',
-    },
-    root_markers = {
-        '.git',
-        'dub.json',
-        'dub.sdl',
-        'meson.build',
-    },
-    settings = {},
+	cmd = {
+		'serve-d',
+	},
+	filetypes = {
+		'd',
+		'di',
+		'dpp',
+	},
+	root_markers = {
+		'.git',
+		'dub.json',
+		'dub.sdl',
+		'meson.build',
+	},
+	settings = {},
 }

@@ -12,35 +12,35 @@ local api = vim.api
 local failures = 0
 local count = 0
 local function check(value, label)
-    count = count + 1
-    if value then
-        print('PASS: ' .. label)
-    else
-        print('FAIL: ' .. label)
-        failures = failures + 1
-    end
+	count = count + 1
+	if value then
+		print('PASS: ' .. label)
+	else
+		print('FAIL: ' .. label)
+		failures = failures + 1
+	end
 end
 
 local function buf_commands()
-    local names = {}
-    for name, _ in pairs(api.nvim_buf_get_commands(0, {})) do
-        names[name] = true
-    end
-    return names
+	local names = {}
+	for name, _ in pairs(api.nvim_buf_get_commands(0, {})) do
+		names[name] = true
+	end
+	return names
 end
 
 local function global_commands()
-    local names = {}
-    for name, _ in pairs(api.nvim_get_commands({})) do
-        names[name] = true
-    end
-    return names
+	local names = {}
+	for name, _ in pairs(api.nvim_get_commands({})) do
+		names[name] = true
+	end
+	return names
 end
 
 local function open_as(ft)
-    vim.cmd('enew')
-    vim.bo.filetype = ft
-    vim.cmd('doautocmd FileType')
+	vim.cmd('enew')
+	vim.bo.filetype = ft
+	vim.cmd('doautocmd FileType')
 end
 
 -- PHP buffer: PHP commands present and buffer-local.
@@ -57,7 +57,7 @@ check(not globals['Pint'], 'Pint is not global')
 -- Rust buffer: Rust commands present, PHP commands absent.
 -- (rust commands register via M.rust_autocmds(), dormant until invoked)
 pcall(function()
-    require('config.lang.rust').rust_autocmds()
+	require('config.lang.rust').rust_autocmds()
 end)
 open_as('rust')
 local rust_cmds = buf_commands()
@@ -85,9 +85,9 @@ open_as('markdown')
 local md_cmds = buf_commands()
 local diagram_ok = pcall(require, 'diagram')
 if diagram_ok then
-    check(md_cmds['DiagramRender'], 'DiagramRender exists in markdown buffer')
+	check(md_cmds['DiagramRender'], 'DiagramRender exists in markdown buffer')
 else
-    check(true, 'DiagramRender skipped (diagram.nvim unavailable here)')
+	check(true, 'DiagramRender skipped (diagram.nvim unavailable here)')
 end
 check(not md_cmds['GoTest'], 'GoTest absent in markdown buffer')
 

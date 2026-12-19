@@ -1,5 +1,5 @@
--- /qompassai/Diver/plugin/dir.lua
--- Qompass AI Dir
+-- /qompassai/Diver/lua/plugin/dir.lua
+-- Qompass AI Diver Dir
 ---@module 'plugin.dir'
 -- Compatibility file for the retired local directory-browser shim.
 -- Neovim 0.13 supplies the browser in $VIMRUNTIME/plugin/dir.lua.

@@ -1,7 +1,5 @@
 -- /qompassai/Diver/lua/types/lang/cmp.lua
 -- Qompass AI Diver CMP Types
--- Copyright (C) 2025 Qompass AI, All rights reserved
--------------------------------------------------------------------
 ---@meta
 ---@class                       cmp
 ---@field ConfirmBehavior?                                 cmp.ConfirmBehavior
@@ -24,6 +22,7 @@
 ---@field documentation?                                   string | { kind: vim.lsp.protocol.MarkupKind, value: string }
 ---@field kind?                                            integer
 ---@field label?                                           string
+--[[
 ---@class                     BlinkCmp
 ---@alias blink.cmp.CompletionDocumentationDrawOpts        any
 ---@class               blink.cmp.CompletionItem           :         vim.lsp.protocol.CompletionItem
@@ -39,7 +38,6 @@
 --- @field source_id?                                      string
 --- @field source_name?                                    string
 ---@alias blink.cmp.Mode                                   'cmdline' | 'cmdwin' | 'term' | 'default'
-
 return {
     CompletionItemKind = {
         'Text',
@@ -94,3 +92,4 @@ return {
         TypeParameter = 25,
     },
 }
+--]]

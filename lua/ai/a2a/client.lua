@@ -1,19 +1,23 @@
 -- /qompassai/Diver/lua/ai/a2a/client.lua
 -- Qompass AI A2A JSON-RPC Client (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
--- ----------------------------------------
--- Speaks the Agent2Agent v0.3.x JSON-RPC 2.0 binding over HTTP(S)
--- with curl through vim.system in argv form: no shell, no extra
--- dependencies. (A2A also defines GRPC and HTTP+JSON bindings and a
--- v1.0 ProtoJSON wire shape; this module implements the v0.3 JSON-RPC
--- shape — message/send, message/stream, tasks/get, tasks/cancel —
--- since JSONRPC is the default binding when a card expresses no
--- preference.) Plain http:// is
--- accepted only for loopback hosts (local flow workers); every other
--- host must be https://, and URLs with embedded credentials are
--- rejected outright. Streaming uses message/stream over SSE parsed
--- incrementally, so progress updates arrive without running an
--- inbound webhook server.
+---@module 'ai.a2a.client'
+-- Speaks the Agent2Agent JSON-RPC 2.0 binding over HTTP(S) with
+-- curl through vim.system in argv form: no shell, no extra
+-- dependencies. Two wire dialects are supported, chosen per agent
+-- from its card: v0.3 (message/send, message/stream, tasks/get,
+-- tasks/cancel; kind-tagged parts, lowercase roles and states) and
+-- v1.0 (PascalCase methods, one-of parts, ROLE_* enums, wrapped
+-- send results and stream events). Every request carries an
+-- A2A-Version header naming the dialect in use; the dialect comes
+-- from the selected card interface's protocolVersion, never from a
+-- guess. (A2A also defines GRPC and HTTP+JSON bindings; this module
+-- implements the JSON-RPC binding only, since JSONRPC is the
+-- default binding when a card expresses no preference.) Plain
+-- http:// is accepted only for loopback hosts (local flow workers);
+-- every other host must be https://, and URLs with embedded
+-- credentials are rejected outright. Streaming uses the stream
+-- method over SSE parsed incrementally, so progress updates arrive
+-- without running an inbound webhook server.
 
 local M = {}
 
@@ -98,7 +102,7 @@ end
 
 ---@param url string
 ---@param body table JSON-RPC payload
----@param opts? { timeout_ms?: integer, max_bytes?: integer }
+---@param opts? { timeout_ms?: integer, max_bytes?: integer, version?: string }
 ---@param callback fun(ok: boolean, result: table?, err: string?)
 local function post_json(url, body, opts, callback)
     opts = opts or {}
@@ -109,6 +113,10 @@ local function post_json(url, body, opts, callback)
     argv[#argv + 1] = tostring(math.max(1, math.floor(timeout_ms / 1000)))
     argv[#argv + 1] = '--header'
     argv[#argv + 1] = 'Content-Type: application/json'
+    if type(opts.version) == 'string' then
+        argv[#argv + 1] = '--header'
+        argv[#argv + 1] = 'A2A-Version: ' .. opts.version
+    end
     argv[#argv + 1] = '--data'
     argv[#argv + 1] = '@-'
     argv[#argv + 1] = url
@@ -125,10 +133,11 @@ end
 
 ---@param url string
 ---@param body table JSON-RPC payload
+---@param version string Dialect for the A2A-Version header.
 ---@param on_event fun(event: table)
 ---@param on_done fun(ok: boolean, err: string?)
 ---@return vim.SystemObj? handle Kill it to cancel; nil when spawn failed.
-local function stream_post(url, body, on_event, on_done)
+local function stream_post(url, body, version, on_event, on_done)
     local buffer = ''
     local finished = false
     local proc = nil
@@ -176,6 +185,8 @@ local function stream_post(url, body, on_event, on_done)
     argv[#argv + 1] = '--no-buffer'
     argv[#argv + 1] = '--header'
     argv[#argv + 1] = 'Content-Type: application/json'
+    argv[#argv + 1] = '--header'
+    argv[#argv + 1] = 'A2A-Version: ' .. version
     argv[#argv + 1] = '--data'
     argv[#argv + 1] = '@-'
     argv[#argv + 1] = url
@@ -226,14 +237,55 @@ local function text_message(text)
     }
 end
 
--- A2A v0.3 cards carry a top-level `url`; v1.0 cards replaced it with
--- `supportedInterfaces[]` (first entry preferred, JSONRPC binding
--- preferred). Accept either; the URL policy in check_url still
--- applies to whatever comes out.
+---@param text string
+---@return table A2A v1.0 message with a single text part.
+local function text_message_v1(text)
+    message_seq = message_seq + 1
+    return {
+        messageId = 'diver-msg-' .. message_seq,
+        parts = { { text = text } },
+        role = 'ROLE_USER',
+    }
+end
+
+-- Map a declared protocol version onto a dialect this client
+-- speaks. On the wire the version is major.minor; a patch suffix is
+-- ignored. Anything else — absent, non-string, an unsupported
+-- major — returns nil: version data is never guessed, because
+-- speaking the wrong dialect fails silently against tolerant peers.
+---@param raw any
+---@return string? dialect '0.3' or '1.0'.
+local function dialect_of(raw)
+    if type(raw) ~= 'string' then
+        return nil
+    end
+    local major, minor = raw:match('^(%d+)%.(%d+)')
+    if major == '1' and minor ~= nil then
+        return '1.0'
+    end
+    if major == '0' and minor == '3' then
+        return '0.3'
+    end
+    return nil
+end
+
+---@class A2aEndpoint
+---@field url string POST endpoint for JSON-RPC.
+---@field version string Dialect selected for the endpoint: '0.3' or '1.0'.
+---@field tenant? string Tenant to echo into requests, when declared.
+
+-- A2A v0.3 cards carry a top-level `url`; v1.0 cards replaced it
+-- with `supportedInterfaces[]`. Accept either; the URL policy in
+-- check_url still applies to whatever comes out. Interface
+-- selection follows the specification: entries are considered in
+-- card order and the first one this client can actually speak —
+-- JSONRPC binding (or none declared, the pre-existing tolerance)
+-- at a protocol version with a known dialect — wins. An entry
+-- whose version is absent or unknown is not speakable, so a card
+-- offering only such entries has no endpoint: fail closed.
 ---@param card table
----@return string? endpoint URL, or nil plus a reason.
----@return string?
-function M.card_endpoint(card)
+---@return A2aEndpoint?, string?
+function M.endpoint_info(card)
     if type(card) ~= 'table' then
         return nil, 'card must be a table'
     end
@@ -242,21 +294,47 @@ function M.card_endpoint(card)
         if not ok then
             return nil, err
         end
-        return card.url
+        return { url = card.url, version = '0.3' }
     end
     local ifaces = card.supportedInterfaces or card.supported_interfaces
     if type(ifaces) == 'table' then
         for _, iface in ipairs(ifaces) do
             local binding = iface.protocolBinding or iface.protocol_binding
-            if type(iface.url) == 'string' and iface.url ~= '' and (binding == nil or binding == 'JSONRPC') then
+            local version = dialect_of(iface.protocolVersion or iface.protocol_version)
+            local usable = type(iface.url) == 'string' and iface.url ~= ''
+            if usable and (binding == nil or binding == 'JSONRPC') and version ~= nil then
                 local ok = M.check_url(iface.url)
                 if ok then
-                    return iface.url
+                    local tenant = iface.tenant
+                    if type(tenant) ~= 'string' or tenant == '' then
+                        tenant = nil
+                    end
+                    return { url = iface.url, version = version, tenant = tenant }
                 end
             end
         end
     end
     return nil, 'card has no usable JSONRPC endpoint URL'
+end
+
+---@param card table
+---@return string?, string?
+function M.card_endpoint(card)
+    local info, err = M.endpoint_info(card)
+    if not info then
+        return nil, err
+    end
+    return info.url
+end
+
+---@param card table
+---@return string?, string?
+function M.dialect(card)
+    local info, err = M.endpoint_info(card)
+    if not info then
+        return nil, err
+    end
+    return info.version
 end
 
 ---@param url string
@@ -319,13 +397,27 @@ function M.message_send(card, text, opts, callback)
     assert(type(card) == 'table', 'card must be a table')
     assert(type(text) == 'string' and text ~= '', 'text must be nonempty')
     assert(type(callback) == 'function', 'callback must be a function')
-    local url, err = M.card_endpoint(card)
-    if not url then
+    local info, err = M.endpoint_info(card)
+    if not info then
         callback(false, nil, err)
         return
     end
-    local body = rpc_body('message/send', { message = text_message(text) })
-    post_json(url, body, opts or {}, callback)
+    local call_opts = {}
+    for key, value in pairs(opts or {}) do
+        call_opts[key] = value
+    end
+    call_opts.version = info.version
+    local body
+    if info.version == '1.0' then
+        local params = { message = text_message_v1(text) }
+        if info.tenant then
+            params.tenant = info.tenant
+        end
+        body = rpc_body('SendMessage', params)
+    else
+        body = rpc_body('message/send', { message = text_message(text) })
+    end
+    post_json(info.url, body, call_opts, callback)
 end
 
 ---@param card A2aAgentCard
@@ -338,15 +430,24 @@ function M.message_stream(card, text, on_event, on_done)
     assert(type(text) == 'string' and text ~= '', 'text must be nonempty')
     assert(type(on_event) == 'function', 'on_event must be a function')
     assert(type(on_done) == 'function', 'on_done must be a function')
-    local url, err = M.card_endpoint(card)
-    if not url then
+    local info, err = M.endpoint_info(card)
+    if not info then
         vim.schedule(function()
             on_done(false, err)
         end)
         return nil
     end
-    local body = rpc_body('message/stream', { message = text_message(text) })
-    return stream_post(url, body, on_event, on_done)
+    local body
+    if info.version == '1.0' then
+        local params = { message = text_message_v1(text) }
+        if info.tenant then
+            params.tenant = info.tenant
+        end
+        body = rpc_body('SendStreamingMessage', params)
+    else
+        body = rpc_body('message/stream', { message = text_message(text) })
+    end
+    return stream_post(info.url, body, info.version, on_event, on_done)
 end
 
 ---@param card A2aAgentCard
@@ -356,13 +457,22 @@ function M.task_cancel(card, task_id, callback)
     assert(type(card) == 'table', 'card must be a table')
     assert(type(task_id) == 'string' and task_id ~= '', 'task_id must be nonempty')
     assert(type(callback) == 'function', 'callback must be a function')
-    local url, err = M.card_endpoint(card)
-    if not url then
+    local info, err = M.endpoint_info(card)
+    if not info then
         callback(false, nil, err)
         return
     end
-    local body = rpc_body('tasks/cancel', { id = task_id })
-    post_json(url, body, {}, callback)
+    local body
+    if info.version == '1.0' then
+        local params = { id = task_id }
+        if info.tenant then
+            params.tenant = info.tenant
+        end
+        body = rpc_body('CancelTask', params)
+    else
+        body = rpc_body('tasks/cancel', { id = task_id })
+    end
+    post_json(info.url, body, { version = info.version }, callback)
 end
 
 ---@param card A2aAgentCard
@@ -372,12 +482,22 @@ function M.task_get(card, task_id, callback)
     assert(type(card) == 'table', 'card must be a table')
     assert(type(task_id) == 'string' and task_id ~= '', 'task_id must be nonempty')
     assert(type(callback) == 'function', 'callback must be a function')
-    local url, err = M.card_endpoint(card)
-    if not url then
+    local info, err = M.endpoint_info(card)
+    if not info then
         callback(false, nil, err)
         return
     end
-    post_json(url, rpc_body('tasks/get', { id = task_id }), {}, callback)
+    local body
+    if info.version == '1.0' then
+        local params = { id = task_id }
+        if info.tenant then
+            params.tenant = info.tenant
+        end
+        body = rpc_body('GetTask', params)
+    else
+        body = rpc_body('tasks/get', { id = task_id })
+    end
+    post_json(info.url, body, { version = info.version }, callback)
 end
 
 return M

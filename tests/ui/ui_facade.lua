@@ -9,27 +9,27 @@
 local report_path = os.getenv('UI_FACADE_REPORT') or '/tmp/ui_facade_report.txt'
 local log_lines = {}
 local function emit(line)
-    log_lines[#log_lines + 1] = line
+	log_lines[#log_lines + 1] = line
 end
 local adv_passed, adv_failed = 0, 0
 local val_passed, val_failed = 0, 0
 local function adv_check(cond, msg)
-    if cond then
-        adv_passed = adv_passed + 1
-        emit('ok [A] - ' .. msg)
-    else
-        adv_failed = adv_failed + 1
-        emit('NOT OK [A] - ' .. msg)
-    end
+	if cond then
+		adv_passed = adv_passed + 1
+		emit('ok [A] - ' .. msg)
+	else
+		adv_failed = adv_failed + 1
+		emit('NOT OK [A] - ' .. msg)
+	end
 end
 local function val_check(cond, msg)
-    if cond then
-        val_passed = val_passed + 1
-        emit('ok [V] - ' .. msg)
-    else
-        val_failed = val_failed + 1
-        emit('NOT OK [V] - ' .. msg)
-    end
+	if cond then
+		val_passed = val_passed + 1
+		emit('ok [V] - ' .. msg)
+	else
+		val_failed = val_failed + 1
+		emit('NOT OK [V] - ' .. msg)
+	end
 end
 
 -- Validation: facade ----------------------------------------------------
@@ -43,11 +43,11 @@ val_check(type(ui.ui_config) == 'function', 'boot entry point is ui_config (conf
 local float = require('config.ui.float')
 local inst = float.setup({ cmd = { 'true' }, focus = false, start_in_insert = false })
 val_check(
-    type(inst.open) == 'function'
-        and type(inst.close) == 'function'
-        and type(inst.toggle) == 'function'
-        and type(inst.is_open) == 'function',
-    'float instance exposes open/close/toggle/is_open'
+	type(inst.open) == 'function'
+		and type(inst.close) == 'function'
+		and type(inst.toggle) == 'function'
+		and type(inst.is_open) == 'function',
+	'float instance exposes open/close/toggle/is_open'
 )
 
 local opened = inst.open({ id = 'uitest1' })
@@ -55,8 +55,8 @@ local open_seen = inst.is_open('uitest1')
 local closed = inst.close('uitest1')
 local closed_seen = not inst.is_open('uitest1')
 val_check(
-    opened == true and open_seen and closed == true and closed_seen,
-    'float open -> is_open -> close -> is_open cycle behaves'
+	opened == true and open_seen and closed == true and closed_seen,
+	'float open -> is_open -> close -> is_open cycle behaves'
 )
 
 -- Adversarial ------------------------------------------------------------
@@ -69,8 +69,8 @@ adv_check(ui.setup == nil, 'old M.setup entry point is gone')
 adv_check(float.is_open('no-such-float-xyz') == false, 'is_open() on unknown id is false')
 local colors = require('config.ui.colors')
 adv_check(
-    type(colors) == 'table' and type(colors.setup) == 'function',
-    'colors requires cleanly and keeps an explicit setup()'
+	type(colors) == 'table' and type(colors.setup) == 'function',
+	'colors requires cleanly and keeps an explicit setup()'
 )
 
 emit(string.format('adversarial: %d passed, %d failed', adv_passed, adv_failed))

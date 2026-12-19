@@ -1,6 +1,6 @@
--- /qompassai/Diver/lua/types/options.lua
+-- /qompassai/Diver/lua/types/core/lazy.lua
 -- Qompass AI Diver Lazy Types
--- Copyright (C) 2025 Qompass AI, All rights reserved
+---@module 'types.core.lazy'
 ------------------------------------------------------
 ---@meta
 ---@class             LazyPluginSpec

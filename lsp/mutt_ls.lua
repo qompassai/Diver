@@ -2,19 +2,19 @@
 -- Qompass AI  Mutt LSP Config
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'mutt-language-server',
-        '--color=always',
-    },
-    filetypes = { ---@type string[]
-        'muttrc',
-        'neomuttrc',
-    },
-    root_markers = { ---@type string[]
-        '.git',
-        '.mutt',
-        '.neomutt',
-        '.config/mutt',
-        '.config/neomutt',
-    },
+	cmd = { ---@type string[]
+		'mutt-language-server',
+		'--color=always',
+	},
+	filetypes = { ---@type string[]
+		'muttrc',
+		'neomuttrc',
+	},
+	root_markers = { ---@type string[]
+		'.git',
+		'.mutt',
+		'.neomutt',
+		'.config/mutt',
+		'.config/neomutt',
+	},
 }

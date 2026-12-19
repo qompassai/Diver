@@ -1,6 +1,8 @@
+-- /qompassai/Diver/lua/dev/scip/init.lua
+-- Qompass AI Diver SCIP Init
+---@module 'dev.scip'
 -- #################################################################
 -- /qompassai/lua/scip/init.lua
--- Qompass AI SCIP Init
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --
@@ -38,8 +40,8 @@ M.stats = index.stats
 M.status = index.status
 ---@param opts? ScipConfigOpts
 function M.setup(opts)
-    config.setup(opts)
-    ui.setup_commands()
+	config.setup(opts)
+	ui.setup_commands()
 end
 
 return M

@@ -30,7 +30,6 @@ Each subdirectory mirrors the `lua/` source tree it exercises.
 - [`rust/`](rust/) — Rust FFI and tooling tests
 - [`scip/`](scip/) — SCIP code indexing
 - [`security/`](security/) — Security: guard, masking, PQC, ownership
-- [`sf/`](sf/) — Salesforce tooling: trailhead, tasks
 - [`sync/`](sync/) — Sync utilities
 - [`testmore/`](testmore/) — TAP test scripts (prove framework)
 - [`tmux/`](tmux/) — Tmux integration
@@ -94,7 +93,6 @@ tests/
 ├── security/
 │   └── tests for: Security: guard, masking, PQC, ownership
 ├── sf/
-│   └── tests for: Salesforce tooling: trailhead, tasks
 ├── sync/
 │   └── tests for: Sync utilities
 ├── testmore/

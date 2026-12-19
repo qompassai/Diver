@@ -1,5 +1,7 @@
+-- /qompassai/Diver/lua/types/ui/image.lua
+-- Qompass AI Diver Image
+---@module 'types.ui.image'
 -- /qompassai/lua/types/ui/image.lua
--- Qompass AI Image
 ---@meta
 
 ---@alias ui.image.Source string

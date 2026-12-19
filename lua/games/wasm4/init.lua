@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/wasm4/init.lua
--- Qompass AI WASM-4 Native Dev Loop
+-- Qompass AI Diver WASM-4 Native Dev Loop
 --- Native WASM-4 dev loop: scaffold, build, run, watch, and bundle
 --- carts through the w4 CLI (v2.7.1) without leaving Neovim.
 ---
@@ -28,13 +28,13 @@ M.util = util
 
 ---@return string? Binary path when executable, nil when w4 is unavailable.
 function M.find_binary()
-    return util.find_binary()
+	return util.find_binary()
 end
 
 ---@param opts games.wasm4.Options?
 function M.setup(opts)
-    config.resolve(opts)
-    commands.setup()
+	config.resolve(opts)
+	commands.setup()
 end
 M.run_action_by_id = actions.run_action_by_id
 

@@ -96,3 +96,107 @@ globals:
       - type: any
       - type: any
         required: false
+
+  # luassert (busted's assertion engine): the dotted assertion chains.
+  # Plain assert(x) above is the function form; specs overwhelmingly
+  # call the chain forms — assert.is_true(x), assert.are.same(a, b),
+  # assert.has_error(f). Without these entries selene warns that
+  # `assert` / `assert.are` "does not contain the field" for every
+  # call. Modeled here: the assertion names luassert ships, under
+  # the `is` / `are` modifiers and bare, which is the surface this
+  # estate's specs use. The remaining luassert modifiers (was, were,
+  # has, have, and the `not` chain) compose from the same assertion
+  # names; they are modeled on first use, not speculatively — the
+  # curation discipline of the rest of this file. Every assertion
+  # takes its value(s) plus an optional trailing message, hence the
+  # any + varargs shape throughout.
+  assert.are.equal:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.are.equals:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.are.same:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.has_error:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.has_no_error:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_boolean:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_false:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_falsy:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_function:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_nil:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_number:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_string:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_table:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_thread:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_true:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_truthy:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.is_userdata:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  assert.matches:
+    args:
+      - type: any
+      - required: false
+        type: "..."

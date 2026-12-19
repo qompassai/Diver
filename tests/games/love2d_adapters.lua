@@ -23,54 +23,54 @@ local pass_count, fail_count = 0, 0
 local adversarial_pass, adversarial_fail = 0, 0
 
 local function check(name, cond, adversarial)
-    if cond then
-        pass_count = pass_count + 1
-        if adversarial then
-            adversarial_pass = adversarial_pass + 1
-        end
-    else
-        fail_count = fail_count + 1
-        if adversarial then
-            adversarial_fail = adversarial_fail + 1
-        end
-        print('FAIL: ' .. name)
-    end
+	if cond then
+		pass_count = pass_count + 1
+		if adversarial then
+			adversarial_pass = adversarial_pass + 1
+		end
+	else
+		fail_count = fail_count + 1
+		if adversarial then
+			adversarial_fail = adversarial_fail + 1
+		end
+		print('FAIL: ' .. name)
+	end
 end
 
 local order = { 'aseprite', 'blender', 'godot', 'redot', 'unity', 'unreal' }
 local adapters = {
-    aseprite = aseprite,
-    blender = blender,
-    godot = godot,
-    redot = redot,
-    unity = unity,
-    unreal = unreal,
+	aseprite = aseprite,
+	blender = blender,
+	godot = godot,
+	redot = redot,
+	unity = unity,
+	unreal = unreal,
 }
 
 local function limits_mention(mod, needle)
-    for _, limit in ipairs(mod.asset_interchange.limits) do
-        if limit:find(needle, 1, true) ~= nil then
-            return true
-        end
-    end
-    return false
+	for _, limit in ipairs(mod.asset_interchange.limits) do
+		if limit:find(needle, 1, true) ~= nil then
+			return true
+		end
+	end
+	return false
 end
 
 local function good_manifest(engine_key)
-    return {
-        engine = engine_key,
-        assets = {
-            { path = 'assets/hero.png', kind = 'png' },
-            { path = 'assets/jump.ogg', kind = 'ogg' },
-        },
-    }
+	return {
+		engine = engine_key,
+		assets = {
+			{ path = 'assets/hero.png', kind = 'png' },
+			{ path = 'assets/jump.ogg', kind = 'ogg' },
+		},
+	}
 end
 
 -- ============ validation ============
 for _, key in ipairs(order) do
-    local mod = adapters[key]
-    local ok, errs = contract.validate_adapter(mod)
-    check('validate_adapter accepts the ' .. key .. ' adapter', ok and #errs == 0, false)
+	local mod = adapters[key]
+	local ok, errs = contract.validate_adapter(mod)
+	check('validate_adapter accepts the ' .. key .. ' adapter', ok and #errs == 0, false)
 end
 
 check('unity declares runtime_interop=false', unity.asset_interchange.runtime_interop == false, false)
@@ -80,28 +80,28 @@ check('redot declares runtime_interop=false', redot.asset_interchange.runtime_in
 
 local limits_ok = true
 for _, key in ipairs(order) do
-    if #adapters[key].asset_interchange.limits < 1 then
-        limits_ok = false
-    end
+	if #adapters[key].asset_interchange.limits < 1 then
+		limits_ok = false
+	end
 end
 check('every adapter names at least one limit (honesty rule)', limits_ok, false)
 
 local libraries_ok = true
 for _, key in ipairs(order) do
-    for _, lib_key in ipairs(adapters[key].libraries) do
-        if libs.get(lib_key) == nil then
-            libraries_ok = false
-        end
-    end
+	for _, lib_key in ipairs(adapters[key].libraries) do
+		if libs.get(lib_key) == nil then
+			libraries_ok = false
+		end
+	end
 end
 check('every adapter library resolves in the libs catalog', libraries_ok, false)
 
 check('blender documents the glTF limit', limits_mention(blender, 'glTF'), false)
 check('unity documents no LÖVE runtime interop', limits_mention(unity, 'no LÖVE runtime interop'), false)
 check(
-    'unreal documents the sandbox validation limit',
-    limits_mention(unreal, 'cannot be validated in this sandbox'),
-    false
+	'unreal documents the sandbox validation limit',
+	limits_mention(unreal, 'cannot be validated in this sandbox'),
+	false
 )
 
 local ok_uman, uman_err = unity.validate_interchange_manifest(good_manifest('unity'))
@@ -111,33 +111,33 @@ local ok_gman, gman_err = godot.validate_interchange_manifest(good_manifest('god
 check('godot accepts a well-formed interchange manifest', ok_gman and gman_err == nil, false)
 
 local ok_bman, bman_err = blender.validate_interchange_manifest({
-    format = 'diver-blender-sprites',
-    version = blender_config.manifest_version,
-    frame_width = 32,
-    frame_height = 32,
-    strip = 'hero.png',
-    frames = { { index = 0, x = 0, y = 0, w = 32, h = 32 } },
+	format = 'diver-blender-sprites',
+	version = blender_config.manifest_version,
+	frame_width = 32,
+	frame_height = 32,
+	strip = 'hero.png',
+	frames = { { index = 0, x = 0, y = 0, w = 32, h = 32 } },
 })
 check('blender accepts a good diver-blender-sprites manifest', ok_bman and bman_err == nil, false)
 
 -- ============ adversarial ============
 local function base_case()
-    return {
-        engine_key = 'case-engine',
-        label = 'Case Engine',
-        love_version_requirement = '11.5',
-        libraries = { 'bump' },
-        asset_interchange = {
-            capabilities = { 'moves sprites' },
-            limits = { 'no runtime interop' },
-            runtime_interop = false,
-        },
-    }
+	return {
+		engine_key = 'case-engine',
+		label = 'Case Engine',
+		love_version_requirement = '11.5',
+		libraries = { 'bump' },
+		asset_interchange = {
+			capabilities = { 'moves sprites' },
+			limits = { 'no runtime interop' },
+			runtime_interop = false,
+		},
+	}
 end
 
 local function expect_invalid(name, mod)
-    local ok_bad = contract.validate_adapter(mod)
-    check(name, not ok_bad, true)
+	local ok_bad = contract.validate_adapter(mod)
+	check(name, not ok_bad, true)
 end
 
 -- Each required field removed, one at a time.
@@ -222,10 +222,10 @@ expect_invalid('unknown library rejected', bad17)
 -- Malformed interchange manifests rejected (no faked success).
 local manifest_bad = 0
 local function expect_bad_manifest(mod, manifest)
-    local ok_m = mod.validate_interchange_manifest(manifest)
-    if not ok_m then
-        manifest_bad = manifest_bad + 1
-    end
+	local ok_m = mod.validate_interchange_manifest(manifest)
+	if not ok_m then
+		manifest_bad = manifest_bad + 1
+	end
 end
 expect_bad_manifest(unity, { engine = 'godot', assets = { { path = 'a.png', kind = 'png' } } })
 expect_bad_manifest(unity, { engine = 'unity', assets = {} })
@@ -236,13 +236,13 @@ expect_bad_manifest(aseprite, 'not-a-table')
 check('malformed interchange manifests rejected (6 cases)', manifest_bad == 6, true)
 
 print(
-    ('love2d_adapters: %d/%d passed (%d/%d adversarial)'):format(
-        pass_count,
-        pass_count + fail_count,
-        adversarial_pass,
-        adversarial_pass + adversarial_fail
-    )
+	('love2d_adapters: %d/%d passed (%d/%d adversarial)'):format(
+		pass_count,
+		pass_count + fail_count,
+		adversarial_pass,
+		adversarial_pass + adversarial_fail
+	)
 )
 if fail_count > 0 then
-    error(('love2d_adapters: %d failures'):format(fail_count))
+	error(('love2d_adapters: %d failures'):format(fail_count))
 end

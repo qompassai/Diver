@@ -4,14 +4,14 @@
 -- cargo install nickel-lang-lsp
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'nls',
-    },
-    filetypes = { ---@type string[]
-        'ncl',
-        'nickel',
-    },
-    root_markers = { ---@type string[]
-        '.git',
-    },
+	cmd = { ---@type string[]
+		'nls',
+	},
+	filetypes = { ---@type string[]
+		'ncl',
+		'nickel',
+	},
+	root_markers = { ---@type string[]
+		'.git',
+	},
 }

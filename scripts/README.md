@@ -202,7 +202,6 @@ Some installers contain packages that may not publish binaries for Android/Termu
 Not every shell script in this repository is an LSP installer.
 
 - `api.sh` provides HTTP/download helper functions for other scripts; it is not a standalone bulk installer.
-- `sf.sh` configures the Salesforce CLI plugin allowlist and installs Salesforce CLI plugins. Run it only after installing and authenticating the `sf` CLI.
 - `schema.sh`, `jimmer.sh`, and `install_tilt.sh` are ecosystem-specific setup scripts. Review their contents and prerequisites before running them.
 
 Run supporting scripts individually and intentionally:

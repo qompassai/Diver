@@ -9,18 +9,18 @@ vim.bo.expandtab = false
 -- itself (no separate flag that could get out of sync if registration fails).
 local formatters = require('formatters')
 if formatters.get_stage('verilog_lsp_format') == nil then
-    formatters.register_stage({
-        name = 'verilog_lsp_format',
-        priority = 434,
-        filetypes = { 'verilog', 'systemverilog' },
-        desc = 'Format Verilog sources with the attached LSP client before save',
-        run = function(bufnr)
-            if vim.lsp.buf.server_ready() then
-                vim.lsp.buf.format({
-                    bufnr = bufnr,
-                    async = true,
-                })
-            end
-        end,
-    })
+	formatters.register_stage({
+		name = 'verilog_lsp_format',
+		priority = 434,
+		filetypes = { 'verilog', 'systemverilog' },
+		desc = 'Format Verilog sources with the attached LSP client before save',
+		run = function(bufnr)
+			if vim.lsp.buf.server_ready() then
+				vim.lsp.buf.format({
+					bufnr = bufnr,
+					async = true,
+				})
+			end
+		end,
+	})
 end

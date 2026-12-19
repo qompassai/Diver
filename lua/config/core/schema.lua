@@ -2,163 +2,163 @@
 -- Qompass AI Diver Schema Config
 ---@module 'config.core.schema'
 local M = {
-    json = {},
-    yaml = {},
+	json = {},
+	yaml = {},
 }
 ---@param index table<string, integer>
 ---@param tbl   vim.Schema[]
 ---@param key   string
 ---@return vim.Schema|nil, integer|nil
 local function get_index(index, tbl, key)
-    local i = index[key]
-    if not i then
-        return nil
-    end
-    return tbl[i], i
+	local i = index[key]
+	if not i then
+		return nil
+	end
+	return tbl[i], i
 end
 function M.json.get(name)
-    local catalog = M.json.load()
-    return get_index(catalog.index, catalog.schemas, name), nil
+	local catalog = M.json.load()
+	return get_index(catalog.index, catalog.schemas, name), nil
 end
 function M.json.load()
-    return M.load().json
+	return M.load().json
 end
 function M.json.schemas(opts)
-    local catalog = M.json.load()
-    if not opts then
-        return catalog.schemas
-    end
-    opts = vim.tbl_extend('force', {
-        select = {},
-        replace = {},
-        ignore = {},
-        extra = {},
-    }, opts)
-    if type(opts.extra) == 'table' and not vim.tbl_isempty(opts.extra) then
-        catalog = vim.deepcopy(catalog)
-        for _, extra_schema in ipairs(opts.extra) do
-            local _, idx = get_index(catalog.index, catalog.schemas, extra_schema.name)
-            if idx == nil then
-                idx = #catalog.schemas + 1
-            end
-            catalog.schemas[idx] = extra_schema
-            catalog.index[extra_schema.name] = idx
-        end
-    end
-    local schemas = vim.deepcopy(catalog.schemas)
-    if type(opts.replace) == 'table' and not vim.tbl_isempty(opts.replace) then
-        for name, schema in pairs(opts.replace) do
-            local orig_schema, index = get_index(catalog.index, schemas, name)
-            if orig_schema == nil or index == nil then
-                error('schemastore.json.schemas(): replace: schema not found: ' .. name)
-            end
-            if type(schema) == 'string' then
-                orig_schema.url = schema
-            else
-                assert(
-                    schema.name == orig_schema.name,
-                    string.format(
-                        'schemastore.json.schemas(): replace: replaced schema has different name: %s != %s',
-                        schema.name,
-                        orig_schema.name
-                    )
-                )
-                schemas[index] = schema ---@type table[]
-            end
-        end
-    end
-    local has_ignore = type(opts.ignore) == 'table' and not vim.tbl_isempty(opts.ignore)
-    local has_select = type(opts.select) == 'table' and not vim.tbl_isempty(opts.select)
-    assert(
-        not (has_select and has_ignore),
-        "schemastore.json.schemas(): the 'select' and 'ignore' settings are mutually exclusive"
-    )
-    if has_select then
-        schemas = vim.tbl_map(function(name)
-            local schema = get_index(catalog.index, schemas, name)
-            assert(schema ~= nil, 'schemastore.json.schemas(): select: schema not found: ' .. name)
-            return schema
-        end, opts.select)
-    elseif has_ignore then
-        local ignore = {}
-        for _, name in ipairs(opts.ignore) do
-            local _, index = get_index(catalog.index, schemas, name)
-            assert(index ~= nil, 'schemastore.json.schemas(): ignore: schema not found: ' .. name)
-            table.insert(ignore, index)
-        end
-        table.sort(ignore, function(a, b)
-            return a > b
-        end)
-        for _, index in ipairs(ignore) do
-            table.remove(schemas, index)
-        end
-    end
-    return schemas
+	local catalog = M.json.load()
+	if not opts then
+		return catalog.schemas
+	end
+	opts = vim.tbl_extend('force', {
+		select = {},
+		replace = {},
+		ignore = {},
+		extra = {},
+	}, opts)
+	if type(opts.extra) == 'table' and not vim.tbl_isempty(opts.extra) then
+		catalog = vim.deepcopy(catalog)
+		for _, extra_schema in ipairs(opts.extra) do
+			local _, idx = get_index(catalog.index, catalog.schemas, extra_schema.name)
+			if idx == nil then
+				idx = #catalog.schemas + 1
+			end
+			catalog.schemas[idx] = extra_schema
+			catalog.index[extra_schema.name] = idx
+		end
+	end
+	local schemas = vim.deepcopy(catalog.schemas)
+	if type(opts.replace) == 'table' and not vim.tbl_isempty(opts.replace) then
+		for name, schema in pairs(opts.replace) do
+			local orig_schema, index = get_index(catalog.index, schemas, name)
+			if orig_schema == nil or index == nil then
+				error('schemastore.json.schemas(): replace: schema not found: ' .. name)
+			end
+			if type(schema) == 'string' then
+				orig_schema.url = schema
+			else
+				assert(
+					schema.name == orig_schema.name,
+					string.format(
+						'schemastore.json.schemas(): replace: replaced schema has different name: %s != %s',
+						schema.name,
+						orig_schema.name
+					)
+				)
+				schemas[index] = schema ---@type table[]
+			end
+		end
+	end
+	local has_ignore = type(opts.ignore) == 'table' and not vim.tbl_isempty(opts.ignore)
+	local has_select = type(opts.select) == 'table' and not vim.tbl_isempty(opts.select)
+	assert(
+		not (has_select and has_ignore),
+		"schemastore.json.schemas(): the 'select' and 'ignore' settings are mutually exclusive"
+	)
+	if has_select then
+		schemas = vim.tbl_map(function(name)
+			local schema = get_index(catalog.index, schemas, name)
+			assert(schema ~= nil, 'schemastore.json.schemas(): select: schema not found: ' .. name)
+			return schema
+		end, opts.select)
+	elseif has_ignore then
+		local ignore = {}
+		for _, name in ipairs(opts.ignore) do
+			local _, index = get_index(catalog.index, schemas, name)
+			assert(index ~= nil, 'schemastore.json.schemas(): ignore: schema not found: ' .. name)
+			table.insert(ignore, index)
+		end
+		table.sort(ignore, function(a, b)
+			return a > b
+		end)
+		for _, index in ipairs(ignore) do
+			table.remove(schemas, index)
+		end
+	end
+	return schemas
 end
 function M.load()
-    return require('schemastore.catalog')
+	return require('schemastore.catalog')
 end
 ---@param opts table
 ---@return { [string]: string[] }
 function M.yaml.schemas(opts)
-    local origin = M.json.schemas(opts) ---@type vim.Schema[]
-    local schemas = {} ---@type { [string]: string[] }
-    for _, schema in ipairs(origin) do
-        schemas[schema.url] = schema.fileMatch
-    end
-    return schemas
+	local origin = M.json.schemas(opts) ---@type vim.Schema[]
+	local schemas = {} ---@type { [string]: string[] }
+	for _, schema in ipairs(origin) do
+		schemas[schema.url] = schema.fileMatch
+	end
+	return schemas
 end
 
 local function endpoint_url(...)
-    return table.concat({ M.config.base_url, ... }, '/')
+	return table.concat({ M.config.base_url, ... }, '/')
 end
 local function catalog_url(kind)
-    return endpoint_url(kind, 'catalog.json')
+	return endpoint_url(kind, 'catalog.json')
 end
 local function gen_index(tbl)
-    local index = {}
-    for i, entry in ipairs(tbl) do
-        index[entry.name] = i
-    end
-    return index
+	local index = {}
+	for i, entry in ipairs(tbl) do
+		index[entry.name] = i
+	end
+	return index
 end
 local function gen_module(decls)
-    local res = M.config.copyright_notice
-    res = res .. '-- stylua: ignore start\n\n'
-    res = res .. 'local M = {}\n\n'
-    for ident, val in pairs(decls) do
-        res = res .. 'M.' .. ident .. ' = ' .. val .. '\n\n'
-    end
-    res = res .. 'return M\n\n'
-    res = res .. '-- stylua: ignore end'
-    return res
+	local res = M.config.copyright_notice
+	res = res .. '-- stylua: ignore start\n\n'
+	res = res .. 'local M = {}\n\n'
+	for ident, val in pairs(decls) do
+		res = res .. 'M.' .. ident .. ' = ' .. val .. '\n\n'
+	end
+	res = res .. 'return M\n\n'
+	res = res .. '-- stylua: ignore end'
+	return res
 end
 local function http_get(url)
-    local res = vim.fn.systemlist({
-        'curl',
-        '--location',
-        '--silent',
-        '--fail',
-        url,
-    })
-    assert(vim.v.shell_error == 0, ('GET %s failed'):format(url))
-    return res
+	local res = vim.fn.systemlist({
+		'curl',
+		'--location',
+		'--silent',
+		'--fail',
+		url,
+	})
+	assert(vim.v.shell_error == 0, ('GET %s failed'):format(url))
+	return res
 end
 local function get_catalog(kind)
-    local catalog = vim.fn.json_decode(http_get(catalog_url(kind)))
-    local index = gen_index(catalog.schemas)
-    catalog.index = index
-    return catalog
+	local catalog = vim.fn.json_decode(http_get(catalog_url(kind)))
+	local index = gen_index(catalog.schemas)
+	catalog.index = index
+	return catalog
 end
 local function years_from(from, to)
-    local cur_year = tonumber(os.date('%Y'))
-    to = to and to or cur_year
-    return from == to and tostring(from) or ('%d-%d'):format(from, to)
+	local cur_year = tonumber(os.date('%Y'))
+	to = to and to or cur_year
+	return from == to and tostring(from) or ('%d-%d'):format(from, to)
 end
 
 M.config = {
-    base_url = 'https://www.schemastore.org/api',
-    copyright_notice = ([[
+	base_url = 'https://www.schemastore.org/api',
+	copyright_notice = ([[
 -- !! AUTO-GENERATED - DO NOT EDIT !!
 --
 --  This file is an automatically generated version of the SchemaStore
@@ -189,27 +189,27 @@ M.config = {
 --  limitations under the License.
 
 ]]):format(years_from(2026), years_from(2025)),
-    out = '/dev/stdout',
+	out = '/dev/stdout',
 }
 function M.run()
-    local catalog_module = gen_module({
-        json = vim.inspect(get_catalog('json')),
-    })
-    local ok = vim.fn.writefile(
-        vim.split(catalog_module, '\n', {
-            plain = true,
-        }),
-        M.config.out
-    )
-    assert(ok == 0, 'Write failed: ' .. vim.v.errmsg)
+	local catalog_module = gen_module({
+		json = vim.inspect(get_catalog('json')),
+	})
+	local ok = vim.fn.writefile(
+		vim.split(catalog_module, '\n', {
+			plain = true,
+		}),
+		M.config.out
+	)
+	assert(ok == 0, 'Write failed: ' .. vim.v.errmsg)
 end
 function M.setup(config)
-    local c = vim.tbl_deep_extend('force', M.config, config)
-    if not c.out or c.out == '-' or c.out == '' then
-        c.out = '/dev/stdout'
-    end
-    M.config = c
-    return M
+	local c = vim.tbl_deep_extend('force', M.config, config)
+	if not c.out or c.out == '-' or c.out == '' then
+		c.out = '/dev/stdout'
+	end
+	M.config = c
+	return M
 end
 
 return M

@@ -4,20 +4,20 @@
 
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'tclsp',
-    },
-    filetypes = {
-        'tcl',
-        'sdc',
-        'xdc',
-        'upf',
-    },
-    root_markers = {
-        'tclint.toml',
-        '.tclint',
-        'pyproject.toml',
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'tclsp',
+	},
+	filetypes = {
+		'tcl',
+		'sdc',
+		'xdc',
+		'upf',
+	},
+	root_markers = {
+		'tclint.toml',
+		'.tclint',
+		'pyproject.toml',
+		'.git',
+	},
+	settings = {},
 }

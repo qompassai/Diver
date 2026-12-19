@@ -4,26 +4,26 @@
 -----------------------------------------------------
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'autotools-language-server',
-    },
-    filetypes = {
-        'automake',
-        'config',
-        'make',
-    },
-    root_markers = {
-        'configure.ac',
-        'Makefile',
-        'Makefile.am',
-        '*.mk',
-    },
-    settings = {
-        make = {
-            command = {
-                'make-language-server',
-            },
-            filetypes = 'make',
-        },
-    },
+	cmd = {
+		'autotools-language-server',
+	},
+	filetypes = {
+		'automake',
+		'config',
+		'make',
+	},
+	root_markers = {
+		'configure.ac',
+		'Makefile',
+		'Makefile.am',
+		'*.mk',
+	},
+	settings = {
+		make = {
+			command = {
+				'make-language-server',
+			},
+			filetypes = 'make',
+		},
+	},
 }

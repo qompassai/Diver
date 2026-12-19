@@ -1,5 +1,6 @@
--- /qompassai/diver/lua/types/core/quickfix.lua
+-- /qompassai/Diver/lua/types/core/quickfix.lua
 -- Qompass AI Diver Type Core QuickFix Config
+---@module 'types.core.quickfix'
 ---@meta
 ---@class vim.qf.Config
 ---@field borders?                                         vim.qf.Borders

@@ -1,6 +1,7 @@
 #!/usr/bin/env lua
--- /qompassai/Diver/lua/types/utils/red/red.lua
+-- /qompassai/Diver/lua/types/security/red/red.lua
 -- Qompass AI Diver Red Util Types
+---@module 'types.security.red.red'
 ---@class redteam.Finding
 ---@field file                                             string
 ---@field lnum                                             integer

@@ -1,5 +1,6 @@
 -- /qompassai/Diver/lua/types/lang/zig.lua
 -- Qompass AI Diver Zig Lang Types
+---@module 'types.lang.zig'
 ---@meta
 ---@class                       zig.Cmp.Source
 ---@field name                                             string

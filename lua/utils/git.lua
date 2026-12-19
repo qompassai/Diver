@@ -66,7 +66,13 @@ function M.lines(args, cwd)
     if result.code ~= 0 or result.stdout == nil or result.stdout == '' then
         return {}
     end
-    return vim.split(result.stdout, '\n', { plain = true, trimempty = true })
+    local lines = {}
+    for _, line in ipairs(vim.split(result.stdout, '\n')) do
+        if line ~= '' then
+            lines[#lines + 1] = line
+        end
+    end
+    return lines
 end
 
 return M

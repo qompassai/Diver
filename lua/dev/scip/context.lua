@@ -1,3 +1,6 @@
+-- /qompassai/Diver/lua/dev/scip/context.lua
+-- Qompass AI Diver Dev Scip Context
+---@module 'dev.scip.context'
 -- #################################################################
 -- /qompassai/lua/scip/context.lua
 -- -- Qompass AI SCIP Context
@@ -25,13 +28,13 @@ local M = {}
 ---@param root string
 ---@return ScipContext
 function M.new(name, bufnr, root)
-    root = vim.fs.normalize(root)
-    return {
-        bufnr = bufnr,
-        filename = api.nvim_buf_get_name(bufnr),
-        index_file = config.index_path(root),
-        name = name,
-        root = root,
-    }
+	root = vim.fs.normalize(root)
+	return {
+		bufnr = bufnr,
+		filename = api.nvim_buf_get_name(bufnr),
+		index_file = config.index_path(root),
+		name = name,
+		root = root,
+	}
 end
 return M

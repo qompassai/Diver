@@ -2,41 +2,41 @@
 -- Qompass AI Ltex LSP Spec
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'ltex-ls',
-    },
-    filetypes = {
-        'bib',
-        'context',
-        'gitcommit',
-        'html',
-        'lualatex',
-        'mail',
-        'markdown',
-        'rmd',
-        'org',
-        'plaintex',
-        'quarto',
-        'rnoweb',
-        --'rst',
-        'text',
-        'xhtml',
-    },
-    root_markers = { ---@type string[]
-        '.git',
-    },
-    settings = {
-        ltex = {
-            enabled = {
-                'bibtex',
-                'latex',
-                'markdown',
-                'restructuredtext',
-                'rsweave',
-                'plaintext',
-                'tex',
-            },
-            language = 'en-US',
-        },
-    },
+	cmd = { ---@type string[]
+		'ltex-ls',
+	},
+	filetypes = {
+		'bib',
+		'context',
+		'gitcommit',
+		'html',
+		'lualatex',
+		'mail',
+		'markdown',
+		'rmd',
+		'org',
+		'plaintex',
+		'quarto',
+		'rnoweb',
+		--'rst',
+		'text',
+		'xhtml',
+	},
+	root_markers = { ---@type string[]
+		'.git',
+	},
+	settings = {
+		ltex = {
+			enabled = {
+				'bibtex',
+				'latex',
+				'markdown',
+				'restructuredtext',
+				'rsweave',
+				'plaintext',
+				'tex',
+			},
+			language = 'en-US',
+		},
+	},
 }

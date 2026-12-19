@@ -12,18 +12,18 @@ local pass_count, fail_count = 0, 0
 local adversarial_pass, adversarial_fail = 0, 0
 
 local function check(name, cond, adversarial, detail)
-    if cond then
-        pass_count = pass_count + 1
-        if adversarial then
-            adversarial_pass = adversarial_pass + 1
-        end
-    else
-        fail_count = fail_count + 1
-        if adversarial then
-            adversarial_fail = adversarial_fail + 1
-        end
-        print('FAIL: ' .. name .. (detail and (' -- ' .. detail) or ''))
-    end
+	if cond then
+		pass_count = pass_count + 1
+		if adversarial then
+			adversarial_pass = adversarial_pass + 1
+		end
+	else
+		fail_count = fail_count + 1
+		if adversarial then
+			adversarial_fail = adversarial_fail + 1
+		end
+		print('FAIL: ' .. name .. (detail and (' -- ' .. detail) or ''))
+	end
 end
 
 -- ============ validation ============
@@ -61,15 +61,15 @@ local future_ok, future_err = versions.check_version('99.0.0')
 check('check_version rejects impossible minimum', not future_ok and future_err ~= nil, true)
 
 print(
-    string.format(
-        '\nblender_versions: %d passed, %d failed (adversarial %d/%d)',
-        pass_count,
-        fail_count,
-        adversarial_pass,
-        adversarial_pass + adversarial_fail
-    )
+	string.format(
+		'\nblender_versions: %d passed, %d failed (adversarial %d/%d)',
+		pass_count,
+		fail_count,
+		adversarial_pass,
+		adversarial_pass + adversarial_fail
+	)
 )
 
 if fail_count > 0 then
-    vim.cmd('cquit 1')
+	vim.cmd('cquit 1')
 end

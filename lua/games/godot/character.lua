@@ -1,5 +1,5 @@
 -- /qompassai/Diver/lua/games/godot/character.lua
--- Qompass AI Godot Character Builder
+-- Qompass AI Diver Godot Character Builder
 ---@module 'games.godot.character'
 -- Godot character interchange artifacts. Thin wrapper over the
 -- shared factory (games.shared.godot_character): this file supplies
@@ -16,9 +16,9 @@
 ---@field content string file text
 
 return require('games.shared.godot_character').build({
-    binaries = { 'godot4', 'godot', 'Godot', 'Godot_v4' },
-    display = 'Godot',
-    env_names = { 'NVIM_GODOT_BIN', 'GODOT_BIN', 'GODOT4_BIN' },
-    manifest_format = 'diver-character-godot',
-    module_path = 'games/godot/character.lua',
+	binaries = { 'godot4', 'godot', 'Godot', 'Godot_v4' },
+	display = 'Godot',
+	env_names = { 'NVIM_GODOT_BIN', 'GODOT_BIN', 'GODOT4_BIN' },
+	manifest_format = 'diver-character-godot',
+	module_path = 'games/godot/character.lua',
 })

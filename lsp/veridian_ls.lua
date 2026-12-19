@@ -5,15 +5,15 @@
 -- Install: cargo install --git https://github.com/vivekmalneedi/veridian.git --all-features
 ---@type vim.lsp.Config
 return {
-    cmd = { ---@type string[]
-        'veridian',
-    },
-    filetypes = { ---@type string[]
-        'verilog',
-        'systemverilog',
-    },
-    root_markers = { ---@type string[]
-        'veridian.yml',
-        '.git',
-    },
+	cmd = { ---@type string[]
+		'veridian',
+	},
+	filetypes = { ---@type string[]
+		'verilog',
+		'systemverilog',
+	},
+	root_markers = { ---@type string[]
+		'veridian.yml',
+		'.git',
+	},
 }

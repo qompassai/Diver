@@ -2,17 +2,17 @@
 -- Qompass AI Racket LSP Spec
 return ---@type vim.lsp.Config
 {
-    cmd = {
-        'racket',
-        '--lib',
-        'racket-langserver',
-    },
-    filetypes = {
-        'racket',
-        'scheme',
-    },
-    root_markers = {
-        '.git',
-    },
-    settings = {},
+	cmd = {
+		'racket',
+		'--lib',
+		'racket-langserver',
+	},
+	filetypes = {
+		'racket',
+		'scheme',
+	},
+	root_markers = {
+		'.git',
+	},
+	settings = {},
 }

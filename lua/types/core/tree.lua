@@ -1,13 +1,12 @@
 #!/usr/bin/env lua5.1
+-- /qompassai/Diver/lua/types/core/tree.lua
+-- Qompass AI Diver Treesitter Core Types
 --- Tree option types — type-checker dictionary (never runs).
 ---
 --- Plain-language version: this file never runs -- Neovim never loads it at startup. It is a dictionary of shapes
 --- (type annotations) for the lua-language-server type checker, so the editor can offer completions and catch
 --- mistakes while you edit. Think of it as the answer key the teacher uses, not a lesson.
 ---@module 'types.core.tree'
--- /qompassai/diver/lua/types/core/tree.lua
--- Qompass AI Diver Treesitter Core Types
--- Copyright (C) 2026 Qompass AI, All rights reserved
 -- --------------------------------------------------
 ---@class TSNode
 ---@field type fun(self: TSNode): string

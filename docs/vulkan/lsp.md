@@ -20,7 +20,7 @@ note, not a config.
 ## clangd for C++ host code: verified, already wired
 
 - Diver config: `lsp/clangd_ls.lua` already exists; the formatter side
-  has `lua/formatters/clang_format.lua` in the 138-adapter catalog.
+  has `lua/config/lang/c/formatters/clang_format.lua` in the 138-adapter catalog.
 - Verified on primo: `/usr/bin/clangd` present. `:VulkanLsp` reports it
   alongside glsl_analyzer.
 
@@ -34,7 +34,7 @@ validation layers at runtime (`VK_LAYER_KHRONOS_validation`, see
 `slangd` ships inside the Slang release and speaks LSP, but it has **not**
 been evaluated against diver's strict LuaLS-style config profile, so it
 is deliberately not wired. HLSL gets the `dxc` native linter
-(`lua/linters/dxc.lua`) instead of an LSP. `lsp.lua`'s report and
+(`lua/config/lang/hlsl/linters/dxc.lua`) instead of an LSP. `lsp.lua`'s report and
 `:VulkanLsp` state this gap out loud rather than hiding it.
 
 ## Try it

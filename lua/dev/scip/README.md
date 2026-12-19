@@ -38,7 +38,6 @@
 
 | Name | Config | Binary | Filetypes | Status | Install | Upstream |
 | ---- | ------ | ------ | --------- | ------ | ------- | -------- |
-| apex | `lua/dev/scip/config.lua` | `scip-apex` | apex | Active | prebuilt binary from [scip-apex releases](https://github.com/octoberswimmer/scip-apex/releases) (linux_amd64 zip + SHA256SUMS) | — |
 | clang | `lua/dev/scip/config.lua` | `scip-clang` | c, cpp, cuda, objc, objcpp | Active | `curl` prebuilt binary from [scip-clang releases](https://github.com/sourcegraph/scip-clang/releases) (x86_64 Linux; needs `compile_commands.json`) | — |
 | dart | `lua/dev/scip/config.lua` | `dart` (`pub global run scip_dart`) | dart | Active | `dart pub global activate scip_dart` | — |
 | dotnet | `lua/dev/scip/config.lua` | `scip-dotnet` | cs, fsharp, vb | Active | `dotnet tool install --global scip-dotnet` | — |

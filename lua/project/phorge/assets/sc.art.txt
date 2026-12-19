@@ -1,0 +1,11 @@
+   ┌────────────────────────────────┐
+   │ ● ● ●            terminal    │
+   ├────────────────────────────────┤
+   │  $ phorge new my-app         │
+   │  ✓ cell copied  ✓ gates pass │
+   │  $ cargo run                 │
+   │    Compiling my-app v0.1.0   │
+   │    Finished in 4.20s         │
+   │  $ █                         │
+   │                              │
+   └────────────────────────────────┘

@@ -3,16 +3,16 @@
 -- Reference:  https://pg-language-server.com
 ---@type vim.lsp.Config
 return {
-    cmd = {
-        'postgrestools',
-        'lsp-proxy',
-    },
-    filetypes = {
-        'sql',
-    },
-    root_markers = {
-        'postgrestools.jsonc',
-    },
-    settings = {},
-    workspace_required = true,
+	cmd = {
+		'postgrestools',
+		'lsp-proxy',
+	},
+	filetypes = {
+		'sql',
+	},
+	root_markers = {
+		'postgrestools.jsonc',
+	},
+	settings = {},
+	workspace_required = true,
 }
