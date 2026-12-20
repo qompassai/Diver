@@ -237,7 +237,6 @@ function M.setup(opts)
 		end
 		vim.notify(table.concat(lines, '\n'), vim.log.levels.INFO)
 	end, { desc = 'Run the diver security audit (security.* checks)' })
-	-- user commands and the ~/security/bugbounties working dirs.
 	ghidra.setup()
 	register_ghidra_tool()
 	require('security.guard').setup()
