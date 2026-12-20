@@ -605,7 +605,7 @@ function M.flow(task, callback)
 		if not callback then
 			require('ai.rose.ui').append('Flow task', task)
 		end
-		return require('ai.rose.flow').call('flow_run', { task = task }, done)
+		return require('ai.rose.flow').call('phlow_run', { task = task }, done)
 	end)
 end
 

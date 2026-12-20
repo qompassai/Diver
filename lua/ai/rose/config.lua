@@ -307,7 +307,7 @@ local function mcp_defaults(workspace)
 			},
 		},
 		-- Phlow (server name "flow"): the agent runtime's own MCP face.
-		-- flow_run executes tasks and flow_check runs configured checks,
+		-- phlow_run executes tasks and phlow_check runs configured checks,
 		-- so only the status tool is gated here.
 		phlow = {
 			cmd = { vim.fs.joinpath(home, '.local/bin/phlow'), 'serve' },
@@ -315,7 +315,7 @@ local function mcp_defaults(workspace)
 			readonly = true,
 			timeout = 60000,
 			allowtools = {
-				'flow_status',
+				'phlow_status',
 			},
 		},
 		-- Seahawk 1.0.0: Unreal MCP broker (lab-only, token auth inside

@@ -19,7 +19,7 @@
 --- This module is the client side: it computes a snapshot from editor
 --- state, derives the editor's focus, and publishes/reads foci through
 --- the existing MCP client (`ai.mcp.client`) to the phlow server's
---- `flow_attention_*` tools. Publishing requires the named server
+--- `phlow_attention_*` tools. Publishing requires the named server
 --- session to be running already — this module never spawns servers
 --- and never invents success: a down session is a structured
 --- `unavailable` callback error, not a silent drop.
@@ -359,7 +359,7 @@ end
 ---@param callback fun(err: string?, payload: table?)
 function M.publish(focus, callback)
 	assert(type(callback) == 'function', 'callback must be a function')
-	call_attention_tool('flow_attention_publish', { focus = focus }, callback)
+	call_attention_tool('phlow_attention_publish', { focus = focus }, callback)
 end
 
 --- Read a partner's advertised focus from the board. A successful
@@ -369,7 +369,7 @@ end
 ---@param callback fun(err: string?, payload: table?)
 function M.read_focus(agent_id, callback)
 	assert(type(callback) == 'function', 'callback must be a function')
-	call_attention_tool('flow_attention_focus', { agent_id = agent_id }, callback)
+	call_attention_tool('phlow_attention_focus', { agent_id = agent_id }, callback)
 end
 
 --- Ask the board for the coordination decision against a partner.
@@ -377,7 +377,7 @@ end
 ---@param callback fun(err: string?, payload: table?)
 function M.request_decision(agent_id, callback)
 	assert(type(callback) == 'function', 'callback must be a function')
-	call_attention_tool('flow_attention_decide', { agent_id = agent_id }, callback)
+	call_attention_tool('phlow_attention_decide', { agent_id = agent_id }, callback)
 end
 
 ---@class AttentionSetupOpts

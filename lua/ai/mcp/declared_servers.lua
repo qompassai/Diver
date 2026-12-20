@@ -126,7 +126,7 @@ return {
     {
         -- Phlow (Matt's agent runtime, Rust port): `phlow serve`
         -- speaks newline-framed MCP over stdio. Hosts the MATE
-        -- joint-attention board (the flow_attention_* tools) that
+        -- joint-attention board (the phlow_attention_* tools) that
         -- ai.attention publishes through; the [attention] dispatch
         -- gate itself is configured in ~/.config/phlow/config.toml,
         -- not here. No credentials required.
