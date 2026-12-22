@@ -1,6 +1,6 @@
--- /qompassai/Diver/lua/config/lang/python/linters/rattle.lua
+-- /qompassai/Diver/lua/config/lang/rattle/linters/rattle.lua
 -- Qompass AI Diver Native Rattle Linter
----@module 'config.lang.python.linters.rattle'
+---@module 'config.lang.rattle.linters.rattle'
 ---@source https://rattle.readthedocs.io/en/latest/guide/commands.html
 ---@source https://rattle.readthedocs.io/en/latest/guide/configuration.html
 ---

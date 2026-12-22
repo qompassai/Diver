@@ -2677,6 +2677,13 @@ M.exceptions = {
 	},
 	{
 		registry = 'rocks',
+		name = 'lua/config/lang/rattle/init.lua',
+		direction = 'file-not-shipped',
+		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
+		since = '2026-12-22',
+	},
+	{
+		registry = 'rocks',
 		name = 'lua/config/lang/reason/format.lua',
 		direction = 'file-not-shipped',
 		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
@@ -3563,6 +3570,13 @@ M.exceptions = {
 		direction = 'file-not-shipped',
 		reason = 'LuaCATS type stub: never executed at runtime; excluded from distribution by design',
 		since = '2026-12-04',
+	},
+	{
+		registry = 'rocks',
+		name = 'lua/types/lang/rattle.lua',
+		direction = 'file-not-shipped',
+		reason = 'LuaCATS type stub: never executed at runtime; excluded from distribution by design',
+		since = '2026-12-22',
 	},
 	{
 		registry = 'rocks',

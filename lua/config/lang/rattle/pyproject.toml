@@ -1,15 +1,15 @@
-# /qompassai/Diver/lua/config/lang/python/pyproject.toml
+# /qompassai/Diver/lua/config/lang/rattle/pyproject.toml
 # Qompass AI Diver Rattle Config
 #
 # Diver's self-contained [tool.rattle] config of record: the complete
-# Rattle configuration Diver stands behind, kept with the Python lang
+# Rattle configuration Diver stands behind, kept with the Rattle lang
 # module the way Diver keeps every tool's config.
 #
 # How it reaches real editing (measured against rattle 3.5.0): a
 # Rattle config only governs files inside its own directory tree, so
 # this file governs the Diver files under this directory, and passing
 # it via --config anywhere else would silently enable zero rules. The
-# native linter (lua/config/lang/python/linters/rattle.lua) therefore
+# native linter (lua/config/lang/rattle/linters/rattle.lua) therefore
 # defers to a project's own [tool.rattle] when one exists, and
 # otherwise applies the `enable` list below via --rules; the language
 # server (lsp/rattle_ls.lua) runs on project discovery alone, as the
@@ -19,7 +19,7 @@
 #
 # Rattle only reads configuration from a file named pyproject.toml, which
 # is why this lives in a pyproject.toml of its own. The full typed schema
-# is documented as LuaCATS classes in lua/types/lang/python.lua (the
+# is documented as LuaCATS classes in lua/types/lang/rattle.lua (the
 # rattle.config class); the prose reference is the Rattle configuration
 # guide: https://rattle.readthedocs.io/en/latest/guide/configuration.html
 #
