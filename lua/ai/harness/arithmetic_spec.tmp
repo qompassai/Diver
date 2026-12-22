@@ -1,0 +1,99 @@
+-- tests/busted/unit/arithmetic_spec.lua
+-- Busted unit specs for ai.harness.arithmetic (Tiger Style): the
+-- visible budget arithmetic — used / cap / percent / remaining per
+-- budget kind in sorted kind order, with the hard-cap law stated in
+-- the lines themselves. 5 validation + 4 adversarial = 9 tests.
+-- Run from repo root: busted --run=unit (or scripts/run-specs.sh).
+
+local arithmetic = require('ai.harness.arithmetic')
+local budget = require('ai.harness.budget')
+
+---@param limits table<string, number>
+---@param used table<string, number>?
+---@return table run record in supervisor shape
+local function make_run(limits, used)
+	local b = assert(budget.new(limits))
+	for kind, amount in pairs(used or {}) do
+		assert(budget.consume(b, kind, amount))
+	end
+	return { id = 'run-1', state = 'running', budget = b }
+end
+
+---@param lines string[]
+---@param needle string
+---@return string?
+local function find_line(lines, needle)
+	for _, line in ipairs(lines) do
+		if line:find(needle, 1, true) then
+			return line
+		end
+	end
+	return nil
+end
+
+describe('arithmetic lines (validation)', function()
+	it('shows used, cap, percent, and remaining per kind', function()
+		local run = make_run({ token = 200000, turn = 50 }, { token = 50000, turn = 5 })
+		local lines = assert(arithmetic.lines(run))
+		assert.are.equal('token: used 50000 of 200000 (25.0%), 150000 remaining', find_line(lines, 'token:'))
+		assert.are.equal('turn: used 5 of 50 (10.0%), 45 remaining', find_line(lines, 'turn:'))
+	end)
+
+	it('orders kinds alphabetically for a stable display', function()
+		local run = make_run({ turn = 50, byte = 1000, token = 100 }, {})
+		local lines = assert(arithmetic.lines(run))
+		local order = {}
+		for _, line in ipairs(lines) do
+			local kind = line:match('^(%a+): used')
+			if kind ~= nil then
+				order[#order + 1] = kind
+			end
+		end
+		assert.are.same({ 'byte', 'token', 'turn' }, order)
+	end)
+
+	it('states the hard-cap law and the untracked TTFT in the lines', function()
+		local lines = assert(arithmetic.lines(make_run({ token = 100 }, {})))
+		assert.is_truthy(find_line(lines, 'hard caps'))
+		assert.is_truthy(find_line(lines, 'No summarisation/compaction trigger'))
+		assert.is_truthy(find_line(lines, 'TTFT / first-token timing: not tracked'))
+	end)
+
+	it('headers the run id and state', function()
+		local lines = assert(arithmetic.lines(make_run({ token = 100 }, {})))
+		assert.are.equal('Budget arithmetic for run run-1 (state running):', lines[1])
+	end)
+
+	it('formats fractional cost with two decimals', function()
+		local run = make_run({ cost = 2.75 }, { cost = 0.5 })
+		local lines = assert(arithmetic.lines(run))
+		assert.are.equal('cost: used 0.50 of 2.75 (18.2%), 2.25 remaining', find_line(lines, 'cost:'))
+	end)
+end)
+
+describe('arithmetic lines (adversarial)', function()
+	it('refuses a run with no budget', function()
+		local lines, err = arithmetic.lines({ id = 'x', state = 'running' })
+		assert.is_nil(lines)
+		assert.are.equal('run has no budget to show', err)
+	end)
+
+	it('refuses a non-table run', function()
+		local lines, err = arithmetic.lines(nil)
+		assert.is_nil(lines)
+		assert.are.equal('run has no budget to show', err)
+	end)
+
+	it('shows over-cap usage honestly: percent above 100, negative remaining', function()
+		local b = assert(budget.new({ token = 100 }))
+		b.used.token = 140 -- hand-forced past the cap; consume() would refuse
+		local lines = assert(arithmetic.lines({ id = 'r', state = 'failed', budget = b }))
+		assert.are.equal('token: used 140 of 100 (140.0%), -40 remaining', find_line(lines, 'token:'))
+	end)
+
+	it('survives a hand-built zero limit without dividing by zero', function()
+		local b = { limits = { token = 0 }, used = { token = 0 } }
+		local lines = assert(arithmetic.lines({ id = 'r', state = 'running', budget = b }))
+		assert.are.equal('token: used 0 of 0 (0.0%), 0 remaining', find_line(lines, 'token:'))
+	end)
+end)

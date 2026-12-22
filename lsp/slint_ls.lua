@@ -59,7 +59,7 @@ return {
 			local component = opts.args ~= '' and opts.args or vim.fn.expand('<cword>')
 			client:exec_cmd({
 				arguments = {
-					vim.uri_from_bufnr(bufnr),
+					vim.uri.from_buf(bufnr),
 					component,
 				},
 				command = 'slint/showPreview',

@@ -727,6 +727,12 @@ return ---@type vim.lsp.Config
 		},
 	},
 	on_attach = function(client, bufnr)
+		-- 0.14 Capability framework: live-probed 2026-12-18 advertising
+		-- documentColor and inlayHint; opt this server in per-server. Config on_attach
+		-- runs after core's defensive global default, which stays off
+		-- for unmeasured servers.
+		vim.lsp.document_color.enable(true, { bufnr = bufnr })
+		vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 		require('config.core.lsp').on_attach(client, bufnr)
 
 		-- lua_ls's "mark as global" (undefined-global) and diagnostic-specific

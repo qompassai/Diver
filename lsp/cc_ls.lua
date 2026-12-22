@@ -35,7 +35,7 @@ local function switch_source_header(client, bufnr)
 			return
 		end
 
-		local ok, filename = pcall(vim.uri_to_fname, result)
+		local ok, filename = pcall(vim.uri.to_fname, result)
 		if not ok or type(filename) ~= 'string' or filename == '' then
 			notify('ccls returned an invalid source/header URI', levels.ERROR)
 			return

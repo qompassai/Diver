@@ -290,7 +290,7 @@ local function on_attach(client, bufnr)
 	})
 
 	api.nvim_create_autocmd('BufWritePost', {
-		buffer = bufnr,
+		buf = bufnr,
 		group = group,
 
 		callback = function()
@@ -304,7 +304,7 @@ local function on_attach(client, bufnr)
 		'BufDelete',
 		'BufWipeout',
 	}, {
-		buffer = bufnr,
+		buf = bufnr,
 		group = group,
 
 		callback = function()

@@ -28,7 +28,7 @@ vim.api.nvim_create_autocmd('FileType', {
 		end
 		vim.b[ev.buf].qmlformat_on_save = true
 		vim.api.nvim_create_autocmd('BufWritePre', {
-			buffer = ev.buf,
+			buf = ev.buf,
 			callback = function()
 				local file = vim.api.nvim_buf_get_name(ev.buf)
 				if file == '' or vim.fn.executable('qmlformat') ~= 1 then

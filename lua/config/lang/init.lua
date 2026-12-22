@@ -10,7 +10,6 @@ local M = {}
 ---Map of filetype -> lang module name (alphabetical by filetype).
 ---A module is required once, then its setup() called once (if present).
 local filetype_modules = {
-	apex = 'sf',
 	arduino = 'arduino',
 	bash = 'bash',
 	c = 'c',

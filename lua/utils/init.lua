@@ -2,9 +2,9 @@
 -- Qompass AI Diver Utils
 ---@module 'utils'
 --
--- Requiring this module stays cheap: only codeactions (a few user commands)
--- and ddx (one autocmd) are eager. Everything else below loads its suite on
--- first use, so Unreal tooling is never active while doing Salesforce work.
+-- Requiring this module stays cheap: only ddx (one autocmd) is eager.
+-- Everything else below loads its suite on first use, so Unreal tooling
+-- is never active while doing Salesforce work.
 local api = vim.api
 
 local M = {} ---@version JIT
@@ -101,10 +101,17 @@ end, {
 })
 
 -- ---- android ----------------------------------------------------------
--- Suite setup registers :Android, :AndroidAction, per-action commands and the
--- <leader>a* keymaps. The stubs below load it on first use; opening an
--- Android project file does the same, so the per-action commands exist
--- without invoking :Android first.
+-- Suite setup registers :Android, :AndroidAction and the per-action
+-- commands. The stub below loads it on first use; opening an Android
+-- project file does the same, so the per-action commands exist without
+-- invoking :Android first. Emulator start/stop are commands only -
+-- :AndroidstartEmulator / :AndroidstopEmulator, registered by suite
+-- setup from the action list (the generated family is camelCase:
+-- actions.snake_to_pascal uppercases only the letters after
+-- underscores), plus :AndroidAction and the :Android menu - and have
+-- no keymaps (Owner ruling 2026-12-18). They need no stubs here:
+-- dev/init.lua loads the suite at startup, so the real commands
+-- always exist.
 local load_android = ensure('dev.apps.android', function(a)
 	a.setup()
 end)
@@ -117,24 +124,38 @@ end, {
 })
 
 --- Mirrors the keymaps from dev/apps/android/commands.lua setup_keymaps(), which
---- stays the source of truth for what each key does.
+--- stays the source of truth for what each key does. The <leader>b group
+--- (b for build) is gated to Android projects: the stubs install
+--- buffer-locally, only in buffers whose project root carries an Android
+--- marker, so the group does not exist outside Android work (Owner
+--- ruling 2026-12-18). The markers are the ones the suite's own tooling
+--- keys on: a Gradle settings file (the suite's gradle readers), the
+--- app manifest (the lazy-load autocmd below) and the Gradle wrapper
+--- (util.find_gradlew). Same list as ROOT_MARKERS in
+--- dev/apps/android/commands.lua - keep the two in step.
 local android_keymaps = {
 	{ key = 'b', action = 'build_release', desc = 'Android: Build release' },
 	{ key = 'c', action = 'clean', desc = 'Android: Clean project' },
 	{ key = 'd', action = 'doctor', desc = 'Android: Run doctor' },
-	{ key = 'e', action = 'start_emulator', desc = 'Android: Start emulator' },
 	{ key = 'r', action = 'run_debug', desc = 'Android: Run debug' },
 	{ key = 's', action = 'capture_screen', desc = 'Android: Capture screen' },
-	{ key = 'x', action = 'stop_emulator', desc = 'Android: Stop emulator' },
 }
-for _, spec in ipairs(android_keymaps) do
-	vim.keymap.set('n', '<leader>a' .. spec.key, function()
-		load_android()
-		require('dev.apps.android.actions').run_action_by_id(spec.action)
-	end, {
-		desc = spec.desc,
-	})
-end
+
+require('utils.gated_commands').attach({
+	group = 'AndroidKeymaps',
+	root_markers = { 'settings.gradle', 'settings.gradle.kts', 'AndroidManifest.xml', 'gradlew' },
+	register = function(bufnr)
+		for _, spec in ipairs(android_keymaps) do
+			vim.keymap.set('n', '<leader>b' .. spec.key, function()
+				load_android()
+				require('dev.apps.android.actions').run_action_by_id(spec.action)
+			end, {
+				buffer = bufnr,
+				desc = spec.desc,
+			})
+		end
+	end,
+})
 
 api.nvim_create_autocmd({ 'BufNewFile', 'BufReadPost' }, {
 	pattern = { '*.gradle', '*.gradle.kts', 'AndroidManifest.xml' },
@@ -143,73 +164,6 @@ api.nvim_create_autocmd({ 'BufNewFile', 'BufReadPost' }, {
 		load_android()
 	end,
 	desc = 'Lazy-load the Android tool suite in Android projects',
-})
-
--- ---- salesforce -------------------------------------------------------
--- dev/sf/init.lua registers its commands and autocmds at require time, so
--- requiring it is sufficient. Trigger on the distinctive Salesforce file
--- types (mirrors the suite's own BufEnter patterns).
-api.nvim_create_autocmd({ 'BufNewFile', 'BufReadPost' }, {
-	pattern = { '*.apex', '*.cls', '*.trigger', '*/dev/sf/*.lua' },
-	once = true,
-	callback = function()
-		require('dev.sf')
-	end,
-	desc = 'Lazy-load the Salesforce tool suite in Salesforce projects',
-})
-
--- ---- salesforce stub + project detection --------------------------------
--- dev/sf/init.lua registers its commands at require time, so requiring it
--- is sufficient. :Sf loads the suite on demand and reports status; any
--- buffer inside an sfdx-project.json tree loads it for generic file types
--- (the suite's own autocmd above covers *.apex/*.cls/*.trigger).
-local load_sf = ensure('dev.sf', function(_) end)
-
-api.nvim_create_user_command('Sf', function()
-	vim.cmd('delcommand Sf')
-	local ok, sf = pcall(require, 'dev.sf')
-	if not ok or type(sf) ~= 'table' or type(sf.core) ~= 'table' then
-		vim.notify('Failed to load the Salesforce suite', vim.log.levels.ERROR)
-		return
-	end
-	local core = sf.core
-	local lines = { 'Salesforce suite loaded.' }
-	if core.in_sf_project() then
-		lines[#lines + 1] = 'Project: ' .. core.root()
-	else
-		lines[#lines + 1] = 'Not inside an sfdx project (no sfdx-project.json found).'
-	end
-	lines[#lines + 1] = 'sf CLI: ' .. (vim.fn.executable('sf') == 1 and 'available' or 'not in PATH')
-	core.notify(table.concat(lines, '\n'), vim.log.levels.INFO)
-end, {
-	desc = 'Load the Salesforce tool suite and show project status',
-})
-
-api.nvim_create_autocmd({ 'BufNewFile', 'BufReadPost' }, {
-	pattern = { '*' },
-	callback = function(event)
-		if package.loaded['dev.sf'] then
-			return
-		end
-		local bufnr = event.buf
-		if not api.nvim_buf_is_valid(bufnr) or vim.bo[bufnr].buftype ~= '' then
-			return
-		end
-		local name = api.nvim_buf_get_name(bufnr)
-		if name == '' then
-			return
-		end
-		local marker = vim.fs.find('sfdx-project.json', {
-			path = vim.fs.dirname(name),
-			type = 'file',
-			upward = true,
-			limit = 1,
-		})
-		if marker[1] then
-			load_sf()
-		end
-	end,
-	desc = 'Lazy-load the Salesforce suite in sfdx-project.json projects',
 })
 
 -- ---- cargo ------------------------------------------------------------
@@ -259,11 +213,8 @@ api.nvim_create_autocmd({ 'BufNewFile', 'BufReadPost' }, {
 })
 
 -- ---- still-eager small utils ------------------------------------------
-M.codeactions = safe_require('utils.codeactions')
-
-if M.codeactions and M.codeactions.setup then
-	M.codeactions.setup()
-end
+-- utils.codeactions was archived on 2026-12-18 (Owner ruling, temporary):
+-- .archive/20261218-codeactions/ holds the module and its restore path.
 M.ddx = require('utils.ddx')
 M.dictionary = {
 	path = vim.fn.stdpath('config') .. '/lua/research/dictionary',

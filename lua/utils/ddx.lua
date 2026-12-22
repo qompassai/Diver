@@ -357,7 +357,7 @@ local function check_lualine_state(qf_items, fh)
 end
 
 local function check_luarocks_state(qf_items, fh)
-	local file = fn.stdpath('config') .. '/lua/config/lang/lua.lua'
+	local file = fn.stdpath('config') .. '/lua/config/lang/lua/init.lua'
 	local ok_cfg, cfg = safe_require('config.lang.lua')
 
 	write_log(fh, ("[probe:luarocks] require('config.lang.lua') = %s"):format(tostring(ok_cfg)))

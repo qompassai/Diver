@@ -270,7 +270,7 @@ function M.attach(client, bufnr)
 	vim.bo[bufnr].completefunc = 'v:lua.DiverCompletion.completefunc'
 	local group = vim.api.nvim_create_augroup('DiverCompletion' .. bufnr, { clear = true })
 	vim.api.nvim_create_autocmd('TextChangedI', {
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function()
 			local ctx = context.snapshot(bufnr, nil)
 			if vim.fn.pumvisible() == 1 then
@@ -285,7 +285,7 @@ function M.attach(client, bufnr)
 		group = group,
 	})
 	vim.api.nvim_create_autocmd('CompleteDone', {
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function()
 			local completed = vim.v.completed_item
 			if completed == nil or completed.user_data == nil then
@@ -307,7 +307,7 @@ function M.attach(client, bufnr)
 		group = group,
 	})
 	vim.api.nvim_create_autocmd('InsertLeave', {
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function()
 			local st = buffers[bufnr]
 			if st ~= nil then
@@ -317,7 +317,7 @@ function M.attach(client, bufnr)
 		group = group,
 	})
 	vim.api.nvim_create_autocmd('LspDetach', {
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function(ev)
 			local st = buffers[bufnr]
 			if st == nil then
@@ -337,7 +337,7 @@ function M.attach(client, bufnr)
 		group = group,
 	})
 	vim.api.nvim_create_autocmd('BufWipeout', {
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function()
 			buffers[bufnr] = nil
 			cache.clear(bufnr)

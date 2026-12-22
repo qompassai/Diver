@@ -24,14 +24,14 @@ local function switch_impl_intf(bufnr, client)
 		if not result or #result == 0 then
 			vim.notify('corresponding file cannot be determined')
 		elseif #result == 1 then
-			vim.cmd.edit(vim.uri_to_fname(result[1]))
+			vim.cmd.edit(vim.uri.to_fname(result[1]))
 		else
 			vim.ui.select(result, {
 				prompt = 'Select an implementation/interface:',
-				format_item = vim.uri_to_fname, ---@type fun(item: string): string
+				format_item = vim.uri.to_fname, ---@type fun(item: string): string
 			}, function(choice)
 				if choice then
-					vim.cmd.edit(vim.uri_to_fname(choice))
+					vim.cmd.edit(vim.uri.to_fname(choice))
 				end
 			end)
 		end

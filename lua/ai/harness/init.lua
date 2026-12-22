@@ -16,7 +16,7 @@ local M = {}
 M._state = nil
 
 ---Set up the harness. Idempotent: repeated calls keep the first state.
----@param opts? table {policy?: table, default_timeout_ms?: number}
+---@param opts? table {policy?: table, default_timeout_ms?: number, compaction?: table, compaction_summarise?: function}
 ---@return boolean|nil ok
 ---@return string? err
 function M.setup(opts)
@@ -50,6 +50,8 @@ function M.setup(opts)
 		return nil, policy_err
 	end
 	local sup, sup_err = supervisor.new({
+		compaction = opts.compaction,
+		compaction_summarise = opts.compaction_summarise,
 		default_timeout_ms = opts.default_timeout_ms,
 		policy = policy_state,
 		registry = reg_state,

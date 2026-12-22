@@ -30,7 +30,7 @@ vim.lsp.commands['rust-analyzer.runSingle'] = run_single
 return ---@type vim.lsp.Config
 {
 	cmd = {
-		'rust-analyzer',
+		'/usr/bin/rust-analyzer',
 	},
 	filetypes = {
 		'rust',
@@ -599,5 +599,12 @@ return ---@type vim.lsp.Config
 		if config.settings and config.settings['rust-analyzer'] then
 			init_params.initializationOptions = config.settings['rust-analyzer']
 		end
+	end,
+	on_attach = function(client, bufnr)
+		-- 0.14 Capability framework: live-probed 2026-12-18 advertising
+		-- inlayHint; opt this server in per-server. Config on_attach
+		-- runs after core's defensive global default, which stays off
+		-- for unmeasured servers.
+		vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 	end,
 }

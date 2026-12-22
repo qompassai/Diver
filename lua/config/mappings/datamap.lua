@@ -84,14 +84,6 @@ local function attach(bufnr)
 	else
 		api.nvim_buf_clear_namespace(bufnr, namespace, 0, -1)
 	end
-	local command = ({ soql = 'SfSoqlTemplate', sosl = 'SfSoslTemplate' })[filetype]
-	if command and vim.fn.exists(':' .. command) == 2 then
-		maps[#maps + 1] = {
-			lhs = '<LocalLeader>mq',
-			rhs = core.command(command),
-			desc = 'Query template for ' .. filetype,
-		}
-	end
 	core.install(OWNER, bufnr, maps)
 end
 

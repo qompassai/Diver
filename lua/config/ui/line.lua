@@ -252,9 +252,62 @@ function _G.diver_sl_encoding()
 	return enc
 end
 
+local icons_cache = nil
+
+---The config's own icon module, loaded lazily (nil-safe).
+---@return table|nil
+local function ui_icons()
+	if icons_cache == nil then
+		local ok, icons = pcall(require, 'config.ui.icons')
+		icons_cache = ok and type(icons) == 'table' and icons or false
+	end
+	return icons_cache or nil
+end
+
+local ft_icon_hl_done = {}
+
+---Statusline-format filetype icon segment: the devicons glyph in a
+---per-filetype highlight group carrying the icon's own colour.
+---@param ft string
+---@return string segment ('' when no icon is known)
+local function ft_icon_segment(ft)
+	local icons = ui_icons()
+	if icons == nil or type(icons.filetype_icon) ~= 'function' then
+		return ''
+	end
+	local entry = icons.filetype_icon(ft)
+	if entry == nil then
+		return ''
+	end
+	local group = 'DiverSLFt_' .. ft:gsub('[^%w]', '_')
+	if not ft_icon_hl_done[group] then
+		ft_icon_hl_done[group] = true
+		if type(entry.color) == 'string' then
+			api.nvim_set_hl(0, group, { fg = entry.color })
+		end
+	end
+	return '%#' .. group .. '#' .. entry.glyph .. '%#DiverSLPanel# '
+end
+
 function _G.diver_sl_ft()
 	local ft = vim.bo.filetype
-	return ft
+	if ft == '' then
+		return ft
+	end
+	return ft_icon_segment(ft) .. ft
+end
+
+---Statusline-format host OS segment: the discovered distro glyph in
+---its Icons* highlight group plus the distro label (dynamic
+---/etc/os-release discovery lives in config.ui.icons).
+---@return string
+function _G.diver_sl_os()
+	local icons = ui_icons()
+	if icons == nil or type(icons.current_os) ~= 'function' then
+		return ''
+	end
+	local os = icons.current_os()
+	return '%#' .. os.hl .. '#' .. os.glyph
 end
 
 ---Tabline: tab pages with current tab highlighted.
@@ -455,7 +508,7 @@ end
 ---Check DAP session status.
 ---@return string
 local function dap_status()
-	local ok, dap = pcall(require, 'dap')
+	local ok, dap = pcall(require, 'config.core.dap')
 	if not ok then
 		return ''
 	end
@@ -545,6 +598,10 @@ function _G.diver_statusline()
 	-- Right side: LSP and encoding on main, filetype on the panel,
 	-- position and clock on main, line:col on the mode block.
 	parts[#parts + 1] = '%#DiverSLMain#' .. _G.diver_sl_lsp() .. ' '
+	local os_segment = _G.diver_sl_os()
+	if os_segment ~= '' then
+		parts[#parts + 1] = os_segment .. ' '
+	end
 	local enc = _G.diver_sl_encoding()
 	if enc ~= '' then
 		parts[#parts + 1] = enc .. ' '

@@ -35,7 +35,6 @@ bootstrap snippet.
 - `tools.video`
 - `utils`
 - `utils.calendar`
-- `utils.codeactions`
 - `utils.ddx`
 - `utils.encoder`
 - `utils.hledger`

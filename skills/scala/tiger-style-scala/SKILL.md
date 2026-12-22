@@ -4,7 +4,7 @@ description: >
   Write or review Scala code in Matt's Tiger Style: safety-first Scala standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Scala - especially services, data pipelines, and functional-core/imperative-shell designs. Toolchain pairing: Metals for LSP (diagnostics, completions, code actions) and its DAP debug adapter, scalafmt for formatting. Covers contract-first design, effect discipline, total functions, bounded collections and concurrency, and half-adversarial test splits. Trigger keywords: given/using, effect discipline, pattern exhaustivity, Futures, total functions. See references/TIGER_STYLE_SCALA.md for the full guide.
 license: Apache-2.0
 compatibility: >
-  Requires a Scala toolchain (sbt or scala-cli) with Metals for LSP and DAP debugging, plus scalafmt for formatting. Built for Neovim with Matt's diver config (lsp/metals_ls, formatters/scalafmt, lua/dap/scala); usable by any coding agent that can read the guide and invoke the toolchain.
+  Requires a Scala toolchain (sbt or scala-cli) with Metals for LSP and DAP debugging, plus scalafmt for formatting. Built for Neovim with Matt's diver config (lsp/metals_ls, formatters/scalafmt, lua/config/core/dap/scala); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
     language: scala
     lsp: metals

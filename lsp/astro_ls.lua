@@ -48,7 +48,7 @@ return {
 	},
 	---@param params table
 	before_init = function(params, config) ---@param config table
-		local root_dir = config.root_dir or (params.rootUri and vim.uri_to_fname(params.rootUri)) or vim.fn.getcwd()
+		local root_dir = config.root_dir or (params.rootUri and vim.uri.to_fname(params.rootUri)) or vim.fn.getcwd()
 		local ts_opts = config.init_options.typescript or {} ---@type { tsdk?: string }
 		if not ts_opts.tsdk then
 			local tsdk = get_typescript_server_path(root_dir)

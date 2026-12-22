@@ -341,7 +341,11 @@ local function overlaps(spans, s, e)
 	return false
 end
 
--- Hide [col_s, col_e) and draw `text` over it.
+-- Hide [col_s, col_e) and draw `text` in its place. The span is hidden by
+-- a plain conceal and the replacement is inline virt text at col_e: on
+-- this Neovim build a conceal + 'overlay' virt text collapses the span
+-- to zero width on non-cursor lines and paints over the text after it,
+-- while conceal + 'inline' at the span end renders on every line.
 ---@param bufnr integer
 ---@param row integer 0-based
 ---@param col_s integer 0-based inclusive
@@ -349,11 +353,10 @@ end
 ---@param text string
 ---@param hl string
 local function overlay(bufnr, row, col_s, col_e, text, hl)
-	mark(bufnr, row, col_s, {
-		end_col = col_e,
-		conceal = '',
+	conceal_span(bufnr, row, col_s, col_e)
+	mark(bufnr, row, col_e, {
 		virt_text = { { text, hl } },
-		virt_text_pos = 'overlay',
+		virt_text_pos = 'inline',
 	})
 end
 
@@ -409,10 +412,12 @@ local function render_callout(bufnr, row, indent, markers, rest)
 	end
 	local raw = '[!' .. word .. ']'
 	local col_s = #indent + #markers
+	-- Same shape as overlay(): conceal the raw marker, draw the label as
+	-- inline virt text at the end of the concealed span.
 	conceal_span(bufnr, row, col_s, col_s + #raw)
-	mark(bufnr, row, col_s, {
+	mark(bufnr, row, col_s + #raw, {
 		virt_text = { { callout.rendered, callout.hl } },
-		virt_text_pos = 'overlay',
+		virt_text_pos = 'inline',
 	})
 	return col_s + #raw
 end
@@ -524,7 +529,7 @@ local function render_list_item(bufnr, row, indent, marker, ws, content, st)
 	local level = math.floor(#indent / INDENT_PER_LEVEL) + 1
 	local icon = BULLET_ICONS[(level - 1) % #BULLET_ICONS + 1]
 
-	local digits = marker:match('^(%d+)$')
+	local digits = marker:match('^(%d+)[.)]$')
 	if digits ~= nil then
 		if st.list_indent == indent then
 			st.list_index = st.list_index + 1
@@ -566,13 +571,20 @@ local function render_quote(bufnr, row, line)
 	for depth = 1, level do
 		chunks[#chunks + 1] = { QUOTE_ICON, 'DiverMarkdownQuote' .. ((depth - 1) % 6 + 1) }
 	end
+	-- The marker run includes the spaces after the `>`s; the old overlay
+	-- left them as blank cells of the span. Inline text has no span, so
+	-- pad the chunks to the marker run's width to keep that spacing.
+	if #markers > level then
+		chunks[#chunks + 1] = { string.rep(' ', #markers - level), chunks[#chunks][2] }
+	end
 	local col_s = #indent
 	local col_e = col_s + #markers
-	mark(bufnr, row, col_s, {
-		end_col = col_e,
-		conceal = '',
+	-- Same shape as overlay(): conceal the marker run, draw the ▋ chunks
+	-- as inline virt text at the end of the concealed span.
+	conceal_span(bufnr, row, col_s, col_e)
+	mark(bufnr, row, col_e, {
 		virt_text = chunks,
-		virt_text_pos = 'overlay',
+		virt_text_pos = 'inline',
 	})
 
 	local after = render_callout(bufnr, row, indent, markers, rest)
@@ -1027,11 +1039,7 @@ local function render_line(bufnr, lines, row, width, st)
 	-- List items: unordered (-, *, +) or ordered (1., 1)).
 	local indent, marker, ws, content = line:match('^(%s*)([-+*])(%s+)(.*)$')
 	if indent == nil then
-		local ordered_digits
-		indent, ordered_digits, ws, content = line:match('^(%s*)(%d+)[.)](%s+)(.*)$')
-		if indent ~= nil then
-			marker = ordered_digits
-		end
+		indent, marker, ws, content = line:match('^(%s*)(%d+[.)])(%s+)(.*)$')
 	end
 	if indent ~= nil then
 		local content_col = render_list_item(bufnr, row, indent, marker, ws, content, st)
@@ -1127,13 +1135,13 @@ local function attach(bufnr)
 	local group = api.nvim_create_augroup(AUGROUP, { clear = false })
 	api.nvim_create_autocmd('BufLeave', {
 		group = group,
-		buffer = bufnr,
+		buf = bufnr,
 		callback = restore_window_options,
 		desc = 'Restore window conceal options',
 	})
 	api.nvim_create_autocmd('BufWipeout', {
 		group = group,
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function(args)
 			api.nvim_buf_clear_namespace(args.buf, ns, 0, -1)
 			vim.b[args.buf].diver_markdown_render = false
@@ -1142,7 +1150,7 @@ local function attach(bufnr)
 	})
 	api.nvim_create_autocmd({ 'BufWinEnter', 'InsertLeave', 'TextChanged' }, {
 		group = group,
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function(args)
 			set_window_options()
 			schedule(args.buf)
@@ -1196,6 +1204,12 @@ function M.setup(options)
 		return
 	end
 	state.setup_done = true
+
+	-- The one keymap for this module (Owner ruling 2026-12-18):
+	-- per-buffer toggle, matching M.toggle()'s own granularity.
+	vim.keymap.set('n', '<leader>tm', M.toggle, {
+		desc = 'Toggle markdown rendering',
+	})
 
 	local group = api.nvim_create_augroup(AUGROUP, { clear = true })
 	api.nvim_create_autocmd('FileType', {

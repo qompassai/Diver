@@ -127,49 +127,6 @@ check(preflight.language == 'rust', 'preflight names the language')
 check(type(preflight.lsp_files) == 'number', 'preflight counts LSP files')
 check(refactor_scip.confirm(preflight) == true, 'confirm proceeds')
 
--- scip apex indexer: community scip-apex, graceful when the binary is absent.
-check(indexer_for('apex') == 'apex', 'apex -> apex indexer')
-
-local registry = require('scip.registry')
-local apex_indexer = registry.get('apex')
-check(apex_indexer ~= nil, 'apex indexer registered')
-if apex_indexer then
-	check(apex_indexer.command == 'scip-apex', 'apex indexer uses the scip-apex binary')
-	check(apex_indexer.args[1] == 'index' and apex_indexer.args[2] == '.', 'apex indexer runs: scip-apex index .')
-	check(apex_indexer.filetypes.apex == true, 'apex indexer claims the apex filetype')
-	local apex_marker = false
-	for _, marker in ipairs(apex_indexer.markers) do
-		if marker == 'sfdx-project.json' then
-			apex_marker = true
-		end
-	end
-	check(apex_marker, 'apex indexer detects sfdx-project.json')
-end
-
-if vim.fn.executable('scip-apex') == 0 then
-	vim.cmd('enew')
-	local resolved, resolve_err = registry.resolve('apex', vim.api.nvim_get_current_buf(), '/tmp')
-	local not_executable = resolve_err ~= nil and resolve_err:find('not executable', 1, true) ~= nil
-	check(
-		resolved == nil and not_executable,
-		'missing scip-apex binary degrades with not-executable, got: ' .. tostring(resolve_err)
-	)
-	local proj = vim.fn.tempname() .. '-apexproj'
-	vim.fn.mkdir(proj, 'p')
-	local marker_handle = io.open(proj .. '/sfdx-project.json', 'w')
-	if marker_handle then
-		marker_handle:write('{}')
-		marker_handle:close()
-	end
-	vim.cmd('edit ' .. vim.fn.fnameescape(proj .. '/Main.cls'))
-	vim.bo.filetype = 'apex'
-	local detected = registry.detect(vim.api.nvim_get_current_buf())
-	check(detected == nil or detected.name ~= 'apex', 'detect skips apex without the scip-apex binary')
-	vim.cmd('enew')
-	vim.fn.delete(proj, 'rf')
-else
-	print('  SKIP: scip-apex installed; missing-binary path not tested')
-end
 
 -- scip.init exposes the new modules.
 local scip = require('scip')

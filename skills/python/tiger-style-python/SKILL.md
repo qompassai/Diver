@@ -4,7 +4,7 @@ description: >
   Write or review Python code in Matt's Tiger Style: safety-first Python standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Python - especially scripts, CLIs, and services. Toolchain pairing: ruff for LSP (lint diagnostics, code actions), black and ruff-format for formatting, debugpy for DAP debugging. Covers contract-first design, typed signatures, exception discipline, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: type hints, exception chaining, asyncio, import cycle, packaging, GIL. See references/TIGER_STYLE_PYTHON.md for the full guide.
 license: Apache-2.0
 compatibility: >
-  Requires Python 3 with ruff (LSP), black or ruff-format, and debugpy for full LSP, formatting, and DAP support. Built for Neovim with Matt's diver config (lsp/ruff_ls, formatters/black, lua/dap/python); usable by any coding agent that can read the guide and invoke the toolchain.
+  Requires Python 3 with ruff (LSP), black or ruff-format, and debugpy for full LSP, formatting, and DAP support. Built for Neovim with Matt's diver config (lsp/ruff_ls, formatters/black, lua/config/core/dap/python); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
     language: python
     lsp: ruff

@@ -19,7 +19,7 @@ local function on_init_sln(client, target) ---@param target string
 		title = 'roslyn_ls',
 	}) ---@diagnostic disable-next-line: param-type-mismatch
 	client:notify('solution/open', {
-		solution = vim.uri_from_fname(target), ---@type string
+		solution = vim.uri.from_fname(target), ---@type string
 	})
 end
 ---@param client vim.lsp.Client
@@ -29,7 +29,7 @@ local function on_init_project(client, project_files) ---@param project_files st
 	---@diagnostic disable-next-line: param-type-mismatch
 	client:notify('project/open', {
 		projects = vim.tbl_map(function(file)
-			return vim.uri_from_fname(file)
+			return vim.uri.from_fname(file)
 		end, project_files),
 	})
 end
@@ -145,7 +145,7 @@ return ---@type vim.lsp.Config
 	},
 	---@param client vim.lsp.Client
 	on_attach = function(client, bufnr) ---@param bufnr integer
-		if vim.api.nvim_get_autocmds({ buffer = bufnr, group = group })[1] then
+		if vim.api.nvim_get_autocmds({ buf = bufnr, group = group })[1] then
 			return
 		end
 		vim.api.nvim_create_autocmd({
@@ -153,7 +153,7 @@ return ---@type vim.lsp.Config
 			'InsertLeave',
 		}, {
 			group = group,
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function()
 				refresh_diagnostics(client)
 			end,

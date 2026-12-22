@@ -99,12 +99,6 @@ local function attach(bufnr)
 			rhs = core.command('LspCodeActionAudit'),
 		}
 		maps[#maps + 1] = {
-			lhs = '<LocalLeader>lc',
-			desc = 'Code actions here',
-			rhs = core.command('CodeActionsHere'),
-			mode = { 'n', 'x' },
-		}
-		maps[#maps + 1] = {
 			lhs = '<LocalLeader>ls',
 			desc = 'Toggle semantic tokens',
 			rhs = core.command('LspSemanticTokensToggle'),

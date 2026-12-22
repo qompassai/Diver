@@ -226,7 +226,7 @@ function M.register(events, opts)
 	end
 	local callback = opts.callback
 	local autocmd_id = vim.api.nvim_create_autocmd(event_list, {
-		buffer = opts.buffer,
+		buf = opts.buffer,
 		callback = function(args)
 			local start_ns = vim.uv.hrtime()
 			local ok, result = pcall(callback, args)

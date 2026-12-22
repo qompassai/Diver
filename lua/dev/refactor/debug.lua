@@ -32,11 +32,21 @@ local TREE_NODE_COUNT_MAX = 4096
 ---@field output_location? "above"|"below"
 
 local function quote_double(text)
-	return '"' .. text:gsub('\\', '\\\\'):gsub('\n', '\\n'):gsub('\r', '\\r'):gsub('\t', '\\t'):gsub('"', '\\"') .. '"'
+	local escaped = text:gsub('\\', '\\\\')
+	escaped = escaped:gsub('\n', '\\n')
+	escaped = escaped:gsub('\r', '\\r')
+	escaped = escaped:gsub('\t', '\\t')
+	escaped = escaped:gsub('"', '\\"')
+	return '"' .. escaped .. '"'
 end
 
 local function quote_single(text)
-	return "'" .. text:gsub('\\', '\\\\'):gsub('\n', '\\n'):gsub('\r', '\\r'):gsub('\t', '\\t'):gsub("'", "\\'") .. "'"
+	local escaped = text:gsub('\\', '\\\\')
+	escaped = escaped:gsub('\n', '\\n')
+	escaped = escaped:gsub('\r', '\\r')
+	escaped = escaped:gsub('\t', '\\t')
+	escaped = escaped:gsub("'", "\\'")
+	return "'" .. escaped .. "'"
 end
 
 local function js_generator()

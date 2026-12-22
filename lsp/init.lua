@@ -9,7 +9,6 @@ local servers = {
     --'abaplint_ls',
     'ada_ls',
     --'agda_ls',
-    'agentscript_ls',
     'ai_ls', ---:TODO validate
     'aiken_ls',
     'air_ls',
@@ -17,7 +16,6 @@ local servers = {
     --'angular_ls',
     'ansible_ls',
     --'antlers_ls',
-    'apex_ls',
     'arduino_ls',
     'asm_ls',
     'astgrep_ls',
@@ -169,7 +167,6 @@ local servers = {
     'ltexplus_ls',
     'lua_ls',
     'luau_ls',
-    'lwc_ls',
     'm68k_ls',
     -- 'markdownoxide_ls',
     'markojs_ls',
@@ -324,7 +321,6 @@ local servers = {
     'veridian_ls',
     'verse_ls', ---:TODO validate (estate server in-build) ---@source https://github.com/qompassai/verse-ls
     'veryl_ls',
-    'visualforce_ls', ---@source https://github.com/forcedotcom/salesforcedx-vscode
     'vim_ls', ---TODO: validate ---@source https://github.com/iamcco/vim-language-server
     --'vts_ls', ---:TODO dx
     'vue_ls', ---:TODO validate ---@source  https://github.com/vuejs/language-tools/tree/master/packages/language-server

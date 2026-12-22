@@ -20,7 +20,7 @@ return {
 	on_attach = function(client, bufnr) ---@param bufnr integer
 		client.server_capabilities.definitionProvider = false ---@type boolean
 		vim.api.nvim_create_autocmd('BufWritePre', {
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function()
 				vim.lsp.buf.document_highlight()
 			end,

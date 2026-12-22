@@ -18,7 +18,18 @@
 -- metadata can reach AI context (MCPTox: tool descriptions are
 -- attacker-controlled). Any finding disables the server in the registry,
 -- stops its running session, and surfaces as a list error; the findings
--- remain available through M.vet_findings(server_name).
+-- remain available through M.vet_findings(server_name). Findings are
+-- recorded synchronously, but the user-facing notification is deferred
+-- when vetting runs in a fast-event context (the client's response
+-- chain does): vim.notify there throws E5560 and the list callback
+-- never fires (reproduced 2026-12-13).
+--
+-- Every list/call callback settles exactly once, on a bounded
+-- watchdog (OPERATION_TIMEOUT_MS): the client bounds each wire
+-- request, but nothing bounded the tools layer as a whole, and a
+-- server that completes its handshake and then goes silent left
+-- callbacks unanswered past any bound a caller can rely on
+-- (reproduced 2026-12-13 with a silent test double).
 --
 -- Sessions are started lazily through ai.mcp.client; tool calls reuse the
 -- running session and never spawn a second process for the same server.
@@ -28,6 +39,7 @@ local client = require('ai.mcp.client')
 local M = {}
 
 local ARGS_JSON_BYTES_MAX = 64 * 1024
+local OPERATION_TIMEOUT_MS = 10000
 local TOOL_CALL_TIMEOUT_MS = 60000
 local TOOLS_COUNT_MAX = 128
 
@@ -85,7 +97,7 @@ local function vet_tools(server_name, tools)
 	for _, tool in ipairs(tools) do
 		meta[#meta + 1] = { name = tool.name, description = tool.description }
 	end
-	local vet_ok, findings_or_err = pcall(vet_mod.vet_tool_metadata, meta)
+	local vet_ok, findings_or_err = pcall(vet_mod.vet_tool_metadata, meta, server_name)
 	---@type McpVetFinding[]
 	local findings
 	if vet_ok then
@@ -105,11 +117,31 @@ local function vet_tools(server_name, tools)
 		return nil
 	end
 	local codes = {}
+	local counts = {}
 	for _, finding in ipairs(findings) do
-		codes[#codes + 1] = finding.code
+		if counts[finding.code] == nil then
+			codes[#codes + 1] = finding.code
+		end
+		counts[finding.code] = (counts[finding.code] or 0) + 1
 	end
-	local summary = ('mcp vet %q: %d finding(s): %s'):format(server_name, #findings, table.concat(codes, ', '))
-	vim.notify(summary .. ' — server disabled', vim.log.levels.ERROR)
+	local parts = {}
+	for _, code in ipairs(codes) do
+		parts[#parts + 1] = counts[code] > 1 and (code .. ' x' .. counts[code]) or code
+	end
+	local summary = ('mcp vet %q: %d finding(s): %s'):format(server_name, #findings, table.concat(parts, ', '))
+	-- The findings are already recorded (last_vet, above); only the
+	-- user-facing notification is deferred. Vetting runs inside the
+	-- client's response chain, which the native backend drives from
+	-- a fast-event context, where vim.notify throws E5560 and the
+	-- caller's callback never fires (reproduced 2026-12-13).
+	local notify_message = summary .. ' — server disabled'
+	if vim.in_fast_event() then
+		vim.schedule(function()
+			vim.notify(notify_message, vim.log.levels.ERROR)
+		end)
+	else
+		vim.notify(notify_message, vim.log.levels.ERROR)
+	end
 	-- Lazy require: registry must never be a load-time dependency here.
 	local reg_ok, registry = pcall(require, 'ai.mcp.registry')
 	if reg_ok and type(registry) == 'table' and type(registry.disable) == 'function' then
@@ -121,23 +153,66 @@ local function vet_tools(server_name, tools)
 	return summary .. ' — server disabled; re-enable with :McpEnable after review'
 end
 
+---Wrap a tools-layer callback so it settles exactly once, on a
+---bounded watchdog: the settled-flag pattern the forge assists
+---prove (MCP_WAIT_MS = 10000). On expiry the callback settles with
+---a named timeout error; a late real answer is dropped by the
+---flag. The timer is stopped and closed at the single settle
+---point, so no handle outlives the operation.
+---@param label string Operation label carried by the timeout error
+---@param callback fun(err: string?, result: any)
+---@return fun(err: string?, result: any) settle
+---@return boolean armed False when no timer could be created; the
+---callback has then already settled with the reason
+local function settle_watchdog(label, callback)
+	local settled = false
+	local timer = vim.uv.new_timer()
+	local function settle(err, result)
+		if settled then
+			return
+		end
+		settled = true
+		if timer ~= nil then
+			pcall(timer.stop, timer)
+			pcall(timer.close, timer)
+			timer = nil
+		end
+		callback(err, result)
+	end
+	if timer == nil then
+		settle('mcp tools: cannot create watchdog timer for ' .. label, nil)
+		return settle, false
+	end
+	timer:start(OPERATION_TIMEOUT_MS, 0, function()
+		vim.schedule(function()
+			local template = 'mcp timeout: %s did not settle within %d ms'
+			settle(template:format(label, OPERATION_TIMEOUT_MS), nil)
+		end)
+	end)
+	return settle, true
+end
+
 ---@param server_name string
 ---@param callback fun(err: string?, tools: McpTool[]?)
 function M.list(server_name, callback)
 	assert(type(server_name) == 'string' and server_name ~= '', 'server_name must be non-empty')
 	assert(type(callback) == 'function', 'callback must be a function')
+	local settle, armed = settle_watchdog(('tools/list on %q'):format(server_name), callback)
+	if not armed then
+		return
+	end
 	ensure_ready(server_name, function(start_err)
 		if start_err ~= nil then
-			callback(start_err, nil)
+			settle(start_err, nil)
 			return
 		end
 		client.request(server_name, 'tools/list', vim.empty_dict(), function(err, result)
 			if err ~= nil then
-				callback(err, nil)
+				settle(err, nil)
 				return
 			end
 			if result == nil or type(result.tools) ~= 'table' then
-				callback('server returned no tools array', nil)
+				settle('server returned no tools array', nil)
 				return
 			end
 			local tools = {}
@@ -155,10 +230,10 @@ function M.list(server_name, callback)
 			-- handles.
 			local block_err = vet_tools(server_name, tools)
 			if block_err ~= nil then
-				callback(block_err, nil)
+				settle(block_err, nil)
 				return
 			end
-			callback(nil, tools)
+			settle(nil, tools)
 		end)
 	end)
 end
@@ -286,14 +361,25 @@ function M.call(server_name, tool_name, args, callback)
 			callback('tool call denied: ' .. tostring(reason), nil)
 			return
 		end
+		-- The watchdog arms only once the confirmation leg has
+		-- granted: that wait is the user's time, not the endpoint's,
+		-- and is never timed out from under them. What it bounds is
+		-- the endpoint legs (start + request) — the unbounded-hang
+		-- defect of record.
+		local label = ('tools/call %s on %q'):format(tool_name, server_name)
+		local settle, armed = settle_watchdog(label, callback)
+		if not armed then
+			return
+		end
 		ensure_ready(server_name, function(start_err)
 			if start_err ~= nil then
-				callback(start_err, nil)
+				settle(start_err, nil)
 				return
 			end
-			execute_call(server_name, tool_name, args, callback)
+			execute_call(server_name, tool_name, args, settle)
 		end)
 	end)
 end
+
 
 return M

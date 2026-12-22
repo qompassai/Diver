@@ -42,8 +42,6 @@ return {
         'info',
     },
     filetypes = { ---@type string[]
-        'apex',
-        'apexcode',
         'c',
         'cpp',
         'cs',

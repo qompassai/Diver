@@ -4953,6 +4953,91 @@ M.os_icons = {
 		hl = 'IconsBlue',
 	},
 }
+---Icon for a filetype / language name from the devicons table.
+---@param filetype string
+---@return table|nil entry { glyph = string, color = string|nil, name = string }
+M.filetype_icon = function(filetype)
+	if type(filetype) ~= 'string' then
+		return nil
+	end
+	local override = type(M.devicons) == 'table' and M.devicons.override or nil
+	if type(override) ~= 'table' then
+		return nil
+	end
+	local entry = override[filetype:lower()]
+	if type(entry) ~= 'table' or type(entry.icon) ~= 'string' then
+		return nil
+	end
+	return { glyph = vim.trim(entry.icon), color = entry.color, name = entry.name or filetype }
+end
+
+---The host operating system / distribution, discovered dynamically:
+---on Linux the /etc/os-release ID (arch, nixos, ubuntu, ...) selects
+---the distro entry in M.os_icons, with ID_LIKE as the fallback;
+---elsewhere the kernel name selects macos / windows / freebsd.
+---Cached after the first call: the host does not change mid-session.
+---@return table entry { key = string, glyph = string, hl = string, label = string }
+M.current_os = function()
+	if M._current_os ~= nil then
+		return M._current_os
+	end
+	local key = 'linux'
+	local label
+	local sysname = ''
+	local ok_uname, uname = pcall(vim.uv.os_uname)
+	if ok_uname and type(uname) == 'table' and type(uname.sysname) == 'string' then
+		sysname = uname.sysname
+	end
+	if sysname == 'Darwin' then
+		key, label = 'macos', 'macOS'
+	elseif sysname == 'Windows_NT' then
+		key, label = 'windows', 'Windows'
+	elseif sysname == 'FreeBSD' then
+		key, label = 'freebsd', 'FreeBSD'
+	else
+		local id, pretty, id_like = nil, nil, ''
+		if vim.fn.filereadable('/etc/os-release') == 1 then
+			for _, line in ipairs(vim.fn.readfile('/etc/os-release', '', 64)) do
+				local field, value = line:match('^([A-Z_]+)=(.*)$')
+				if field == 'ID' then
+					id = value:gsub('"', ''):lower()
+				elseif field == 'PRETTY_NAME' then
+					pretty = value:gsub('"', '')
+				elseif field == 'ID_LIKE' then
+					id_like = value:gsub('"', ''):lower()
+				end
+			end
+		end
+		local by_id = {
+			arch = 'arch',
+			centos = 'centos',
+			debian = 'debian',
+			fedora = 'fedora',
+			gentoo = 'gentoo',
+			linuxmint = 'mint',
+			manjaro = 'manjaro',
+			nixos = 'nixos',
+			opensuse = 'linux',
+			raspbian = 'raspberry_pi',
+			rhel = 'redhat',
+			ubuntu = 'ubuntu',
+		}
+		if id ~= nil and by_id[id] ~= nil then
+			key = by_id[id]
+		elseif id_like:find('arch', 1, true) then
+			key = 'arch'
+		elseif id_like:find('debian', 1, true) then
+			key = 'debian'
+		elseif id_like:find('fedora', 1, true) or id_like:find('rhel', 1, true) then
+			key = 'fedora'
+		end
+		label = pretty or id or 'Linux'
+	end
+	local entry = M.os_icons[key] or M.os_icons.linux
+	M._current_os = { glyph = entry.glyph, hl = entry.hl, key = key, label = label }
+	return M._current_os
+end
+
 ---@param name string argument name used in error messages
 ---@param value any value under test
 ---@param expected string expected Lua type name

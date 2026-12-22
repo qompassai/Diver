@@ -22,7 +22,6 @@ build = {
         ['tools.video'] = 'lua/tools/video.lua',
         ['utils'] = 'lua/utils/init.lua',
         ['utils.calendar'] = 'lua/utils/calendar.lua',
-        ['utils.codeactions'] = 'lua/utils/codeactions.lua',
         ['utils.completion'] = 'lua/utils/completion/init.lua',
         ['utils.completion.cache'] = 'lua/utils/completion/cache.lua',
         ['utils.completion.context'] = 'lua/utils/completion/context.lua',

@@ -19,7 +19,7 @@
 --- no verified LSP server for Slang (.slang) wired here — slangd ships
 --- inside the Slang release and speaks LSP, but it has not been
 --- evaluated against diver's strict config profile, so it is not
---- wired. HLSL gets dxc-based linting (lua/linters/dxc.lua) instead of
+--- wired. HLSL gets dxc-based linting (lua/config/lang/hlsl/linters/dxc.lua) instead of
 --- an LSP.
 ---@module 'dev.vulkan.lsp'
 

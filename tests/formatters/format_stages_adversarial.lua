@@ -283,7 +283,7 @@ do
 		marker_ran = true
 	end)
 	notices = {}
-	api.nvim_exec_autocmds('BufWritePre', { buffer = buf })
+	api.nvim_exec_autocmds('BufWritePre', { buf = buf })
 	adv_check(marker_ran, 'A6 live BufWritePre ran later stages despite the error')
 	local warned = false
 	for _, note in ipairs(notices) do
@@ -307,7 +307,7 @@ do
 	reg('t1_val_live_a', 10, { patterns = { '*.t1a' } }, function()
 		order[#order + 1] = 'a'
 	end)
-	api.nvim_exec_autocmds('BufWritePre', { buffer = buf })
+	api.nvim_exec_autocmds('BufWritePre', { buf = buf })
 	val_check(
 		#order == 2 and order[1] == 'a' and order[2] == 'b',
 		'V7 live BufWritePre ran stages in priority order exactly once'

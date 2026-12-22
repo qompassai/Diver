@@ -228,19 +228,19 @@ end
 ---@return DebugbridgeBreakpointRow[] rows
 ---@return string? err
 local function read_breakpoints()
-	local ok, breakpoints_mod = pcall(require, 'dap.breakpoints')
+	local ok, breakpoints_mod = pcall(require, 'config.core.dap.breakpoints')
 	if not ok or type(breakpoints_mod) ~= 'table' then
-		return {}, 'dap.breakpoints unavailable: ' .. tostring(breakpoints_mod)
+		return {}, 'config.core.dap.breakpoints unavailable: ' .. tostring(breakpoints_mod)
 	end
 	if type(breakpoints_mod.get) ~= 'function' then
-		return {}, 'dap.breakpoints has no get() function'
+		return {}, 'config.core.dap.breakpoints has no get() function'
 	end
 	local get_ok, by_buf = pcall(breakpoints_mod.get)
 	if not get_ok then
-		return {}, 'dap.breakpoints.get() failed: ' .. tostring(by_buf)
+		return {}, 'config.core.dap.breakpoints.get() failed: ' .. tostring(by_buf)
 	end
 	if type(by_buf) ~= 'table' then
-		return {}, 'dap.breakpoints.get() returned no table'
+		return {}, 'config.core.dap.breakpoints.get() returned no table'
 	end
 	local out = {} ---@type DebugbridgeBreakpointRow[]
 	-- Security-flagged lines armed by ai.debugbridge.scanbreak. The DAP

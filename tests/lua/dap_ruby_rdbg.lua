@@ -1,5 +1,5 @@
--- Tests for the upstream-faithful rdbg rework in lua/dap/ruby.lua, plus
--- the lua/dap/backend.lua transport classification of rdbg.
+-- Tests for the upstream-faithful rdbg rework in lua/config/lang/ruby/dap.lua, plus
+-- the lua/config/core/dap/backend.lua transport classification of rdbg.
 -- Run from the repo root:
 --     lua tests/dap/dap_ruby_rdbg.lua
 --
@@ -97,8 +97,8 @@ _G.vim = {
 	end,
 }
 
-local backend = require('dap.backend')
-local ruby = require('dap.ruby')
+local backend = require('config.core.dap.backend')
+local ruby = require('config.lang.ruby.dap')
 
 local passed = 0
 local total = 0

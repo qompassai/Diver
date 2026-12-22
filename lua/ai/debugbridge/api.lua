@@ -2,7 +2,7 @@
 -- Qompass AI Diver Debug Bridge Socket API (Tiger Style)
 ---@module 'ai.debugbridge.api'
 -- Agent-native control surface for the debug bridge (one managed
--- bridge over diver's lua/dap/ DAP client suite and lua/bsp/ build
+-- bridge over diver's lua/config/core/dap/ DAP client suite and lua/bsp/ build
 -- client): a unix-domain socket server speaking newline-delimited
 -- JSON, so an AI coordinator can acquire debug sessions, set
 -- breakpoints, launch security-scanned targets, run builds, and

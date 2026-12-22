@@ -20,7 +20,7 @@ local map = vim.keymap.set
 -- New-file header generation. The lang configs' BufNewFile templates call
 -- `require('research.docs').make_header(filepath, comment)`; it lives here
 -- (rather than a new module) so those 19 call sites keep working unchanged.
--- Shape ports the local helper in lua/config/lang/latex.lua, except the
+-- Shape ports the local helper in lua/config/lang/latex/init.lua, except the
 -- relative path keeps its leading slash so generated headers match the
 -- repo's own (`-- /qompassai/Diver/...`, not `-- qompassai/Diver/...`).
 local HEADER_COPYRIGHT = 'Copyright (C) 2026 Qompass AI, All rights reserved'

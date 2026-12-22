@@ -1,0 +1,2 @@
+{"seq":0,"ts_unix":1797386807,"actor":"ghostd","kind":"daemon_start","detail":"daemon start (stage 3 build)","prev_hash":"0000000000000000000000000000000000000000000000000000000000000000","hash":"46611e275f5002993f568f769de7627286f31f90bc0536d25ab8d833450b6132"}
+{"seq":1,"ts_unix":1797386808,"actor":"ghostd","kind":"daemon_start","detail":"daemon start (stage 3 build)","prev_hash":"46611e275f5002993f568f769de7627286f31f90bc0536d25ab8d833450b6132","hash":"32291bc33c4313136d3e819783967a0225d7190533aec868db8334f21d8d0a38"}

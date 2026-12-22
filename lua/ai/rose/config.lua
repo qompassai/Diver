@@ -161,7 +161,7 @@ local function mcp_defaults(workspace)
 		-- Bloch 0.4.1: fleet memory/tracker server; binds to the client
 		-- workspace (servers.lua spawns with cwd = workspace).
 		bloch = {
-			cmd = { vim.fs.joinpath(home, '.cargo/bin/bloch'), 'serve' },
+			cmd = { '/opt/bloch/bin/bloch', 'serve' },
 			trusted = true,
 			readonly = true,
 			timeout = 60000,
@@ -307,7 +307,7 @@ local function mcp_defaults(workspace)
 			},
 		},
 		-- Phlow (server name "flow"): the agent runtime's own MCP face.
-		-- flow_run executes tasks and flow_check runs configured checks,
+		-- phlow_run executes tasks and phlow_check runs configured checks,
 		-- so only the status tool is gated here.
 		phlow = {
 			cmd = { vim.fs.joinpath(home, '.local/bin/phlow'), 'serve' },
@@ -315,38 +315,7 @@ local function mcp_defaults(workspace)
 			readonly = true,
 			timeout = 60000,
 			allowtools = {
-				'flow_status',
-			},
-		},
-		-- Salesforce DX, read-only: SOQL queries, org listing, username
-		-- resolution via the official @salesforce/mcp server (version
-		-- pinned; npx fetches it on first run). The org comes from
-		-- SALESFORCE_MCP_ORG so other machines can override it; the
-		-- fallback is the operator's own connected DE org. Write tools
-		-- (deploy_metadata, resume_tool_operation) are installed by the
-		-- toolsets but deliberately absent from allowtools, so Rose can
-		-- never call them. Vetted 2026-10-05: 6 tools listed, no
-		-- prompt-injection findings (4 cross-tool vocabulary correlations,
-		-- all benign shared domain words).
-		salesforce_dx = {
-			cmd = {
-				'npx',
-				'-y',
-				'@salesforce/mcp@0.30.15',
-				'-o',
-				vim.env.SALESFORCE_MCP_ORG or 'agentforce-de',
-				'--toolsets',
-				'core',
-				'data',
-				'orgs',
-			},
-			trusted = true,
-			readonly = true,
-			timeout = 60000,
-			allowtools = {
-				'get_username',
-				'list_all_orgs',
-				'run_soql_query',
+				'phlow_status',
 			},
 		},
 		-- Seahawk 1.0.0: Unreal MCP broker (lab-only, token auth inside

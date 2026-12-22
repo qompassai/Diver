@@ -9,7 +9,7 @@
 
 local M = {}
 
-local COMMANDS = { 'HarnessCancel', 'HarnessResume', 'HarnessRun', 'HarnessStatus' }
+local COMMANDS = { 'HarnessCancel', 'HarnessContext', 'HarnessResume', 'HarnessRun', 'HarnessStatus' }
 
 ---@param message string
 local function notify_error(message)
@@ -254,6 +254,50 @@ local function cmd_run(opts)
 	end
 end
 
+---@param opts table command callback opts (opts.args is the raw string)
+local function cmd_context(opts)
+	if not harness_ready() then
+		return
+	end
+	local harness = require('ai.harness')
+	local supervisor = require('ai.harness.supervisor')
+	local arithmetic = require('ai.harness.arithmetic')
+	local function act(run_id)
+		if run_id == nil then
+			return
+		end
+		local run = supervisor.get(harness._state.supervisor, run_id)
+		if run == nil then
+			notify_error('unknown run: ' .. run_id)
+			return
+		end
+		local lines, err = arithmetic.lines(run)
+		if lines == nil then
+			notify_error(tostring(err))
+			return
+		end
+		local buf = vim.api.nvim_create_buf(false, true)
+		vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+		pcall(vim.api.nvim_buf_set_name, buf, 'harness://context')
+		vim.api.nvim_set_current_buf(buf)
+	end
+	local arg = (opts.args or ''):match('^%s*(%S+)')
+	if arg ~= nil then
+		act(arg)
+		return
+	end
+	local runs = supervisor.list(harness._state.supervisor)
+	if #runs == 0 then
+		vim.notify('HarnessContext: no runs', vim.log.levels.WARN)
+		return
+	end
+	if #runs == 1 then
+		act(runs[1].id)
+		return
+	end
+	prompt_run(runs, 'Context for which run?', act)
+end
+
 local function cmd_status()
 	if not harness_ready() then
 		return
@@ -290,7 +334,7 @@ function M.names()
 	return out
 end
 
----Register the four :Harness* commands. Idempotent: re-registering
+---Register the five :Harness* commands. Idempotent: re-registering
 ---replaces. Returns false when the editor API is unavailable (plain
 ---Lua, tests) instead of raising.
 ---@return boolean registered
@@ -300,6 +344,10 @@ function M.register()
 	end
 	vim.api.nvim_create_user_command('HarnessCancel', cmd_cancel, {
 		desc = 'Cancel a harness run: [run_id], or pick from live runs',
+		nargs = '?',
+	})
+	vim.api.nvim_create_user_command('HarnessContext', cmd_context, {
+		desc = 'Show a run\'s budget arithmetic: [run_id], or pick from runs',
 		nargs = '?',
 	})
 	vim.api.nvim_create_user_command('HarnessResume', cmd_resume, {

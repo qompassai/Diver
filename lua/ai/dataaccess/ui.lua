@@ -174,7 +174,7 @@ function M.open()
 	vim.keymap.set('n', 'q', close_window, opts)
 	vim.keymap.set('n', 'r', render, opts)
 	vim.api.nvim_create_autocmd('WinClosed', {
-		buffer = buf,
+		buf = buf,
 		callback = function()
 			win = nil
 			buf = nil

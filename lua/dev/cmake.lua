@@ -291,7 +291,7 @@ function M.debug_target(root, name)
         vim.notify('CMake: no executable artifact for target ' .. name, vim.log.levels.WARN)
         return false
     end
-    local ok, dap = pcall(require, 'dap')
+    local ok, dap = pcall(require, 'config.core.dap')
     if ok and type(dap) == 'table' and type(dap.run) == 'function' then
         dap.run({
             name = 'CMake: ' .. name,

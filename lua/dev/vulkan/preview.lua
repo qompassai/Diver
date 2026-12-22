@@ -221,8 +221,13 @@ local function complete(ctx, result)
 	if result.ok then
 		lines[#lines + 1] = 'frame sha256: ' .. (result.hash or '?')
 		lines[#lines + 1] = 'previous:     ' .. (result.previous_hash or '—')
-		lines[#lines + 1] = 'verdict:      '
-			.. (result.previous_hash == nil and 'first preview' or (result.changed and 'CHANGED' or 'unchanged'))
+		local verdict = 'unchanged'
+		if result.previous_hash == nil then
+			verdict = 'first preview'
+		elseif result.changed then
+			verdict = 'CHANGED'
+		end
+		lines[#lines + 1] = 'verdict:      ' .. verdict
 		lines[#lines + 1] = 'png:          ' .. (result.png or '?')
 		notify(('frame sha256 %s'):format((result.hash or '?'):sub(1, 16)))
 	else

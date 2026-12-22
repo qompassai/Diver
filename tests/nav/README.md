@@ -16,6 +16,7 @@ Navigation: finders and the directory ring.
 <summary>Test files</summary>
 
 - `nav/core_nav.lua` — Navigation self-test — proves the nav helpers work.
+- `nav/navmap_availability.lua` — Navmap list-availability self-test — proves the <leader>q*/<leader>l* maps follow producers, populated lists, and LspAttach.
 - `nav/dirring.lua` — Qompass AI Diver directory-ring tests
 - `nav/nav.lua` — tests/nav/nav.lua
 
@@ -29,8 +30,10 @@ What each test exercises:
 ```
 nav/core_nav.lua
   └──▶ lua/config/core/async, lua/config/core/filetype, lua/config/core/parser, lua/config/core/qf (+6 more)
+nav/navmap_availability.lua
+  └──▶ lua/config/mappings (navmap availability gate), lua/config/core/qf, lua/linters, lua/formatters, lua/dev/scip, lua/config/core/dap
 nav/dirring.lua
-  └──▶ lua/config/nav, lua/config/nav/dirring, lua/utils/nav
+  └──▶ lua/config/nav, lua/config/nav/dirring
 nav/nav.lua
   └──▶ lua/config/nav/dirring
 ```
@@ -42,7 +45,7 @@ nav/nav.lua
 
 Commands covered:
 
-- `:ConfigSelfCheck`
+- `:ConfigTigerCheck`
 - `:DirList`
 - `:DirNext`
 - `:DirPrev`
@@ -54,9 +57,9 @@ Keymaps covered:
 
 - `,dr`
 - `,nd`
-- `<leader>hs`
 - `<leader>ng`
 - `<leader>qf`
+- `<leader>xc`
 
 </details>
 
@@ -67,6 +70,7 @@ From the config root (`~/.config/nvim`):
 
 ```sh
 nvim --headless -u NONE -i NONE -l tests/nav/core_nav.lua
+nvim --headless -u NONE -i NONE -l tests/nav/navmap_availability.lua
 nvim --headless -u NONE -i NONE -l tests/nav/dirring.lua
 nvim --headless -u init.lua -c "luafile tests/nav/nav.lua" -c "qall!"
 ```

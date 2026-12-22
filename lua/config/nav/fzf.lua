@@ -399,7 +399,7 @@ local function open_picker_window(session)
 	})
 	vim.bo[session.terminal_buffer].bufhidden = 'wipe'
 	api.nvim_create_autocmd('BufWipeout', {
-		buffer = session.terminal_buffer,
+		buf = session.terminal_buffer,
 		once = true,
 		callback = function()
 			vim.schedule(function()
@@ -859,7 +859,7 @@ local function present_symbols(session, clients, responses, prompt)
 		session.timer:close()
 	end
 	cancel_requests(session)
-	local uri = vim.uri_from_bufnr(session.origin_buffer)
+	local uri = vim.uri.from_buf(session.origin_buffer)
 	local items = {}
 	local budget = { visited = 0, truncated = false }
 	for index = 1, #clients do
@@ -948,7 +948,7 @@ end
 
 function M.document_symbols()
 	request_symbols('textDocument/documentSymbol', {
-		textDocument = { uri = vim.uri_from_bufnr(0) },
+		textDocument = { uri = vim.uri.from_buf(0) },
 	}, 'Document symbols❯ ')
 end
 
@@ -1240,6 +1240,34 @@ function M.git_branches()
 	end)
 end
 
+---Enter a chosen project directory: make it the current directory
+---and present its files. Shared by the projects scan and the
+---zoxide picker, so both land in the same place.
+---@param path string
+local function enter_project(path)
+	local current_stat = uv.fs_stat(path)
+	if current_stat == nil or current_stat.type ~= 'directory' then
+		error('Selected directory no longer exists.')
+	end
+	api.nvim_set_current_dir(path)
+	-- Capture the chosen cwd without deriving another root from the old buffer.
+	local selected_session = begin_session()
+	selected_session.cwd = path
+	local finder = executable_path('find')
+	if finder == nil then
+		fail(selected_session, 'find is required for project files.')
+		return
+	end
+	run(
+		selected_session,
+		{ finder, '.', '-name', '.git', '-prune', '-o', '-type', 'f', '-print0' },
+		path,
+		function(files)
+			present_paths(selected_session, files, path, 'Project files❯ ')
+		end
+	)
+end
+
 function M.projects()
 	local directory = M.options.projects_directory
 	local stat = uv.fs_stat(directory)
@@ -1282,31 +1310,55 @@ function M.projects()
 			for index = 1, #paths do
 				append_item(items, paths[index], fs.joinpath(directory, paths[index]))
 			end
-			present(session, items, function(path)
-				local current_stat = uv.fs_stat(path)
-				if current_stat == nil or current_stat.type ~= 'directory' then
-					error('Selected directory no longer exists.')
-				end
-				api.nvim_set_current_dir(path)
-				-- Capture the chosen cwd without deriving another root from the old buffer.
-				local selected_session = begin_session()
-				selected_session.cwd = path
-				local finder = executable_path('find')
-				if finder == nil then
-					fail(selected_session, 'find is required for project files.')
-					return
-				end
-				run(
-					selected_session,
-					{ finder, '.', '-name', '.git', '-prune', '-o', '-type', 'f', '-print0' },
-					path,
-					function(files)
-						present_paths(selected_session, files, path, 'Project files❯ ')
-					end
-				)
-			end, 'Projects❯ ')
+			present(session, items, enter_project, 'Projects❯ ')
 		end
 	)
+end
+
+---Present zoxide's frecent directories (most frecent first, in
+---zoxide's own ranking) to a sink. This is the directory-picking
+---surface the finding standard names: fzf picks, zoxide ranks.
+---@param session NativeFzfSession
+---@param sink fun(path: string)
+local function present_zoxide(session, sink)
+	local zoxide = executable_path('zoxide')
+	if zoxide == nil then
+		fail(session, 'zoxide is required for frecent directories.')
+		return
+	end
+	run(session, { zoxide, 'query', '--list' }, session.cwd, function(output)
+		local paths, err = records(output, '\n')
+		if paths == nil then
+			fail(session, tostring(err))
+			return
+		end
+		local items = {}
+		for index = 1, #paths do
+			if paths[index] ~= '' then
+				append_item(items, paths[index], paths[index])
+			end
+		end
+		present(session, items, sink, 'Frecent directories❯ ')
+	end, true)
+end
+
+---Pick a frecent directory (zoxide) and enter it as a project.
+function M.zoxide_projects()
+	local session = begin_session()
+	present_zoxide(session, enter_project)
+end
+
+---Pick a frecent directory (zoxide) and open or relocate the
+---native explorer at it.
+function M.zoxide_explorer()
+	local session = begin_session()
+	present_zoxide(session, function(path)
+		local loaded, nt = pcall(require, 'config.nav.nt')
+		if not loaded or type(nt) ~= 'table' or type(nt.toggle) ~= 'function' then
+			error('Native explorer is unavailable.')
+		end
+		nt.toggle(path)
+	end)
 end
 
 function M.smart_hlsearch()
@@ -1404,6 +1456,8 @@ local function create_commands()
 		{ name = 'NativeFzfMarks', callback = M.marks },
 		{ name = 'NativeFzfProjects', callback = M.projects },
 		{ name = 'NativeFzfWorkspaceSymbols', callback = M.workspace_symbols },
+		{ name = 'NativeFzfZoxide', callback = M.zoxide_projects },
+		{ name = 'NativeFzfZoxideExplorer', callback = M.zoxide_explorer },
 		{ name = 'Projects', callback = M.projects },
 	}
 	for index = 1, #commands do

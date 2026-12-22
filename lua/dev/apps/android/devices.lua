@@ -30,7 +30,9 @@ local function device_display_name(adb, id)
 		return id
 	end
 
-	local name = util.trim((done.stdout or ''):match('^(.-)\r?\n') or (done.stdout or ''))
+	local stdout = done.stdout or ''
+	local first_line = stdout:match('^(.-)\r?\n')
+	local name = util.trim(first_line or stdout)
 	if name == '' then
 		return id
 	end

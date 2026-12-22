@@ -472,11 +472,11 @@ return ---@type vim.lsp.Config
 			clear = false,
 		})
 		vim.api.nvim_clear_autocmds({
-			buffer = bufnr,
+			buf = bufnr,
 			group = group,
 		})
 		vim.api.nvim_create_autocmd('BufWritePre', {
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function()
 				local range_params = vim.lsp.util.make_range_params(0, client.offset_encoding)
 				local text_document = vim.lsp.util.make_text_document_params(bufnr)

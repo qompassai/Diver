@@ -132,31 +132,31 @@ local function plant_all(dir)
 	write_file(dir .. '/lua/formatters/zzplant.lua', 'return {}\n')
 	write_file(dir .. '/lua/formatters/zzbroken.lua', 'this is not lua (\n')
 	edit_file(
-		dir .. '/lua/formatters/init.lua',
-		"    ['zig'] = { 'zig_fmt' },",
-		"    ['zig'] = { 'zig_fmt', 'zzplant_fmt' },"
+		dir .. '/lua/config/lang/zig/format.lua',
+		"\t['zig'] = { 'zig_fmt' },",
+		"\t['zig'] = { 'zig_fmt', 'zzplant_fmt' },"
 	)
 	edit_file(
 		dir .. '/lua/formatters/init.lua',
-		"    ['zprint'] = 'formatters.zprint',",
-		"    ['zprint'] = 'formatters.zprint',\n    ['zzplant2'] = 'formatters.zzplant2',\n    ['zzbroken'] = 'formatters.zzbroken',"
+		"\t['zprint'] = 'config.lang.clojure.formatters.zprint',",
+		"\t['zprint'] = 'config.lang.clojure.formatters.zprint',\n\t['zzplant2'] = 'formatters.zzplant2',\n\t['zzbroken'] = 'formatters.zzbroken',"
 	)
 	edit_file(dir .. '/lua/formatters/catalog.lua', '\nreturn M', "\nM.register('zzplant3', {})\n\nreturn M")
 	-- linters: unlisted file, dangling by-ft name, dangling map entry,
 	-- a definition the module's own validate() must reject.
 	write_file(dir .. '/lua/linters/zzplant.lua', 'return {}\n')
 	write_file(dir .. '/lua/linters/zzbad.lua', "return { cmd = 'zzbad' }\n")
-	edit_file(dir .. '/lua/linters/init.lua', "        'llvm_mc',", "        'llvm_mc',\n        'zzplant',")
+	edit_file(dir .. '/lua/config/lang/asm/lint.lua', "\tasm = { 'llvm_mc' },", "\tasm = { 'llvm_mc', 'zzplant' },")
 	edit_file(
 		dir .. '/lua/linters/init.lua',
-		"    actionlint = 'linters.actionlint',",
-		"    actionlint = 'linters.actionlint',\n    zzbad = 'linters.zzbad',\n    zzplantmap = 'linters.zzplantmap',"
+		"\tactionlint = 'config.lang.yaml.linters.actionlint',",
+		"\tactionlint = 'config.lang.yaml.linters.actionlint',\n\tzzbad = 'linters.zzbad',\n\tzzplantmap = 'linters.zzplantmap',"
 	)
 	-- dap: an unrequired module file, a deleted backend (dangling
 	-- MODULES entry), a descriptor whose id disagrees with its file.
-	write_file(dir .. '/lua/dap/zzplant.lua', 'return {}\n')
-	os.rename(dir .. '/lua/dap/zig.lua', dir .. '/lua/dap/zig.lua.planted')
-	write_file(dir .. '/lua/dap/adapters/zzplant.lua', "return { id = 'wrongname' }\n")
+	write_file(dir .. '/lua/config/core/dap/zzplant.lua', 'return {}\n')
+	os.rename(dir .. '/lua/config/lang/zig/dap.lua', dir .. '/lua/config/lang/zig/dap.lua.planted')
+	write_file(dir .. '/lua/config/core/dap/adapters/zzplant.lua', "return { id = 'wrongname' }\n")
 	-- plugins: one lock entry removed, one bogus lock entry added, a
 	-- setup hook for an undeclared source.
 	local lock = vim.json.decode(read_file(dir .. '/nvim-pack-lock.json'))
@@ -173,7 +173,7 @@ local function plant_all(dir)
 	-- parser name in the list.
 	vim.fn.mkdir(dir .. '/queries/zzplantq', 'p')
 	write_file(dir .. '/queries/zzplantq/highlights.scm', '; planted\n')
-	edit_file(dir .. '/lua/config/core/tree.lua', "    'zig',", "    'zig',\n    'zzplant',")
+	edit_file(dir .. '/lua/config/core/tree.lua', "\t'zig',", "\t'zig',\n\t'zzplant',")
 	-- coverage: any byte change makes the committed manifest stale.
 	local coverage = read_file(dir .. '/lua/config/lang/coverage.lua')
 	write_file(dir .. '/lua/config/lang/coverage.lua', coverage .. '\n-- planted\n')
@@ -185,6 +185,12 @@ local function plant_all(dir)
 		"        ['utils.tmux'] = 'lua/utils/tmux.lua',\n        ['zzplant'] = 'lua/zzplant_missing.lua',"
 	)
 	-- mcp: a duplicate key and an entry with no command.
+	-- The live tree currently ships no mcpservers.json5 (the R9 check
+	-- flags its absence as a standing discrepancy); seed a minimal
+	-- one so the plants below have a file to land in.
+	if read_file(dir .. '/mcpservers.json5') == nil then
+		write_file(dir .. '/mcpservers.json5', '{\n    "mcpServers": {\n        "bloch": { "command": "true", "args": [] }\n    }\n}\n')
+	end
 	edit_file(
 		dir .. '/mcpservers.json5',
 		'"mcpServers": {',

@@ -487,9 +487,9 @@ function M.setup(opts)
 	pcall(fn.mkdir, config.mount_base, 'p')
 
 	-- Preserve the original keymap.
-	vim.keymap.set('n', '<leader>ss', function()
+	vim.keymap.set('n', '<leader>r', function()
 		M.pick()
-	end, { desc = '[SSHFS] Toggle remote host mount' })
+	end, { desc = 'Remote: toggle host mount' })
 
 	-- Quick single-file remote edit via netrw (replaces distant.nvim).
 	api.nvim_create_user_command('SshEdit', function(cmd_opts)

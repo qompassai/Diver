@@ -157,10 +157,10 @@ return ---@type vim.lsp.Config
 
 		if client.server_capabilities and client.server_capabilities.documentFormattingProvider then
 			local group = vim.api.nvim_create_augroup('PowerShell', { clear = false })
-			vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
+			vim.api.nvim_clear_autocmds({ group = group, buf = bufnr })
 			vim.api.nvim_create_autocmd('BufWritePre', {
 				group = group,
-				buffer = bufnr,
+				buf = bufnr,
 				callback = function()
 					vim.lsp.buf.format({
 						bufnr = bufnr,

@@ -7,16 +7,20 @@ local core = require('config.mappings._core')
 local M = {}
 local MODULES = {
 	'aimap',
-	'bountymap',
+	'blankmap',
+	'writemap',
 	'cicdmap',
 	'datamap',
 	'ddxmap',
 	'disable',
+	'phorgemap',
 	'genmap',
 	'gitmap',
+	'harnessmap',
 	'langmap',
 	'lintmap',
 	'lspmap',
+	'menumap',
 	'navmap',
 }
 local loaded = {}

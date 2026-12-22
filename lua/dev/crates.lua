@@ -108,7 +108,12 @@ local function parse_clause(clause)
         if v == nil then
             return nil
         end
-        return { op = 'wildcard', version = v, prefix_len = select(2, prefix:gsub('%.', '')) + (prefix == '' and 0 or 1) }
+        local _, dot_count = prefix:gsub('%.', '')
+        local prefix_len = dot_count
+        if prefix ~= '' then
+            prefix_len = prefix_len + 1
+        end
+        return { op = 'wildcard', version = v, prefix_len = prefix_len }
     end
     local v = M.parse_version(rest)
     if v == nil then

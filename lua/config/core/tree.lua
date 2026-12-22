@@ -8,7 +8,6 @@ local parsers = {
 	'ada',
 	'agda',
 	'angular',
-	'apex',
 	'arduino',
 	'asm',
 	'astro',
@@ -269,6 +268,48 @@ local function register_languages()
 	vim.treesitter.language.register('systemverilog', 'verilog')
 end
 
+-- Neovim's bundled markdown highlights query sets `conceal_lines` on the
+-- fence delimiter and info-string language captures. The highlighter turns
+-- that into a point extmark that removes the whole delimiter line from the
+-- screen grid, taking the renderer's fence label and borders with it. Read
+-- the runtime query, drop exactly those two directives (the plain
+-- `conceal` stays: the renderer conceals the delimiter text itself), and
+-- install the result. Fails loud when the directives are not found as
+-- expected, so a Neovim query change surfaces instead of silently
+-- restoring the hidden lines.
+local DIRECTIVE = '(#set! conceal_lines "")'
+
+local function patch_markdown_highlights()
+	local files = vim.treesitter.query.get_files('markdown', 'highlights')
+	assert(#files > 0 and #files <= 8, 'markdown highlights query not found on runtimepath')
+	local kept, stripped = {}, 0
+	for _, file in ipairs(files) do
+		for _, line in ipairs(vim.fn.readfile(file)) do
+			-- A directive sits alone on its line, but the enclosing
+			-- patterns' closing parens share that line; remove only the
+			-- directive text and keep the parens.
+			local at = line:find(DIRECTIVE, 1, true)
+			if at then
+				local rest = line:sub(1, at - 1) .. line:sub(at + #DIRECTIVE)
+				assert(rest:match('^[%s%)]*$'), 'unexpected content beside a conceal_lines directive')
+				stripped = stripped + 1
+				line = rest
+			end
+			kept[#kept + 1] = line
+		end
+	end
+	if stripped ~= 2 then
+		error(
+			('config.core.tree: expected 2 conceal_lines directives in the markdown highlights query, found %d'):format(
+				stripped
+			)
+		)
+	end
+	local text = table.concat(kept, '\n')
+	assert(not text:find('conceal_lines', 1, true), 'conceal_lines survived the markdown query patch')
+	vim.treesitter.query.set('markdown', 'highlights', text)
+end
+
 ---Use installed query captures without depending on a textobjects plugin.
 ---@param capture string For example 'function.outer', 'class.outer', or 'fold'.
 ---@param forward? boolean Defaults to next; false means previous.
@@ -332,6 +373,7 @@ function M.setup(opts)
 	M.teardown()
 	options = vim.deepcopy(opts or {})
 	register_languages()
+	patch_markdown_highlights()
 	local group = api.nvim_create_augroup('DiverNativeTree', { clear = true })
 	api.nvim_create_autocmd({ 'BufWinEnter', 'FileType' }, {
 		group = group,
@@ -364,4 +406,5 @@ function M.textobjects()
 	return M.jump
 end
 M.treesitter = M.setup
+M.patch_markdown_highlights = patch_markdown_highlights
 return M

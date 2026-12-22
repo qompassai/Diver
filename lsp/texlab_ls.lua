@@ -137,6 +137,11 @@ return ---@type vim.lsp.Config
 		},
 	},
 	on_attach = function(client, bufnr)
+		-- 0.14 Capability framework: live-probed 2026-12-18 advertising
+		-- inlayHint; opt this server in per-server. Config on_attach
+		-- runs after core's defensive global default, which stays off
+		-- for unmeasured servers.
+		vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 		local function buf_build()
 			local win = vim.api.nvim_get_current_win()
 			---@diagnostic disable: param-type-mismatch
@@ -202,7 +207,7 @@ return ---@type vim.lsp.Config
 					command = cmd_tbl[kind],
 					arguments = {
 						{
-							uri = vim.uri_from_bufnr(bufnr), ---@type string
+							uri = vim.uri.from_buf(bufnr), ---@type string
 						},
 					},
 				}, {
@@ -262,7 +267,7 @@ return ---@type vim.lsp.Config
 					arguments = {
 						{
 							textDocument = {
-								uri = vim.uri_from_bufnr(bufnr),
+								uri = vim.uri.from_buf(bufnr),
 							},
 							position = {
 								line = pos[1] - 1,

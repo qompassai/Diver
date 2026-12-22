@@ -2,7 +2,7 @@
 ---
 --- Plain-language version: this is a test script, not a feature. It exercises the core navigation helpers and
 --- reports pass or fail, so regressions get caught. It runs headless via `nvim -l`; it is not loaded at startup.
----@module 'tests.core_nav'
+---@module 'tests.nav.core_nav'
 vim.opt.runtimepath:prepend(vim.fn.getcwd())
 vim.g.mapleader, vim.g.maplocalleader = ' ', ','
 local api, fn = vim.api, vim.fn
@@ -200,7 +200,7 @@ local portfile = root .. '/fixture-port'
 local server_done
 -- The handle is only kept as a GC root so the exit callback stays alive
 -- until the fixture finishes; nothing reads the handle itself.
-local _ = vim.system({ 'python3', bundle .. '/tests/searx_fixture.py', portfile }, {}, function(r)
+local _ = vim.system({ 'python3', bundle .. '/tests/python/searx_fixture.py', portfile }, {}, function(r)
 	server_done = r
 end)
 wait(function()
@@ -255,14 +255,14 @@ check(vim.wo.foldexpr == 'v:lua.vim.treesitter.foldexpr()', 'Native TS folds')
 check(#qf.buf_get_ts_highlights(source, 1) > 0, 'Public TS highlights')
 check(type(qf.buf_get_lsp_highlights(source, 1)) == 'table', 'Public semantic-token API')
 tree.teardown()
-api.nvim_create_user_command('ConfigSelfCheck', function() end, {})
-local mappings = require('mappings')
+api.nvim_create_user_command('ConfigTigerCheck', function() end, {})
+local mappings = require('config.mappings')
 check(mappings.setup(), 'Integrated setup')
 check(
-	fn.maparg(' hs', 'n', false, true).desc == 'ddxmap: Run config self-check',
-	'Self-check mapping survives watcher setup'
+	fn.maparg(' xc', 'n', false, true).desc == 'Run config tiger check',
+	'Tiger-check mapping survives watcher setup'
 )
-check(fn.maparg(' ng', 'n', false, true).desc == 'navmap: Ripgrep to quickfix', 'rg key')
+check(fn.maparg(' ng', 'n', false, true).desc == 'Ripgrep to quickfix', 'rg key')
 check(fn.maparg(' qf', 'n', false, true).desc:find('Filter', 1, true), 'qf key')
 check(fn.maparg(',nd', 'n', false, true).lhs == nil, 'No symbol keys without LSP')
 check(fn.maparg(',dr', 'n', false, true).lhs == nil, 'Lua has no unrelated debugger')
@@ -276,7 +276,7 @@ explorer.close()
 api.nvim_set_current_win(window)
 qf.open('qf')
 check(vim.bo.filetype == 'qf', 'Quickfix filetype')
-check(fn.maparg('dd', 'n', false, true).desc == 'navmap: Remove quickfix entries into history', 'Quickfix deletion key')
+check(fn.maparg('dd', 'n', false, true).desc == 'Remove quickfix entries into history', 'Quickfix deletion key')
 check(fn.maparg('p', 'n', false, true).buffer == 1, 'Quickfix preview local')
 rawset(vim.ui, 'select', function(items, _, callback)
 	callback(items[1])

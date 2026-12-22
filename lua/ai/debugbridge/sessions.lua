@@ -8,11 +8,11 @@
 -- under the project root; secrets are scrubbed from the launched env.
 --
 -- Spawn boundary note: this module spawns through
--- require('dap.dap').launch, which funnels into
--- require('dap.session').spawn (the adapter process boundary). The
--- literal require('dap') resolves in this repo to lua/dap/init.lua,
+-- require('config.core.dap.dap').launch, which funnels into
+-- require('config.core.dap.session').spawn (the adapter process boundary). The
+-- literal require('config.core.dap') resolves in this repo to lua/config/core/dap/init.lua,
 -- Matt's native-debug front end, which has no `launch` -- the nvim-dap
--- core lives at lua/dap/dap.lua (module 'dap.dap').
+-- core lives at lua/config/core/dap/dap.lua (module 'config.core.dap.dap').
 ---@module 'ai.debugbridge.sessions'
 
 local M = {}
@@ -195,7 +195,7 @@ end
 
 --- Ask the adapter to terminate the debuggee over the wire (best
 --- effort), then close our side so the adapter process is reaped NOW.
---- There is no Session:terminate in lua/dap/session.lua; the raw
+--- There is no Session:terminate in lua/config/core/dap/session.lua; the raw
 --- uv_process_t lives in Session.spawn's closure and is not exposed on
 --- the session object, so close() -> client.close (the sigint/escalate
 --- to sigkill onexit closure) is the only kill mechanism available.
@@ -267,23 +267,23 @@ function M.acquire(opts)
 		return nil, nil, scrub_err
 	end
 	-- Fail closed when the DAP event-dispatch path is shadowed: the
-	-- session layer reads require('dap').listeners on every adapter
-	-- event, but in this repo require('dap') resolves to the native
-	-- wrapper (lua/dap/init.lua), which has no listeners table -- so a
+	-- session layer reads require('config.core.dap').listeners on every adapter
+	-- event, but in this repo require('config.core.dap') resolves to the native
+	-- wrapper (lua/config/core/dap/init.lua), which has no listeners table -- so a
 	-- spawned adapter's first event would crash inside vim.schedule
 	-- and strand the process. Refusing here keeps the failure loud
 	-- and early instead of spawning a doomed adapter.
-	local dap_ok, dap_main = pcall(require, 'dap')
+	local dap_ok, dap_main = pcall(require, 'config.core.dap')
 	local listeners_ok = dap_ok
 		and type(dap_main) == 'table'
 		and type(dap_main.listeners) == 'table'
 		and type(dap_main.listeners.before) == 'table'
 		and type(dap_main.listeners.after) == 'table'
 	if not listeners_ok then
-		return nil, nil, "DAP event dispatch unavailable: require('dap').listeners is not a table"
+		return nil, nil, "DAP event dispatch unavailable: require('config.core.dap').listeners is not a table"
 	end
-	-- See the module header: 'dap.dap' is the nvim-dap core here.
-	local session = require('dap.dap').launch(opts.adapter, config_copy, {})
+	-- See the module header: 'config.core.dap.dap' is the nvim-dap core here.
+	local session = require('config.core.dap.dap').launch(opts.adapter, config_copy, {})
 	if session == nil then
 		return nil, nil, 'dap.launch failed to start the adapter for ' .. key
 	end

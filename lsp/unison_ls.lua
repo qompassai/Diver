@@ -19,7 +19,7 @@ return ---@type vim.lsp.Config
 	on_attach = function(client, bufnr)
 		client.server_capabilities.documentFormattingProvider = false
 		vim.api.nvim_create_autocmd('CursorHold', {
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function()
 				local opts = {
 					focusable = false,

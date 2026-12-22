@@ -1,6 +1,6 @@
 # diver-dev
 
-Diver developer tooling: dev.* BSP servers, SCIP indexers, browser (BiDi/CDP), apps, Salesforce suite, git/jj/cargo runners.
+Diver developer tooling: dev.* BSP servers, SCIP indexers, browser (BiDi/CDP), apps, git/jj/cargo runners.
 
 Part of [qompassai/luarocks](https://github.com/qompassai/luarocks) — the
 standalone LuaRocks distribution of the [diver](https://github.com/qompassai/diver)
@@ -107,17 +107,6 @@ bootstrap snippet.
 - `dev.scip.state`
 - `dev.scip.ui`
 - `dev.scip.utils`
-- `dev.sf`
-- `dev.sf.agent`
-- `dev.sf.analyzer`
-- `dev.sf.apex`
-- `dev.sf.core`
-- `dev.sf.data`
-- `dev.sf.org`
-- `dev.sf.project`
-- `dev.sf.secreview`
-- `dev.sf.tasks`
-- `dev.sf.trailhead`
 - `dev.test`
 - `dev.vulkan`
 - `dev.vulkan.compile`

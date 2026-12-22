@@ -9,7 +9,7 @@ local util = require('dev.apps.android.util')
 ---@param root_dir? string
 ---@return { ok: boolean, reason?: string, root?: string, connection?: string, hint?: string }
 function M.bsp_status(root_dir)
-	local ok, bsp_gradle = pcall(require, 'dev.bsp.servers.gradle')
+	local ok, bsp_gradle = pcall(require, 'config.lang.java.bsp')
 	if not ok or type(bsp_gradle) ~= 'table' then
 		return { ok = false, reason = 'BSP Gradle resolver is unavailable' }
 	end

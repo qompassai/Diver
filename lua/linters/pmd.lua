@@ -37,7 +37,6 @@ local ROOT_MARKERS = {
 	'settings.gradle.kts',
 	'gradlew',
 	'mvnw',
-	'sfdx-project.json',
 	'.git',
 }
 

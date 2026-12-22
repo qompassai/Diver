@@ -163,7 +163,7 @@ describe('commands registration', function()
 			names[#names + 1] = name
 		end
 		table.sort(names)
-		assert.are.same({ 'HarnessCancel', 'HarnessResume', 'HarnessRun', 'HarnessStatus' }, names)
+		assert.are.same({ 'HarnessCancel', 'HarnessContext', 'HarnessResume', 'HarnessRun', 'HarnessStatus' }, names)
 		assert.are.same(names, commands.names())
 	end)
 
@@ -173,7 +173,7 @@ describe('commands registration', function()
 		for _ in pairs(registered) do
 			count = count + 1
 		end
-		assert.are.equal(4, count)
+		assert.are.equal(5, count)
 	end)
 
 	it('register returns false without the editor API', function()
@@ -379,5 +379,46 @@ describe('commands :HarnessStatus', function()
 		local lines = buffers[buffers.current].lines
 		assert.are.equal(2, #lines)
 		assert.are.equal('(no runs)', lines[2])
+	end)
+end)
+
+describe('commands :HarnessContext', function()
+	before_each(function()
+		saved_state = harness._state
+		install_stubs()
+		fresh_state()
+		commands.register()
+	end)
+	after_each(function()
+		remove_stubs()
+		harness._state = saved_state
+	end)
+
+	it('renders the budget arithmetic for the only run without prompting', function()
+		local id = start_run()
+		registered.HarnessContext.cb({ args = '' })
+		local lines = buffers[buffers.current].lines
+		local text = table.concat(lines, '\n')
+		assert.is_truthy(text:find(id, 1, true))
+		assert.is_truthy(text:find('hard caps', 1, true))
+		assert.is_truthy(text:find('Compaction: not enabled for this run', 1, true))
+		assert.is_truthy(text:find('TTFT / first-token timing: no model completion recorded', 1, true))
+		assert.is_truthy(text:find('token: used 0 of', 1, true))
+	end)
+
+	it('renders arithmetic for an explicit run id', function()
+		local id = start_run()
+		registered.HarnessContext.cb({ args = id })
+		local lines = buffers[buffers.current].lines
+		assert.is_truthy(lines[1]:find(id, 1, true))
+	end)
+
+	it('reports an unknown run id as an error and opens no buffer', function()
+		start_run()
+		registered.HarnessContext.cb({ args = 'nope' })
+		assert.is_nil(buffers.current)
+		local note = last_notification()
+		assert.are.equal(4, note.level)
+		assert.is_truthy(note.message:find('unknown run: nope', 1, true))
 	end)
 end)

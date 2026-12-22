@@ -362,17 +362,9 @@ M.setup = function(opts)
 			desc = 'Toggle TS end-of-block labels (buffer; ! toggles the global default)',
 			force = true,
 		})
-		vim.keymap.set('n', '<leader>te', function()
-			toggle_end_labels(false)
-		end, {
-			desc = 'TS end labels toggle',
-		})
+		-- <leader>te archived 2026-12-18: see .archive/20261218-treesitter-leader-t/
 	end
-	if opts.inline_inspector ~= false then
-		vim.keymap.set('n', '<leader>ti', show_under_cursor, {
-			desc = 'TS inline node info',
-		})
-	end
+	-- <leader>ti (inline inspector) archived 2026-12-18: see .archive/20261218-treesitter-leader-t/
 	if opts.function_signs ~= false then
 		setup_function_signs_autocmd()
 	end

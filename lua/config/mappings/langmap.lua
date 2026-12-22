@@ -83,14 +83,6 @@ local ALIASES = {
 }
 
 local COMMAND_TASKS = {
-	soql = {
-		c = { command = 'SfQueryLint', label = 'Check SOQL query' },
-		r = { command = 'SfSoqlRun', label = 'Run SOQL query' },
-	},
-	sosl = {
-		c = { command = 'SfQueryLint', label = 'Check SOSL query' },
-		r = { command = 'SfSoslRun', label = 'Run SOSL query' },
-	},
 }
 
 ---@type table<string, LanguageProfile>

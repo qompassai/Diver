@@ -3,7 +3,9 @@
 -- --------------------------------------------------
 -- Native git + git-lfs + git-xet integration: graph log, signoff/GPG
 -- commits, branch-aware push/pull, gutter signs, cursor-line blame, and
--- per-tool validation/update checks. Requiring this module registers
+-- per-tool validation/update checks. A bounded GitHub layer is folded
+-- in below (M.github): gh-backed read-only browse lists plus the one
+-- D-1304 guarded merge. Requiring this module registers
 -- nothing and performs no I/O; M.setup() creates the user commands and
 -- the gutter-sign autocmds. Every subprocess goes through
 -- security.rce.safe_exec in argv form. A missing tool reports
@@ -22,6 +24,10 @@ local setup_done = false
 -- M.setup() command callbacks reference it; the local must be in scope at definition.
 local xet
 
+-- Forward declaration: github module table is assigned below (folded
+-- from dev/octo.lua, minus the octo.nvim plugin). Same scoping rule.
+local github
+
 ---Oldest git this module supports. Also the config default.
 M.GIT_VERSION_MIN = '2.40.0'
 
@@ -29,6 +35,8 @@ local DIFF_LINES_MAX = 4096 -- diff lines parsed per buffer per refresh.
 local LOG_LINES_CAP = 1000 -- hard cap on --max-count for :GitLog.
 local OUTPUT_LINES_MAX = 4000 -- output lines kept for any float view.
 local SIGNS_PER_BUFFER_MAX = 512 -- extmark cap per buffer.
+local GITHUB_LIST_LIMIT_MAX = 1000 -- hard cap on rows per :GitHub* browse list.
+local GITHUB_MERGE_METHODS = { merge = true, rebase = true, squash = true } -- gh pr merge methods.
 
 ---@class git.Check
 ---@field name string Tool or aspect probed, e.g. 'git-xet'.
@@ -48,6 +56,12 @@ M.default_config = {
 	docs_url = 'https://git-scm.com/docs',
 	-- Oldest supported git; see M.GIT_VERSION_MIN.
 	git_version_min = '2.40.0',
+	-- Ask before the guarded :GitHubMerge; must stay true (D-1304).
+	github_confirm_merge = true,
+	-- Rows fetched by each :GitHub* browse list (clamped to a hard cap).
+	github_list_limit = 100,
+	-- Default method for :GitHubMerge: merge | rebase | squash.
+	github_merge_method = 'merge',
 	-- Show add/change/delete gutter signs on tracked buffers.
 	gutter_sign_column = true,
 	-- Oldest supported git-lfs (git-xet requires git-lfs).
@@ -191,6 +205,23 @@ local function run_git(argv_tail, opts)
 	return rce.safe_exec(argv, opts or {})
 end
 
+---Run gh with an argv tail. Refuses before spawning when gh is absent.
+---@param argv_tail string[] argv words after 'gh'.
+---@param opts? { cwd?: string, timeout_ms?: integer }
+---@return vim.SystemCompleted|nil result
+---@return string|nil err
+local function run_gh(argv_tail, opts)
+	local toolmgr = require('utils.toolmgr')
+	if not toolmgr.binary_present('gh') then
+		return nil, 'gh is unavailable on PATH'
+	end
+	local argv = { 'gh' }
+	for _, word in ipairs(argv_tail) do
+		argv[#argv + 1] = word
+	end
+	return rce.safe_exec(argv, opts or {})
+end
+
 local git_ns = api.nvim_create_namespace('diver_git_signs')
 
 ---Refresh gutter signs for one buffer from `git diff -U0`. Silent on
@@ -268,6 +299,7 @@ function M.checks()
 		version_argv = { 'git', 'xet', '--version' },
 		min_version = cfg.xet_version_min,
 	}))
+	checks[#checks + 1] = to_check(toolmgr.check_binary({ name = 'gh' }))
 	return checks
 end
 
@@ -484,6 +516,18 @@ function M.setup_config(config)
 	check_type('blame_float_width', merged.blame_float_width, 'number')
 	check_type('docs_url', merged.docs_url, 'string')
 	check_type('git_version_min', merged.git_version_min, 'string')
+	check_type('github_confirm_merge', merged.github_confirm_merge, 'boolean')
+	if merged.github_confirm_merge ~= true then
+		error('git: github_confirm_merge must stay true; a silent merge is a D-1304 violation', 2)
+	end
+	check_type('github_list_limit', merged.github_list_limit, 'number')
+	check_type('github_merge_method', merged.github_merge_method, 'string')
+	if not GITHUB_MERGE_METHODS[merged.github_merge_method] then
+		error(
+			('git: github_merge_method must be merge, rebase or squash, got %q'):format(merged.github_merge_method),
+			2
+		)
+	end
 	check_type('gutter_sign_column', merged.gutter_sign_column, 'boolean')
 	check_type('lfs_version_min', merged.lfs_version_min, 'string')
 	check_type('log_float_height', merged.log_float_height, 'number')
@@ -754,32 +798,47 @@ function M.setup(config)
 		{ nargs = '?', complete = 'file', desc = 'Edit a file, then stage it (mirrors ge())' }
 	)
 	api.nvim_create_user_command('GitBlame', cmd_blame, { desc = 'Blame for the cursor line in a float' })
-	api.nvim_create_user_command('GitConflictNext', function()
-		M.conflict_next()
-	end, { desc = 'Jump to next conflict marker' })
-	api.nvim_create_user_command('GitConflictOurs', function()
-		M.conflict_resolve('ours')
-	end, { desc = 'Resolve current file with --ours' })
-	api.nvim_create_user_command('GitConflictTheirs', function()
-		M.conflict_resolve('theirs')
-	end, { desc = 'Resolve current file with --theirs' })
 	api.nvim_create_user_command('GitDocs', cmd_docs, { desc = 'Open the upstream git reference' })
-	api.nvim_create_user_command('GitHunkNext', function()
-		M.hunk_nav(1)
-	end, { desc = 'Jump to next hunk' })
-	api.nvim_create_user_command('GitHunkPrev', function()
-		M.hunk_nav(-1)
-	end, { desc = 'Jump to previous hunk' })
-	api.nvim_create_user_command('GitHunkReset', function()
-		M.hunk_reset()
-	end, { desc = 'Discard the hunk under the cursor' })
-	api.nvim_create_user_command('GitHunkStage', function()
-		M.hunk_stage()
-	end, { desc = 'Stage the hunk under the cursor' })
+	api.nvim_create_user_command('GitHubIssues', function()
+		github.issues()
+	end, { desc = 'List GitHub issues for this repo in a picker' })
+	api.nvim_create_user_command('GitHubMerge', function(cmd_opts)
+		local queue = false
+		local method = nil
+		for _, arg in ipairs(cmd_opts.fargs) do
+			if arg == 'queue' then
+				queue = true
+			else
+				method = arg
+			end
+		end
+		github.merge({ method = method, queue = queue })
+	end, {
+		complete = function()
+			return { 'merge', 'queue', 'rebase', 'squash' }
+		end,
+		desc = 'Merge a PR via gh, with D-1304 confirmation',
+		nargs = '*',
+	})
+	api.nvim_create_user_command('GitHubNotifications', function()
+		github.notifications()
+	end, { desc = 'List GitHub notifications in a float' })
+	api.nvim_create_user_command('GitHubPRs', function()
+		github.pull_requests()
+	end, { desc = 'List GitHub pull requests for this repo in a picker' })
+	api.nvim_create_user_command('GitHubRepos', function()
+		github.repos()
+	end, { desc = 'List your GitHub repositories in a picker' })
+	api.nvim_create_user_command('GitHubSearch', function(cmd_opts)
+		github.search_command(cmd_opts.fargs)
+	end, {
+		complete = function()
+			return { 'code', 'issues', 'prs', 'repos' }
+		end,
+		desc = 'Search GitHub (kind + query; prompts when bare)',
+		nargs = '*',
+	})
 	api.nvim_create_user_command('GitLog', cmd_log, { desc = 'Graph log in a float (mirrors gitlog alias)' })
-	api.nvim_create_user_command('GitPermalink', function(opts)
-		M.permalink_copy(opts)
-	end, { range = true, desc = 'Copy github.com permalink for line/range' })
 	api.nvim_create_user_command(
 		'GitUpdateCheck',
 		cmd_update_check,
@@ -1089,5 +1148,530 @@ end
 ---The folded git-xet submodule (defined above), exported so callers
 ---can reach it as require('dev.git').xet.
 M.xet = xet
+
+-- =====================================================================
+-- GitHub integration (folded from dev/octo.lua; the octo.nvim plugin
+-- is gone). gh performs all GitHub I/O: the browse lists below are
+-- read-only, and the only write is the D-1304 guarded merge. Split-out
+-- condition (Owner ruling 2026-12-18): if this section grows write
+-- flows beyond the merge guard, it moves to dev/git/github.lua
+-- instead of swelling this file.
+-- =====================================================================
+
+github = {}
+
+---Search kinds :GitHubSearch accepts, mirroring gh search subcommands.
+local GITHUB_SEARCH_KINDS = { code = true, issues = true, prs = true, repos = true }
+
+---@class git.github.Entry
+---@field label string Picker row text.
+---@field value string|nil Web URL the picker sink opens.
+
+---Effective browse-list limit: the config value clamped to [1, cap].
+---@return integer limit
+local function github_list_limit()
+	local limit = math.floor(M.config.github_list_limit)
+	if limit < 1 then
+		return 1
+	end
+	if limit > GITHUB_LIST_LIMIT_MAX then
+		return GITHUB_LIST_LIMIT_MAX
+	end
+	return limit
+end
+
+---Decode a JSON array document. Pure: garbage in yields an empty
+---list, never an error (the parse_signs contract).
+---@param text string|nil Raw stdout of a gh --json / api call.
+---@return table entries The decoded array (possibly empty).
+function github.parse_json_array(text)
+	if type(text) ~= 'string' or text == '' then
+		return {}
+	end
+	local ok, decoded = pcall(vim.json.decode, text)
+	if not ok or type(decoded) ~= 'table' then
+		return {}
+	end
+	return decoded
+end
+
+---Run a gh command that answers with a JSON array; decode the array.
+---@param argv_tail string[] argv words after 'gh'.
+---@param opts? { cwd?: string, timeout_ms?: integer }
+---@return table|nil entries
+---@return string|nil err
+local function gh_json_list(argv_tail, opts)
+	local result, exec_err = run_gh(argv_tail, opts)
+	if exec_err ~= nil then
+		return nil, exec_err
+	end
+	assert(result ~= nil, 'safe_exec returned no error but no result')
+	if result.code ~= 0 then
+		return nil, 'gh failed: ' .. vim.trim(result.stderr or '')
+	end
+	return github.parse_json_array(result.stdout), nil
+end
+
+---Run a gh command that answers with one JSON document; decode it.
+---@param argv_tail string[] argv words after 'gh'.
+---@param opts? { cwd?: string, timeout_ms?: integer }
+---@return any|nil value
+---@return string|nil err
+local function gh_json_value(argv_tail, opts)
+	local result, exec_err = run_gh(argv_tail, opts)
+	if exec_err ~= nil then
+		return nil, exec_err
+	end
+	assert(result ~= nil, 'safe_exec returned no error but no result')
+	if result.code ~= 0 then
+		return nil, 'gh failed: ' .. vim.trim(result.stderr or '')
+	end
+	local ok, decoded = pcall(vim.json.decode, result.stdout or '')
+	if not ok then
+		return nil, 'gh returned undecodable JSON'
+	end
+	return decoded, nil
+end
+
+---Author login from a gh --json author object.
+---@param author any The author field (object or nil).
+---@return string login
+local function author_login(author)
+	if type(author) == 'table' and type(author.login) == 'string' then
+		return author.login
+	end
+	return 'unknown'
+end
+
+---owner/repo from a gh search result's repository object.
+---@param item table One search result.
+---@return string name_with_owner
+local function search_repo_name(item)
+	if type(item.repository) == 'table' and type(item.repository.nameWithOwner) == 'string' then
+		return item.repository.nameWithOwner
+	end
+	return 'unknown'
+end
+
+---Picker entries for an issue list. Pure: malformed rows are skipped.
+---@param items table Decoded `gh issue list --json` array.
+---@return git.github.Entry[] entries
+function github.issue_entries(items)
+	local entries = {}
+	for _, item in ipairs(items) do
+		if type(item) == 'table' and type(item.number) == 'number' and type(item.title) == 'string' then
+			entries[#entries + 1] = {
+				label = ('#%d %s [%s] @%s'):format(
+					item.number,
+					item.title,
+					tostring(item.state or ''),
+					author_login(item.author)
+				),
+				value = item.url,
+			}
+		end
+	end
+	return entries
+end
+
+---Picker entries for a pull-request list. Pure.
+---@param items table Decoded `gh pr list --json` array.
+---@return git.github.Entry[] entries
+function github.pr_entries(items)
+	local entries = {}
+	for _, item in ipairs(items) do
+		if type(item) == 'table' and type(item.number) == 'number' and type(item.title) == 'string' then
+			local draft = item.isDraft and ' [draft]' or ''
+			entries[#entries + 1] = {
+				label = ('#%d %s [%s] %s -> %s @%s%s'):format(
+					item.number,
+					item.title,
+					tostring(item.state or ''),
+					tostring(item.headRefName or ''),
+					tostring(item.baseRefName or ''),
+					author_login(item.author),
+					draft
+				),
+				value = item.url,
+			}
+		end
+	end
+	return entries
+end
+
+---Picker entries for a repository list. Pure.
+---@param items table Decoded `gh repo list --json` array.
+---@return git.github.Entry[] entries
+function github.repo_entries(items)
+	local entries = {}
+	for _, item in ipairs(items) do
+		if type(item) == 'table' and type(item.nameWithOwner) == 'string' then
+			local label = item.nameWithOwner .. (item.isPrivate and ' [private]' or '')
+			if type(item.description) == 'string' and item.description ~= '' then
+				label = label .. ' - ' .. item.description
+			end
+			entries[#entries + 1] = { label = label, value = item.url }
+		end
+	end
+	return entries
+end
+
+---Float lines for a notification list. Pure.
+---@param items table Decoded `gh api notifications` array.
+---@return string[] lines
+function github.notification_lines(items)
+	local lines = {}
+	for _, item in ipairs(items) do
+		if type(item) == 'table' and type(item.subject) == 'table' and type(item.repository) == 'table' then
+			local mark = item.unread and '*' or '-'
+			lines[#lines + 1] = ('%s %s: %s (%s, %s)'):format(
+				mark,
+				tostring(item.repository.full_name or ''),
+				tostring(item.subject.title or ''),
+				tostring(item.subject.type or ''),
+				tostring(item.reason or '')
+			)
+		end
+	end
+	return lines
+end
+
+---Picker entries for one search kind. Pure.
+---@param kind string One of GITHUB_SEARCH_KINDS.
+---@param items table Decoded `gh search <kind> --json` array.
+---@return git.github.Entry[] entries
+function github.search_entries(kind, items)
+	local entries = {}
+	for _, item in ipairs(items) do
+		if type(item) == 'table' then
+			local label = nil
+			if kind == 'issues' or kind == 'prs' then
+				if type(item.number) == 'number' and type(item.title) == 'string' then
+					label = ('%s#%d %s [%s]'):format(
+						search_repo_name(item),
+						item.number,
+						item.title,
+						tostring(item.state or '')
+					)
+					if item.isDraft then
+						label = label .. ' [draft]'
+					end
+				end
+			elseif kind == 'repos' then
+				if type(item.fullName) == 'string' then
+					label = item.fullName .. (item.isPrivate and ' [private]' or '')
+					if type(item.description) == 'string' and item.description ~= '' then
+						label = label .. ' - ' .. item.description
+					end
+				end
+			elseif kind == 'code' then
+				if type(item.path) == 'string' then
+					label = search_repo_name(item) .. ': ' .. item.path
+				end
+			end
+			if label ~= nil then
+				entries[#entries + 1] = { label = label, value = item.url }
+			end
+		end
+	end
+	return entries
+end
+
+---Issues for the repo at root (`gh issue list --json`).
+---@param root string Repo root, used as gh's cwd.
+---@return git.github.Entry[]|nil entries
+---@return string|nil err
+function github.fetch_issues(root)
+	local items, err = gh_json_list({
+		'issue',
+		'list',
+		'--json',
+		'number,title,state,author,labels,updatedAt,url',
+		'--limit',
+		tostring(github_list_limit()),
+	}, { cwd = root, timeout_ms = 60000 })
+	if items == nil then
+		return nil, err
+	end
+	return github.issue_entries(items), nil
+end
+
+---Pull requests for the repo at root (`gh pr list --json`).
+---@param root string Repo root, used as gh's cwd.
+---@return git.github.Entry[]|nil entries
+---@return string|nil err
+function github.fetch_pull_requests(root)
+	local items, err = gh_json_list({
+		'pr',
+		'list',
+		'--json',
+		'number,title,state,headRefName,baseRefName,author,isDraft,updatedAt,url',
+		'--limit',
+		tostring(github_list_limit()),
+	}, { cwd = root, timeout_ms = 60000 })
+	if items == nil then
+		return nil, err
+	end
+	return github.pr_entries(items), nil
+end
+
+---The authenticated account's repositories (`gh repo list --json`).
+---Account scope: no checkout required.
+---@return git.github.Entry[]|nil entries
+---@return string|nil err
+function github.fetch_repos()
+	local items, err = gh_json_list({
+		'repo',
+		'list',
+		'--json',
+		'nameWithOwner,description,isPrivate,updatedAt,url',
+		'--limit',
+		tostring(github_list_limit()),
+	}, { timeout_ms = 60000 })
+	if items == nil then
+		return nil, err
+	end
+	return github.repo_entries(items), nil
+end
+
+---Notifications as float lines. There is no `gh notification`
+---command; this is the REST route (`gh api notifications`), the same
+---API octo wrapped.
+---@return string[]|nil lines
+---@return string|nil err
+function github.fetch_notifications()
+	local items, err = gh_json_list({ 'api', 'notifications' }, { timeout_ms = 60000 })
+	if items == nil then
+		return nil, err
+	end
+	return github.notification_lines(items), nil
+end
+
+---Search results for one kind. Refuses unknown kinds and blank
+---queries before spawning anything.
+---@param kind string One of GITHUB_SEARCH_KINDS.
+---@param query string Search query (non-empty).
+---@return git.github.Entry[]|nil entries
+---@return string|nil err
+function github.fetch_search(kind, query)
+	if not GITHUB_SEARCH_KINDS[kind] then
+		return nil, 'unknown search kind ' .. tostring(kind)
+	end
+	if type(query) ~= 'string' or vim.trim(query) == '' then
+		return nil, 'search query must be a non-empty string'
+	end
+	local fields = {
+		code = 'path,repository,url',
+		issues = 'number,title,state,url,repository',
+		prs = 'number,title,state,url,repository,isDraft',
+		repos = 'fullName,description,isPrivate,url',
+	}
+	local items, err = gh_json_list({
+		'search',
+		kind,
+		'--json',
+		fields[kind],
+		'--limit',
+		tostring(github_list_limit()),
+		vim.trim(query),
+	}, { timeout_ms = 60000 })
+	if items == nil then
+		return nil, err
+	end
+	return github.search_entries(kind, items), nil
+end
+
+---Open a URL in the OS browser; report it when no opener answers
+---(mirrors cmd_docs).
+---@param url string
+local function open_url(url)
+	local opened = vim.ui.open ~= nil and pcall(vim.ui.open, url)
+	if not opened then
+		vim.notify('GitHub: ' .. url, vim.log.levels.INFO)
+	end
+end
+
+---Present fetched entries in the shared fzf picker; the sink opens
+---the picked entry's URL. Fetch failures and empty lists notify in
+---the module's shape, never an error.
+---@param entries git.github.Entry[]|nil
+---@param err string|nil
+---@param cmd string Command name for messages.
+---@param prompt string Picker prompt.
+local function present_entries(entries, err, cmd, prompt)
+	if entries == nil then
+		vim.notify(cmd .. ': ' .. tostring(err), vim.log.levels.ERROR)
+		return
+	end
+	if #entries == 0 then
+		vim.notify(cmd .. ': nothing to show', vim.log.levels.INFO)
+		return
+	end
+	require('config.nav.fzf').fzf_pick(entries, function(value)
+		if type(value) == 'string' and value ~= '' then
+			open_url(value)
+		end
+	end, { prompt = prompt })
+end
+
+---:GitHubIssues -- issues for the current repo in the picker.
+---Outside a checkout it reports the repo error, per module contract.
+function github.issues()
+	local root, root_err = M.repo_root()
+	if root_err ~= nil then
+		vim.notify('GitHubIssues: ' .. root_err, vim.log.levels.ERROR)
+		return
+	end
+	local entries, err = github.fetch_issues(root)
+	present_entries(entries, err, 'GitHubIssues', 'GitHub issues')
+end
+
+---:GitHubPRs -- pull requests for the current repo in the picker.
+function github.pull_requests()
+	local root, root_err = M.repo_root()
+	if root_err ~= nil then
+		vim.notify('GitHubPRs: ' .. root_err, vim.log.levels.ERROR)
+		return
+	end
+	local entries, err = github.fetch_pull_requests(root)
+	present_entries(entries, err, 'GitHubPRs', 'GitHub pull requests')
+end
+
+---:GitHubRepos -- the account's repositories in the picker.
+function github.repos()
+	local entries, err = github.fetch_repos()
+	present_entries(entries, err, 'GitHubRepos', 'GitHub repositories')
+end
+
+---:GitHubNotifications -- notifications in a read float.
+function github.notifications()
+	local lines, err = github.fetch_notifications()
+	if lines == nil then
+		vim.notify('GitHubNotifications: ' .. tostring(err), vim.log.levels.ERROR)
+		return
+	end
+	if #lines == 0 then
+		vim.notify('GitHubNotifications: no notifications', vim.log.levels.INFO)
+		return
+	end
+	open_float(lines, ' github notifications ', M.config.log_float_width, M.config.log_float_height)
+end
+
+---Run a search once kind and query are both known.
+---@param kind string One of GITHUB_SEARCH_KINDS.
+---@param query string Search query (non-empty).
+local function run_search(kind, query)
+	local entries, err = github.fetch_search(kind, query)
+	present_entries(entries, err, 'GitHubSearch', 'GitHub search: ' .. kind)
+end
+
+---:GitHubSearch -- with `kind query...` arguments it searches at
+---once; with a bare kind it prompts for the query; bare, it prompts
+---for both. Kinds: code, issues, prs, repos.
+---@param fargs string[] Command arguments.
+function github.search_command(fargs)
+	local kind = fargs[1]
+	if kind ~= nil and not GITHUB_SEARCH_KINDS[kind] then
+		vim.notify(
+			'GitHubSearch: kind must be code, issues, prs or repos, got ' .. tostring(kind),
+			vim.log.levels.ERROR
+		)
+		return
+	end
+	local query = table.concat(fargs, ' ', 2)
+	if kind ~= nil and query ~= '' then
+		run_search(kind, query)
+		return
+	end
+	local function prompt_query(chosen)
+		vim.ui.input({ prompt = 'GitHub search query: ' }, function(input)
+			if input ~= nil and vim.trim(input) ~= '' then
+				run_search(chosen, vim.trim(input))
+			end
+		end)
+	end
+	if kind ~= nil then
+		prompt_query(kind)
+	else
+		vim.ui.select({ 'issues', 'prs', 'repos', 'code' }, { prompt = 'GitHub search kind:' }, function(choice)
+			if choice ~= nil then
+				prompt_query(choice)
+			end
+		end)
+	end
+end
+
+---The guarded merge: the only GitHub write in diver (D-1304, Owner
+---ruling 2026-12-06; ported from dev.octo's :OctoMerge). Validates
+---the method, resolves the PR (an explicit number, else the current
+---branch's PR), demands an explicit vim.fn.confirm answer (default:
+---Cancel), and only then runs `gh pr merge`. The branch is never
+---deleted (no --delete-branch). Run interactively; never from a
+---script or an agent.
+---@param opts? { method?: string, number?: integer, queue?: boolean }
+---@return boolean merged True only when gh's merge completed.
+function github.merge(opts)
+	opts = opts or {}
+	local method = opts.method or M.config.github_merge_method
+	if not GITHUB_MERGE_METHODS[method] then
+		vim.notify(('GitHubMerge: unknown merge method %q'):format(tostring(method)), vim.log.levels.ERROR)
+		return false
+	end
+	if opts.number ~= nil and (type(opts.number) ~= 'number' or opts.number < 1 or opts.number % 1 ~= 0) then
+		vim.notify('GitHubMerge: PR number must be a positive integer', vim.log.levels.ERROR)
+		return false
+	end
+	local root, root_err = M.repo_root()
+	if root_err ~= nil then
+		vim.notify('GitHubMerge: ' .. root_err, vim.log.levels.ERROR)
+		return false
+	end
+	local view_argv = { 'pr', 'view', '--json', 'number,title' }
+	if opts.number ~= nil then
+		view_argv = { 'pr', 'view', tostring(opts.number), '--json', 'number,title' }
+	end
+	local view, view_err = gh_json_value(view_argv, { cwd = root, timeout_ms = 60000 })
+	if type(view) ~= 'table' or type(view.number) ~= 'number' then
+		vim.notify('GitHubMerge: ' .. (view_err or 'no pull request found for the current branch'), vim.log.levels.WARN)
+		return false
+	end
+	local label = ('PR #%d'):format(view.number)
+	if type(view.title) == 'string' and view.title ~= '' then
+		label = label .. ' (' .. view.title .. ')'
+	end
+	if M.config.github_confirm_merge then
+		local question = ('Merge %s (%s%s)? In-editor merges are D-1304 Owner acts.'):format(
+			label,
+			method,
+			opts.queue and ', via the merge queue' or ''
+		)
+		if vim.fn.confirm(question, '&Merge\n&Cancel', 2) ~= 1 then
+			vim.notify('GitHubMerge: merge cancelled', vim.log.levels.INFO)
+			return false
+		end
+	end
+	local argv = { 'pr', 'merge', tostring(view.number) }
+	if not opts.queue then
+		-- Merge-queue targets take no strategy flag (gh pr merge
+		-- --help): gh enqueues when the target branch requires one.
+		argv[#argv + 1] = '--' .. method
+	end
+	local result, exec_err = run_gh(argv, { cwd = root, timeout_ms = 120000 })
+	if exec_err ~= nil then
+		notify_failed('GitHubMerge', exec_err)
+		return false
+	end
+	assert(result ~= nil, 'safe_exec returned no error but no result')
+	if result.code ~= 0 then
+		notify_failed('GitHubMerge', vim.trim(result.stderr or ''))
+		return false
+	end
+	vim.notify('GitHubMerge: merged ' .. label, vim.log.levels.INFO)
+	return true
+end
+
+---The folded GitHub submodule (defined above), exported so callers
+---can reach it as require('dev.git').github.
+M.github = github
 
 return M

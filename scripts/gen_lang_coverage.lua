@@ -2,7 +2,7 @@
 -- Re-runnable entry point for the language tooling coverage manifest.
 --
 -- Regenerates lua/config/lang/coverage.lua from the live registries
--- (formatters, linters, lsp/*_ls.lua, lua/dap, lua/bsp, dev/browser).
+-- (formatters, linters, lsp/*_ls.lua, lua/config/core/dap, lua/bsp, dev/browser).
 -- Deterministic: unchanged inputs produce a byte-identical file.
 --
 -- Run from the repo root with the FULL config (never -u NONE, never --clean):

@@ -154,7 +154,7 @@ local function flatten_stages(stages)
 	return uniq_sorted(names)
 end
 
----@param path string absolute path of lua/dap/init.lua
+---@param path string absolute path of lua/config/core/dap/init.lua
 ---@return table<string, string[]> filetype -> sorted dap module names
 ---@return integer entry_count MODULES entries parsed
 local function parse_dap_modules(path)
@@ -319,7 +319,7 @@ function M.collect()
 		raw.lsp[ft] = uniq_sorted(stems)
 	end
 
-	local dap_by_ft, dap_entries = parse_dap_modules(root .. '/lua/dap/init.lua')
+	local dap_by_ft, dap_entries = parse_dap_modules(root .. '/lua/config/core/dap/init.lua')
 	raw.dap = dap_by_ft
 
 	local bsp_mod = require('dev.bsp.servers')
@@ -379,7 +379,7 @@ function M.emit(manifest, stats)
 			.. ' loaded, '
 			.. stats.lsp_skipped
 			.. ' skipped)',
-		'--   dap:        filetype catalog (MODULES) in lua/dap/init.lua',
+		'--   dap:        filetype catalog (MODULES) in lua/config/core/dap/init.lua',
 		'--               (' .. stats.dap_entries .. ' entries)',
 		"--   bsp:        require('dev.bsp.servers').filetypes()",
 		'--   browser:    lua/dev/browser (bidi+cdp) asserted JS/TS set',

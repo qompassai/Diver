@@ -87,7 +87,7 @@ _G.vim = {
     end,
 }
 
-local renderdoc = require('dap.renderdoc')
+local renderdoc = require('config.lang.renderdoc.dap')
 assert(type(renderdoc.capture) == 'function', 'dap.renderdoc must load')
 
 local passed = 0
@@ -144,7 +144,7 @@ check(
 )
 
 reset()
--- False positive: the VulkanCapture callback (lua/dap/renderdoc.lua) reads only
+-- False positive: the VulkanCapture callback (lua/config/lang/renderdoc/dap.lua) reads only
 -- args.fargs, so this partial command_args table is all it consumes.
 ---@diagnostic disable-next-line: missing-fields
 cmd.callback({ fargs = { 'myapp', '--foo' } })

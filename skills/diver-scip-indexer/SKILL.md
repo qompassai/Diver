@@ -55,6 +55,23 @@ writing one module, registering it, and indexing a fixture project.
 - `tests/scip/scip_wiring.lua` assertions updated and passing.
 - `luac -p`, luacheck 0/0, stylua clean on new files.
 
+## Updates — the scip-python / scip-typescript shims
+
+**scip-python / scip-typescript are shims, not npm symlinks.**
+`~/.local/bin/scip-python` and `~/.local/bin/scip-typescript` are
+regular-file shims (Owner ruling 2026-12-20) that
+`exec node <absolute entry point>` in place, because npm has no copy
+mode for global bin links and copying the JS entry files alone breaks
+their relative imports. **Any `npm install -g --prefix ~/.local` or
+`npm update -g --prefix ~/.local` that touches
+`@sourcegraph/scip-python` or `@sourcegraph/scip-typescript` overwrites
+the shims with symlinks again.** After any such update, re-apply: check
+`stat -c %F ~/.local/bin/scip-python ~/.local/bin/scip-typescript`; if
+either reads "symbolic link", rewrite it with the shim body of record in
+hatch `~/workspace/primo-symlink-census-20261220/NPM-SHIMS-EXECUTION.md`
+§2 (mode 755, sha256 `c3e400bd…` / `2f8f4629…`), then re-verify
+`--help` on both and `vim.fn.executable()` in an isolated headless nvim.
+
 ## SCIP-gated rename pre-flight
 
 After indexing, cross-file renames get safer: run

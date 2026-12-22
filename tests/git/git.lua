@@ -1,6 +1,6 @@
 -- tests/git/git.lua
 -- Balanced suite for the git + git-xet module: exactly half adversarial
--- and half validation (7 checks each, 14 total). Run from the repo root
+-- and half validation (8 checks each, 16 total). Run from the repo root
 -- with the FULL config (never -u NONE, never --clean):
 --   nvim --headless -i NONE -u <checkout>/init.lua -l tests/git/git.lua
 -- Exit 0 when every check behaves, 1 otherwise. Report goes to
@@ -39,19 +39,55 @@ end
 local git = require('dev.git')
 local xet = git.xet
 
+-- The COMPLETE set of commands dev.git's setup() registers. This list
+-- is the contract: the exact-set validation check below fails if
+-- setup() registers anything in the git namespace that is not listed
+-- here, so a registration can no longer drift ahead of the list (and
+-- of the review that puts it here) the way F3's phantoms did.
 local EXPECTED_COMMANDS = {
-	'GitLog',
 	'Gcommit',
 	'Ge',
-	'Gpush',
-	'Gpull',
 	'GitBlame',
 	'GitDocs',
-	'GitValidate',
+	'GitHubIssues',
+	'GitHubMerge',
+	'GitHubNotifications',
+	'GitHubPRs',
+	'GitHubRepos',
+	'GitHubSearch',
+	'GitLog',
 	'GitUpdateCheck',
+	'GitValidate',
 	'GitXetInstall',
-	'GitXetTrack',
 	'GitXetStatus',
+	'GitXetTrack',
+	'Gpull',
+	'Gpush',
+}
+
+-- Retired 2026-12-18 (trim review F3, Owner ruling): setup() used to
+-- register these eight commands with callbacks into the six methods
+-- below, which were never defined anywhere -- every invocation
+-- errored. The Owner retired the surface rather than implement it;
+-- pinned here so the suite fails if any of it reappears. Record:
+-- TODO.md, 'Retired: the 8 phantom git commands'.
+local RETIRED_COMMANDS = {
+	'GitConflictNext',
+	'GitConflictOurs',
+	'GitConflictTheirs',
+	'GitHunkNext',
+	'GitHunkPrev',
+	'GitHunkReset',
+	'GitHunkStage',
+	'GitPermalink',
+}
+local RETIRED_METHODS = {
+	'conflict_next',
+	'conflict_resolve',
+	'hunk_nav',
+	'hunk_reset',
+	'hunk_stage',
+	'permalink_copy',
 }
 
 local function user_commands()
@@ -128,7 +164,7 @@ do
 			all_present = false
 		end
 	end
-	val_check(all_present, 'all 12 :Git* commands registered by setup()')
+	val_check(all_present, 'all 18 commands registered by setup()')
 end
 
 do
@@ -140,7 +176,33 @@ do
 			count = count + 1
 		end
 	end
-	val_check(twice_ok and count == 12, 'setup() is idempotent: twice without error, still exactly the 12 commands')
+	val_check(twice_ok and count == 18, 'setup() is idempotent: twice without error, still exactly the 18 commands')
+end
+
+do
+	-- Exact-set arm of the EXPECTED_COMMANDS contract: every command in
+	-- this module's namespace (Git* plus the four G* shorthands) that
+	-- exists after setup() must be listed above. A future registration
+	-- that is not deliberately added to the list fails here, which is
+	-- the census step whose absence let F3 survive.
+	git.setup()
+	local commands = user_commands()
+	local listed = {}
+	for _, name in ipairs(EXPECTED_COMMANDS) do
+		listed[name] = true
+	end
+	local shorthand = { Gcommit = true, Ge = true, Gpull = true, Gpush = true }
+	local unlisted = {}
+	for name, _ in pairs(commands) do
+		if (name:sub(1, 3) == 'Git' or shorthand[name] == true) and listed[name] ~= true then
+			unlisted[#unlisted + 1] = name
+		end
+	end
+	table.sort(unlisted)
+	val_check(
+		#unlisted == 0,
+		'no unlisted command in the git namespace (unlisted: ' .. table.concat(unlisted, ', ') .. ')'
+	)
 end
 
 do
@@ -280,6 +342,26 @@ adv_check(
 	not pcall(git.setup, 'nope') and not pcall(git.setup, { log_lines_max = 'many' }),
 	'setup() rejects a non-table config and a mistyped option'
 )
+
+do
+	-- F3 regression pin: the retired phantom surface stays retired.
+	-- The commands are gone and the methods they called were never
+	-- defined; if either half reappears, this fails.
+	git.setup()
+	local commands = user_commands()
+	local surface_gone = true
+	for _, name in ipairs(RETIRED_COMMANDS) do
+		if commands[name] ~= nil then
+			surface_gone = false
+		end
+	end
+	for _, name in ipairs(RETIRED_METHODS) do
+		if git[name] ~= nil then
+			surface_gone = false
+		end
+	end
+	adv_check(surface_gone, 'retired phantom commands and their undefined methods stay absent (F3)')
+end
 
 do
 	local ok, signs = pcall(git.parse_signs, 'not a diff\n@@@ broken\n@@ -x +y @@')

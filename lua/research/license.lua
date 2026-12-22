@@ -137,7 +137,6 @@ local function comment_prefix(bufnr)
 	---@type table<string, string>
 	local map = {
 		ada = '--',
-		apex = '//',
 		asm = ';',
 		awk = '#',
 		bash = '#',
@@ -215,7 +214,6 @@ local function comment_prefix(bufnr)
 		sed = '#',
 		slim = '/',
 		snippets = '#',
-		soql = '//',
 		sparql = '#',
 		sugarss = '//',
 		svg = '<!--',

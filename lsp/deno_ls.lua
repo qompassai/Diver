@@ -88,7 +88,7 @@ local function before_init(_, config)
 		{
 			name = workspace_name(root),
 
-			uri = vim.uri_from_fname(root),
+			uri = vim.uri.from_fname(root),
 		},
 	}
 
@@ -103,7 +103,7 @@ local function cache_dependencies(client, bufnr)
 
 		arguments = {
 			{
-				referrer = vim.uri_from_bufnr(bufnr),
+				referrer = vim.uri.from_buf(bufnr),
 
 				uris = {},
 			},

@@ -37801,7 +37801,7 @@ local globals = {
                         },
                     },
                     -- formatters.gersemi
-                    ["formatters.gersemi"] = {
+                    ["config.lang.cmake.formatters.gersemi"] = {
                         other_fields = false,
                         fields = {
                             allow_empty = { other_fields = false },
@@ -37826,7 +37826,7 @@ local globals = {
                         },
                     },
                     -- formatters.scalafmt
-                    ["formatters.scalafmt"] = {
+                    ["config.lang.scala.formatters.scalafmt"] = {
                         other_fields = false,
                         fields = {
                             allow_empty = { other_fields = false },
@@ -40675,7 +40675,7 @@ local globals = {
                         },
                     },
                     -- linters.actionlint
-                    ["linters.actionlint"] = {
+                    ["config.lang.yaml.linters.actionlint"] = {
                         other_fields = false,
                         fields = {
                             append_fname = { other_fields = false },
@@ -40689,7 +40689,7 @@ local globals = {
                         },
                     },
                     -- linters.android_lint
-                    ["linters.android_lint"] = {
+                    ["config.lang.java.linters.android_lint"] = {
                         other_fields = false,
                         fields = {
                             append_fname = { other_fields = false },
@@ -40708,7 +40708,7 @@ local globals = {
                         },
                     },
                     -- linters.bandit
-                    ["linters.bandit"] = {
+                    ["config.lang.python.linters.bandit"] = {
                         other_fields = false,
                         fields = {
                             append_fname = { other_fields = false },
@@ -40754,7 +40754,7 @@ local globals = {
                         },
                     },
                     -- linters.npm_groovy_lint
-                    ["linters.npm_groovy_lint"] = {
+                    ["config.lang.groovy.linters.npm_groovy_lint"] = {
                         other_fields = false,
                         fields = {
                             active_rules = { other_fields = false },
@@ -40783,7 +40783,7 @@ local globals = {
                         },
                     },
                     -- linters.phpcs
-                    ["linters.phpcs"] = {
+                    ["config.lang.php.linters.phpcs"] = {
                         other_fields = false,
                         fields = {
                             args = { other_fields = false },
@@ -40795,7 +40795,7 @@ local globals = {
                         },
                     },
                     -- linters.phpinsights
-                    ["linters.phpinsights"] = {
+                    ["config.lang.php.linters.phpinsights"] = {
                         other_fields = false,
                         fields = {
                             args = { other_fields = false },
@@ -40807,7 +40807,7 @@ local globals = {
                         },
                     },
                     -- linters.phpmd
-                    ["linters.phpmd"] = {
+                    ["config.lang.php.linters.phpmd"] = {
                         other_fields = false,
                         fields = {
                             args = { other_fields = false },
@@ -40819,7 +40819,7 @@ local globals = {
                         },
                     },
                     -- linters.prisma-lint
-                    ["linters.prisma-lint"] = {
+                    ["config.lang.prisma.linters.prisma-lint"] = {
                         other_fields = false,
                         fields = {
                             append_fname = { other_fields = false },
@@ -40843,7 +40843,7 @@ local globals = {
                         },
                     },
                     -- linters.squawk
-                    ["linters.squawk"] = {
+                    ["config.lang.sql.linters.squawk"] = {
                         other_fields = false,
                         fields = {
                             active_rules = { other_fields = false },
@@ -40889,7 +40889,7 @@ local globals = {
                         },
                     },
                     -- linters.vulture
-                    ["linters.vulture"] = {
+                    ["config.lang.python.linters.vulture"] = {
                         other_fields = false,
                         fields = {
                             append_fname = { other_fields = false },
@@ -40917,7 +40917,7 @@ local globals = {
                         },
                     },
                     -- linters.yara
-                    ["linters.yara"] = {
+                    ["config.lang.yara.linters.yara"] = {
                         other_fields = false,
                         fields = {
                             append_fname = { other_fields = false },
@@ -40945,7 +40945,7 @@ local globals = {
                         },
                     },
                     -- linters.yq
-                    ["linters.yq"] = {
+                    ["config.lang.yaml.linters.yq"] = {
                         other_fields = false,
                         fields = {
                             append_fname = { other_fields = false },

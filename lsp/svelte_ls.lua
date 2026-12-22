@@ -57,6 +57,12 @@ return {
 		},
 	},
 	on_attach = function(Client, bufnr)
+		-- 0.14 Capability framework: live-probed 2026-12-18 advertising
+		-- documentColor and inlayHint; opt this server in per-server. Config on_attach
+		-- runs after core's defensive global default, which stays off
+		-- for unmeasured servers.
+		vim.lsp.document_color.enable(true, { bufnr = bufnr })
+		vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 		local group = vim.api.nvim_create_augroup('lspconfig.svelte', {
 			clear = false,
 		})
@@ -77,7 +83,7 @@ return {
 			Client:exec_cmd({
 				title = 'Migrate Component to Svelte 5 Syntax',
 				command = 'migrate_to_svelte_5',
-				arguments = { vim.uri_from_bufnr(bufnr) },
+				arguments = { vim.uri.from_buf(bufnr) },
 			})
 		end, {
 			desc = 'Migrate Component to Svelte 5 Syntax',

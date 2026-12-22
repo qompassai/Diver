@@ -38,7 +38,7 @@ vulkan/vulkan_preview.lua
 vulkan/vulkan_prompts.lua
   └──▶ lua/dev/vulkan/prompts
 vulkan/vulkan_renderdoc.lua
-  └──▶ lua/dap/renderdoc
+  └──▶ lua/config/core/dap/renderdoc
 vulkan/vulkan_sdk.lua
   └──▶ lua/dev/vulkan/sdk
 vulkan/vulkan_spirv.lua

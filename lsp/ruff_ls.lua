@@ -117,7 +117,7 @@ return ---@type vim.lsp.Config
 		})
 		vim.api.nvim_create_autocmd('BufWritePre', {
 			group = augroup,
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function()
 				vim.lsp.inlay_hint.enable(false, {
 					bufnr = bufnr,

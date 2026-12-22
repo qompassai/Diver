@@ -391,7 +391,7 @@ do
 			return
 		end
 		api.nvim_create_autocmd('BufWipeout', {
-			buffer = command.buffer,
+			buf = command.buffer,
 			once = true,
 			callback = function()
 				if active == command then

@@ -1,0 +1,74 @@
+# /qompassai/Diver/lua/config/lang/python/pyproject.toml
+# Qompass AI Diver Rattle Config
+#
+# Diver's self-contained [tool.rattle] config of record: the complete
+# Rattle configuration Diver stands behind, kept with the Python lang
+# module the way Diver keeps every tool's config.
+#
+# How it reaches real editing (measured against rattle 3.5.0): a
+# Rattle config only governs files inside its own directory tree, so
+# this file governs the Diver files under this directory, and passing
+# it via --config anywhere else would silently enable zero rules. The
+# native linter (lua/config/lang/python/linters/rattle.lua) therefore
+# defers to a project's own [tool.rattle] when one exists, and
+# otherwise applies the `enable` list below via --rules; the language
+# server (lsp/rattle_ls.lua) runs on project discovery alone, as the
+# Rattle IDE guide configures it. This file is the prose of record for
+# that baseline -- change Rattle's behaviour in Diver here, and keep
+# the linter's ENABLED_COLLECTIONS in sync.
+#
+# Rattle only reads configuration from a file named pyproject.toml, which
+# is why this lives in a pyproject.toml of its own. The full typed schema
+# is documented as LuaCATS classes in lua/types/lang/python.lua (the
+# rattle.config class); the prose reference is the Rattle configuration
+# guide: https://rattle.readthedocs.io/en/latest/guide/configuration.html
+#
+# Validate after editing: rattle validate <this file>
+
+[tool.rattle]
+# Stop the upward config walk at this file: Diver's config is the whole
+# hierarchy, nothing above it merges in.
+root = true
+# Rule selectors to enable. Rattle enables no rules by default; the
+# Rattle docs recommend most projects start with the modernization
+# collection, and Diver starts there too. The legacy collection is
+# Fixit-derived rules now covered by Ruff and is deliberately not
+# enabled (Ruff remains the primary linter; Rattle complements it).
+enable = ["modernization"]
+# Rule selectors to disable. Empty: nothing in modernization is
+# carved out.
+disable = []
+# Post-fix formatting style. Diver formats Python with Ruff (the
+# python_lsp_format stage in lua/config/lang/python/init.lua), so
+# Rattle's autofixes are finished with Ruff's style too.
+formatter = "ruff"
+# Terminal output preset for interactive `rattle check` runs. The
+# editor wiring always passes --json, which overrides this.
+output-format = "rattle"
+# File-selection inheritance from a sibling [tool.ruff] table. Off:
+# this config is self-contained and there is no sibling table here.
+inherit-ruff-files = false
+# Patterns, relative to this file, skipped when Rattle discovers files
+# from a directory argument. The editor wiring always checks one file
+# via stdin, so these only bite for hand-run directory checks.
+exclude = [".venv", "venv", "__pycache__", "build", "dist"]
+# python-version is deliberately unset: it defaults to the active
+# Python, and an editor-wide pin would disable rules against the wrong
+# target for projects on other versions. Projects that need a pin set
+# it in their own config.
+# enable-root-import is deliberately unset: it may only appear in a
+# project's root config (for that project's local rules), never in an
+# editor-wide one.
+
+# Per-rule options, keyed by one concrete rule target (an exact rule
+# name or an import selector "module:rule-name"). Empty: every enabled
+# rule runs with its documented defaults.
+[tool.rattle.options]
+
+# Per-file rule selection, applied after the base config and any
+# overrides. Globs are relative to this file, so entries here would
+# anchor inside the Diver config tree, not in the project being
+# edited; both tables stay empty by design.
+[tool.rattle.per-file-enable]
+
+[tool.rattle.per-file-disable]

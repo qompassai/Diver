@@ -8,24 +8,6 @@ local core = require('config.mappings._core')
 local M = {}
 local OWNER = 'genmap'
 
-local function buffers()
-	local items = {}
-	for _, bufnr in ipairs(api.nvim_list_bufs()) do
-		if vim.bo[bufnr].buflisted then
-			local name = api.nvim_buf_get_name(bufnr)
-			items[#items + 1] = {
-				label = name ~= '' and name or ('[No name] ' .. bufnr),
-				run = function()
-					if api.nvim_buf_is_valid(bufnr) then
-						api.nvim_set_current_buf(bufnr)
-					end
-				end,
-			}
-		end
-	end
-	core.select(api.nvim_get_current_buf(), items, 'Buffers')
-end
-
 local function completion(next_item, fallback)
 	return function()
 		if vim.fn.wildmenumode() == 1 or vim.fn.pumvisible() == 1 then
@@ -148,8 +130,6 @@ function M.setup()
 			desc = 'Save changed buffer',
 		},
 		{ lhs = '<Esc>', rhs = '<Cmd>nohlsearch<CR><Esc>', desc = 'Clear search highlight' },
-		{ lhs = '<Leader>bb', rhs = buffers, desc = 'Choose buffer' },
-		{ lhs = '<Leader>bd', rhs = '<Cmd>bdelete<CR>', desc = 'Close buffer without force' },
 		{ lhs = '<Leader>cd', rhs = directory, desc = 'Change window directory' },
 		{
 			lhs = '<Leader>E',
@@ -171,7 +151,7 @@ function M.setup()
 		{ lhs = '<Leader>fh', rhs = ':help ', desc = 'Find help' },
 		{ lhs = '<Leader>fo', rhs = '<Cmd>browse oldfiles<CR>', desc = 'Choose recent file' },
 		{ lhs = '<Leader>gh', rhs = '<Cmd>checkhealth<CR>', desc = 'Native health checks' },
-		{ lhs = '<Leader>mi', rhs = core.report, desc = 'Mapping conflict report' },
+		{ lhs = '<Leader>k', rhs = core.report, desc = 'Mapping conflict report' },
 		{
 			lhs = '<Leader>pu',
 			rhs = function()

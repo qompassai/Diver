@@ -22,7 +22,7 @@ return ---@type vim.lsp.Config
 			},
 			formatting = {
 				command = {
-					'alejandra',
+					'nixpkgs-fmt',
 				},
 			},
 			nix = {

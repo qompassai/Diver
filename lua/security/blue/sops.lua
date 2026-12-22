@@ -202,7 +202,7 @@ function M.setup(opts)
 				group = buffer_group,
 				callback = function()
 					vim.api.nvim_clear_autocmds({
-						buffer = bufnr,
+						buf = bufnr,
 						group = buffer_group,
 					})
 				end,

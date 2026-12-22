@@ -21,7 +21,6 @@
 
 local ai_sec = require('security.ai')
 local blue = require('security.blue')
-local bounty = require('security.bounty')
 local container = require('security.container')
 local ghidra = require('security.ghidra')
 local mitm = require('security.mitm')
@@ -32,7 +31,6 @@ local zombie = require('security.zombie')
 
 local M = {}
 
-M.bounty = bounty
 M.blue = blue
 M.container = container
 M.ghidra = ghidra
@@ -239,9 +237,6 @@ function M.setup(opts)
 		end
 		vim.notify(table.concat(lines, '\n'), vim.log.levels.INFO)
 	end, { desc = 'Run the diver security audit (security.* checks)' })
-	-- Bug-bounty pipeline commands (:Bounty*). Idempotent; creates only
-	-- user commands and the ~/security/bugbounties working dirs.
-	bounty.setup()
 	ghidra.setup()
 	register_ghidra_tool()
 	require('security.guard').setup()

@@ -4,7 +4,7 @@ description: >
   Write or review Nix expressions in Matt's Tiger Style: safety-first Nix standard with explicit contracts, assertions, bounded work, and disciplined ownership. Applies whenever Nix expressions are written, regenerated, refactored, reviewed, or debugged - from flake.nix and packages to NixOS and Home Manager modules and dev shells. Toolchain pairing: nil and nixd for LSP (diagnostics, completions), alejandra and nixfmt for formatting, nix-debug-adapter for DAP debugging. Covers pure evaluation discipline, explicit inputs, pinned sources, and half-adversarial test splits. See references/TIGER_STYLE_NIX.md for the full guide.
 license: Apache-2.0
 compatibility: >
-  Requires Nix with nil or nixd for LSP, alejandra or nixfmt for formatting, and nix-debug-adapter for DAP debugging. Built for Neovim with Matt's diver config (lsp/nil_ls, lsp/nixd_ls, formatters/alejandra, lua/dap/nix); usable by any coding agent that can read the guide and invoke the toolchain.
+  Requires Nix with nil or nixd for LSP, alejandra or nixfmt for formatting, and nix-debug-adapter for DAP debugging. Built for Neovim with Matt's diver config (lsp/nil_ls, lsp/nixd_ls, formatters/alejandra, lua/config/core/dap/nix); usable by any coding agent that can read the guide and invoke the toolchain.
 metadata:
     language: nix
     lsp: nil,nixd

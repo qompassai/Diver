@@ -50,7 +50,7 @@ local function switch_source_header(bufnr, client)
 			return
 		end
 
-		vim.cmd.edit(vim.uri_to_fname(result))
+		vim.cmd.edit(vim.uri.to_fname(result))
 	end, bufnr)
 end
 
@@ -166,6 +166,11 @@ return {
 	settings = {},
 
 	on_attach = function(client, bufnr)
+		-- 0.14 Capability framework: live-probed 2026-12-18 advertising
+		-- inlayHint; opt this server in per-server. Config on_attach
+		-- runs after core's defensive global default, which stays off
+		-- for unmeasured servers.
+		vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 		vim.api.nvim_buf_create_user_command(bufnr, 'LspClangdSwitchSourceHeader', function()
 			switch_source_header(bufnr, client)
 		end, {

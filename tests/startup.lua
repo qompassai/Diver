@@ -7,7 +7,7 @@ vim.opt.runtimepath:prepend(bundle)
 for _, name in ipairs({
 	'ai',
 	'comms',
-	'dap',
+	'config.core.dap',
 	'dev',
 	'formatters',
 	'perf',

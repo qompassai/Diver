@@ -12,13 +12,11 @@ local M = {}
 -- scripts/check_registries.lua fails if the two disagree.
 local servers = {
 	'ada_ls',
-	'agentscript_ls',
 	'ai_ls', -- TODO(matt): validate
 	'aiken_ls',
 	'air_ls',
 	'alloy_ls',
 	'ansible_ls',
-	'apex_ls',
 	'arduino_ls',
 	'asm_ls',
 	'astgrep_ls',
@@ -129,7 +127,6 @@ local servers = {
 	'ltexplus_ls',
 	'lua_ls',
 	'luau_ls',
-	'lwc_ls',
 	'm68k_ls',
 	'markojs_ls',
 	'matlab_ls',
@@ -185,6 +182,7 @@ local servers = {
 	--'raku_ls'             -- TODO(matt): ---@source https://github.com/bscan/RakuNavigator
 	--'rascal_ls'           -- TODO(matt): validate
 	--'rech_ls'             -- TODO(matt): https://github.com/RechInformatica/rech-editor-cobol/tree/master/src/lsp
+	'rattle_ls', ---lsp/linter
 	'regal_ls', -- TODO(matt): validate ---linter/lsp
 	'rego_ls', -- TODO(matt): validate
 	'rescript_ls',
@@ -250,7 +248,6 @@ local servers = {
 	'veridian_ls',
 	'veryl_ls',
 	'vim_ls', -- TODO(matt): validate ---@source https://github.com/iamcco/vim-language-server
-	'visualforce_ls', ---@source https://github.com/forcedotcom/salesforcedx-vscode
 	'vue_ls', -- TODO(matt): validate ---@source  https://github.com/vuejs/language-tools/tree/master/packages/language-server
 	'wasmlangtoo_ls',
 	'wc_ls', -- TODO(matt): install/validate-  ---@source https://github.com/wc-toolkit/wc-language-server

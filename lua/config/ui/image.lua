@@ -2,11 +2,19 @@
 -- Qompass AI Diver Native Image Preview
 ---@module 'config.ui.image'
 -- Uses Neovim's experimental vim.ui.img API directly for the inline
--- preview (PNG only, Kitty graphics protocol). No image.nvim,
--- ImageMagick, or Tree-sitter HTML integration.
+-- preview (PNG only, Kitty graphics protocol). No image.nvim or
+-- Tree-sitter HTML integration.
 -- For terminals without Kitty graphics (e.g. foot, which speaks Sixel
--- only), :ImagePreviewSixel renders the image under the cursor with
--- chafa, handed the real terminal via :!.
+-- only), :ImagePreviewSixel encodes the image under the cursor with
+-- chafa and writes the DCS payload directly to /dev/tty. The older :!
+-- route is not used: Neovim captures :! output and replays it as text,
+-- which mangles the Sixel stream into literal characters.
+--
+-- Sixel limits are stated plainly: chafa/ImageMagick quantize the image
+-- to a Sixel palette and Sixel has no per-pixel alpha channel. The
+-- writer therefore targets a terminal-cell box, not a transparent
+-- overlay. On foot the cell size used here is the measured 8x18 px;
+-- other terminals can override image.cell_width / image.cell_height.
 
 local api = vim.api
 local fn = vim.fn
@@ -14,6 +22,8 @@ local fn = vim.fn
 local M = {}
 
 local defaults = {
+	cell_height = 18,
+	cell_width = 8,
 	enabled = false,
 	height = 16,
 	margin = 2,
@@ -24,11 +34,13 @@ local defaults = {
 
 local config = vim.deepcopy(defaults)
 local png_magic = '\137PNG\r\n\26\n'
+local visuals = require('config.ui.visuals')
 
 local state = {
 	enabled = false,
 	generation = 0,
 	id = nil,
+	sixel = nil,
 	source = nil,
 }
 
@@ -130,8 +142,103 @@ local function read_png(path)
 	return blob, nil
 end
 
+-- The direct-tty write cannot simply open /dev/tty. Since Neovim
+-- 0.10 the Lua/user-command side runs in an embedded server process
+-- that has no controlling terminal (opening /dev/tty there fails with
+-- ENXIO, proven on this machine), while the terminal itself belongs to
+-- the parent TUI process. Resolve the real pty device instead: try
+-- /dev/tty first (in-process TUI builds), then this process's own
+-- stdio targets, then the parent TUI process's stdio targets, keeping
+-- only targets that are character tty devices under /dev/pts or
+-- /dev/ttyN. The resolved path is cached after the first success.
+local tty_path_cache = nil
+
+---@param path string
+---@return boolean
+local function try_write(path, bytes)
+	local handle = io.open(path, 'ab')
+	if handle == nil then
+		return false
+	end
+	handle:write(bytes)
+	handle:flush()
+	handle:close()
+	return true
+end
+
+---@param pid integer
+---@param fd integer
+---@return string?
+local function proc_fd_target(pid, fd)
+	local uv = vim.uv or vim.loop
+	if uv == nil or type(uv.fs_readlink) ~= 'function' then
+		return nil
+	end
+	local ok, target = pcall(uv.fs_readlink, string.format('/proc/%d/fd/%d', pid, fd))
+	if ok and type(target) == 'string' and (target:match('^/dev/pts/%d+$') or target:match('^/dev/tty%d+$')) then
+		return target
+	end
+	return nil
+end
+
+---@return integer?
+local function parent_pid()
+	local stat = fn.readblob('/proc/self/stat')
+	if type(stat) ~= 'string' then
+		return nil
+	end
+	-- comm may contain spaces and parentheses; ppid is the field after
+	-- the state letter that follows the closing parenthesis.
+	local after_comm = stat:match('%)%s+%S+%s+(%d+)')
+	return after_comm and tonumber(after_comm) or nil
+end
+
+---@param bytes string
+---@return boolean
+local function write_tty(bytes)
+	if tty_path_cache ~= nil and try_write(tty_path_cache, bytes) then
+		return true
+	end
+	tty_path_cache = nil
+
+	if try_write('/dev/tty', bytes) then
+		tty_path_cache = '/dev/tty'
+		return true
+	end
+
+	local uv = vim.uv or vim.loop
+	local own_pid = uv and uv.os_getpid() or nil
+	local ppid = parent_pid()
+	for _, pid in ipairs({ own_pid, ppid }) do
+		if pid ~= nil then
+			for _, fd in ipairs({ 1, 2 }) do
+				local target = proc_fd_target(pid, fd)
+				if target ~= nil and try_write(target, bytes) then
+					tty_path_cache = target
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
+local function clear_sixel()
+	local region = state.sixel
+	state.sixel = nil
+	if region == nil then
+		return
+	end
+
+	local sequence = visuals.pure.erase_region_sequence(region.row, region.col, region.width, region.height)
+	if sequence ~= nil then
+		write_tty(sequence)
+	end
+end
+
 local function clear_current()
 	state.generation = state.generation + 1
+	clear_sixel()
 
 	local id = state.id
 	state.id = nil
@@ -230,23 +337,120 @@ local function markdown_viewable_path()
 	return local_path(target)
 end
 
+---@param path string
+---@return table? dimensions {width,height}
+local function image_dimensions(path)
+	local output = fn.system({ 'identify', '-format', '%w %h', '--', path })
+	if vim.v.shell_error ~= 0 then
+		return nil
+	end
+	local width, height = vim.trim(output):match('^(%d+)%s+(%d+)')
+	if width == nil or height == nil then
+		return nil
+	end
+	return { width = tonumber(width), height = tonumber(height) }
+end
+
 ---@param path string resolved image path
-local function open_sixel_viewer(path)
+---@param silent boolean?
+---@return boolean
+local function display_sixel_path(path, silent)
 	if fn.executable('chafa') ~= 1 then
-		notify('chafa is not installed; the Sixel fallback view needs it')
-		return
+		if not silent then
+			notify('chafa is not installed; the Sixel view needs it')
+		end
+		return false
+	end
+	if fn.executable('identify') ~= 1 then
+		if not silent then
+			notify('ImageMagick identify is not installed; the Sixel view needs it to size the cell box')
+		end
+		return false
 	end
 	if fn.filereadable(path) ~= 1 then
-		notify('image is not readable: ' .. path)
-		return
+		if not silent then
+			notify('image is not readable: ' .. path)
+		end
+		return false
 	end
 
-	-- :! runs chafa on the real terminal, outside Neovim. A :terminal
-	-- split cannot work: Neovim's built-in terminal emulator swallows
-	-- Sixel sequences instead of passing them to the outer terminal.
-	-- shellescape() keeps the path out of shell metacharacter trouble;
-	-- the "--" guards paths that begin with a dash.
-	vim.cmd('!chafa --format sixel -- ' .. fn.shellescape(path))
+	local options = image_options()
+	local dimensions = image_dimensions(path)
+	local box = nil
+	if dimensions ~= nil then
+		box = visuals.pure.cell_box(
+			dimensions.width,
+			dimensions.height,
+			options.width,
+			options.height,
+			config.cell_width,
+			config.cell_height
+		)
+	end
+	box = box or { columns = options.width, rows = options.height }
+
+	local temp_path = fn.tempname() .. '.sixel'
+	local command = table.concat({
+		'chafa',
+		'--format',
+		'sixels',
+		'--colors',
+		'full',
+		'--font-ratio',
+		string.format('%d/%d', config.cell_width, config.cell_height),
+		'--size',
+		string.format('%dx%d', box.columns, box.rows),
+		'--scale',
+		'max',
+		'--polite',
+		'on',
+		'--',
+		fn.shellescape(path),
+		'>',
+		fn.shellescape(temp_path),
+	}, ' ')
+	fn.system(command)
+	if vim.v.shell_error ~= 0 or fn.filereadable(temp_path) ~= 1 then
+		fn.delete(temp_path)
+		if not silent then
+			notify('chafa could not encode the image as Sixel: ' .. path)
+		end
+		return false
+	end
+
+	local ok, payload = pcall(fn.readblob, temp_path)
+	fn.delete(temp_path)
+	if not ok or type(payload) ~= 'string' then
+		if not silent then
+			notify('could not read the encoded Sixel payload for: ' .. path)
+		end
+		return false
+	end
+
+	local framed, frame_error = visuals.pure.sixel_frame(payload, options.row, options.col)
+	if framed == nil then
+		if not silent then
+			notify(frame_error or 'could not frame the Sixel payload')
+		end
+		return false
+	end
+
+	clear_sixel()
+	if not write_tty(framed) then
+		if not silent then
+			notify('could not resolve a writable terminal device for the direct Sixel write')
+		end
+		return false
+	end
+
+	state.sixel = {
+		col = options.col,
+		height = box.rows,
+		path = path,
+		row = options.row,
+		width = box.columns,
+	}
+	return true
 end
 
 ---@return string? path to the image to show in the Sixel fallback view
@@ -269,7 +473,7 @@ local function validate(options)
 	if options.enabled ~= nil then
 		assert(type(options.enabled) == 'boolean', 'image.enabled must be a boolean')
 	end
-	for _, key in ipairs({ 'height', 'margin', 'row', 'width', 'zindex' }) do
+	for _, key in ipairs({ 'cell_height', 'cell_width', 'height', 'margin', 'row', 'width', 'zindex' }) do
 		if options[key] ~= nil then
 			assert(positive_integer(options[key]), 'image.' .. key .. ' must be a positive integer')
 		end
@@ -329,6 +533,34 @@ function M.setup(options)
 		desc = 'Toggle native PNG image preview',
 		force = true,
 	})
+	api.nvim_create_user_command('ImagePreviewAnimate', function(command)
+		visuals.animate_command(command.fargs)
+	end, {
+		complete = 'file',
+		desc = 'Animate a GIF or sprite sheet as native truecolour half-block cells',
+		force = true,
+		nargs = '*',
+	})
+	api.nvim_create_user_command('ImagePreviewAnimateStop', function()
+		visuals.stop_animation()
+	end, {
+		desc = 'Stop the native cell animation preview',
+		force = true,
+	})
+	api.nvim_create_user_command('ImagePreviewAnimateToggle', function()
+		visuals.toggle_animation()
+	end, {
+		desc = 'Pause or resume the native cell animation preview',
+		force = true,
+	})
+	api.nvim_create_user_command('ImagePreviewTurntable', function(command)
+		visuals.turntable_command(command.fargs)
+	end, {
+		complete = 'file',
+		desc = 'Render a model offscreen with f3d and preview its turntable in native cells',
+		force = true,
+		nargs = '*',
+	})
 
 	if fn.maparg('<leader>iv', 'n') == '' then
 		vim.keymap.set('n', '<leader>iv', M.view_sixel, {
@@ -348,6 +580,11 @@ function M.setup(options)
 		callback = M.clear,
 		desc = 'Clear native PNG image preview',
 	})
+	api.nvim_create_autocmd({ 'BufLeave', 'BufWipeout', 'CursorMoved', 'TabLeave', 'VimLeavePre', 'WinLeave', 'WinScrolled' }, {
+		group = group,
+		callback = clear_sixel,
+		desc = 'Erase direct-tty Sixel preview when the view changes or is left',
+	})
 
 	if state.enabled then
 		M.refresh()
@@ -363,19 +600,23 @@ function M.toggle()
 	end
 end
 
----Render the image under the cursor (markdown image or image buffer) as
----Sixel graphics via chafa, handed the real terminal with :!. This is the
----fallback for terminals without Kitty graphics support (e.g. foot, which
----speaks Sixel only) where the native vim.ui.img preview cannot run.
----Animated GIFs render as their first frame. The image stays on screen
----until you press Enter.
+---Render the image under the cursor (markdown image or image buffer)
+---as Sixel graphics by encoding it with chafa to a temporary file and
+---writing the payload directly to /dev/tty at the configured cell
+---position. This is the fallback for terminals without Kitty graphics
+---support (e.g. foot, which speaks Sixel only) where the native
+---vim.ui.img preview cannot run. Animated GIFs render as their first
+---frame here; use :ImagePreviewAnimate for motion.
 function M.view_sixel()
 	local path = target_viewable_path()
 	if not path then
 		notify('no viewable image under the cursor')
 		return
 	end
-	open_sixel_viewer(path)
+	display_sixel_path(path, false)
 end
+
+M._display_sixel_path = display_sixel_path
+M._target_viewable_path = target_viewable_path
 
 return M

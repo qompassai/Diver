@@ -127,7 +127,7 @@ function M.describe_project()
 			'Project name: ' .. (util.project_name(uproject) or 'unknown'),
 			'Engine root: ' .. (engine_root or 'not found'),
 			'Editor: ' .. (engine_root and config.editor_binary(engine_root) or 'not found'),
-			'See :DebugUnreal* commands in lua/dap/unreal.lua for native source debugging.',
+			'See :DebugUnreal* commands in lua/config/lang/unreal/dap.lua for native source debugging.',
 		}, '\n'),
 		levels.INFO
 	)

@@ -62,7 +62,7 @@ check('detect_root unknown -> nil', servers.detect_root(fix .. 'unknown') == nil
 check('detect_root empty -> nil', servers.detect_root('') == nil)
 
 -- connection reading: valid card
-local gradle = require('dev.bsp.servers.gradle')
+local gradle = require('config.lang.java.bsp')
 local conn, err = gradle.connection(fix .. 'gradle')
 check('gradle connection reads', conn ~= nil and conn.name == 'gradle', err)
 check('gradle connection languages', conn and vim.tbl_contains(conn.languages, 'kotlin'))
@@ -70,7 +70,7 @@ local ok_exec, exec_err = gradle.executable(conn)
 check('gradle executable guard fails honestly (/usr/bin/false not executable... it exists)', ok_exec == true, exec_err)
 
 -- adversarial: malformed JSON
-local sbt = require('dev.bsp.servers.sbt')
+local sbt = require('config.lang.scala.bsp.sbt')
 local bad_conn, bad_err = sbt.connection(fix .. 'sbt')
 check('sbt malformed json fails gracefully', bad_conn == nil and bad_err ~= nil, bad_err)
 
@@ -195,7 +195,7 @@ check('list_connections missing dir -> empty', type(missing_conns) == 'table' an
 vim.fn.mkdir(fix .. 'gradle/sub/inner', 'p')
 local nested = servers.detect_root(fix .. 'gradle/sub/inner')
 check('nested dir without markers -> nil', nested == nil)
-local gradle_mod = require('dev.bsp.servers.gradle')
+local gradle_mod = require('config.lang.java.bsp')
 -- root() without a buffer may return nil; the contract is it doesn't error
 local _ = gradle_mod.root()
 check('gradle root() does not error', true)

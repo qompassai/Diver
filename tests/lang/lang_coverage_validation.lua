@@ -85,7 +85,7 @@ end
 local function scan_dap()
 	local by_ft = {}
 	local in_modules, in_ft, cur = false, false, nil
-	for _, line in ipairs(vim.fn.readfile(root .. '/lua/dap/init.lua')) do
+	for _, line in ipairs(vim.fn.readfile(root .. '/lua/config/core/dap/init.lua')) do
 		if not in_modules then
 			if line == 'local MODULES = {' then
 				in_modules = true

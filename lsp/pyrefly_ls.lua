@@ -71,14 +71,14 @@ local function on_attach(client, bufnr)
 	local augroup = api.nvim_create_augroup('pyrefly_hint_refresh_' .. bufnr, { clear = true })
 	api.nvim_create_autocmd('BufWritePre', {
 		group = augroup,
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function()
 			vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
 		end,
 	})
 	api.nvim_create_autocmd('BufWritePost', {
 		group = augroup,
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function()
 			safe_inlay_hints(bufnr)
 		end,

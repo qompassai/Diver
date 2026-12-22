@@ -183,7 +183,7 @@ local function open_float(config, id)
 		end
 		if config.on_exit then
 			vim.api.nvim_create_autocmd('BufDelete', {
-				buffer = term.buf,
+				buf = term.buf,
 				once = true,
 				callback = function()
 					config.on_exit(config, term.buf)

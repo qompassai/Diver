@@ -20,7 +20,7 @@
 return {
     {
         name = 'bloch',
-        command = '/home/phaedrus/.cargo/bin/bloch',
+        command = '/opt/bloch/bin/bloch',
         args = { 'serve' },
         enabled = true,
     },
@@ -79,6 +79,12 @@ return {
         enabled = true,
     },
     {
+        name = 'gunsmith',
+        command = '/opt/gunsmith/bin/gunsmith',
+        args = { 'serve' },
+        enabled = true,
+    },
+    {
         name = 'lumen',
         command = '/opt/lumen/bin/lumen',
         args = {},
@@ -120,7 +126,7 @@ return {
     {
         -- Phlow (Matt's agent runtime, Rust port): `phlow serve`
         -- speaks newline-framed MCP over stdio. Hosts the MATE
-        -- joint-attention board (the flow_attention_* tools) that
+        -- joint-attention board (the phlow_attention_* tools) that
         -- ai.attention publishes through; the [attention] dispatch
         -- gate itself is configured in ~/.config/phlow/config.toml,
         -- not here. No credentials required.

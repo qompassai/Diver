@@ -9,9 +9,7 @@ local definitions = {
 		adoc = 'asciidoc',
 		ads = 'ada',
 		agda = 'agda',
-		agent = 'agentscript',
 		antlers = 'antlers',
-		apex = 'apex',
 		app = 'xml',
 		asciidoc = 'asciidoc',
 		asm = 'asm',
@@ -34,7 +32,6 @@ local definitions = {
 		clar = 'clar',
 		clarity = 'clarity',
 		clh = 'opencl',
-		cls = 'apex',
 		['cmake.in'] = 'cmake',
 		cmp = 'html',
 		cobol = 'cobol',
@@ -102,7 +99,6 @@ local definitions = {
 		njk = 'njk',
 		nspawn = 'systemd',
 		nunjucks = 'nunjucks',
-		page = 'visualforce',
 		pgsql = 'pgsql',
 		pkgbuild = 'pkgbuild',
 		po = 'po',
@@ -127,7 +123,6 @@ local definitions = {
 		service = 'systemd',
 		slim = 'slim',
 		snippets = 'snippets',
-		soql = 'soql',
 		sparql = 'sparql',
 		spec = 'dosini',
 		spv = 'spv',
@@ -144,7 +139,6 @@ local definitions = {
 		timer = 'systemd',
 		tokens = 'xml',
 		trig = 'trig',
-		trigger = 'apex',
 		ts = 'typescript',
 		tsv = 'csv',
 		tsx = 'typescriptreact',
@@ -283,8 +277,6 @@ local definitions = {
 		['.*%.ch%.hcl'] = 'atlas-schema-clickhouse',
 		['.*%.clar'] = 'clar',
 		['.*%.clarity'] = 'clarity',
-		['.*/classes/.*%.cls'] = 'apex',
-		['.*%.cls'] = 'apex',
 		['.*/cobol_src/.*'] = 'cobol',
 		['.*/components/.*%.component'] = 'html',
 		['Containerfile%..+'] = 'dockerfile',
@@ -320,11 +312,6 @@ local definitions = {
 		['.*%.lt%.hcl'] = 'atlas-schema-sqlite',
 		['.*%.lua'] = 'lua',
 		['.*/lua/.*%.lua'] = 'lua',
-		['.*/lwc/.*/.*%.css'] = 'css',
-		['.*/lwc/.*/.*%.html'] = 'html',
-		['.*/lwc/.*/.*%.js'] = 'javascript',
-		['.*/lwc/.*/.*%.js%-meta%.xml'] = 'xml',
-		['.*/lwc/.*/.*%.svg'] = 'svg',
 		['.*%-meta%.xml'] = 'xml',
 		['.*/[Mm]odules/.*/.*%.psm1'] = 'ps1',
 		['.*/[Mm]odules/.*/.*%.psd1'] = 'ps1',
@@ -332,18 +319,6 @@ local definitions = {
 		['.*%.ms%.hcl'] = 'atlas-schema-mssql',
 		['.*%.my%.hcl'] = 'atlas-schema-mysql',
 		['/nginx/.+%.conf'] = 'nginx',
-		['.*/pages/.*%.page'] = function(path, _bufnr)
-			-- A `pages/` layout alone does not prove Visualforce: other
-			-- stacks keep plain HTML .page files in one. The SFDX project
-			-- marker decides — an ancestor sfdx-project.json means these
-			-- are Visualforce pages (visualforce_ls applies); anywhere
-			-- else they stay html. Outside `pages/`, the extension rule
-			-- above still maps bare .page to visualforce.
-			if #vim.fs.find('sfdx-project.json', { path = vim.fs.dirname(path), upward = true }) > 0 then
-				return 'visualforce'
-			end
-			return 'html'
-		end,
 		['.*%.pg%.hcl'] = 'atlas-schema-postgresql',
 		['%.pg%.sql$'] = 'pgsql',
 		['.*%.plan%.hcl'] = 'atlas-plan',
@@ -372,8 +347,6 @@ local definitions = {
 		['%.timer'] = 'systemd',
 		['.*%-tplg%.conf'] = 'alsaconf',
 		['.*%.tplg%.conf'] = 'alsaconf',
-		['.*%.trigger'] = 'apex',
-		['.*/triggers/.*%.trigger'] = 'apex',
 		['tsconfig.*%.json'] = 'jsonc',
 		['.*/values.*%.yaml'] = 'yaml.helm-values',
 		['.*/values.*%.yml'] = 'yaml.helm-values',

@@ -184,11 +184,7 @@ end
 function M.defaults()
 	return {
 		mappings = {
-			attachment = '<leader>a',
-			config = '<leader>c',
 			preview = '<leader>p',
-			send_html = '<leader>sh',
-			send_text = '<leader>st',
 		},
 		options = {
 			auto_break_md = true,
@@ -476,11 +472,10 @@ function M.setup(opts)
 		desc = 'Send email as plain text',
 		nargs = '*',
 	})
-	vim.keymap.set('n', mappings.attachment, '<cmd>MailAttachment<cr>', {})
-	vim.keymap.set('n', mappings.config, '<cmd>MailConfig<cr>', {})
+	-- The <leader>a (MailAttachment) and <leader>c (MailConfig) mappings
+	-- were removed by Owner ruling 2026-12-18; the :MailAttachment and
+	-- :MailConfig commands remain the access path. See TODO.md.
 	vim.keymap.set('n', mappings.preview, '<cmd>MailPreview<cr>', {})
-	vim.keymap.set('n', mappings.send_html, '<cmd>MailSendHtml<cr>', {})
-	vim.keymap.set('n', mappings.send_text, '<cmd>MailSendText<cr>', {})
 end
 function M.write_log(type, subject, message)
 	if not config.options.save_log then

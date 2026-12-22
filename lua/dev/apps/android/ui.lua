@@ -410,7 +410,7 @@ function M.select_root_menu(actions, run_action)
 	map('n', 'q', close_picker, keymap_opts)
 
 	api.nvim_create_autocmd({ 'TextChangedI', 'TextChanged' }, {
-		buffer = buf,
+		buf = buf,
 		callback = function()
 			if not done then
 				sync_query()

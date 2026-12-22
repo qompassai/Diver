@@ -3,11 +3,14 @@
 -- Navigation owns leader n*, quickfix q*, location lists l*; LSP actions are buffer-local.
 ---@module 'config.mappings.navmap'
 local api = vim.api
+local fn = vim.fn
 local core = require('config.mappings._core')
 local qf = require('config.core.qf')
 local M = {}
 local OWNER = 'navmap'
 local modules = {}
+---@type table<string, NativeMapping[]>
+local list_defs = { loc = {}, qf = {} }
 
 local function invoke(module, method, ...)
 	local args = { n = select('#', ...), ... }
@@ -42,6 +45,96 @@ local function structure()
 		end
 	end
 	core.select(api.nvim_get_current_buf(), items, 'Tree-sitter captures:')
+end
+
+---List availability: the q*/l* maps belong on buffers that can produce
+---list entries, and on every buffer while the relevant list is populated.
+
+---@param bufnr integer
+---@return boolean
+local function lsp_attached(bufnr)
+	return #vim.lsp.get_clients({ bufnr = bufnr }) > 0
+end
+
+---Query a subsystem's own per-filetype registry (linters, formatters)
+---exactly the way that subsystem queries it: presence for the filetype.
+---@param module string
+---@param field string
+---@param bufnr integer
+---@return boolean
+local function registry_configured(module, field, bufnr)
+	local ok, registry = pcall(require, module)
+	if not ok or type(registry) ~= 'table' or type(registry[field]) ~= 'table' then
+		return false
+	end
+	local configured = registry[field][vim.bo[bufnr].filetype]
+	return type(configured) == 'table' and #configured > 0
+end
+
+---@param bufnr integer
+---@return boolean
+local function scip_indexed(bufnr)
+	local ok_root, scip_root = pcall(require, 'dev.scip.root')
+	local ok_config, scip_config = pcall(require, 'dev.scip.config')
+	if not ok_root or not ok_config then
+		return false
+	end
+	local found, root = pcall(scip_root.find, bufnr)
+	if not found or root == nil then
+		return false
+	end
+	local resolved, path = pcall(scip_config.index_path, root)
+	if not resolved or type(path) ~= 'string' then
+		return false
+	end
+	local stat = (vim.uv or vim.loop).fs_stat(path)
+	return stat ~= nil and stat.type == 'file'
+end
+
+---DAP configurations register lazily (dap.load_filetype), so this leg
+---reads the dap registry as it stands: a filetype counts once a dap
+---module has registered configurations for it.
+---@param bufnr integer
+---@return boolean
+local function dap_configured(bufnr)
+	local ok, dap = pcall(require, 'config.core.dap')
+	if not ok or type(dap) ~= 'table' or type(dap.registry) ~= 'function' then
+		return false
+	end
+	local read, registry = pcall(dap.registry)
+	if not read or type(registry) ~= 'table' or type(registry.configurations) ~= 'table' then
+		return false
+	end
+	local configured = registry.configurations[vim.bo[bufnr].filetype]
+	return type(configured) == 'table' and #configured > 0
+end
+
+---@param bufnr integer
+---@return boolean
+local function producer(bufnr)
+	return lsp_attached(bufnr)
+		or registry_configured('linters', 'linters_by_ft', bufnr)
+		or registry_configured('formatters', 'formatters_by_ft', bufnr)
+		or scip_indexed(bufnr)
+		or dap_configured(bufnr)
+end
+
+---@param bufnr integer
+---@param kind 'qf'|'loc'
+---@return boolean
+local function list_available(bufnr, kind)
+	if producer(bufnr) then
+		return true
+	end
+	if kind == 'qf' then
+		return fn.getqflist({ size = 0 }).size > 0
+	end
+	for _, win in ipairs(fn.win_findbuf(bufnr)) do
+		if #fn.getloclist(win) > 0 then
+			return true
+		end
+	end
+	return false
 end
 
 local function attach(bufnr)
@@ -123,6 +216,13 @@ local function attach(bufnr)
 			},
 		}
 	end
+	for _, kind in ipairs({ 'loc', 'qf' }) do
+		if list_available(bufnr, kind) then
+			for _, definition in ipairs(list_defs[kind]) do
+				maps[#maps + 1] = definition
+			end
+		end
+	end
 	core.install(OWNER, bufnr, maps)
 end
 
@@ -167,11 +267,14 @@ function M.setup(opts)
 			end,
 			desc = 'Cancel navigation work',
 		},
+		{ lhs = '<leader>nz', rhs = invoke('fzf', 'zoxide_projects'), desc = 'Find frecent directory' },
+		{ lhs = '<leader>nZ', rhs = invoke('fzf', 'zoxide_explorer'), desc = 'Explorer at frecent directory' },
 	}
 	for _, kind in ipairs({ 'loc', 'qf' }) do
 		local prefix = kind == 'loc' and 'l' or 'q'
+		local definitions = {}
 		for _, entry in ipairs(qf.entries) do
-			maps[#maps + 1] = {
+			definitions[#definitions + 1] = {
 				lhs = '<leader>' .. prefix .. entry[1],
 				rhs = function()
 					qf.run(entry[2], kind)
@@ -179,8 +282,29 @@ function M.setup(opts)
 				desc = (kind == 'loc' and 'Location list: ' or 'Quickfix: ') .. entry[3],
 			}
 		end
+		list_defs[kind] = definitions
 	end
 	core.watch(OWNER, attach)
+	-- List commands (:make, :grep, :cexpr, ...) can change list
+	-- availability for every open buffer at once; refresh them all.
+	-- setqflist()/setloclist() fire no autocmd, so direct list writes
+	-- are picked up at the next BufEnter or list command instead.
+	local refresh_group = api.nvim_create_augroup('NavmapListRefresh', { clear = true })
+	api.nvim_create_autocmd('QuickfixCmdPost', {
+		group = refresh_group,
+		callback = function()
+			local buffers = api.nvim_list_bufs()
+			for index = 1, math.min(#buffers, 4096) do
+				local bufnr = buffers[index]
+				if core.usable(bufnr) then
+					local ok, err = pcall(attach, bufnr)
+					if not ok then
+						core.notify(OWNER .. ': ' .. tostring(err), vim.log.levels.ERROR)
+					end
+				end
+			end
+		end,
+	})
 	-- :ScipIndex is created by scip.setup(); run setup lazily on first use
 	-- so this mapping is always installed and safe to press.
 	maps[#maps + 1] = {
@@ -196,6 +320,7 @@ end
 
 function M.teardown()
 	core.teardown(OWNER)
+	pcall(api.nvim_del_augroup_by_name, 'NavmapListRefresh')
 	for _, name in ipairs({ 'fzf', 'ripgrep', 'searxng' }) do
 		if modules[name] then
 			modules[name].cancel()

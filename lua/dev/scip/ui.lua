@@ -169,7 +169,9 @@ end
 function M.show_output(title, text, filetype)
 	local bufnr = api.nvim_create_buf(false, true)
 
-	api.nvim_buf_set_name(bufnr, ('scip://%s/%d'):format(title:gsub('%s+', '-'):lower(), math.floor(vim.uv.hrtime())))
+	local slug = title:gsub('%s+', '-'):lower()
+	local stamp = math.floor(vim.uv.hrtime())
+	api.nvim_buf_set_name(bufnr, ('scip://%s/%d'):format(slug, stamp))
 
 	api.nvim_set_option_value('bufhidden', 'wipe', {
 		buf = bufnr,

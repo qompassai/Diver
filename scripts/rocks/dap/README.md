@@ -33,7 +33,6 @@ bootstrap snippet.
 - `dap.adapters.moonwalk`
 - `dap.android`
 - `dap.ansible`
-- `dap.apex`
 - `dap.async`
 - `dap.backend`
 - `dap.bash`

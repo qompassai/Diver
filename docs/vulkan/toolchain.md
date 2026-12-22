@@ -10,7 +10,7 @@
 | `slangc` | Slang → SPIR-V | The Slang language: one source, many targets |
 
 Diver already had native linters for `glslc`, `dxc`, and Slang-as-SystemVerilog
-(`lua/linters/glslc.lua`, `dxc.lua`, `slang.lua`) — those *check* code.
+(`lua/config/lang/shader/linters/glslc.lua`, `dxc.lua`, `slang.lua`) — those *check* code.
 This workstream adds *compiling* it: probing which compilers exist and
 producing the SPIR-V artifact your renderer loads.
 

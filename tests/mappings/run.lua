@@ -27,7 +27,7 @@ local function press(lhs, mode)
 end
 local function set_ft(ft)
 	vim.bo.filetype = ft
-	api.nvim_exec_autocmds('FileType', { buffer = 0 })
+	api.nvim_exec_autocmds('FileType', { buf = 0 })
 end
 local function groups_count()
 	local count = 0
@@ -88,14 +88,14 @@ vim.lsp.get_clients = mock_clients
 require('mappings.lspmap').on_attach({ buf = python_buf, data = { client_id = 700 } })
 check(map('gd').buffer == 1, 'definition exists only with a supporting buffer client')
 check(map('gD').lhs == nil, 'unsupported declaration is absent')
-api.nvim_exec_autocmds('BufEnter', { buffer = python_buf })
+api.nvim_exec_autocmds('BufEnter', { buf = python_buf })
 check(map('<C-Space>', 'i').buffer == 1, 'completion is capability scoped')
 definition_method = false
-api.nvim_exec_autocmds('LspDetach', { buffer = python_buf, data = { client_id = 700 } })
+api.nvim_exec_autocmds('LspDetach', { buf = python_buf, data = { client_id = 700 } })
 vim.wait(20)
 check(map('gd').lhs == nil, 'detached capability mapping is removed')
 vim.lsp.get_clients = real_clients
-api.nvim_exec_autocmds('BufEnter', { buffer = python_buf })
+api.nvim_exec_autocmds('BufEnter', { buf = python_buf })
 
 local linted, formatted
 package.loaded.linters = {
@@ -113,7 +113,7 @@ package.loaded.formatters = {
 	end,
 	stop = function() end,
 }
-api.nvim_exec_autocmds('BufEnter', { buffer = python_buf })
+api.nvim_exec_autocmds('BufEnter', { buf = python_buf })
 press(',cl')
 press(',cf')
 check(linted == python_buf and formatted == python_buf, 'runner dispatch stays buffer specific')
@@ -155,18 +155,6 @@ require('mappings.ddxmap').setup({ termdebug = false })
 check(map(',dr').lhs == nil, 'missing backend does not leave broken debug mappings')
 
 local query
-api.nvim_create_user_command('SfSoqlRun', function()
-	query = 'soql'
-end, {})
-api.nvim_create_user_command('SfSoslRun', function()
-	query = 'sosl'
-end, {})
-set_ft('soql')
-press(',tr')
-check(query == 'soql', 'SOQL generic run dispatch')
-set_ft('sosl')
-press(',tr')
-check(query == 'sosl', 'SOSL generic run dispatch')
 set_ft('python')
 
 local language = require('mappings.langmap')

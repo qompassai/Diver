@@ -2,7 +2,7 @@
 -- Qompass AI Diver Debug Bridge Entry Point (Tiger Style)
 ---@module 'ai.debugbridge'
 -- Top-level wiring for ai.debugbridge: one managed bridge over
--- diver's lua/dap/ full DAP client suite and lua/bsp/ build client so
+-- diver's lua/config/core/dap/ full DAP client suite and lua/bsp/ build client so
 -- AI agents can drive debugging and builds with session reuse (no
 -- repeat adapter processes), security scanning on every launch, and
 -- malicious-process quarantine.
@@ -35,12 +35,12 @@ local BSP_WAIT_MS_MAX = 120000
 ---@return table? adapter
 ---@return string? err
 local function resolve_adapter(adapter_name)
-	local ok, dap_core = pcall(require, 'dap.dap')
+	local ok, dap_core = pcall(require, 'config.core.dap.dap')
 	if not ok or type(dap_core) ~= 'table' then
 		return nil, 'dap core unavailable'
 	end
 	if type(dap_core.adapters) ~= 'table' then
-		return nil, 'dap.adapters registry unavailable'
+		return nil, 'config.core.dap.adapters registry unavailable'
 	end
 	local adapter = dap_core.adapters[adapter_name]
 	if type(adapter) ~= 'table' then
@@ -299,9 +299,9 @@ local function build_backend(sessions, scanbreak, bsp)
 			if path == nil then
 				return false, perr
 			end
-			local ok, bp = pcall(require, 'dap.breakpoints')
+			local ok, bp = pcall(require, 'config.core.dap.breakpoints')
 			if not ok or type(bp) ~= 'table' or type(bp.set) ~= 'function' then
-				return false, 'dap.breakpoints unavailable'
+				return false, 'config.core.dap.breakpoints unavailable'
 			end
 			local bufnr_ok, bufnr = pcall(vim.fn.bufadd, path)
 			if not bufnr_ok or type(bufnr) ~= 'number' then

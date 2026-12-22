@@ -116,7 +116,7 @@ function M.encode_params(params)
 	table.sort(keys)
 	local parts = {}
 	for _, key in ipairs(keys) do
-		parts[#parts + 1] = key .. '=' .. vim.uri_encode(tostring(params[key]))
+		parts[#parts + 1] = key .. '=' .. vim.uri.encode(tostring(params[key]))
 	end
 	return table.concat(parts, '&')
 end

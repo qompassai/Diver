@@ -55,6 +55,24 @@ local function flash(buf, start_row, start_col, end_row, end_col)
     if not api.nvim_buf_is_valid(buf) then
         return
     end
+    -- Bound the range to the buffer: callers derive columns from the
+    -- cursor or the put text, and both can name a column past the end
+    -- of the line actually in the buffer (an empty line at the cursor,
+    -- a put that merged with existing text). An out-of-range end_col
+    -- makes nvim_buf_set_extmark throw inside the autocmd.
+    local line_count = api.nvim_buf_line_count(buf)
+    if start_row < 0 or start_row >= line_count or end_row < start_row or end_row >= line_count then
+        return
+    end
+    local function clamp(row, col)
+        local line = api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ''
+        return math.max(0, math.min(col, #line))
+    end
+    start_col = clamp(start_row, start_col)
+    end_col = clamp(end_row, end_col)
+    if end_row == start_row and end_col < start_col then
+        return
+    end
     local id = api.nvim_buf_set_extmark(buf, ns, start_row, start_col, {
         end_row = end_row,
         end_col = end_col,

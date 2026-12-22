@@ -45,6 +45,13 @@
 --               Agent Context Protocol: the markdown knowledge convention
 --               (agent/commands, agent/patterns, ...) an agent reads.
 --               No wire protocol, no RPC, no process.
+--   ai/agents.lua
+--               The harness section: pick, launch, and configure the
+--               agent harness CLIs (Claude Code, Codex, OpenCode,
+--               OpenShell) from inside Neovim -- :AiAgent* commands,
+--               <Leader>a keys, per-harness presence checks. A terminal
+--               launcher and config signpost, not a protocol; ACP
+--               above remains the in-editor session surface.
 
 local M = {}
 
@@ -54,6 +61,7 @@ function M.setup(opts)
 
 	require('ai.herd.personas').setup()
 	require('ai.acp').setup()
+	require('ai.agents').setup()
 	require('ai.a2a').setup()
 	require('ai.a2a.orchestrator').setup()
 	require('ai.agx').setup()
@@ -73,7 +81,6 @@ function M.setup(opts)
 		default_timeout_ms = 600000,
 		policy = { default = 'deny', rules = {} },
 	})
-	require('dev.sf.mcp').setup()
 end
 
 return M

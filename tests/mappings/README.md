@@ -36,8 +36,6 @@ mappings/run.lua
 
 Commands covered:
 
-- `:SfSoqlRun`
-- `:SfSoslRun`
 
 </details>
 

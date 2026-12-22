@@ -193,7 +193,7 @@ function M.install(owner, scope, definitions)
 					state.overridden[scope .. ':' .. mode .. ':' .. entry.lhs] = occupied
 				end
 				local opts = {
-					desc = owner .. ': ' .. entry.desc,
+					desc = entry.desc,
 					silent = true,
 					expr = entry.expr or false,
 					remap = entry.remap or false,

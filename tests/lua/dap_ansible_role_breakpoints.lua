@@ -102,7 +102,7 @@ _G.vim = {
 	log = { levels = { TRACE = 0, DEBUG = 1, INFO = 2, WARN = 3, ERROR = 4 } },
 }
 
-package.preload['dap.breakpoints'] = function()
+package.preload['config.core.dap.breakpoints'] = function()
 	return {
 		set = function(opts, bufnr, line)
 			breakpoint_calls[#breakpoint_calls + 1] = { opts = opts, bufnr = bufnr, line = line }
@@ -111,7 +111,7 @@ package.preload['dap.breakpoints'] = function()
 	}
 end
 
-local ansible = require('dap.ansible')
+local ansible = require('config.lang.ansible.dap')
 assert(type(ansible.seed_role_entry_breakpoints) == 'function', 'seed_role_entry_breakpoints must exist')
 
 local passed = 0
@@ -303,14 +303,14 @@ do
 	local base = tmpdir()
 	write_file(base .. '/site.yml', '---\n- hosts: all\n  roles:\n    - web\n')
 	make_role(base, 'web', '- name: t\n  ping:\n')
-	package.preload['dap.breakpoints'] = function()
+	package.preload['config.core.dap.breakpoints'] = function()
 		return {
 			set = function()
 				error('boom')
 			end,
 		}
 	end
-	package.loaded['dap.breakpoints'] = nil
+	package.loaded['config.core.dap.breakpoints'] = nil
 	local result, err = ansible.seed_role_entry_breakpoints(base .. '/site.yml')
 	check(err == nil, 'unexpected err: ' .. tostring(err))
 	check(#result.seeded == 0, 'nothing seeded on set failure')

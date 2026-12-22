@@ -7,7 +7,7 @@
 -- the journal and reports the first problem it finds: a line it cannot
 -- parse, a transaction whose postings do not add up, or a balance assertion
 -- that fails. This module holds the explicit policy the native linter
--- adapter (`lua/linters/hledger.lua`) needs: which binary to run, which
+-- adapter (`lua/config/lang/hledger/linters/hledger.lua`) needs: which binary to run, which
 -- arguments to pass it, and how to turn hledger's error report into editor
 -- diagnostics. hledger reports only one error at a time, so the parser is
 -- written for that shape: `hledger: Error: FILE:LINE[-ENDLINE][:COL]:`

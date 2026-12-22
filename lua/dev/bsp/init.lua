@@ -237,7 +237,7 @@ local function publish_diagnostics(params)
 		return
 	end
 
-	local ok_name, filename = pcall(vim.uri_to_fname, document.uri)
+	local ok_name, filename = pcall(vim.uri.to_fname, document.uri)
 	if not ok_name or type(filename) ~= 'string' or filename == '' then
 		return
 	end
@@ -657,7 +657,7 @@ function M.start(bufnr)
 			languageIds = connection.languages,
 		},
 		displayName = M.config.client_name,
-		rootUri = vim.uri_from_fname(root),
+		rootUri = vim.uri.from_fname(root),
 		version = M.config.client_version,
 	}, function(err, result)
 		vim.schedule(function()

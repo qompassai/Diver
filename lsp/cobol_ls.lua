@@ -22,7 +22,7 @@ return ---@type vim.lsp.Config
 		vim.o.updatetime = 250
 		vim.diagnostic.config({ virtual_text = false })
 		vim.api.nvim_create_autocmd('CursorHold', {
-			buffer = bufnr,
+			buf = bufnr,
 			callback = function()
 				local opts = {
 					focusable = false,

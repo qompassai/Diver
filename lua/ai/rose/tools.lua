@@ -387,7 +387,7 @@ local function editor_symbols(args)
 	local timeout = args.timeout or LSP_TIMEOUT_DEFAULT
 	return lsp_request(
 		'textDocument/documentSymbol',
-		{ textDocument = { uri = vim.uri_from_bufnr(bufnr) } },
+		{ textDocument = { uri = vim.uri.from_buf(bufnr) } },
 		math.min(timeout, LSP_TIMEOUT_MAX),
 		bufnr
 	)
@@ -405,7 +405,7 @@ local function editor_references(args)
 	end
 	local timeout = args.timeout or LSP_TIMEOUT_DEFAULT
 	return lsp_request('textDocument/references', {
-		textDocument = { uri = vim.uri_from_bufnr(bufnr) },
+		textDocument = { uri = vim.uri.from_buf(bufnr) },
 		position = { line = args.line - 1, character = args.column },
 		context = { includeDeclaration = args.include_declaration == true },
 	}, math.min(timeout, LSP_TIMEOUT_MAX), bufnr)

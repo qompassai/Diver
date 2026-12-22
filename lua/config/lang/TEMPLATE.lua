@@ -1,7 +1,7 @@
 -- /qompassai/Diver/lua/config/lang/TEMPLATE.lua
 -- Qompass AI Diver Lang Module Template (Tiger Style)
 --
--- HOW TO USE: copy this file to <lang>.lua, replace LANG/ft/pattern
+-- HOW TO USE: copy this file to <lang>/init.lua, replace LANG/ft/pattern
 -- placeholders, fill in the sections. Delete sections you don't need.
 --
 -- RULES (Tiger Style):

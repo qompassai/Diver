@@ -167,7 +167,6 @@ bootstrap snippet.
 - `formatters.zig_fmt`
 - `formatters.zprint`
 - `linters`
-- `linters._salesforce-code-analyzer`
 - `linters._sandbox`
 - `linters.actionlint`
 - `linters.alex`
@@ -256,7 +255,6 @@ bootstrap snippet.
 - `linters.ktlint`
 - `linters.lacheck`
 - `linters.latex`
-- `linters.lightning-flow-scanner`
 - `linters.lint-openapi`
 - `linters.llvm-mc`
 - `linters.luac`

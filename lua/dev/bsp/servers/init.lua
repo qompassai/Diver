@@ -20,13 +20,13 @@ local M = {}
 local registry = {
 	{
 		filetypes = { 'groovy', 'java', 'kotlin' },
-		module = 'dev.bsp.servers.gradle',
+		module = 'config.lang.java.bsp',
 		name = 'gradle',
 		summary = 'Gradle builds (Java/Kotlin, incl. Android apps) via build-server-for-gradle',
 	},
 	{
 		filetypes = { 'rust' },
-		module = 'dev.bsp.servers.cargo',
+		module = 'config.lang.rust.bsp',
 		name = 'cargo-bsp',
 		summary = 'Cargo builds (Rust, incl. the phlow agent runtime) via cargo-bsp',
 	},
@@ -38,25 +38,25 @@ local registry = {
 	},
 	{
 		filetypes = { 'java', 'scala' },
-		module = 'dev.bsp.servers.sbt',
+		module = 'config.lang.scala.bsp.sbt',
 		name = 'sbt',
 		summary = 'sbt builds (Scala/Java); BSP is built into sbt itself since 1.4.0',
 	},
 	{
 		filetypes = { 'java', 'kotlin', 'scala' },
-		module = 'dev.bsp.servers.mill',
+		module = 'config.lang.scala.bsp.mill',
 		name = 'mill',
 		summary = 'Mill builds (Scala/Java/Kotlin); BSP built in since Mill 0.9.3',
 	},
 	{
 		filetypes = { 'java', 'scala' },
-		module = 'dev.bsp.servers.bloop',
+		module = 'config.lang.scala.bsp.bloop',
 		name = 'bloop',
 		summary = 'Bloop compile server (backs sbt/Gradle/Maven/Mill exports)',
 	},
 	{
 		filetypes = { 'scala' },
-		module = 'dev.bsp.servers.scalacli',
+		module = 'config.lang.scala.bsp.scalacli',
 		name = 'scala-cli',
 		summary = 'scala-cli (Scala/Java scripts and small projects)',
 	},
@@ -68,7 +68,7 @@ local registry = {
 	},
 	{
 		filetypes = { 'swift' },
-		module = 'dev.bsp.servers.swift',
+		module = 'config.lang.swift.bsp',
 		name = 'swift-bsp',
 		summary = 'SwiftPM/Xcode projects via the community swift-bsp server',
 	},

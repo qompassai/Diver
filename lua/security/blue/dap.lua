@@ -109,7 +109,7 @@ local function extmark_for_content(buf, line, chunks, inline)
 end
 
 local function get_dap()
-	local ok, dap = pcall(require, 'dap')
+	local ok, dap = pcall(require, 'config.core.dap')
 	if not ok or type(dap) ~= 'table' then
 		return nil
 	end
@@ -267,7 +267,7 @@ local function set_message(frame, msg, hl, inline)
 		return
 	end
 
-	local buf = vim.uri_to_bufnr(vim.uri_from_fname(frame.source.path))
+	local buf = vim.uri.to_buf(vim.uri.from_fname(frame.source.path))
 	local text = msg or ''
 
 	if state.opts.commented then
@@ -309,7 +309,7 @@ local function render_frame(frame)
 
 	local buf = vim.fn.bufnr(frame.source.path, false)
 	if buf == -1 then
-		buf = vim.uri_to_bufnr(vim.uri_from_fname(frame.source.path))
+		buf = vim.uri.to_buf(vim.uri.from_fname(frame.source.path))
 	end
 
 	local ft = vim.bo[buf].filetype

@@ -103,6 +103,42 @@ local function lua_basenames(dir)
 	return result
 end
 
+--- Basenames, repo-relative paths and module names of every definition
+--- file for one surface ('linters' or 'formatters'): the surface's own
+--- directory (infrastructure plus any definitions that stayed central)
+--- and each language's definition dir under lua/config/lang/<lang>/.
+--- Basenames are unique across all of a surface's dirs: one home per tool.
+---@param surface string
+---@return table<string, boolean> basenames
+---@return table<string, string> relpaths
+---@return table<string, string> modules
+local function definition_files(surface)
+	local basenames = {}
+	local relpaths = {}
+	local modules = {}
+	local function scan(dir, rel_prefix, module_prefix)
+		for entry, entry_type in vim.fs.dir(dir) do
+			if entry_type == 'file' and entry:sub(-4) == '.lua' then
+				local base = entry:sub(1, -5)
+				basenames[base] = true
+				relpaths[base] = rel_prefix .. entry
+				modules[base] = module_prefix .. base
+			end
+		end
+	end
+	scan(root .. '/lua/' .. surface, 'lua/' .. surface .. '/', surface .. '.')
+	local lang_root = root .. '/lua/config/lang'
+	for lang, lang_type in vim.fs.dir(lang_root) do
+		if lang_type == 'directory' then
+			local dir = lang_root .. '/' .. lang .. '/' .. surface
+			if vim.fn.isdirectory(dir) == 1 then
+				scan(dir, 'lua/config/lang/' .. lang .. '/' .. surface .. '/', 'config.lang.' .. lang .. '.' .. surface .. '.')
+			end
+		end
+	end
+	return basenames, relpaths, modules
+end
+
 ---@param t table
 ---@return string[]
 local function sorted_keys(t)
@@ -278,7 +314,8 @@ local function check_lsp()
 end
 
 -- ---------------------------------------------------------------------
--- R2: Formatters (module_sources + by_ft + catalog vs lua/formatters/)
+-- R2: Formatters (module_sources + by_ft + catalog vs the definition
+-- files: lua/formatters/ infrastructure plus lua/config/lang/<lang>/formatters/)
 -- ---------------------------------------------------------------------
 
 ---@param value any
@@ -299,14 +336,14 @@ end
 local function check_formatters()
 	local fmt = require('formatters')
 	local catalog = require('formatters.catalog')
-	local files = lua_basenames(root .. '/lua/formatters')
+	local files, file_rel = definition_files('formatters')
 	local structural = { catalog = true, init = true, process = true, tools = true }
 	local mapped_bases = {}
 	for name, module_name in pairs(fmt.module_sources) do
-		local base = module_name:gsub('^formatters%.', '')
+		local base = module_name:match('[^.]+$')
 		mapped_bases[base] = true
 		if not files[base] and fmt.definitions[name] == nil then
-			discrepancy('formatters', 'map-dangling', name, module_name .. ' has no lua/formatters/' .. base .. '.lua')
+			discrepancy('formatters', 'map-dangling', name, module_name .. ' has no definition file on disk')
 		end
 	end
 	local by_ft_names = {}
@@ -337,7 +374,7 @@ local function check_formatters()
 	end
 	for base in pairs(files) do
 		if not structural[base] and not mapped_bases[base] and not reachable[base] then
-			discrepancy('formatters', 'file-not-registered', base, 'lua/formatters/' .. base .. '.lua')
+			discrepancy('formatters', 'file-not-registered', base, file_rel[base])
 		end
 	end
 	for name, filetype in pairs(by_ft_names) do
@@ -362,7 +399,7 @@ local function check_formatters()
 	-- every other direction (the linters engine loads eagerly; this
 	-- one loads lazily, so the check does it explicitly).
 	for name, module_name in pairs(fmt.module_sources) do
-		local base = module_name:gsub('^formatters%.', '')
+		local base = module_name:match('[^.]+$')
 		if files[base] and fmt.definitions[name] == nil then
 			local loaded_ok, load_err = pcall(require, module_name)
 			if not loaded_ok then
@@ -389,25 +426,26 @@ local function check_formatters()
 end
 
 -- ---------------------------------------------------------------------
--- R3: Linters (module_sources + by_ft vs lua/linters/, plus the
--- module's own M.validate() and its M.unregistered_adapters surface)
+-- R3: Linters (module_sources + by_ft vs the definition files:
+-- lua/linters/ infrastructure plus lua/config/lang/<lang>/linters/, plus
+-- the module's own M.validate() and its M.unregistered_adapters surface)
 -- ---------------------------------------------------------------------
 
 local function check_linters()
 	local lint = require('linters')
-	local files = lua_basenames(root .. '/lua/linters')
+	local files, file_rel, file_module = definition_files('linters')
 	local structural = { _sandbox = true, init = true, update = true }
 	local mapped = {}
 	for name, module_name in pairs(lint.module_sources) do
 		mapped[module_name] = true
-		local base = module_name:gsub('^linters%.', '')
+		local base = module_name:match('[^.]+$')
 		if not files[base] then
-			discrepancy('linters', 'map-dangling', name, module_name .. ' has no lua/linters/' .. base .. '.lua')
+			discrepancy('linters', 'map-dangling', name, module_name .. ' has no definition file on disk')
 		end
 	end
 	for base in pairs(files) do
-		if not structural[base] and not mapped['linters.' .. base] then
-			discrepancy('linters', 'file-not-registered', 'linters.' .. base, 'lua/linters/' .. base .. '.lua')
+		if not structural[base] and not mapped[file_module[base]] then
+			discrepancy('linters', 'file-not-registered', file_module[base], file_rel[base])
 		end
 	end
 	local by_ft_names = {}
@@ -485,21 +523,24 @@ local function check_linters()
 end
 
 -- ---------------------------------------------------------------------
--- R4: DAP (MODULES catalog vs lua/dap/, adapters/ descriptors vs the
+-- R4: DAP (MODULES catalog vs lua/config/core/dap/, adapters/ descriptors vs the
 -- dap.registry descriptor registry)
 -- ---------------------------------------------------------------------
 
 local function check_dap()
-	local dap = require('dap')
+	local dap = require('config.core.dap')
 	local modules = dap.module_names()
 	local module_set = {}
 	for _, name in ipairs(modules) do
 		module_set[name] = true
 	end
-	local files = lua_basenames(root .. '/lua/dap')
+	local files = lua_basenames(root .. '/lua/config/core/dap')
 	for _, name in ipairs(modules) do
-		if not files[name] then
-			discrepancy('dap', 'module-dangling', name, 'in MODULES with no lua/dap/' .. name .. '.lua')
+		-- Backend modules live with their language
+		-- (lua/config/lang/<name>/dap.lua); lua/config/core/dap/<name>.lua is
+		-- the legacy home, still honoured for un-migrated backends.
+		if not files[name] and vim.fn.filereadable(root .. '/lua/config/lang/' .. name .. '/dap.lua') == 0 then
+			discrepancy('dap', 'module-dangling', name, 'in MODULES with no lua/config/lang/' .. name .. '/dap.lua')
 		end
 	end
 	for _, name in ipairs(modules) do
@@ -509,12 +550,12 @@ local function check_dap()
 		note('dap', 'backend failed to load in the check environment: ' .. name)
 	end
 	for base in pairs(files) do
-		if base ~= 'init' and not module_set[base] and package.loaded['dap.' .. base] == nil then
+		if base ~= 'init' and not module_set[base] and package.loaded['config.core.dap.' .. base] == nil then
 			discrepancy(
 				'dap',
 				'module-not-required',
 				base,
-				'lua/dap/' .. base .. '.lua is neither a MODULES backend nor loaded'
+				'lua/config/core/dap/' .. base .. '.lua is neither a MODULES backend nor loaded'
 			)
 		end
 	end
@@ -522,32 +563,32 @@ local function check_dap()
 	-- separate registry from the backend registry above): each file
 	-- must load, carry its basename as its descriptor id, and be
 	-- accepted by dap.registry.register.
-	local registry = require('dap.registry')
-	local adapter_files = lua_basenames(root .. '/lua/dap/adapters')
+	local registry = require('config.core.dap.registry')
+	local adapter_files = lua_basenames(root .. '/lua/config/core/dap/adapters')
 	local adapter_count = 0
 	for base in pairs(adapter_files) do
 		adapter_count = adapter_count + 1
-		local ok, descriptor = pcall(require, 'dap.adapters.' .. base)
+		local ok, descriptor = pcall(require, 'config.core.dap.adapters.' .. base)
 		if not ok or type(descriptor) ~= 'table' then
 			discrepancy(
 				'dap',
 				'adapter-invalid',
 				base,
-				'lua/dap/adapters/' .. base .. '.lua does not load as a descriptor'
+				'lua/config/core/dap/adapters/' .. base .. '.lua does not load as a descriptor'
 			)
 		elseif descriptor.id ~= base then
 			discrepancy('dap', 'adapter-not-registered', base, 'descriptor id is ' .. tostring(descriptor.id))
 		else
 			local registered = pcall(registry.register, descriptor)
 			if not registered then
-				discrepancy('dap', 'adapter-not-registered', base, 'dap.registry.register refused the descriptor')
+				discrepancy('dap', 'adapter-not-registered', base, 'config.core.dap.registry.register refused the descriptor')
 			end
 		end
 	end
-	note('dap', 'dap.registry holds no boot-registered descriptors; adapters/ descriptors register on demand')
+	note('dap', 'config.core.dap.registry holds no boot-registered descriptors; adapters/ descriptors register on demand')
 	-- Submodule trees follow the same rule by full module name.
 	local submodules = {}
-	for _, path in ipairs(vim.fn.glob(root .. '/lua/dap/*/*.lua', false, true)) do
+	for _, path in ipairs(vim.fn.glob(root .. '/lua/config/core/dap/*/*.lua', false, true)) do
 		local rel = path:sub(#root + 6, -5):gsub('/', '.')
 		-- A directory's init.lua is the directory's own module name.
 		rel = rel:gsub('%.init$', '')
@@ -555,7 +596,7 @@ local function check_dap()
 	end
 	table.sort(submodules)
 	for _, module_name in ipairs(submodules) do
-		if module_name ~= 'dap.adapters.moonwalk' and package.loaded[module_name] == nil then
+		if module_name ~= 'config.core.dap.adapters.moonwalk' and package.loaded[module_name] == nil then
 			discrepancy(
 				'dap',
 				'module-not-required',

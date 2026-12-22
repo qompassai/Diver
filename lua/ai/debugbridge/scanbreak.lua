@@ -456,9 +456,9 @@ function M.gate(files, opts)
 	if security == nil then
 		return nil, sec_err
 	end
-	local bp_ok, breakpoints = pcall(require, 'dap.breakpoints')
+	local bp_ok, breakpoints = pcall(require, 'config.core.dap.breakpoints')
 	if not bp_ok or type(breakpoints) ~= 'table' or type(breakpoints.set) ~= 'function' then
-		return nil, 'dap.breakpoints unavailable: cannot arm scan breakpoints'
+		return nil, 'config.core.dap.breakpoints unavailable: cannot arm scan breakpoints'
 	end
 	---@type ScanbreakGateResult
 	local result = { flagged = {}, verdict = 'clean' }
@@ -633,13 +633,13 @@ end
 --- expose kill(key). The flagged map is the one M.gate returned.
 ---
 --- Listener-table resolution: the live after.event_stopped table is on
---- the nvim-dap core module 'dap.dap'; require('dap') is this repo's
+--- the nvim-dap core module 'config.core.dap.dap'; require('config.core.dap') is this repo's
 --- front end and exposes no listeners. 'dap' is tried first so test
 --- stubs on that name keep working; the real core is the fallback.
 ---@return table? stopped The after.event_stopped listener table
 ---@return string? err
 local function resolve_stopped_listeners()
-	local candidates = { 'dap', 'dap.dap' }
+	local candidates = { 'dap', 'config.core.dap.dap' }
 	for _, name in ipairs(candidates) do
 		local ok, mod = pcall(require, name)
 		if ok and type(mod) == 'table' then

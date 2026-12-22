@@ -213,7 +213,7 @@ local function probe_unreal()
 			'.uproject: ' .. (uproject or 'not found (set NVIM_UNREAL_PROJECT or cd into a project)'),
 			'engine root: ' .. (engine_root or 'not found (set NVIM_UNREAL_ENGINE_ROOT)'),
 			'editor binary: ' .. (editor or 'not found'),
-			'native C++ debugging: see :h DebugUnreal* (lua/dap/unreal.lua) -- not duplicated here',
+			'native C++ debugging: see :h DebugUnreal* (lua/config/lang/unreal/dap.lua) -- not duplicated here',
 		},
 	}
 end

@@ -14,12 +14,12 @@
 --- - LSP: lsp/kotlin_ls.lua drives fwcd/kotlin-language-server (deprecated
 ---   upstream in favor of JetBrains' official kotlin-lsp; stdio is its
 ---   default mode). lsp/java_ls.lua drives georgewfraser/java-language-server.
---- - DAP: lua/dap/android.lua is a real native adapter (lldb-server deploy
+--- - DAP: lua/config/lang/android/dap.lua is a real native adapter (lldb-server deploy
 ---   + JDWP forwarding) with :AndroidBuildInstallLaunch et al.
---- - Linters: lua/linters/android_lint.lua runs :app:lintDebug through
+--- - Linters: lua/config/lang/java/linters/android_lint.lua runs :app:lintDebug through
 ---   gradlew and parses the SARIF report; detekt/ktlint linters cover
 ---   style on kotlin buffers.
---- - Formatters: lua/formatters/ktlint.lua formats kotlin via ktlint.
+--- - Formatters: lua/config/lang/kotlin/formatters/ktlint.lua formats kotlin via ktlint.
 --- - SCIP: lua/scip/indexers/java.lua indexes Gradle projects (Kotlin
 ---   included) with scip-java --build-tool=gradle.
 --- - Refactor: flows through LSP code actions (lua/refactor/lsp.lua);
@@ -55,7 +55,7 @@ end
 
 ---@return AndroidSubsystemCheck
 local function check_dap()
-	local ok, dap_android = pcall(require, 'dap.android')
+	local ok, dap_android = pcall(require, 'config.lang.android.dap')
 	local present = ok and type(dap_android) == 'table' and type(dap_android.setup) == 'function'
 	return {
 		id = 'dap-android',

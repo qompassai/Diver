@@ -32,6 +32,7 @@
 ---| 'pylsp'
 ---| 'pylyzer'
 ---| 'pyrefly_ls'
+---| 'rattle_ls'
 ---| 'ruff_ls'
 ---| 'ty_ls'
 ---@alias python.linter
@@ -40,6 +41,7 @@
 ---| 'mypy'
 ---| 'pylint'
 ---| 'pyrefly'
+---| 'rattle'
 ---| 'ruff'
 ---| 'vulture'
 ---@alias python.formatter
@@ -318,4 +320,29 @@
 ---@field analysis?                                        table
 ---@field pythonPath?                                      string
 ---@field venvPath?                                        string
+---@alias rattle.selector string A rule selector: a collection name ('blank-lines', 'exports', 'modernization', 'legacy', 'policy', 'style', 'typing'), an import selector ('module:rule-name'), an exact rule name, or a local selector ('.rules' or '.rules:rule-name')
+---@alias rattle.rule_options table<string, string|number|boolean|string[]|table> Options for one concrete rule
+---@class rattle.config The [tool.rattle] table; field names spell the TOML keys with '_' for '-'
+---@source https://rattle.readthedocs.io/en/latest/guide/configuration.html
+---@field root? boolean Stop the upward config walk at this file (default false)
+---@field enable? rattle.selector[] Rule selectors to enable (default {}; Rattle enables no rules by default)
+---@field disable? rattle.selector[] Rule selectors to disable (default {}; an exact enable can re-enable after a broader inherited disable)
+---@field enable_root_import? boolean|string Enable a root import from another config (root config only; no absolute or '..' paths)
+---@field python_version? string Target Python version for rule selection; '' disables version targeting (default: the active Python)
+---@field formatter? 'auto'|'none'|'black'|'ruff'|'ufmt' Post-fix formatter; 'auto' detects from pyproject (Ruff format, ufmt, Black)
+---@field output_format? 'rattle'|'vscode'|'custom' Diagnostic output preset
+---@field output_template? string Python-format template for output_format 'custom' (variables: message, path, result, rule_name, start_col, start_line)
+---@field exclude? string[] Globs, relative to the config file, skipped in directory discovery
+---@field inherit_ruff_files? boolean Reuse Ruff's include/extend-include/exclude/extend-exclude/force-exclude file selection from the same pyproject.toml (file selection only)
+---@field options? table<string, rattle.rule_options> The [tool.rattle.options] table: per-rule options keyed by one concrete rule
+---@field overrides? rattle.override[] The [[tool.rattle.overrides]] array
+---@field per_file_enable? table<string, rattle.selector[]> The [tool.rattle.per-file-enable] table: glob -> selectors, applied last
+---@field per_file_disable? table<string, rattle.selector[]> The [tool.rattle.per-file-disable] table: glob -> selectors, applied last
+---@class rattle.override One [[tool.rattle.overrides]] entry: a path plus any main-table values
+---@field path string Subpath, relative to the config file, the override applies to
+---@field enable? rattle.selector[] Rule selectors to enable for the path
+---@field disable? rattle.selector[] Rule selectors to disable for the path
+---@field python_version? string Target Python version for the path
+---@field formatter? 'auto'|'none'|'black'|'ruff'|'ufmt' Post-fix formatter for the path
+---@field options? table<string, rattle.rule_options> Per-rule options for the path
 return {}

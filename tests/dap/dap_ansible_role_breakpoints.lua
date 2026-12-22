@@ -104,7 +104,7 @@ _G.vim = {
 
 -- Deliberate test stub; case 12 below replaces it again on purpose.
 ---@diagnostic disable-next-line: duplicate-set-field
-package.preload['dap.breakpoints'] = function()
+package.preload['config.core.dap.breakpoints'] = function()
     return {
         set = function(opts, bufnr, line)
             breakpoint_calls[#breakpoint_calls + 1] = { opts = opts, bufnr = bufnr, line = line }
@@ -113,7 +113,7 @@ package.preload['dap.breakpoints'] = function()
     }
 end
 
-local ansible = require('dap.ansible')
+local ansible = require('config.lang.ansible.dap')
 assert(type(ansible.seed_role_entry_breakpoints) == 'function', 'seed_role_entry_breakpoints must exist')
 
 local passed = 0
@@ -307,14 +307,14 @@ do
     make_role(base, 'web', '- name: t\n  ping:\n')
     -- Deliberate re-stub: breakpoints.set must raise for this case.
     ---@diagnostic disable-next-line: duplicate-set-field
-    package.preload['dap.breakpoints'] = function()
+    package.preload['config.core.dap.breakpoints'] = function()
         return {
             set = function()
                 error('boom')
             end,
         }
     end
-    package.loaded['dap.breakpoints'] = nil
+    package.loaded['config.core.dap.breakpoints'] = nil
     local result, err = assert(ansible.seed_role_entry_breakpoints(base .. '/site.yml'))
     check(err == nil, 'unexpected err: ' .. tostring(err))
     check(#result.seeded == 0, 'nothing seeded on set failure')

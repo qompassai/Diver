@@ -3,7 +3,7 @@
 ## Short version
 
 **There is no DAP for RenderDoc or Vulkan, and Diver doesn't pretend
-there is one.** `lua/dap/renderdoc.lua` lives in `lua/dap/` for one
+there is one.** `lua/config/core/dap/renderdoc.lua` lives in `lua/config/core/dap/` for one
 reason: so graphics developers get the same discoverable command
 surface (`:VulkanCapture`, `:RenderdocCaptures`, `<leader>dG*` mappings)
 as real DAP adapters. It never speaks the Debug Adapter Protocol.
@@ -28,7 +28,7 @@ as real DAP adapters. It never speaks the Debug Adapter Protocol.
 - **vogl is deliberately not implemented.** Valve's vogl lost its
   maintainer in 2014 and the repo is stale; RenderDoc covers its ground.
 
-## Why the module lives in lua/dap/ anyway
+## Why the module lives in lua/config/core/dap/ anyway
 
 Discoverability. A Vulkan developer reaching for "debug my frame"
 should find `:VulkanCapture` next to `:DapContinue`, not hunt through

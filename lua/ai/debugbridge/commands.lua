@@ -12,7 +12,7 @@
 -- path must be absolute and must not contain a '..' segment.
 --
 -- Launch pipeline (:DbgLaunch): validate target -> resolve the adapter
--- table from require('dap.dap').adapters -> scanbreak.gate({target},
+-- table from require('config.core.dap.dap').adapters -> scanbreak.gate({target},
 -- {project_root}) -> sessions.acquire (this spawns the adapter; there
 -- is no separate launch step) -> scanbreak.install_stop_hook with the
 -- gate's flagged map. Fail-closed: a gate refusal (nil result, an
@@ -121,12 +121,12 @@ end
 ---@return table? adapter
 ---@return string? err
 local function resolve_adapter(adapter_name)
-	local ok, dap = pcall(require, 'dap.dap')
+	local ok, dap = pcall(require, 'config.core.dap.dap')
 	if not ok or type(dap) ~= 'table' then
 		return nil, 'dap module unavailable'
 	end
 	if type(dap.adapters) ~= 'table' then
-		return nil, 'dap.adapters registry unavailable'
+		return nil, 'config.core.dap.adapters registry unavailable'
 	end
 	local adapter = dap.adapters[adapter_name]
 	if type(adapter) ~= 'table' then
@@ -345,7 +345,7 @@ local function set_breakpoint(file, line)
 	end
 	local bufnr = vim.fn.bufadd(file)
 	vim.fn.bufload(bufnr)
-	local breakpoints, err = bridge_module('dap.breakpoints')
+	local breakpoints, err = bridge_module('config.core.dap.breakpoints')
 	if breakpoints == nil then
 		vim.notify('DbgBreak: ' .. (err or '?'), vim.log.levels.ERROR)
 		return

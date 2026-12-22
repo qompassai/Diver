@@ -133,7 +133,7 @@ function M.explain(line1, line2)
 	vim.cmd('DB')
 	-- Clean up the temp file after the split closes.
 	api.nvim_create_autocmd('BufWipeout', {
-		buffer = api.nvim_get_current_buf(),
+		buf = api.nvim_get_current_buf(),
 		once = true,
 		callback = function()
 			os.remove(tmp)

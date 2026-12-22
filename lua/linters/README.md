@@ -19,7 +19,7 @@
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/actionlint.lua">actionlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/yaml/linters/actionlint.lua">actionlint</a>
       </li>
     </ul>
     <p>
@@ -45,7 +45,7 @@ go install github.com/rhysd/actionlint/cmd/actionlint@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/alex.lua">alex</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/alex.lua">alex</a>
       </li>
     </ul>
     <p>
@@ -64,7 +64,7 @@ go install github.com/rhysd/actionlint/cmd/actionlint@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/ameba.lua">ameba</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/crystal/linters/ameba.lua">ameba</a>
       </li>
     </ul>
     <p>
@@ -83,7 +83,7 @@ go install github.com/rhysd/actionlint/cmd/actionlint@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/android_lint.lua">android_lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/java/linters/android_lint.lua">android_lint</a>
       </li>
     </ul>
     <p>
@@ -102,7 +102,7 @@ go install github.com/rhysd/actionlint/cmd/actionlint@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/ansible_lint.lua">ansible_lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/ansible/linters/ansible_lint.lua">ansible_lint</a>
       </li>
     </ul>
     <p>
@@ -128,7 +128,7 @@ pip install ansible-lint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/apkbuild-lint.lua">apkbuild-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/apkbuild/linters/apkbuild-lint.lua">apkbuild-lint</a>
       </li>
     </ul>
   </blockquote>
@@ -144,7 +144,7 @@ pip install ansible-lint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/bandit.lua">bandit</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/linters/bandit.lua">bandit</a>
       </li>
     </ul>
     <p>
@@ -163,7 +163,7 @@ pip install ansible-lint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/bash.lua">bash</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bash/linters/bash.lua">bash</a>
       </li>
     </ul>
     <p>
@@ -189,7 +189,7 @@ pnpm add -g bash-debug
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/bashate.lua">bashate</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bash/linters/bashate.lua">bashate</a>
       </li>
     </ul>
     <p>
@@ -208,7 +208,7 @@ pnpm add -g bash-debug
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/bashlint.lua">bashlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bash/linters/bashlint.lua">bashlint</a>
       </li>
     </ul>
   </blockquote>
@@ -224,7 +224,7 @@ pnpm add -g bash-debug
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/betterleaks.lua">betterleaks</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/dotenv/linters/betterleaks.lua">betterleaks</a>
       </li>
     </ul>
   </blockquote>
@@ -240,7 +240,7 @@ pnpm add -g bash-debug
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/bibclean.lua">bibclean</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bib/linters/bibclean.lua">bibclean</a>
       </li>
     </ul>
   </blockquote>
@@ -256,7 +256,7 @@ pnpm add -g bash-debug
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/biome.lua">biome</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/js/linters/biome.lua">biome</a>
       </li>
     </ul>
     <p>
@@ -282,7 +282,7 @@ pnpm add -g @biomejs/biome
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/bootlint.lua">bootlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/html/linters/bootlint.lua">bootlint</a>
       </li>
     </ul>
     <p>
@@ -301,7 +301,7 @@ pnpm add -g @biomejs/biome
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/buf_lint.lua">buf_lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/proto/linters/buf_lint.lua">buf_lint</a>
       </li>
     </ul>
     <p>
@@ -320,7 +320,7 @@ pnpm add -g @biomejs/biome
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/buildifier.lua">buildifier</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bazel/linters/buildifier.lua">buildifier</a>
       </li>
     </ul>
     <p>
@@ -346,7 +346,7 @@ go install github.com/bazelbuild/buildtools/buildifier@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/cfn-lint.lua">cfn-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/yaml/linters/cfn-lint.lua">cfn-lint</a>
       </li>
     </ul>
     <p>
@@ -365,7 +365,7 @@ go install github.com/bazelbuild/buildtools/buildifier@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/checkbashisms.lua">checkbashisms</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bash/linters/checkbashisms.lua">checkbashisms</a>
       </li>
     </ul>
     <p>
@@ -384,7 +384,7 @@ go install github.com/bazelbuild/buildtools/buildifier@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/checkcode.lua">checkcode</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/matlab/linters/checkcode.lua">checkcode</a>
       </li>
     </ul>
     <p>
@@ -403,7 +403,7 @@ go install github.com/bazelbuild/buildtools/buildifier@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/checkmake.lua">checkmake</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/make/linters/checkmake.lua">checkmake</a>
       </li>
     </ul>
     <p>
@@ -422,7 +422,7 @@ go install github.com/bazelbuild/buildtools/buildifier@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/checkpatch.lua">checkpatch</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/c/linters/checkpatch.lua">checkpatch</a>
       </li>
     </ul>
     <p>
@@ -441,7 +441,7 @@ go install github.com/bazelbuild/buildtools/buildifier@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/checkstyle.lua">checkstyle</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/java/linters/checkstyle.lua">checkstyle</a>
       </li>
     </ul>
     <p>
@@ -460,7 +460,7 @@ go install github.com/bazelbuild/buildtools/buildifier@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/chktex.lua">chktex</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/latex/linters/chktex.lua">chktex</a>
       </li>
     </ul>
     <p>
@@ -486,7 +486,7 @@ paru -S chktex
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/clangtidy.lua">clangtidy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/c/linters/clangtidy.lua">clangtidy</a>
       </li>
     </ul>
     <p>
@@ -505,7 +505,7 @@ paru -S chktex
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/clazy.lua">clazy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cpp/linters/clazy.lua">clazy</a>
       </li>
     </ul>
     <p>
@@ -524,7 +524,7 @@ paru -S chktex
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/clippy.lua">clippy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rust/linters/clippy.lua">clippy</a>
       </li>
     </ul>
     <p>
@@ -550,7 +550,7 @@ rustup component add clippy
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/clj-kondo.lua">clj-kondo</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/clojure/linters/clj-kondo.lua">clj-kondo</a>
       </li>
     </ul>
     <p>
@@ -569,7 +569,7 @@ rustup component add clippy
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/cmake-lint.lua">cmake-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cmake/linters/cmake-lint.lua">cmake-lint</a>
       </li>
     </ul>
     <p>
@@ -595,7 +595,7 @@ pip install cmakelang
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/codespell.lua">codespell</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/text/linters/codespell.lua">codespell</a>
       </li>
     </ul>
     <p>
@@ -614,7 +614,7 @@ pip install cmakelang
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/commitlint.lua">commitlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/gitcommit/linters/commitlint.lua">commitlint</a>
       </li>
     </ul>
     <p>
@@ -640,7 +640,7 @@ pnpm add -g @commitlint/cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/cookstyle.lua">cookstyle</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/chef/linters/cookstyle.lua">cookstyle</a>
       </li>
     </ul>
     <p>
@@ -666,7 +666,7 @@ gem install cookstyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/cppcheck.lua">cppcheck</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/c/linters/cppcheck.lua">cppcheck</a>
       </li>
     </ul>
     <p>
@@ -692,7 +692,7 @@ paru -S cppcheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/credo.lua">credo</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/elixir/linters/credo.lua">credo</a>
       </li>
     </ul>
     <p>
@@ -711,7 +711,7 @@ paru -S cppcheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/csharpier.lua">csharpier</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/csharp/linters/csharpier.lua">csharpier</a>
       </li>
     </ul>
     <p>
@@ -737,7 +737,7 @@ dotnet tool install -g csharpier
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/cspell.lua">cspell</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/cspell.lua">cspell</a>
       </li>
     </ul>
     <p>
@@ -756,7 +756,7 @@ dotnet tool install -g csharpier
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/csslint.lua">csslint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/css/linters/csslint.lua">csslint</a>
       </li>
     </ul>
     <p>
@@ -775,7 +775,7 @@ dotnet tool install -g csharpier
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/cue.lua">cue</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cue/linters/cue.lua">cue</a>
       </li>
     </ul>
     <p>
@@ -794,7 +794,7 @@ dotnet tool install -g csharpier
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/cypher-lint.lua">cypher-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cypher/linters/cypher-lint.lua">cypher-lint</a>
       </li>
     </ul>
   </blockquote>
@@ -810,7 +810,7 @@ dotnet tool install -g csharpier
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/cython-lint.lua">cython-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cython/linters/cython-lint.lua">cython-lint</a>
       </li>
     </ul>
     <p>
@@ -836,7 +836,7 @@ pip install cython-lint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/dash.lua">dash</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bash/linters/dash.lua">dash</a>
       </li>
     </ul>
     <p>
@@ -855,7 +855,7 @@ pip install cython-lint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/deadnix.lua">deadnix</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/nix/linters/deadnix.lua">deadnix</a>
       </li>
     </ul>
     <p>
@@ -881,7 +881,7 @@ cargo install deadnix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/deno.lua">deno</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/js/linters/deno.lua">deno</a>
       </li>
     </ul>
     <p>
@@ -900,7 +900,7 @@ cargo install deadnix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/desktopval.lua">desktopval</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/desktop/linters/desktopval.lua">desktopval</a>
       </li>
     </ul>
   </blockquote>
@@ -916,7 +916,7 @@ cargo install deadnix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/detect-secrets.lua">detect-secrets</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/dotenv/linters/detect-secrets.lua">detect-secrets</a>
       </li>
     </ul>
     <p>
@@ -935,7 +935,7 @@ cargo install deadnix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/detekt.lua">detekt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/kotlin/linters/detekt.lua">detekt</a>
       </li>
     </ul>
     <p>
@@ -954,7 +954,7 @@ cargo install deadnix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/dialyzer.lua">dialyzer</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/erlang/linters/dialyzer.lua">dialyzer</a>
       </li>
     </ul>
     <p>
@@ -973,7 +973,7 @@ cargo install deadnix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/djlint.lua">djlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/jinja/linters/djlint.lua">djlint</a>
       </li>
     </ul>
     <p>
@@ -999,7 +999,7 @@ pip install djlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/dmypy.lua">dmypy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/linters/dmypy.lua">dmypy</a>
       </li>
     </ul>
     <p>
@@ -1037,7 +1037,7 @@ pip install djlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/dotenv-linter.lua">dotenv-linter</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/dotenv/linters/dotenv-linter.lua">dotenv-linter</a>
       </li>
     </ul>
     <p>
@@ -1063,7 +1063,7 @@ cargo install dotenv-linter
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/dxc.lua">dxc</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/hlsl/linters/dxc.lua">dxc</a>
       </li>
     </ul>
     <p>
@@ -1082,7 +1082,7 @@ cargo install dotenv-linter
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/editorconfig-checker.lua">editorconfig-checker</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/text/linters/editorconfig-checker.lua">editorconfig-checker</a>
       </li>
     </ul>
     <p>
@@ -1101,7 +1101,7 @@ cargo install dotenv-linter
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/erb_lint.lua">erb_lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/eruby/linters/erb_lint.lua">erb_lint</a>
       </li>
     </ul>
     <p>
@@ -1120,7 +1120,7 @@ cargo install dotenv-linter
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/eslint.lua">eslint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/js/linters/eslint.lua">eslint</a>
       </li>
     </ul>
     <p>
@@ -1146,7 +1146,7 @@ pnpm add -g eslint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/eslint_d.lua">eslint_d</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/vue/linters/eslint_d.lua">eslint_d</a>
       </li>
     </ul>
     <p>
@@ -1165,7 +1165,7 @@ pnpm add -g eslint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/eugene.lua">eugene</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/sql/linters/eugene.lua">eugene</a>
       </li>
     </ul>
     <p>
@@ -1184,7 +1184,7 @@ pnpm add -g eslint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/fieldalignment.lua">fieldalignment</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/go/linters/fieldalignment.lua">fieldalignment</a>
       </li>
     </ul>
   </blockquote>
@@ -1200,7 +1200,7 @@ pnpm add -g eslint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/fish.lua">fish</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/fish/linters/fish.lua">fish</a>
       </li>
     </ul>
     <p>
@@ -1219,7 +1219,7 @@ pnpm add -g eslint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/flake8.lua">flake8</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/linters/flake8.lua">flake8</a>
       </li>
     </ul>
     <p>
@@ -1245,7 +1245,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/flawfinder.lua">flawfinder</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/c/linters/flawfinder.lua">flawfinder</a>
       </li>
     </ul>
     <p>
@@ -1264,7 +1264,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/fortitude.lua">fortitude</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/fortran/linters/fortitude.lua">fortitude</a>
       </li>
     </ul>
     <p>
@@ -1283,7 +1283,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/fsharplint.lua">fsharplint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/fsharp/linters/fsharplint.lua">fsharplint</a>
       </li>
     </ul>
     <p>
@@ -1302,7 +1302,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/gawk.lua">gawk</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/awk/linters/gawk.lua">gawk</a>
       </li>
     </ul>
     <p>
@@ -1321,7 +1321,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/gdlint.lua">gdlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/gdscript/linters/gdlint.lua">gdlint</a>
       </li>
     </ul>
     <p>
@@ -1340,7 +1340,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/gdscript-linter.lua">gdscript-linter</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/gdscript/linters/gdscript-linter.lua">gdscript-linter</a>
       </li>
     </ul>
     <p>
@@ -1359,7 +1359,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/ghdl.lua">ghdl</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/vhdl/linters/ghdl.lua">ghdl</a>
       </li>
     </ul>
     <p>
@@ -1378,7 +1378,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/glinter.lua">glinter</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/gleam/linters/glinter.lua">glinter</a>
       </li>
     </ul>
     <p>
@@ -1397,7 +1397,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/glslc.lua">glslc</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/shader/linters/glslc.lua">glslc</a>
       </li>
     </ul>
     <p>
@@ -1416,7 +1416,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/golangcilint.lua">golangcilint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/go/linters/golangcilint.lua">golangcilint</a>
       </li>
     </ul>
     <p>
@@ -1435,7 +1435,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/hadolint.lua">hadolint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/dockerfile/linters/hadolint.lua">hadolint</a>
       </li>
     </ul>
     <p>
@@ -1454,7 +1454,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/herb.lua">herb</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/eruby/linters/herb.lua">herb</a>
       </li>
     </ul>
     <p>
@@ -1473,7 +1473,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/hledger.lua">hledger</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/hledger/linters/hledger.lua">hledger</a>
       </li>
     </ul>
     <p>
@@ -1492,7 +1492,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/hlint.lua">hlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/haskell/linters/hlint.lua">hlint</a>
       </li>
     </ul>
     <p>
@@ -1511,7 +1511,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/html-tidy.lua">html-tidy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/html/linters/html-tidy.lua">html-tidy</a>
       </li>
     </ul>
     <p>
@@ -1530,7 +1530,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/html_validate.lua">html_validate</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/html/linters/html_validate.lua">html_validate</a>
       </li>
     </ul>
     <p>
@@ -1549,7 +1549,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/htmlhint.lua">htmlhint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/html/linters/htmlhint.lua">htmlhint</a>
       </li>
     </ul>
     <p>
@@ -1587,7 +1587,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/janet.lua">janet</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/janet/linters/janet.lua">janet</a>
       </li>
     </ul>
   </blockquote>
@@ -1603,7 +1603,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/joker.lua">joker</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/clojure/linters/joker.lua">joker</a>
       </li>
     </ul>
     <p>
@@ -1622,7 +1622,7 @@ pip install flake8
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/jq.lua">jq</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/json/linters/jq.lua">jq</a>
       </li>
     </ul>
     <p>
@@ -1648,7 +1648,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/json5.lua">json5</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/json5/linters/json5.lua">json5</a>
       </li>
     </ul>
     <p>
@@ -1667,7 +1667,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/json_tool.lua">json_tool</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/json/linters/json_tool.lua">json_tool</a>
       </li>
     </ul>
     <p>
@@ -1686,7 +1686,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/kics.lua">kics</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/terraform/linters/kics.lua">kics</a>
       </li>
     </ul>
     <p>
@@ -1705,7 +1705,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/ksh.lua">ksh</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bash/linters/ksh.lua">ksh</a>
       </li>
     </ul>
     <p>
@@ -1724,7 +1724,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/ktlint.lua">ktlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/kotlin/linters/ktlint.lua">ktlint</a>
       </li>
     </ul>
     <p>
@@ -1743,7 +1743,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/lacheck.lua">lacheck</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/latex/linters/lacheck.lua">lacheck</a>
       </li>
     </ul>
   </blockquote>
@@ -1767,25 +1767,6 @@ paru -S jq
   <details>
 <summary style="font-size: 1.4em; font-weight: bold; padding: 15px; background: #667eea; color: white; border-radius: 10px; cursor: pointer; margin: 10px 0; display: flex; align-items: center; gap: 8px;">
     <div class="icon-row" style="display: flex; align-items: center; gap: 6px;">
-      <img src="https://raw.githubusercontent.com/qompassai/svg/refs/heads/main/assets/icons/lightning-flow-scanner/lightning-flow-scanner.svg"
-           alt="lightning-flow-scanner" width="60" height="60" title="lightning-flow-scanner" />
-    </div>
-    <strong>lightning-flow-scanner</strong>
-  </summary>
-  <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-    <ul>
-      <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/lightning-flow-scanner.lua">lightning-flow-scanner</a>
-      </li>
-    </ul>
-    <p>
-      <a href="https://github.com/forcedotcom/sfdx-scanner">lightning-flow-scanner Linter Reference</a>
-    </p>
-  </blockquote>
-</details>
-  <details>
-<summary style="font-size: 1.4em; font-weight: bold; padding: 15px; background: #667eea; color: white; border-radius: 10px; cursor: pointer; margin: 10px 0; display: flex; align-items: center; gap: 8px;">
-    <div class="icon-row" style="display: flex; align-items: center; gap: 6px;">
       <img src="https://raw.githubusercontent.com/qompassai/svg/refs/heads/main/assets/icons/lint-openapi/lint-openapi.svg"
            alt="lint-openapi" width="60" height="60" title="lint-openapi" />
     </div>
@@ -1794,7 +1775,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/lint-openapi.lua">lint-openapi</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/openapi/linters/lint-openapi.lua">lint-openapi</a>
       </li>
     </ul>
   </blockquote>
@@ -1810,7 +1791,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/llvm-mc.lua">llvm-mc</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/asm/linters/llvm-mc.lua">llvm-mc</a>
       </li>
     </ul>
     <p>
@@ -1829,7 +1810,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/luac.lua">luac</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/lua/linters/luac.lua">luac</a>
       </li>
     </ul>
     <p>
@@ -1848,7 +1829,7 @@ paru -S jq
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/luacheck.lua">luacheck</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/lua/linters/luacheck.lua">luacheck</a>
       </li>
     </ul>
     <p>
@@ -1874,7 +1855,7 @@ paru -S luacheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/mado.lua">mado</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/mado.lua">mado</a>
       </li>
     </ul>
   </blockquote>
@@ -1890,7 +1871,7 @@ paru -S luacheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/mago_analyze.lua">mago_analyze</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/linters/mago_analyze.lua">mago_analyze</a>
       </li>
     </ul>
     <p>
@@ -1909,7 +1890,7 @@ paru -S luacheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/markdown-table-formatter.lua">markdown-table-formatter</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/markdown-table-formatter.lua">markdown-table-formatter</a>
       </li>
     </ul>
   </blockquote>
@@ -1925,7 +1906,7 @@ paru -S luacheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/markdownlint.lua">markdownlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/markdownlint.lua">markdownlint</a>
       </li>
     </ul>
     <p>
@@ -1951,7 +1932,7 @@ pnpm add -g markdownlint-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/markdownlint-cli2.lua">markdownlint-cli2</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/markdownlint-cli2.lua">markdownlint-cli2</a>
       </li>
     </ul>
     <p>
@@ -1970,7 +1951,7 @@ pnpm add -g markdownlint-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/markuplint.lua">markuplint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/html/linters/markuplint.lua">markuplint</a>
       </li>
     </ul>
     <p>
@@ -1989,7 +1970,7 @@ pnpm add -g markdownlint-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/markuplint-cli2.lua">markuplint-cli2</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/html/linters/markuplint-cli2.lua">markuplint-cli2</a>
       </li>
     </ul>
     <p>
@@ -2008,7 +1989,7 @@ pnpm add -g markdownlint-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/mbake.lua">mbake</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/make/linters/mbake.lua">mbake</a>
       </li>
     </ul>
   </blockquote>
@@ -2024,7 +2005,7 @@ pnpm add -g markdownlint-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/mdl.lua">mdl</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/mdl.lua">mdl</a>
       </li>
     </ul>
     <p>
@@ -2050,7 +2031,7 @@ gem install mdl
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/mh_lint.lua">mh_lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/matlab/linters/mh_lint.lua">mh_lint</a>
       </li>
     </ul>
     <p>
@@ -2069,7 +2050,7 @@ gem install mdl
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/mypy.lua">mypy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/linters/mypy.lua">mypy</a>
       </li>
     </ul>
     <p>
@@ -2095,7 +2076,7 @@ pip install mypy
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/naga.lua">naga</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/shader/linters/naga.lua">naga</a>
       </li>
     </ul>
     <p>
@@ -2121,7 +2102,7 @@ cargo install naga-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/npm_groovy_lint.lua">npm_groovy_lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/groovy/linters/npm_groovy_lint.lua">npm_groovy_lint</a>
       </li>
     </ul>
     <p>
@@ -2140,7 +2121,7 @@ cargo install naga-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/nvcc.lua">nvcc</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cuda/linters/nvcc.lua">nvcc</a>
       </li>
     </ul>
     <p>
@@ -2159,7 +2140,7 @@ cargo install naga-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/oelint-adv.lua">oelint-adv</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bitbake/linters/oelint-adv.lua">oelint-adv</a>
       </li>
     </ul>
     <p>
@@ -2178,7 +2159,7 @@ cargo install naga-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/opa_checks.lua">opa_checks</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rego/linters/opa_checks.lua">opa_checks</a>
       </li>
     </ul>
     <p>
@@ -2197,7 +2178,7 @@ cargo install naga-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/oxlint.lua">oxlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/js/linters/oxlint.lua">oxlint</a>
       </li>
     </ul>
     <p>
@@ -2223,7 +2204,7 @@ pnpm add -g oxlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/panache.lua">panache</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/panache.lua">panache</a>
       </li>
     </ul>
     <p>
@@ -2242,7 +2223,7 @@ pnpm add -g oxlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/perlcritic.lua">perlcritic</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/perl/linters/perlcritic.lua">perlcritic</a>
       </li>
     </ul>
     <p>
@@ -2261,7 +2242,7 @@ pnpm add -g oxlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/php.lua">php</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/linters/php.lua">php</a>
       </li>
     </ul>
     <p>
@@ -2280,7 +2261,7 @@ pnpm add -g oxlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/phpcs.lua">phpcs</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/linters/phpcs.lua">phpcs</a>
       </li>
     </ul>
     <p>
@@ -2299,7 +2280,7 @@ pnpm add -g oxlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/phpinsights.lua">phpinsights</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/linters/phpinsights.lua">phpinsights</a>
       </li>
     </ul>
     <p>
@@ -2318,7 +2299,7 @@ pnpm add -g oxlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/phpmd.lua">phpmd</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/linters/phpmd.lua">phpmd</a>
       </li>
     </ul>
     <p>
@@ -2344,7 +2325,7 @@ composer global require phpmd/phpmd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/phpstan.lua">phpstan</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/linters/phpstan.lua">phpstan</a>
       </li>
     </ul>
     <p>
@@ -2382,7 +2363,7 @@ composer global require phpmd/phpmd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/pony-lint.lua">pony-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/pony/linters/pony-lint.lua">pony-lint</a>
       </li>
     </ul>
     <p>
@@ -2401,7 +2382,7 @@ composer global require phpmd/phpmd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/prisma-lint.lua">prisma-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/prisma/linters/prisma-lint.lua">prisma-lint</a>
       </li>
     </ul>
     <p>
@@ -2420,7 +2401,7 @@ composer global require phpmd/phpmd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/proselint.lua">proselint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/mail/linters/proselint.lua">proselint</a>
       </li>
     </ul>
     <p>
@@ -2439,7 +2420,7 @@ composer global require phpmd/phpmd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/protolint.lua">protolint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/proto/linters/protolint.lua">protolint</a>
       </li>
     </ul>
     <p>
@@ -2458,7 +2439,7 @@ composer global require phpmd/phpmd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/psalm.lua">psalm</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/php/linters/psalm.lua">psalm</a>
       </li>
     </ul>
     <p>
@@ -2477,7 +2458,7 @@ composer global require phpmd/phpmd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/psscryptanalyzer.lua">psscryptanalyzer</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/powershell/linters/psscryptanalyzer.lua">psscryptanalyzer</a>
       </li>
     </ul>
     <p>
@@ -2496,7 +2477,7 @@ composer global require phpmd/phpmd
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/puppet-lint.lua">puppet-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/puppet/linters/puppet-lint.lua">puppet-lint</a>
       </li>
     </ul>
     <p>
@@ -2522,7 +2503,7 @@ gem install puppet-lint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/pycodestyle.lua">pycodestyle</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/linters/pycodestyle.lua">pycodestyle</a>
       </li>
     </ul>
     <p>
@@ -2548,7 +2529,7 @@ pip install pycodestyle
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/pylint.lua">pylint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/linters/pylint.lua">pylint</a>
       </li>
     </ul>
     <p>
@@ -2574,7 +2555,7 @@ pip install pylint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/pyrefly.lua">pyrefly</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/linters/pyrefly.lua">pyrefly</a>
       </li>
     </ul>
     <p>
@@ -2600,7 +2581,7 @@ pip install pyrefly
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/quick-lint-js.lua">quick-lint-js</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/js/linters/quick-lint-js.lua">quick-lint-js</a>
       </li>
     </ul>
     <p>
@@ -2619,7 +2600,7 @@ pip install pyrefly
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/redocly.lua">redocly</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/openapi/linters/redocly.lua">redocly</a>
       </li>
     </ul>
     <p>
@@ -2638,7 +2619,7 @@ pip install pyrefly
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/regal.lua">regal</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rego/linters/regal.lua">regal</a>
       </li>
     </ul>
     <p>
@@ -2657,7 +2638,7 @@ pip install pyrefly
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/remark-lint.lua">remark-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/remark-lint.lua">remark-lint</a>
       </li>
     </ul>
     <p>
@@ -2683,7 +2664,7 @@ pnpm add -g remark-lint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/revive.lua">revive</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/go/linters/revive.lua">revive</a>
       </li>
     </ul>
     <p>
@@ -2709,7 +2690,7 @@ go install github.com/mgechev/revive@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/rpmlint.lua">rpmlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/spec/linters/rpmlint.lua">rpmlint</a>
       </li>
     </ul>
     <p>
@@ -2728,7 +2709,7 @@ go install github.com/mgechev/revive@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/rst-lint.lua">rst-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rst/linters/rst-lint.lua">rst-lint</a>
       </li>
     </ul>
     <p>
@@ -2747,7 +2728,7 @@ go install github.com/mgechev/revive@latest
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/rstcheck.lua">rstcheck</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rst/linters/rstcheck.lua">rstcheck</a>
       </li>
     </ul>
     <p>
@@ -2773,7 +2754,7 @@ pip install rstcheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/rubocop.lua">rubocop</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/ruby/linters/rubocop.lua">rubocop</a>
       </li>
     </ul>
     <p>
@@ -2799,7 +2780,7 @@ gem install rubocop
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/ruby.lua">ruby</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/ruby/linters/ruby.lua">ruby</a>
       </li>
     </ul>
     <p>
@@ -2825,7 +2806,7 @@ gem install debug
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/ruff.lua">ruff</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/linters/ruff.lua">ruff</a>
       </li>
     </ul>
     <p>
@@ -2851,7 +2832,7 @@ pip install ruff
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/rumdl.lua">rumdl</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/quarto/linters/rumdl.lua">rumdl</a>
       </li>
     </ul>
     <p>
@@ -2877,7 +2858,7 @@ cargo install rumdl
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/scalafix.lua">scalafix</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/scala/linters/scalafix.lua">scalafix</a>
       </li>
     </ul>
     <p>
@@ -2896,7 +2877,7 @@ cargo install rumdl
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/scalastyle.lua">scalastyle</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/scala/linters/scalastyle.lua">scalastyle</a>
       </li>
     </ul>
     <p>
@@ -2915,7 +2896,7 @@ cargo install rumdl
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/scarb.lua">scarb</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/cairo/linters/scarb.lua">scarb</a>
       </li>
     </ul>
   </blockquote>
@@ -2931,7 +2912,7 @@ cargo install rumdl
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/secfixes-check.lua">secfixes-check</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/apkbuild/linters/secfixes-check.lua">secfixes-check</a>
       </li>
     </ul>
   </blockquote>
@@ -2947,7 +2928,7 @@ cargo install rumdl
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/secretlint.lua">secretlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/dotenv/linters/secretlint.lua">secretlint</a>
       </li>
     </ul>
     <p>
@@ -2973,7 +2954,7 @@ pnpm add -g secretlint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/selene.lua">selene</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/lua/linters/selene.lua">selene</a>
       </li>
     </ul>
     <p>
@@ -2999,7 +2980,7 @@ cargo install selene
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/shellcheck.lua">shellcheck</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/bash/linters/shellcheck.lua">shellcheck</a>
       </li>
     </ul>
     <p>
@@ -3025,7 +3006,7 @@ paru -S shellcheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/slang.lua">slang</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/systemverilog/linters/slang.lua">slang</a>
       </li>
     </ul>
     <p>
@@ -3044,7 +3025,7 @@ paru -S shellcheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/snakefmt.lua">snakefmt</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/snakemake/linters/snakefmt.lua">snakefmt</a>
       </li>
     </ul>
     <p>
@@ -3063,7 +3044,7 @@ paru -S shellcheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/snakemake.lua">snakemake</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/snakemake/linters/snakemake.lua">snakemake</a>
       </li>
     </ul>
     <p>
@@ -3082,7 +3063,7 @@ paru -S shellcheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/solhint.lua">solhint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/solidity/linters/solhint.lua">solhint</a>
       </li>
     </ul>
     <p>
@@ -3101,7 +3082,7 @@ paru -S shellcheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/spectral.lua">spectral</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/openapi/linters/spectral.lua">spectral</a>
       </li>
     </ul>
     <p>
@@ -3120,7 +3101,7 @@ paru -S shellcheck
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/sphinx-lint.lua">sphinx-lint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/rst/linters/sphinx-lint.lua">sphinx-lint</a>
       </li>
     </ul>
     <p>
@@ -3146,7 +3127,7 @@ pip install sphinx-lint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/sqlfluff.lua">sqlfluff</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/sql/linters/sqlfluff.lua">sqlfluff</a>
       </li>
     </ul>
     <p>
@@ -3172,7 +3153,7 @@ pip install sqlfluff
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/sqruff.lua">sqruff</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/sql/linters/sqruff.lua">sqruff</a>
       </li>
     </ul>
     <p>
@@ -3198,7 +3179,7 @@ cargo install sqruff
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/squawk.lua">squawk</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/sql/linters/squawk.lua">squawk</a>
       </li>
     </ul>
     <p>
@@ -3217,7 +3198,7 @@ cargo install sqruff
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/staticcheck.lua">staticcheck</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/go/linters/staticcheck.lua">staticcheck</a>
       </li>
     </ul>
     <p>
@@ -3236,7 +3217,7 @@ cargo install sqruff
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/statix.lua">statix</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/nix/linters/statix.lua">statix</a>
       </li>
     </ul>
     <p>
@@ -3262,7 +3243,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/stylelint.lua">stylelint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/css/linters/stylelint.lua">stylelint</a>
       </li>
     </ul>
     <p>
@@ -3281,7 +3262,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/svlint.lua">svlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/systemverilog/linters/svlint.lua">svlint</a>
       </li>
     </ul>
     <p>
@@ -3300,7 +3281,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/systemd-analyze.lua">systemd-analyze</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/systemd/linters/systemd-analyze.lua">systemd-analyze</a>
       </li>
     </ul>
     <p>
@@ -3319,7 +3300,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/systemdlint.lua">systemdlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/systemd/linters/systemdlint.lua">systemdlint</a>
       </li>
     </ul>
     <p>
@@ -3338,7 +3319,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/textlint.lua">textlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/textlint.lua">textlint</a>
       </li>
     </ul>
     <p>
@@ -3357,7 +3338,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/tflint.lua">tflint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/terraform/linters/tflint.lua">tflint</a>
       </li>
     </ul>
     <p>
@@ -3376,7 +3357,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/tombi.lua">tombi</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/toml/linters/tombi.lua">tombi</a>
       </li>
     </ul>
     <p>
@@ -3395,7 +3376,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/trivy.lua">trivy</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/dockerfile/linters/trivy.lua">trivy</a>
       </li>
     </ul>
     <p>
@@ -3414,7 +3395,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/twig_cs.lua">twig_cs</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/twig/linters/twig_cs.lua">twig_cs</a>
       </li>
     </ul>
     <p>
@@ -3433,7 +3414,7 @@ cargo install statix
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/typos.lua">typos</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/text/linters/typos.lua">typos</a>
       </li>
     </ul>
     <p>
@@ -3459,7 +3440,7 @@ cargo install typos-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/unmake.lua">unmake</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/make/linters/unmake.lua">unmake</a>
       </li>
     </ul>
     <p>
@@ -3478,7 +3459,7 @@ cargo install typos-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/v8r.lua">v8r</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/json/linters/v8r.lua">v8r</a>
       </li>
     </ul>
     <p>
@@ -3497,7 +3478,7 @@ cargo install typos-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/vacuum.lua">vacuum</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/openapi/linters/vacuum.lua">vacuum</a>
       </li>
     </ul>
     <p>
@@ -3516,7 +3497,7 @@ cargo install typos-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/vale.lua">vale</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/text/linters/vale.lua">vale</a>
       </li>
     </ul>
     <p>
@@ -3535,7 +3516,7 @@ cargo install typos-cli
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/vint.lua">vint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/vim/linters/vint.lua">vint</a>
       </li>
     </ul>
     <p>
@@ -3561,7 +3542,7 @@ pip install vim-vint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/vsg.lua">vsg</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/vhdl/linters/vsg.lua">vsg</a>
       </li>
     </ul>
     <p>
@@ -3580,7 +3561,7 @@ pip install vim-vint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/vulture.lua">vulture</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/python/linters/vulture.lua">vulture</a>
       </li>
     </ul>
     <p>
@@ -3599,7 +3580,7 @@ pip install vim-vint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/write_good.lua">write_good</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/md/linters/write_good.lua">write_good</a>
       </li>
     </ul>
     <p>
@@ -3618,7 +3599,7 @@ pip install vim-vint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/yamllint.lua">yamllint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/yaml/linters/yamllint.lua">yamllint</a>
       </li>
     </ul>
     <p>
@@ -3637,7 +3618,7 @@ pip install vim-vint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/yara.lua">yara</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/yara/linters/yara.lua">yara</a>
       </li>
     </ul>
     <p>
@@ -3656,7 +3637,7 @@ pip install vim-vint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/yq.lua">yq</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/yaml/linters/yq.lua">yq</a>
       </li>
     </ul>
     <p>
@@ -3675,7 +3656,7 @@ pip install vim-vint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/zizmor.lua">zizmor</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/yaml/linters/zizmor.lua">zizmor</a>
       </li>
     </ul>
     <p>
@@ -3694,7 +3675,7 @@ pip install vim-vint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/zlint.lua">zlint</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/zig/linters/zlint.lua">zlint</a>
       </li>
     </ul>
     <p>
@@ -3713,7 +3694,7 @@ pip install vim-vint
   <blockquote style="font-size: 1.2em; line-height: 1.8; padding: 25px; background: #f8f9fa; border-left: 6px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
     <ul>
       <li>
-        <a href="https://github.com/qompassai/diver/blob/main/lua/linters/zsh.lua">zsh</a>
+        <a href="https://github.com/qompassai/diver/blob/main/lua/config/lang/zsh/linters/zsh.lua">zsh</a>
       </li>
     </ul>
     <p>

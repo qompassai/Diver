@@ -14,6 +14,7 @@
 local adapter = require('ai.harness.adapter')
 local approval = require('ai.harness.approval')
 local budget = require('ai.harness.budget')
+local compaction = require('ai.harness.compaction')
 local types = require('ai.harness.types')
 
 local M = {}
@@ -30,6 +31,10 @@ local RETRY_ATTEMPTS_MAX = 4
 local RETRY_BASE_MS = 1000
 local RETRY_MAX_MS = 60000
 local RUNS_MAX = 256
+---Most context steps one run retains. Compactions shrink the list;
+---a run that reaches the bound without compacting refuses new steps
+---rather than growing without limit.
+local STEPS_MAX = 512
 
 ---The libuv handle factory, or nil outside Neovim / in tests. Looked up
 ---on every call so tests can stub timer creation.
@@ -211,9 +216,17 @@ end
 ---@field handle? table
 ---@field retry_at_ns? integer
 ---@field _timers table[]
+---@field steps table[] recorded context steps (compaction input)
+---@field compaction table compaction state (count, saved, last receipt)
+---@field compaction_enabled boolean whether compaction can fire for this run
+---@field ttft? table first-token stats over model completions
 
 ---Create a supervisor. `opts.registry` and `opts.sink` are required;
 ---policy/approvals/store/telemetry are optional collaborators.
+---`opts.compaction` is the compaction config (see
+---ai.harness.compaction; absent = disabled defaults) and
+---`opts.compaction_summarise` an optional summariser override; a
+---malformed compaction config fails construction, closed.
 ---@param opts table
 ---@return table? sup
 ---@return string? err
@@ -227,10 +240,19 @@ function M.new(opts)
 	if type(opts.sink) ~= 'table' then
 		return nil, 'supervisor opts.sink is required'
 	end
+	local compaction_config, compaction_err = compaction.new_config(opts.compaction)
+	if compaction_config == nil then
+		return nil, compaction_err
+	end
+	if opts.compaction_summarise ~= nil and type(opts.compaction_summarise) ~= 'function' then
+		return nil, 'supervisor opts.compaction_summarise must be a function when given'
+	end
 	local sup = {
 		_wake_pending = false,
 		_wake_scheduled = false,
 		_waking = false,
+		compaction = compaction_config,
+		compaction_summarise = opts.compaction_summarise,
 		default_timeout_ms = opts.default_timeout_ms or DEFAULT_TIMEOUT_MS,
 		last_seq = 0,
 		last_tick_ns = types.now_ns(),
@@ -375,6 +397,10 @@ function M.create(sup, spec)
 		children = {},
 		_terminal_emitted = false,
 		_timers = {},
+		steps = {},
+		compaction = { count = 0, saved_tokens = 0, saved_bytes = 0, last = nil },
+		compaction_enabled = sup.compaction.enabled,
+		ttft = nil,
 	}
 	if run.root_id == nil then
 		run.root_id = run.id
@@ -655,6 +681,79 @@ function M.consume(sup, run_id, kind, amount)
 	return true
 end
 
+---Record one context step on a run and, when compaction is enabled
+---and the run's token budget is the measure, collapse the oldest
+---completed steps if the context has reached the configured
+---threshold. The step's token count is the caller's measurement;
+---compaction buys headroom under the same hard token cap — it
+---never touches budget.used and never raises the limit. A
+---compaction emits context.truncated with its receipt, so the
+---display and the event stream agree with the step list.
+---@param sup table
+---@param run_id string
+---@param step table {id, content, tokens, bytes?, completed?, pinned?}
+---@return boolean|nil ok
+---@return table|string|nil receipt_or_err compaction receipt when one fired
+function M.record_step(sup, run_id, step)
+	assert(sup ~= nil, 'supervisor required')
+	local run = sup.runs[run_id]
+	if run == nil then
+		return nil, 'unknown run: ' .. tostring(run_id)
+	end
+	local clean, err = compaction.validate_step(step)
+	if clean == nil then
+		return nil, err
+	end
+	if #run.steps >= STEPS_MAX then
+		return nil, 'run step bound exceeded'
+	end
+	run.steps[#run.steps + 1] = clean
+	local token_limit = run.budget.limits.token
+	if sup.compaction.enabled and token_limit ~= nil then
+		local receipt = compaction.compact(
+			run,
+			token_limit,
+			sup.compaction,
+			sup.compaction_summarise or compaction.default_summarise
+		)
+		if receipt ~= nil then
+			sup.sink:append(run.id, 'context.truncated', {
+				at_step = receipt.at_step,
+				candidates = receipt.candidates,
+				saved_tokens = receipt.saved_tokens,
+				saved_bytes = receipt.saved_bytes,
+				summary_tokens = receipt.summary_tokens,
+				summary_bytes = receipt.summary_bytes,
+			}, { source = 'supervisor' })
+			return true, receipt
+		end
+	end
+	return true, nil
+end
+
+---Fold one model completion's first-token time into a run's TTFT
+---stats. Called only when the completion payload carried a numeric
+---ttft_ms — the provider path yielded a first-token timestamp for
+---that call. Completions without one still count as completions,
+---so the display can say how many calls went unmeasured.
+---@param run AiHarnessRun
+---@param ttft_ms number?
+local function record_ttft(run, ttft_ms)
+	if run.ttft == nil then
+		run.ttft = { completions = 0, measured = 0, total_ms = 0, max_ms = nil, last_ms = nil }
+	end
+	local stats = run.ttft
+	stats.completions = stats.completions + 1
+	if type(ttft_ms) == 'number' then
+		stats.measured = stats.measured + 1
+		stats.total_ms = stats.total_ms + ttft_ms
+		stats.last_ms = ttft_ms
+		if stats.max_ms == nil or ttft_ms > stats.max_ms then
+			stats.max_ms = ttft_ms
+		end
+	end
+end
+
 ---Stale-callback guard for async adapter code.
 ---@param sup table
 ---@param run_id string
@@ -810,6 +909,10 @@ local function drain_completions(sup)
 	for _, event in ipairs(events) do
 		if event.seq > sup.last_seq then
 			if event.kind == 'model.completed' and type(event.payload) == 'table' then
+				local ttft_run = sup.runs[event.run_id]
+				if ttft_run ~= nil then
+					record_ttft(ttft_run, event.payload.ttft_ms)
+				end
 				local outcome = event.payload.outcome
 				if outcome == 'completed' or outcome == 'failed' or outcome == 'cancelled' then
 					local ok, _ = M.finish(sup, event.run_id, outcome, event.payload.error)
