@@ -1,6 +1,6 @@
--- /qompassai/Diver/tests/busted/unit/lang_python_rattle_spec.lua
+-- /qompassai/Diver/tests/busted/unit/lang_rattle_spec.lua
 -- Qompass AI Diver Rattle Linter Spec
--- tests/busted/unit/lang_python_rattle_spec.lua
+-- tests/busted/unit/lang_rattle_spec.lua
 -- Plain-language version: Diver runs rattle (the LibCST-based Python
 -- linter) through a JSON adapter. These specs pin the adapter's half
 -- of the contract: the exact JSON rattle 3.5.0 prints for a file with
@@ -48,7 +48,7 @@ _G.vim.fn.readfile = function(_)
 	return {}
 end
 
-local rattle = require('config.lang.python.linters.rattle')
+local rattle = require('config.lang.rattle.linters.rattle')
 local parse = rattle.parser
 
 local WARN = 2
@@ -92,7 +92,7 @@ local function assert_argv(actual, expected)
 	end
 end
 
-describe('lang.python.rattle validation', function()
+describe('lang.rattle validation', function()
 	it('parses rule violations into attributed diagnostics', function()
 		local diagnostics = parse(FINDINGS_JSON, context())
 		assert.are.equal(3, #diagnostics)
@@ -166,7 +166,7 @@ describe('lang.python.rattle validation', function()
 	end)
 end)
 
-describe('lang.python.rattle adversarial', function()
+describe('lang.rattle adversarial', function()
 	it('rejects malformed JSON without raising', function()
 		assert.are.same({}, parse('not json {', context()))
 		assert.are.same({}, parse('[{"rule": ', context()))

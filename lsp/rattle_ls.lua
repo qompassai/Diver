@@ -9,11 +9,11 @@
 --- [tool.rattle] discovery from each file, so -- deliberately -- no
 --- --config is passed here. Measured against rattle 3.5.0, a config
 --- only governs files inside its own directory tree, so pointing the
---- server at Diver's config of record (lua/config/lang/python/
+--- server at Diver's config of record (lua/config/lang/rattle/
 --- pyproject.toml) would silently disable it for every real project;
 --- that file instead anchors the tree it lives in and documents the
 --- baseline the native linter enforces where a project has no Rattle
---- config of its own (see lua/config/lang/python/linters/rattle.lua).
+--- config of its own (see lua/config/lang/rattle/linters/rattle.lua).
 
 ---@type vim.lsp.Config
 return {
