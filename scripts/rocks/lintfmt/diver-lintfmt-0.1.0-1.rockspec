@@ -241,6 +241,7 @@ build = {
         ['config.lang.python.linters.pycodestyle'] = 'lua/config/lang/python/linters/pycodestyle.lua',
         ['config.lang.python.linters.pylint'] = 'lua/config/lang/python/linters/pylint.lua',
         ['config.lang.python.linters.pyrefly'] = 'lua/config/lang/python/linters/pyrefly.lua',
+        ['config.lang.python.linters.rattle'] = 'lua/config/lang/python/linters/rattle.lua',
         ['config.lang.python.linters.ruff'] = 'lua/config/lang/python/linters/ruff.lua',
         ['config.lang.python.linters.vulture'] = 'lua/config/lang/python/linters/vulture.lua',
         ['config.lang.qml.formatters.qmlformat'] = 'lua/config/lang/qml/formatters/qmlformat.lua',

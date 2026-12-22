@@ -8,5 +8,5 @@
 -- linters/ dir under lua/config/lang/ (one home per tool, never copied).
 
 return {
-	python = { 'bandit', 'dmypy', 'flake8', 'mypy', 'pycodestyle', 'pylint', 'ruff', 'vulture' },
+	python = { 'bandit', 'dmypy', 'flake8', 'mypy', 'pycodestyle', 'pylint', 'rattle', 'ruff', 'vulture' },
 }

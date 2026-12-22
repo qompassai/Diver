@@ -13,7 +13,7 @@
 --   formatters: require('formatters').formatters_by_ft
 --   linters:    require('linters').linters_by_ft
 --   lsp:        loadable lsp/*_ls.lua files with a filetypes table
---               (359 files, 353 loaded, 6 skipped)
+--               (360 files, 354 loaded, 6 skipped)
 --   dap:        filetype catalog (MODULES) in lua/config/core/dap/init.lua
 --               (23 entries)
 --   bsp:        require('dev.bsp.servers').filetypes()
@@ -2648,7 +2648,7 @@ local M = {
 	},
 	['python'] = {
 		formatters = { 'autopep8', 'black', 'blackd', 'ruff_format', 'yapf' },
-		linters = { 'bandit', 'dmypy', 'flake8', 'mypy', 'pycodestyle', 'pylint', 'ruff', 'vulture' },
+		linters = { 'bandit', 'dmypy', 'flake8', 'mypy', 'pycodestyle', 'pylint', 'rattle', 'ruff', 'vulture' },
 		lsp = {
 			'astgrep_ls',
 			'basedpy_ls',
@@ -2658,6 +2658,7 @@ local M = {
 			'harper_ls',
 			'jedi_ls',
 			'pyrefly_ls',
+			'rattle_ls',
 			'ruff_ls',
 			'snyk_ls',
 			'tvmffinav_ls',

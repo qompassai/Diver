@@ -182,6 +182,7 @@ local servers = {
 	--'raku_ls'             -- TODO(matt): ---@source https://github.com/bscan/RakuNavigator
 	--'rascal_ls'           -- TODO(matt): validate
 	--'rech_ls'             -- TODO(matt): https://github.com/RechInformatica/rech-editor-cobol/tree/master/src/lsp
+	'rattle_ls', ---lsp/linter
 	'regal_ls', -- TODO(matt): validate ---linter/lsp
 	'rego_ls', -- TODO(matt): validate
 	'rescript_ls',
