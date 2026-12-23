@@ -276,7 +276,7 @@ local function mcp_defaults(workspace)
 		-- Neemu 1.0.0: media-ingest RE server. Its read tools require a
 		-- registered work id; extraction/ingest tools stay ungated.
 		neemu = {
-			cmd = { vim.fs.joinpath(home, '.local/bin/neemu'), '--profile', 'image' },
+			cmd = { '/opt/neemu/bin/neemu', '--profile', 'image' },
 			trusted = true,
 			readonly = true,
 			timeout = 60000,
@@ -289,7 +289,7 @@ local function mcp_defaults(workspace)
 		-- files and run_lint executes linters, so both stay ungated, as do
 		-- the attention mutators.
 		periscope = {
-			cmd = { vim.fs.joinpath(home, '.local/bin/periscope') },
+			cmd = { '/opt/periscope/bin/periscope' },
 			trusted = true,
 			readonly = true,
 			timeout = 60000,
@@ -324,7 +324,7 @@ local function mcp_defaults(workspace)
 		-- surface stays ungated.
 		seahawk = {
 			cmd = {
-				vim.fs.joinpath(home, '.local/bin/seahawk'),
+				'/opt/seahawk/bin/seahawk',
 				vim.fs.joinpath(config_home, 'seahawk', 'seahawk.toml'),
 			},
 			trusted = true,
