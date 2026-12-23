@@ -18,10 +18,16 @@
 -- (<leader>nn). The versioned socket API ai.phlow speaks has no
 -- endpoint in Phlow 1.0.0; phlow.lua names that gap rather than
 -- faking a session surface.
+--
+-- Selection also reaches Phlow directly: M.open_phlow_new()
+-- (:PhorgePhlowNew, <leader>nP) picks one entry from the full
+-- wannier store catalogue and hands it to phlow_run through
+-- the config's own MCP client (see handoff.lua).
 -- SPDX-License-Identifier: Apache-2.0
 local assists = require('project.phorge.assists')
 local catalogue = require('project.phorge.catalogue')
 local generate = require('project.phorge.generate')
+local handoff = require('project.phorge.handoff')
 local loader = require('project.phorge.loader')
 local panel = require('project.phorge.panel')
 local writing = require('project.phorge.writing')
@@ -164,6 +170,13 @@ function M.open_phlow()
 	require('project.phorge.phlow').open_status()
 end
 
+---Pick one entry from the wannier store catalogue and hand
+---the selection to Phlow (project.phorge.handoff).
+---@param query? string Optional plain-text pre-filter.
+function M.open_phlow_new(query)
+	handoff.open(query)
+end
+
 ---Wire the loader and commands. Idempotent.
 ---@param opts? table Overrides for the defaults.
 function M.setup(opts)
@@ -179,6 +192,7 @@ function M.setup(opts)
 	-- creation panel gets a named alias so :Phorge itself can be the
 	-- front door without losing the panel.
 	require('project.phorge.phlow').setup(config.phlow or {})
+	handoff.setup({ wannier_dir = config.wannier_dir })
 	vim.api.nvim_create_user_command('PhorgeNew', function()
 		M.open()
 	end, { desc = 'Phorge: new project from the wannier catalogue' })

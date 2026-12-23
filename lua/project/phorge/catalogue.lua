@@ -63,6 +63,7 @@ local KIND_BY_CELL = {
 ---@field freeze string|nil
 ---@field path string
 ---@field ref string|nil
+---@field source string|nil
 
 -- ── 3. Local helpers (alphabetical) ───────────────────────────────
 ---Kind for one cell, by framework first (rmcp), then cell name.
@@ -341,12 +342,15 @@ function M.parse_catalogue(text)
 			local ref = line:match('^%s*ref:%s*(%S+)%s*$')
 			local family = line:match('^%s*family:%s*(%S+)%s*$')
 			local freeze = line:match('^%s*freeze:%s*(%S+)%s*$')
+			local source = line:match('^%s*source:%s*(.-)%s*$')
 			if ref ~= nil then
 				current.ref = ref
 			elseif family ~= nil then
 				current.family = family
 			elseif freeze ~= nil then
 				current.freeze = freeze
+			elseif source ~= nil and source ~= '' then
+				current.source = source
 			end
 		end
 	end

@@ -1,7 +1,8 @@
 -- /qompassai/Diver/lua/config/mappings/phorgemap.lua
 -- Qompass AI Diver Config Mappings Phorgemap
--- Phorge owns leader n n (new project) and leader n d (the Phlow
--- front-end dashboard); <leader>np stays navmap's "Find project" —
+-- Phorge owns leader n n (new project), leader n d (the Phlow
+-- front-end dashboard), and leader n P (pick a wannier template
+-- and hand it to Phlow); <leader>np stays navmap's "Find project" —
 -- creation and the runtime front-end sit beside finding in the
 -- n family.
 ---@module 'config.mappings.phorgemap'
@@ -41,6 +42,18 @@ function M.setup(_opts)
 				end
 			end,
 			desc = 'Phlow front-end (Phorge)',
+		},
+		{
+			lhs = '<leader>nP',
+			rhs = function()
+				local loaded, phorge_module = pcall(require, 'project.phorge')
+				if loaded and type(phorge_module.open_phlow_new) == 'function' then
+					phorge_module.open_phlow_new()
+				else
+					core.notify('Phorge is unavailable')
+				end
+			end,
+			desc = 'New project via Phlow (Phorge)',
 		},
 	}
 	core.install(OWNER, 0, maps)
