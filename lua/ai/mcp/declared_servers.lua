@@ -143,7 +143,7 @@ return {
         -- directory. Format and lint act on buffers only; nothing is
         -- written to disk. No credentials required.
         name = 'periscope',
-        command = '/home/phaedrus/.local/bin/periscope',
+        command = '/opt/periscope/bin/periscope',
         args = {},
         enabled = true,
     },
@@ -155,7 +155,7 @@ return {
         -- config file, which also carries the acquisition lane's
         -- enablement and caps. No credentials required here.
         name = 'seahawk',
-        command = '/home/phaedrus/.local/bin/seahawk',
+        command = '/opt/seahawk/bin/seahawk',
         -- D-954 (2026-11-04): --profile full is pinned deliberately.
         -- This harness is the whole-surface agent route (Unreal GUI
         -- ladder = vision/gui, brokered downstream = broker,
@@ -179,7 +179,7 @@ return {
     },
     {
         name = 'vongola',
-        command = '/home/phaedrus/.local/bin/vongola-mcp',
+        command = '/opt/vongola/bin/vongola-mcp',
         args = {},
         enabled = true,
     },
