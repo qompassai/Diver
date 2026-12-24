@@ -168,7 +168,7 @@ return {
     {
         name = 'slipway',
         command = '/opt/slipway/bin/slipway',
-        args = { '--config', '/opt/slipway/config/config.toml' },
+        args = { '--config', '/home/phaedrus/.config/slipway/config.toml' },
         enabled = true,
     },
     {
