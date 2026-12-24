@@ -15,7 +15,7 @@
 # server (lsp/rattle_ls.lua) runs on project discovery alone, as the
 # Rattle IDE guide configures it. This file is the prose of record for
 # that baseline -- change Rattle's behaviour in Diver here, and keep
-# the linter's ENABLED_COLLECTIONS in sync.
+# the linter's BASELINE_SELECTORS in sync.
 #
 # Rattle only reads configuration from a file named pyproject.toml, which
 # is why this lives in a pyproject.toml of its own. The full typed schema
@@ -34,7 +34,19 @@ root = true
 # collection, and Diver starts there too. The legacy collection is
 # Fixit-derived rules now covered by Ruff and is deliberately not
 # enabled (Ruff remains the primary linter; Rattle complements it).
-enable = ["modernization"]
+# The second entry is Diver's own rule collection, named by qualified
+# selector: the module rules/diver_rules.py in the rules/ directory
+# beside this file, whose first rule (no-ollama-alias) encodes
+# rose-client law -- no ollama module imports, no OLLAMA_* env reads;
+# rose is the only serving surface. A qualified selector resolves by
+# importing its module in the rattle process, which needs rules/ on
+# PYTHONPATH: the editor wiring (the linter adapter and :RattleFix)
+# sets that unconditionally, so the selector resolves both on the
+# --rules path and under a project config that enables it. A bare
+# hand-run of rattle in this tree without PYTHONPATH logs a rule-load
+# warning and skips the estate rule (measured against rattle 3.5.0);
+# the editor is the enforcement path of record.
+enable = ["modernization", "diver_rules:no-ollama-alias"]
 # Rule selectors to disable. Empty: nothing in modernization is
 # carved out.
 disable = []

@@ -8,7 +8,9 @@
 -- severity, position), the argv built for a project with and without
 -- its own [tool.rattle], and the adapter's refusal to invent
 -- diagnostics out of malformed output. Fixtures are captured from the
--- real binary, not invented.
+-- real binary, not invented; the no-ollama-alias entry below is
+-- captured from Diver's own rule (lua/config/lang/rattle/rules/
+-- diver_rules.py) run under that binary.
 -- Success: rattle keeps meaning what these specs say when rattle
 -- changes; a spec failure after a rattle upgrade is the signal to
 -- re-measure the tool, not to edit the spec blindly.
@@ -41,6 +43,10 @@ _G.vim.fs = {
 		return path
 	end,
 }
+_G.vim.env = {}
+_G.vim.fn.stdpath = function(_)
+	return '/home/test/.config/nvim'
+end
 _G.vim.fn.filereadable = function(_)
 	return 0
 end
@@ -118,6 +124,24 @@ describe('lang.rattle validation', function()
 		assert.are.equal('no-inherit-from-object', inherit.code)
 	end)
 
+	it('parses an estate-rule finding into an attributed diagnostic', function()
+		local output = [[
+[
+  {"path": "bad.py", "rule": "no-ollama-alias", "message": "Do not use the ollama alias 'ollama'; rose is the estate's only serving surface (rose / ROSE_* only).", "autofixable": false, "start": {"line": 3, "column": 7}, "end": {"line": 3, "column": 13}}
+]
+]]
+		local diagnostics = parse(output, context())
+		assert.are.equal(1, #diagnostics)
+		local diagnostic = diagnostics[1]
+		assert.are.equal(2, diagnostic.lnum)
+		assert.are.equal(7, diagnostic.col)
+		assert.are.equal(2, diagnostic.end_lnum)
+		assert.are.equal(13, diagnostic.end_col)
+		assert.are.equal('no-ollama-alias', diagnostic.code)
+		assert.are.equal('rattle', diagnostic.source)
+		assert.are.equal(WARN, diagnostic.severity)
+	end)
+
 	it('maps a parse failure to an error diagnostic at the reported position', function()
 		local diagnostics = parse(ERROR_JSON, context())
 		assert.are.equal(1, #diagnostics)
@@ -135,13 +159,27 @@ describe('lang.rattle validation', function()
 	end)
 
 	it('builds the stdin argv with the baseline when the project has no rattle config', function()
-		assert_argv(rattle.args(context()), { 'check', '--json', '--rules', 'modernization', '-', '/proj/bad.py' })
+		assert_argv(
+			rattle.args(context()),
+			{ 'check', '--json', '--rules', 'modernization,diver_rules:no-ollama-alias', '-', '/proj/bad.py' }
+		)
+		assert.are.equal('/home/test/.config/nvim/lua/config/lang/rattle/rules', rattle.env.PYTHONPATH)
 		assert.are.equal('rattle', rattle.cmd)
 		assert.are.equal(true, rattle.stdin)
 		assert.are.equal('stdout', rattle.stream)
 		-- Exit 2 (invalid configuration) must NOT be an accepted
 		-- outcome: the core runner surfaces it as an error.
 		assert.are.same({ 0, 1 }, rattle.exit_codes)
+	end)
+
+	it('prepends the rules directory to an inherited PYTHONPATH', function()
+		local loaded = package.loaded['config.lang.rattle.linters.rattle']
+		package.loaded['config.lang.rattle.linters.rattle'] = nil
+		_G.vim.env.PYTHONPATH = '/opt/other'
+		local reloaded = require('config.lang.rattle.linters.rattle')
+		assert.are.equal('/home/test/.config/nvim/lua/config/lang/rattle/rules:/opt/other', reloaded.env.PYTHONPATH)
+		package.loaded['config.lang.rattle.linters.rattle'] = loaded
+		_G.vim.env.PYTHONPATH = nil
 	end)
 
 	it('omits --rules when an ancestor pyproject carries [tool.rattle]', function()

@@ -11,6 +11,14 @@
 -- the python filetype by lua/config/lang/python/lint.lua and resolved
 -- through lua/linters/init.lua to config.lang.rattle.linters.rattle,
 -- and the language server (lsp/rattle_ls.lua) attaches to Python.
+--
+-- The baseline rule selectors below mirror `enable` in
+-- pyproject.toml beside this file and BASELINE_SELECTORS in the
+-- linter adapter; the three are one baseline in three forms, kept in
+-- sync by hand. The estate selector names a rule module in rules/
+-- below, which only resolves when that directory is on the rattle
+-- process's PYTHONPATH, so :RattleFix sets it in the job's env the
+-- same way the adapter sets it for lint runs.
 
 local M = {}
 
@@ -18,6 +26,29 @@ local cmd = vim.cmd
 local fn = vim.fn
 local log = vim.log
 local notify = vim.notify
+
+---Diver's baseline rule selectors, comma-joined for --rules: the
+---builtin modernization collection plus the estate rule collection
+---in rules/ (see the header note on keeping the three forms in sync).
+local BASELINE_RULES = 'modernization,diver_rules:no-ollama-alias'
+
+---The directory holding Diver's own rattle rule modules.
+---@return string
+local function rules_dir()
+	return fn.stdpath('config') .. '/lua/config/lang/rattle/rules'
+end
+
+---PYTHONPATH for a rattle process: the rules directory first, any
+---PYTHONPATH the editor itself carries after it.
+---@return string
+local function pythonpath()
+	local dir = rules_dir()
+	local inherited = vim.env.PYTHONPATH
+	if type(inherited) == 'string' and inherited ~= '' then
+		return dir .. ':' .. inherited
+	end
+	return dir
+end
 
 ---Create a buffer-local user command when a Python buffer opens.
 ---Mirrors the buf_command helper in config.lang.python: Rattle's
@@ -69,12 +100,13 @@ local function rattle_fix()
 	local argv = { 'rattle', 'check', '--fix' }
 	if not rattle_project_configured() then
 		argv[#argv + 1] = '--rules'
-		argv[#argv + 1] = 'modernization'
+		argv[#argv + 1] = BASELINE_RULES
 	end
 	argv[#argv + 1] = file
 	notify('rattle fix: ' .. file, log.levels.INFO)
 	fn.jobstart(argv, {
 		cwd = fn.expand('%:p:h'),
+		env = { PYTHONPATH = pythonpath() },
 		on_exit = function(_, code, _)
 			vim.schedule(function()
 				if code == 0 or code == 1 then

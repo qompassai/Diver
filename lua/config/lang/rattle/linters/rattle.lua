@@ -24,9 +24,21 @@
 --- an ancestor pyproject.toml (Rattle's native hierarchical
 --- discovery), and otherwise passes Diver's baseline enable list from
 --- ../pyproject.toml -- Diver's config of record -- via `--rules`,
---- which applies the named collections to any file. The language
+--- which applies the named selectors to any file. The language
 --- server (lsp/rattle_ls.lua) has no `--rules` equivalent, so it runs
 --- on discovery alone, exactly as the Rattle IDE guide configures it.
+---
+--- The baseline's second selector is Diver's own rule collection
+--- (../rules/diver_rules.py, estate-authored; the first rule is
+--- no-ollama-alias, rose-client law from the C5 grill). A qualified
+--- selector resolves by importing its module in the rattle process,
+--- so this adapter puts ../rules on the process's PYTHONPATH via
+--- `env` -- unconditionally, not only on the `--rules` path, so a
+--- project config that enables the same selector resolves it too.
+--- The failure shape is closed: with the module unreachable, rattle
+--- exits 2 on the `--rules` path (a code this adapter deliberately
+--- does not accept, so the run surfaces as an error) instead of
+--- silently linting without the estate rule.
 
 local diagnostic = vim.diagnostic
 local fs = vim.fs
@@ -49,8 +61,26 @@ local SOURCE = 'rattle'
 -- Diver's baseline enable list, mirroring `enable` in
 -- ../pyproject.toml (the config of record). Keep the two in sync:
 -- the pyproject is the prose, this is the form the CLI can carry
--- into projects that carry no Rattle config of their own.
-local ENABLED_COLLECTIONS = { 'modernization' }
+-- into projects that carry no Rattle config of their own. Entries
+-- are rule selectors: a builtin collection name, or a qualified
+-- selector (`module:rule-name`) naming one of Diver's own rules.
+local BASELINE_SELECTORS = { 'modernization', 'diver_rules:no-ollama-alias' }
+
+-- The directory holding Diver's own rattle rule modules
+-- (../rules beside this file), named the way the selene adapter
+-- names its sibling config: from the editor's config root.
+local RULES_DIR = fs.joinpath(vim.fn.stdpath('config'), 'lua', 'config', 'lang', 'rattle', 'rules')
+
+-- PYTHONPATH for the rattle process: the rules directory first, any
+-- PYTHONPATH the editor itself carries after it. The core runner
+-- merges `env` over the editor's environment, so naming the variable
+-- here replaces it for the child; prepending by hand keeps a
+-- user-set PYTHONPATH working instead of dropping it.
+local pythonpath = RULES_DIR
+local inherited_pythonpath = vim.env.PYTHONPATH
+if type(inherited_pythonpath) == 'string' and inherited_pythonpath ~= '' then
+	pythonpath = RULES_DIR .. ':' .. inherited_pythonpath
+end
 
 ---@class RattlePosition
 ---@field line integer 1-based line number.
@@ -265,7 +295,7 @@ local function args(context)
 	-- a project that does not gets Diver's baseline collections.
 	if not project_has_rattle_config(context.filename) then
 		argv[#argv + 1] = '--rules'
-		argv[#argv + 1] = table.concat(ENABLED_COLLECTIONS, ',')
+		argv[#argv + 1] = table.concat(BASELINE_SELECTORS, ',')
 	end
 
 	-- Read the buffer from stdin, as this path.
@@ -294,6 +324,11 @@ return ---@type Linter
 	cmd = 'rattle',
 
 	cwd = cwd,
+
+	-- The rules directory rides PYTHONPATH so the baseline's
+	-- qualified selector (and the same selector in a project's own
+	-- config) resolves in the rattle process; see the header.
+	env = { PYTHONPATH = pythonpath },
 
 	-- Rattle exits 0 when clean and 1 when it found violations (or a
 	-- file could not be parsed, which still produces JSON); both are
