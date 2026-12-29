@@ -323,14 +323,114 @@ buf_command('PhpTest', function()
 	})
 end, { desc = 'Run PHPUnit for current file' })
 
-buf_command('Pint', function()
-	if fn.executable('pint') == 1 then
-		vim.cmd('!pint')
-	else
-		notify('pint not found in PATH', vim.log.levels.ERROR)
+---Resolve the Laravel Pint executable for the current buffer's project.
+---
+---Plain-language version: Pint ships with the project, not the system:
+---`composer require laravel/pint --dev` puts it at `vendor/bin/pint`
+---under the project root (found by walking up from the current file to
+---pint.json / composer.json / .git), and that copy always wins. A bare
+---`pint` on PATH is trusted only when its `--version` output proves it
+---is Laravel Pint (`Pint <semver>`, exit 0 -- verified against the
+---official pint.phar v1.33.0): on this machine /usr/bin/pint is an
+---unrelated Go tool (the Prometheus rule linter), and it must never be
+---run as the PHP code-style fixer.
+---@return string? executable resolved Pint executable
+---@return string root project root the run belongs to
+---@return boolean path_rejected a PATH pint exists but is not Laravel Pint
+local function pint_executable()
+	local filename = fn.expand('%:p')
+	local start = filename ~= '' and vim.fs.dirname(filename) or fn.getcwd()
+	local root = vim.fs.root(start, { 'pint.json', 'composer.json', '.git' }) or start
+	local vendor = vim.fs.joinpath(root, 'vendor', 'bin', 'pint')
+	if fn.executable(vendor) == 1 then
+		return vendor, root, false
 	end
+	if fn.executable('pint') == 1 then
+		local candidate = fn.exepath('pint')
+		local out = fn.system({ candidate, '--version' })
+		local first = vim.trim(out or ''):match('^[^\n]*') or ''
+		if
+			vim.v.shell_error == 0
+			and (first:match('^Laravel Pint %d+%.%d+%.%d+') or first:match('^Pint %d+%.%d+%.%d+'))
+		then
+			return candidate, root, false
+		end
+		return nil, root, true
+	end
+	return nil, root, false
+end
+
+---Run Laravel Pint over the current project, at the project root so
+---Pint discovers the project's pint.json there. Fix mode rewrites
+---files to the project's profile (or Pint's built-in Laravel preset
+---when no pint.json exists); the bang form (:Pint!) is check-only
+---(`--test`): nothing is rewritten, and Pint's non-zero exit means
+---code style errors were found.
+---@param test boolean true for check-only mode
+local function run_pint(test)
+	local executable, root, path_rejected = pint_executable()
+	if not executable then
+		if path_rejected then
+			notify('pint in PATH is not Laravel Pint; install laravel/pint in the project to use :Pint', ERROR)
+		else
+			notify('pint not found in PATH', ERROR)
+		end
+		return
+	end
+	local cmd = { executable }
+	if test then
+		cmd[#cmd + 1] = '--test'
+	end
+	notify('pint: ' .. table.concat(cmd, ' '), INFO)
+	jobstart(cmd, {
+		cwd = root,
+		env = { NO_COLOR = '1' },
+		stdout_buffered = true,
+		stderr_buffered = true,
+		on_stdout = function(_, data, _)
+			if data then
+				vim.schedule(function()
+					local out = table.concat(data, '\n')
+					if vim.trim(out) ~= '' then
+						notify(out, INFO)
+					end
+				end)
+			end
+		end,
+		on_stderr = function(_, data, _)
+			if data then
+				vim.schedule(function()
+					local out = table.concat(data, '\n')
+					if vim.trim(out) ~= '' then
+						notify(out, ERROR)
+					end
+				end)
+			end
+		end,
+		on_exit = function(_, code, _)
+			vim.schedule(function()
+				if test then
+					if code == 0 then
+						notify('pint --test: no code style errors found', INFO)
+					else
+						notify(('pint --test: code style errors found (exit %d)'):format(code), ERROR)
+					end
+				else
+					notify(('pint exited with code %d'):format(code), code == 0 and INFO or ERROR)
+					if code == 0 then
+						vim.cmd('checktime')
+					end
+				end
+			end)
+		end,
+	})
+end
+
+buf_command('Pint', function(args)
+	run_pint(args.bang)
 end, {
-	desc = 'Run Laravel Pint formatter',
+	bang = true,
+	desc = 'Run Laravel Pint on the project; :Pint! checks only (--test)',
 })
 
 local REPLACEMENTS = {
