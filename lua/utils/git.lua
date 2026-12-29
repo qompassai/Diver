@@ -51,6 +51,9 @@ end
 ---@param cwd string|nil working directory (default: editor cwd)
 ---@return string[]
 function M.lines(args, cwd)
+    if vim.fn.executable('git') == 0 then
+        return {}
+    end
     local argv = { 'git', '--no-pager', '-C', cwd or vim.fn.getcwd() }
     vim.list_extend(argv, CONFIG_OVERRIDES)
     if DIFF_FAMILY[args[1]] then

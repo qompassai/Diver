@@ -304,13 +304,17 @@ buf_command('PhpStan', function()
 	if fn.executable('phpstan') == 1 then
 		vim.cmd('!phpstan analyse')
 	else
-		vim.echo('phpstan not found in PATH', vim.log.levels.ERROR)
+		notify('phpstan not found in PATH', vim.log.levels.ERROR)
 	end
 end, {
 	desc = 'Run PHPStan analysis',
 })
 
 buf_command('PhpTest', function()
+	if fn.executable('phpunit') == 0 then
+		notify('phpunit not found in PATH', vim.log.levels.ERROR)
+		return
+	end
 	fn.jobstart({
 		'phpunit',
 		fn.expand('%:p'),
@@ -323,7 +327,7 @@ buf_command('Pint', function()
 	if fn.executable('pint') == 1 then
 		vim.cmd('!pint')
 	else
-		vim.echo('pint not found in PATH', vim.log.levels.ERROR)
+		notify('pint not found in PATH', vim.log.levels.ERROR)
 	end
 end, {
 	desc = 'Run Laravel Pint formatter',

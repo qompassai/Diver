@@ -826,11 +826,7 @@ function M.setup(opts)
 	M.config = vim.tbl_deep_extend('force', vim.deepcopy(defaults), opts or {})
 
 	if not has_sqlite3() then
-		notify(
-			'sqlite3 executable was not found on PATH. '
-				.. 'Install it (e.g. `pacman -S sqlite` on Arch) to use :Sqlite* commands.',
-			vim.log.levels.WARN
-		)
+		return M
 	end
 
 	create_autocmds()

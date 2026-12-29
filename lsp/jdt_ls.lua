@@ -20,6 +20,28 @@ return {
 	---@param config vim.lsp.ClientConfig
 	---@return vim.lsp.rpc.Client
 	cmd = function(dispatchers, config)
+		if vim.fn.executable('jdtls') == 0 then
+			-- Inert until jdtls is installed (same guard as verse_ls):
+			-- a client that answers nothing and never errors.
+			local closing = false
+			return {
+				is_closing = function()
+					return closing
+				end,
+				notify = function(_method, _params)
+					return true
+				end,
+				request = function(_method, _params, callback, _notify_reply_callback)
+					if callback then
+						callback(nil, nil)
+					end
+					return true, 0
+				end,
+				terminate = function()
+					closing = true
+				end,
+			}
+		end
 		local workspace_dir = get_jdtls_workspace_dir()
 		local data_dir = workspace_dir
 		if config.root_dir then

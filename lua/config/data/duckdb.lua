@@ -831,11 +831,7 @@ function M.setup(opts)
 	M.config = vim.tbl_deep_extend('force', vim.deepcopy(defaults), opts or {})
 
 	if not has_duckdb() then
-		notify(
-			'duckdb executable was not found on PATH. '
-				.. 'Install it from https://duckdb.org/docs/installation/ to use :Duckdb* commands.',
-			vim.log.levels.WARN
-		)
+		return M
 	end
 
 	create_autocmds()

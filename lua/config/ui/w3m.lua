@@ -243,7 +243,6 @@ end
 function M.setup(opts)
 	M.config = vim.tbl_deep_extend('force', M.config, opts or {})
 	if fn.executable(M.config.command) == 0 then
-		notify('w3m is not installed or not in PATH!', levels.ERROR)
 		return false
 	end
 	M.create_commands()

@@ -1779,7 +1779,7 @@ local M = {
 	},
 	['jsx'] = {
 		formatters = {},
-		linters = { 'biome', 'deno', 'eslint', 'oxlint', 'quick_lint_js' },
+		linters = {},
 		lsp = { 'deno_ls' },
 		dap = {},
 		bsp = false,
@@ -3339,7 +3339,7 @@ local M = {
 	},
 	['tsx'] = {
 		formatters = {},
-		linters = { 'biome', 'deno', 'eslint', 'oxlint', 'quick_lint_js' },
+		linters = {},
 		lsp = { 'deno_ls' },
 		dap = {},
 		bsp = false,

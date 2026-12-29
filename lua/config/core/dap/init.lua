@@ -236,11 +236,22 @@ end
 local function native_backend()
 	local candidate = rawget(vim, 'debug')
 
-	if type(candidate) ~= 'table' then
-		return nil
+	if type(candidate) == 'table' then
+		return candidate
 	end
 
-	return candidate
+	-- Nothing else in the config binds the vendored backend
+	-- (config.core.dap.dap) to the vim.debug slot this wrapper and
+	-- the language modules read, so bind it here on first use.
+	local ok, backend = pcall(require, 'config.core.dap.dap')
+
+	if ok and type(backend) == 'table' then
+		vim.debug = backend
+
+		return backend
+	end
+
+	return nil
 end
 
 ---@return boolean
@@ -2119,6 +2130,10 @@ function M.setup(opts)
 
 	setup_complete = true
 
+	-- Bind the backend before any language module loads: modules may
+	-- capture vim.debug at require time.
+	native_backend()
+
 	create_autocmds()
 	create_commands()
 
@@ -2162,6 +2177,17 @@ setmetatable(M, {
 			rawset(self, key, mod)
 			return mod
 		end
+
+		-- The backend-owned surface (listeners, defaults, adapters,
+		-- configurations, session, ...) lives on the native backend;
+		-- delegate so the vendored session/repl/ui modules, which read
+		-- it off require('config.core.dap'), reach the same tables.
+		local backend = native_backend()
+
+		if backend ~= nil then
+			return backend[key]
+		end
+
 		return nil
 	end,
 })

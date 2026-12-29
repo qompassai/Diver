@@ -847,11 +847,7 @@ function M.setup(opts)
 	M.config = vim.tbl_deep_extend('force', vim.deepcopy(defaults), opts or {})
 
 	if not has_mysql() then
-		notify(
-			'mysql executable was not found on PATH. '
-				.. 'Install it (e.g. `pacman -S mariadb-clients` on Arch) to use :Mysql* commands.',
-			vim.log.levels.WARN
-		)
+		return M
 	end
 
 	create_autocmds()

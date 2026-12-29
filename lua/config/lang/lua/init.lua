@@ -303,7 +303,6 @@ end
 
 local function format_with_stylua(bufnr)
 	if not stylua_available() then
-		notify('stylua not found in PATH', levels.WARN)
 		return false
 	end
 	local filepath = api.nvim_buf_get_name(bufnr)
