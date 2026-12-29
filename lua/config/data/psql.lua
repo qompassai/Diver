@@ -950,11 +950,7 @@ function M.setup(opts)
 	M.config = vim.tbl_deep_extend('force', vim.deepcopy(defaults), opts or {})
 
 	if not has_psql() then
-		notify(
-			'psql executable was not found on PATH. '
-				.. 'Install it (e.g. `pacman -S postgresql` on Arch) to use :Psql* commands.',
-			vim.log.levels.WARN
-		)
+		return M
 	end
 
 	create_autocmds()

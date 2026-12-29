@@ -86,43 +86,6 @@ end
 -- A2A SDK: <LocalLeader>aa* maps (card/send/stream/get/cancel/install)
 -- are wired for this filetype by ai.a2a.sdks.setup().
 
----@return table
-local function base_tools_config(opts) ---@param opts table|nil
-	opts = opts or {}
-	return {
-		settings = {
-			typescript = {
-				inlayHints = {
-					includeInlayParameterNameHints = 'all',
-					includeInlayParameterNameHintsWhenArgumentMatchesName = true,
-					includeInlayFunctionParameterTypeHints = true,
-					includeInlayVariableTypeHints = true,
-					includeInlayPropertyDeclarationTypeHints = true,
-					includeInlayFunctionLikeReturnTypeHints = true,
-					includeInlayEnumMemberValueHints = true,
-				},
-				update_in_insert = opts.update_in_insert ~= false,
-				expose_as_code_action = opts.expose_as_code_action or 'all',
-			},
-			tailwindCSS = {
-				experimental = {
-					classRegex = {
-						'tw`([^`]*)',
-						'tw\\\\.[^`]+`([^`]*)',
-						'tw\\\\(.*?\\\\).*?`([^`]*)',
-						'className="([^"]*)',
-						'class="([^"]*)',
-					},
-				},
-			},
-			code_lens = opts.code_lens or 'all',
-			document_formatting = opts.document_formatting ~= false,
-			complete_function_calls = opts.complete_function_calls ~= false,
-			jsx_close_tag = { enable = opts.jsx_close_tag ~= false },
-		},
-	}
-end
-
 ---Create a buffer-local user command when a JS/TS buffer opens.
 ---Lang commands only exist in buffers of their own language: they never
 ---pollute `:` completion elsewhere.
@@ -130,13 +93,22 @@ end
 ---@param fn function|string command implementation
 ---@param opts? table nvim_create_user_command options
 local function buf_command(name, fn, opts)
+	local patterns = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' }
 	vim.api.nvim_create_autocmd('FileType', {
-		pattern = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
+		pattern = patterns,
 		desc = ('Buffer-local command: %s'):format(name),
 		callback = function(args)
 			vim.api.nvim_buf_create_user_command(args.buf, name, fn, opts or {})
 		end,
 	})
+	-- This module loads lazily on the first JS/TS FileType event, too late
+	-- for that event's own autocmds: install into matching buffers that
+	-- already exist (the loading buffer included).
+	for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+		if vim.tbl_contains(patterns, vim.bo[bufnr].filetype) then
+			vim.api.nvim_buf_create_user_command(bufnr, name, fn, opts or {})
+		end
+	end
 end
 
 ---Publish the current package to the npm registry. Dry-run by default:
@@ -194,6 +166,55 @@ buf_command('VitestFile', function()
 	})
 end, { desc = 'Run Vitest for current file' })
 
+---Type-check the current buffer's project with `tsc --noEmit` and put
+---the findings in the quickfix list. Project root is the nearest
+---tsconfig.json at or above the buffer (the buffer's directory when
+---there is none, in which case tsc checks the file alone).
+local function typecheck()
+	local bufdir = vim.fn.expand('%:p:h')
+	local found = vim.fs.find('tsconfig.json', { path = bufdir, upward = true })[1]
+	local root = found and vim.fs.dirname(found) or bufdir
+	local cmd = { 'tsc', '--noEmit', '--pretty', 'false' }
+	if found then
+		cmd[#cmd + 1] = '-p'
+		cmd[#cmd + 1] = root
+	else
+		cmd[#cmd + 1] = vim.fn.expand('%:p')
+	end
+	vim.notify('typecheck: ' .. table.concat(cmd, ' '), vim.log.levels.INFO)
+	vim.fn.jobstart(cmd, {
+		cwd = root,
+		stdout_buffered = true,
+		on_stdout = function(_, data, _)
+			if not data then
+				return
+			end
+			local items = {}
+			for _, line in ipairs(data) do
+				local file, lnum, col, msg = line:match('^(.+)%((%d+),(%d+)%):%s*(.+)$')
+				if file then
+					items[#items + 1] = {
+						filename = vim.fn.isabsolutepath(file) == 1 and file or (root .. '/' .. file),
+						lnum = tonumber(lnum),
+						col = tonumber(col),
+						text = msg,
+						type = 'E',
+					}
+				end
+			end
+			vim.schedule(function()
+				vim.fn.setqflist({}, 'r', { title = 'tsc --noEmit', items = items })
+				if #items > 0 then
+					vim.cmd('copen')
+				end
+				vim.notify(('typecheck: %d finding(s)'):format(#items), vim.log.levels.INFO)
+			end)
+		end,
+	})
+end
+
+buf_command('TsTypecheck', typecheck, { desc = 'tsc --noEmit for this project, findings to quickfix' })
+
 local REPLACEMENTS = {}
 
 ---@param opts table|nil
@@ -211,17 +232,6 @@ function M.javascript_dap(opts)
 	return { dap = dap.configurations }
 end
 
----@param opts table|nil
----@return table
-function M.javascript_tools(opts)
-	local config = base_tools_config(opts)
-	local ok, ts_tools = pcall(require, 'typescript-tools')
-	if ok then
-		ts_tools.setup(config)
-	end
-	return config
-end
-
 ---Modernize deprecated js syntax in the current buffer.
 function M.modernize()
 	modernize.buffer('js', REPLACEMENTS, 'js')
@@ -232,7 +242,6 @@ end
 function M.setup_javascript(opts)
 	opts = opts or {}
 	return {
-		tools = M.javascript_tools(opts),
 		dap = M.javascript_dap(opts),
 		neotest = M.js_neotest and M.js_neotest(opts) or nil,
 	}
@@ -243,7 +252,6 @@ end
 function M.setup_typescript(opts)
 	opts = opts or {}
 	return {
-		tools = M.typescript_tools(opts),
 		dap = M.typescript_dap(opts),
 		neotest = M.js_neotest and M.js_neotest(opts) or nil,
 	}
@@ -262,17 +270,6 @@ function M.typescript_dap(opts)
 		'typescriptreact',
 	})
 	return { dap = dap.configurations }
-end
-
----@param opts table|nil
----@return table
-function M.typescript_tools(opts)
-	local config = base_tools_config(opts)
-	local ok, ts_tools = pcall(require, 'typescript-tools')
-	if ok then
-		ts_tools.setup(config)
-	end
-	return config
 end
 
 return M

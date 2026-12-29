@@ -60,6 +60,28 @@ end
 return ---@type vim.lsp.Config
 {
 	cmd = function(dispatchers, config)
+		if fn.executable('ngserver') == 0 then
+			-- Inert until ngserver is installed (same guard as verse_ls):
+			-- a client that answers nothing and never errors.
+			local closing = false
+			return {
+				is_closing = function()
+					return closing
+				end,
+				notify = function(_method, _params)
+					return true
+				end,
+				request = function(_method, _params, callback, _notify_reply_callback)
+					if callback then
+						callback(nil, nil)
+					end
+					return true, 0
+				end,
+				terminate = function()
+					closing = true
+				end,
+			}
+		end
 		local root_dir = (config and config.root_dir) or fn.getcwd()
 		local node_paths = collect_node_modules(root_dir)
 		local ts_probe = table.concat(node_paths, ',')

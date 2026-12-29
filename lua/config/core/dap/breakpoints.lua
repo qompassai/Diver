@@ -244,7 +244,7 @@ do
 				local state = bp.state or {}
 				local bp_line = api.nvim_buf_get_lines(bufnr, bp.line - 1, bp.line, false)
 				local text_parts = {
-					table.unpack(bp_line, 1),
+					unpack(bp_line, 1),
 					state.verified == false and (state.message and 'Rejected: ' .. state.message or 'Rejected') or nil,
 					non_empty(bp.logMessage) and 'Log message: ' .. bp.logMessage or nil,
 					non_empty(bp.condition) and 'Condition: ' .. bp.condition or nil,

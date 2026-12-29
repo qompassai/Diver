@@ -232,7 +232,7 @@ local servers = {
 	'tilt_ls', -- TODO(matt): install/validate ---@source https://github.com/tilt-dev/tilt
 	'tofu_ls',
 	'tombi_ls', ---lsp/linter
-	'tsgo_ls',
+	'ts_ls',
 	'tsp_ls',
 	'tsquery_ls',
 	'twiggy_ls',

@@ -1303,26 +1303,7 @@ M.mappings = {
 }
 
 local function check_java_runtime()
-	if resolve_java() == nil then
-		vim.schedule(function()
-			notify(
-				table.concat({
-					'Java runtime was not found.',
-
-					'',
-
-					'Set one of:',
-
-					'  NVIM_JAVA_EXECUTABLE=/path/to/java',
-
-					'  NVIM_JAVA_HOME=/path/to/jdk',
-
-					'  JAVA_HOME=/path/to/jdk',
-				}, '\n'),
-				levels.ERROR
-			)
-		end)
-	end
+	return resolve_java() ~= nil
 end
 
 ---@return table?

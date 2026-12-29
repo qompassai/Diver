@@ -1058,13 +1058,6 @@ M.exceptions = {
 	},
 	{
 		registry = 'lsp',
-		name = 'ts_ls',
-		direction = 'file-not-registered',
-		reason = 'config file present; not enabled in either pre-dedup list; no reason recorded -- TODO validate or retire',
-		since = '2026-12-04',
-	},
-	{
-		registry = 'lsp',
 		name = 'tsc_ls',
 		direction = 'file-not-registered',
 		reason = 'config file present; not enabled in either pre-dedup list; no reason recorded -- TODO validate or retire',
@@ -1175,7 +1168,14 @@ M.exceptions = {
 		reason = 'config file present; not enabled in either pre-dedup list; no reason recorded -- TODO validate or retire',
 		since = '2026-12-04',
 	},
-	{ registry = 'lsp', name = 'vts_ls', direction = 'file-not-registered', reason = 'TODO dx', since = '2026-12-04' },
+	{ registry = 'lsp', name = 'vts_ls', direction = 'file-not-registered', reason = 'NOT ADOPTED (WS1 census gate, 2026-12-28): ts_ls is the single estate TypeScript route; vtsls is not installed, this config is a nonstandard make_config factory, and upstream is single-maintainer with one release in 12 months and author-disclaimed robustness -- config stays on disk, disabled', since = '2026-12-04' },
+	{
+		registry = 'lsp',
+		name = 'tsgo_ls',
+		direction = 'file-not-registered',
+		reason = 'dead enable removed (WS1 census gate, 2026-12-28): the tsgo binary is not installed; TypeScript 7 native (tsgo) evaluation DEFERRED as residual R-TS7 -- config stays on disk, disabled',
+		since = '2026-12-28',
+	},
 	{
 		registry = 'lsp',
 		name = 'y_ls',
@@ -2152,13 +2152,6 @@ M.exceptions = {
 	},
 	{
 		registry = 'rocks',
-		name = 'lua/config/lang/jsx/lint.lua',
-		direction = 'file-not-shipped',
-		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
-		since = '2026-12-18',
-	},
-	{
-		registry = 'rocks',
 		name = 'lua/config/lang/julia/format.lua',
 		direction = 'file-not-shipped',
 		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
@@ -3069,13 +3062,6 @@ M.exceptions = {
 	},
 	{
 		registry = 'rocks',
-		name = 'lua/config/lang/tsx/lint.lua',
-		direction = 'file-not-shipped',
-		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
-		since = '2026-12-18',
-	},
-	{
-		registry = 'rocks',
 		name = 'lua/config/lang/twig/format.lua',
 		direction = 'file-not-shipped',
 		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
@@ -3698,20 +3684,6 @@ M.exceptions = {
 		since = '2026-12-04',
 	},
 	-- treesitter
-	{
-		registry = 'treesitter',
-		name = 'ecma',
-		direction = 'queries-unlisted',
-		reason = 'queries directory present; ecma is not in the config.core.tree parser list (it is the shared query base for the JavaScript/TypeScript family) -- TODO validate whether it should be admitted',
-		since = '2026-12-04',
-	},
-	{
-		registry = 'treesitter',
-		name = 'javascript',
-		direction = 'queries-unlisted',
-		reason = 'queries directory present; the parser is not in the config.core.tree list (tsx and typescript are) -- TODO validate whether javascript should be admitted',
-		since = '2026-12-04',
-	},
 	{
 		registry = 'treesitter',
 		name = 'mojo',
