@@ -515,6 +515,34 @@ local PROFILES = {
 	},
 }
 
+-- Marker-keyed project profiles: a tree that carries the marker
+-- file at its root gets these tasks for the named filetype,
+-- ahead of the filetype's own profile. For trees whose project
+-- form deliberately lacks the filetype profile's root marker
+-- (the WebGPU kit has no package.json, by design).
+---@class ProjectProfile
+---@field filetype string
+---@field markers string[]
+---@field tasks table<string, LanguageTask>
+
+---@type ProjectProfile[]
+local PROJECT_PROFILES = {
+	{
+		filetype = 'javascript',
+		markers = { '.estate-webgpu-kit' },
+		tasks = {
+			c = task('Check WebGPU kit (selfcheck)', {
+				'node',
+				'verify/selfcheck.mjs',
+			}, true),
+			t = task('Test WebGPU kit (browser proof)', {
+				'node',
+				'verify/cdp-proof.mjs',
+			}, true),
+		},
+	},
+}
+
 local generation = 0
 local group = 0
 ---@type table<integer, LanguageJob>
@@ -528,6 +556,20 @@ local pending = {}
 local prefix = ''
 ---@type table<string, LanguageProfile>
 local profiles = {}
+---@param bufnr integer
+---@return LanguageProfile?
+local function profile_for(bufnr)
+	local file = api.nvim_buf_get_name(bufnr)
+	if file ~= '' then
+		for _, candidate in ipairs(PROJECT_PROFILES) do
+			if candidate.filetype == vim.bo[bufnr].filetype and vim.fs.root(file, candidate.markers) then
+				return { markers = candidate.markers, tasks = candidate.tasks }
+			end
+		end
+	end
+	return profiles[vim.bo[bufnr].filetype]
+end
+
 
 ---@param selected LanguageTask
 ---@return boolean
@@ -890,7 +932,7 @@ function M.actions(bufnr)
 	if not usable(bufnr) then
 		return
 	end
-	local profile = profiles[vim.bo[bufnr].filetype]
+	local profile = profile_for(bufnr)
 	local commands = COMMAND_TASKS[vim.bo[bufnr].filetype]
 	if commands then
 		local items = {}
@@ -958,7 +1000,7 @@ function M.attach(bufnr)
 		return
 	end
 	local filetype = vim.bo[bufnr].filetype
-	local profile = profiles[filetype]
+	local profile = profile_for(bufnr)
 	local commands = COMMAND_TASKS[filetype]
 	if not profile and not commands then
 		return
@@ -1045,7 +1087,7 @@ function M.run(key, bufnr)
 	if not usable(bufnr) then
 		return
 	end
-	local profile = profiles[vim.bo[bufnr].filetype]
+	local profile = profile_for(bufnr)
 	local selected = profile and profile.tasks[key]
 	local commands = COMMAND_TASKS[vim.bo[bufnr].filetype]
 	local command = commands and commands[key]
@@ -1080,6 +1122,9 @@ function M.setup(opts)
 	assert(vim.tbl_count(updated) <= 256, 'too many filetype profiles')
 	for _, profile in pairs(updated) do
 		validate_profile(profile)
+	end
+	for _, candidate in ipairs(PROJECT_PROFILES) do
+		validate_profile(candidate)
 	end
 	local next_prefix = configured.prefix or '<LocalLeader>t'
 	assert(type(next_prefix) == 'string' and next_prefix ~= '', 'invalid prefix')
@@ -1125,7 +1170,7 @@ function M.status(bufnr)
 	for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
 		lines[#lines + 1] = 'Attached server: ' .. client.name
 	end
-	local profile = profiles[filetype]
+	local profile = profile_for(bufnr)
 	if profile then
 		for _, key in ipairs(vim.tbl_keys(profile.tasks)) do
 			lines[#lines + 1] = key .. ': ' .. profile.tasks[key].label
