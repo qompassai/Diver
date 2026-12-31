@@ -1,7 +1,7 @@
 -- tests/busted/unit/mcp_skills_spec.lua
--- Busted unit specs for ai.mcp.skills (Tiger Style).
+-- Busted unit specs for ai.recon.skills (Tiger Style).
 -- Validation + adversarial halves. Deterministic, no network.
--- Pins the loader's CURRENT behaviour as read in lua/ai/mcp/skills.lua.
+-- Pins the loader's CURRENT behaviour as read in lua/ai/recon/skills.lua.
 -- The helper vim stub has no vim.fs, so this spec installs a vim.fs.find
 -- stub (real filesystem walk over the spec's own temp trees, honouring
 -- the `limit` option) and otherwise uses real files on disk, because
@@ -29,7 +29,7 @@ local real_find = function(name, opts)
 end
 _G.vim.fs = { find = real_find }
 
-local skills = require('ai.mcp.skills')
+local skills = require('ai.recon.skills')
 
 local counter = 0
 local function tmpdir(tag)
@@ -58,7 +58,7 @@ local function add_skill(root, sub, front_lines, body)
 	write_file(root .. '/' .. sub .. '/SKILL.md', skill_md(front_lines, body))
 end
 
-describe('ai.mcp.skills', function()
+describe('ai.recon.skills', function()
 	describe('validation', function()
 		it('loads a valid skill with all frontmatter fields', function()
 			local dir = tmpdir('full')
