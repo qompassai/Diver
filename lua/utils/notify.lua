@@ -15,7 +15,7 @@
 -- One-shot path -- run argv through the threshold logic directly:
 --   local result, err = require('utils.notify').run({ 'make', 'test' }, { label = 'make test' })
 --
--- Cargo composition (the cargo module is untouched; see lua/dev/cargo/init.lua):
+-- Cargo composition (the cargo module is untouched; see lua/dev/cargo.lua):
 --   local wrap = require('utils.notify').wrap({ label = 'cargo test' })
 --   cargo.run({ subcommand = 'test', on_exit = wrap })
 -- cargo calls on_exit(info) with a JobInfo table carrying exit_code, so

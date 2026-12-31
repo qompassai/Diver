@@ -9,15 +9,18 @@ local insert = table.insert
 local notify = vim.notify
 local WARN = vim.log.levels.WARN
 local wo = vim.wo
-local function run_cmd_capture_output(cmd)
-	local handle = io.popen(cmd .. ' 2>/dev/null')
-	if not handle then
-		return nil, 'failed to spawn: ' .. cmd
+---@param argv string[]
+---@return string[]? lines, string? err
+local function run_cmd_capture_output(argv)
+	-- argv form (was io.popen with a POSIX `2>/dev/null` suffix --
+	-- stderr is simply not captured here, on any platform).
+	local ok, obj = pcall(vim.system, argv, { text = true })
+	if not ok then
+		return nil, 'failed to spawn: ' .. table.concat(argv, ' ')
 	end
-	local out = handle:read('*a') or ''
-	handle:close()
+	local out = obj:wait().stdout or ''
 	local lines = {}
-	for l in out:gmatch('[^]+') do
+	for l in out:gmatch('[^\n]+') do
 		insert(lines, l)
 	end
 	return lines, nil
@@ -55,7 +58,7 @@ local function show_in_scratch(title, lines, ft)
 	vim.cmd('file ' .. title)
 end
 function M.list_interfaces()
-	local lines, err = run_cmd_capture_output('tshark -D')
+	local lines, err = run_cmd_capture_output({ 'tshark', '-D' })
 	if err then
 		notify('[tshark] ' .. err, vim.log.levels.ERROR)
 		return

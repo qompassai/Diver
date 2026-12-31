@@ -6,10 +6,11 @@
 local api = vim.api
 local diagnostic = vim.diagnostic
 local fs = vim.fs
+local platform = require('utils.platform')
 local uv = vim.uv
 
 local TOOLING = {
-	config_path = '/dev/null',
+	config_path = platform.null_device,
 	executable = 'squawk',
 	pg_version = '15.0.0',
 	timeout_ms = 30000,
@@ -168,7 +169,7 @@ local function validate_configuration()
 	assert(#ACTIVE_RULES == 39)
 	assert(#INCLUDED_RULES == 1)
 	assert(#EXCLUDED_RULES == 0)
-	assert(TOOLING.config_path == '/dev/null')
+	assert(TOOLING.config_path == platform.null_device)
 	assert(TOOLING.pg_version:match('^%d+%.%d+%.%d+$') ~= nil)
 	assert(TOOLING.timeout_ms >= 1000)
 	assert(TOOLING.timeout_ms <= 300000)

@@ -4,6 +4,7 @@
 ---@module 'config.lang.php.linters.psalm'
 ---@source https://github.com/vimeo/psalm/releases/tag/6.17.1
 local fs = vim.fs
+local platform = require('utils.platform')
 local uv = vim.uv
 local CACHE = fs.joinpath(vim.fn.stdpath('cache'), 'psalm')
 -- Complete Psalm 6.17.1 analysis CLI inventory:
@@ -67,7 +68,7 @@ local CACHE = fs.joinpath(vim.fn.stdpath('cache'), 'psalm')
 --   --find-unused-psalm-suppress: Disabled
 --   --error-level: No CLI override; ATTRIBUTES.errorLevel = 1
 local TOOLING = {
-	php = '/usr/bin/php',
+	php = platform.bin('php') or '/usr/bin/php',
 	executable = 'vendor/bin/psalm',
 	memory_limit = '512M',
 	timeout = 120000,

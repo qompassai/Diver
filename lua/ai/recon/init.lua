@@ -22,8 +22,8 @@ local did_setup = false
 function M.setup(opts)
 	opts = opts or {}
 	require('ai.recon.gate').setup({ auto_authorize = opts.auto_authorize })
-	require('ai.mcp.skills').setup({ skills_dir = opts.skills_dir })
-	local loaded, errors = require('ai.mcp.skills').scan()
+	require('ai.recon.skills').setup({ skills_dir = opts.skills_dir })
+	local loaded, errors = require('ai.recon.skills').scan()
 	for _, err in ipairs(errors) do
 		vim.notify('[recon] skill load warning: ' .. err, vim.log.levels.WARN)
 	end

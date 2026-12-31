@@ -82,7 +82,14 @@ for _, lib in ipairs({ 'string', 'table', 'math', 'io', 'os', 'debug', 'package'
     end
 end
 
-os.execute(string.format("mkdir -p '%s'", out_dir))
+-- mkdir in the host shell's own dialect: this script runs by path
+-- under a bare Lua interpreter, so no vim.* or utils.platform here;
+-- package.config's first character is the path separator.
+if package.config:sub(1, 1) == '\\' then
+	os.execute(string.format('mkdir "%s"', out_dir))
+else
+	os.execute(string.format("mkdir -p '%s'", out_dir))
+end
 local path = string.format('%s/%s.json', out_dir, version)
 
 -- Minimal JSON encoder (no external deps).

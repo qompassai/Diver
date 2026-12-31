@@ -77,7 +77,6 @@ M.module_sources = {
 	['awkfmt'] = 'config.lang.awk.formatters.awkfmt',
 	['bean_format'] = 'config.lang.beancount.formatters.bean_format',
 	--[[
-  ['bibclean'] = 'formatters.bibclean',
   --]]
 	['bibtex_tidy'] = 'config.lang.bib.formatters.bibtex_tidy',
 	['bicep_format'] = 'config.lang.bicep.formatters.bicep_format',
@@ -97,6 +96,7 @@ M.module_sources = {
 	['csharpier'] = 'config.lang.csharp.formatters.csharpier',
 	['css-beautify'] = 'config.lang.css.formatters.css-beautify',
 	['cue_fmt'] = 'config.lang.cue.formatters.cue_fmt',
+	['d2'] = 'config.lang.d2.formatters.d2',
 	['dart_format'] = 'config.lang.dart.formatters.dart_format',
 	['deno_fmt'] = 'config.lang.js.formatters.deno_fmt',
 	['dfmt'] = 'config.lang.d.formatters.dfmt',

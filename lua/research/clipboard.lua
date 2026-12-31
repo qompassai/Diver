@@ -15,7 +15,24 @@ function M.setup(debug)
 		log('Unsupported platform (not unix)', vim.log.levels.WARN)
 		return
 	end
-	if vim.fn.executable('wl-copy') == 1 and vim.fn.executable('wl-paste') == 1 then
+	-- WSL2 (B17): no Wayland/X11 clipboard in a stock install, but
+	-- Windows interop is right there -- clip.exe copies, PowerShell
+	-- pastes (the Neovim-docs WslClipboard shape).
+	if require('utils.platform').is_wsl and vim.fn.executable('clip.exe') == 1 then
+		vim.g.clipboard = {
+			name = 'WslClipboard',
+			copy = {
+				['+'] = 'clip.exe',
+				['*'] = 'clip.exe',
+			},
+			paste = {
+				['+'] = 'powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+				['*'] = 'powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+			},
+			cache_enabled = 0,
+		}
+		log('using WSL clipboard (clip.exe)')
+	elseif vim.fn.executable('wl-copy') == 1 and vim.fn.executable('wl-paste') == 1 then
 		vim.g.clipboard = {
 			name = 'wl-clipboard',
 			copy = {

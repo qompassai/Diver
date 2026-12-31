@@ -18,12 +18,13 @@ local get = vim.diagnostic.get
 local group = augroup('Kotlin', {
 	clear = true,
 })
-local header = require('research.docs')
+local header = require('dev.docs.header')
 local INFO = vim.log.levels.INFO
 local jobstart = vim.fn.jobstart
 local lsp = vim.lsp
 local modernize = require('config.lang.modernize')
 local notify = vim.notify
+local platform = require('utils.platform')
 local schedule = vim.schedule
 
 ---Create a buffer-local user command when a kotlin buffer opens.
@@ -257,6 +258,30 @@ end, {
 	range = true,
 })
 
+---Compile `source` to `jar` with kotlinc, then run the jar -- two
+---chained jobs, never one argv carrying '&&': jobstart list form
+---execs argv[1] directly, no shell ever runs, so a shell operator
+---inside the list is a literal argument and the second command
+---silently never executes (the pre-cure bug, on every platform).
+---@param source string
+---@param jar string
+local function compile_then_run(source, jar)
+	jobstart({
+		'kotlinc',
+		source,
+		'-include-runtime',
+		'-d',
+		jar,
+	}, {
+		detach = true,
+		on_exit = function(_, code)
+			if code == 0 then
+				jobstart({ 'kotlin', jar }, { detach = true })
+			end
+		end,
+	})
+end
+
 usercmd('KotlinRun', function()
 	local gradle_file = findfile('build.gradle.kts', '.;')
 	if gradle_file ~= '' then
@@ -265,16 +290,7 @@ usercmd('KotlinRun', function()
 			'run',
 		}, { detach = true })
 	else
-		jobstart({
-			'kotlinc',
-			fn.expand('%:p'),
-			'-include-runtime',
-			'-d',
-			'/tmp/kotlin-run.jar',
-			'&&',
-			'kotlin',
-			'/tmp/kotlin-run.jar',
-		}, { detach = true })
+		compile_then_run(fn.expand('%:p'), platform.tmp_path('kotlin-run.jar'))
 	end
 end, {})
 
@@ -290,18 +306,7 @@ usercmd('KotlinTest', function()
 			detach = true,
 		})
 	else
-		jobstart({
-			'kotlinc',
-			fn.expand('%:p'),
-			'-include-runtime',
-			'-d',
-			'/tmp/kotlin-test.jar',
-			'&&',
-			'kotlin',
-			'/tmp/kotlin-test.jar',
-		}, {
-			detach = true,
-		})
+		compile_then_run(fn.expand('%:p'), platform.tmp_path('kotlin-test.jar'))
 	end
 end, {})
 

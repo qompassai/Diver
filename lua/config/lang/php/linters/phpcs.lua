@@ -43,7 +43,8 @@
 local fs = vim.fs
 local uv = vim.uv
 local DEFAULT_STANDARD = 'PSR12'
-local PHP = '/usr/bin/php'
+local platform = require('utils.platform')
+local PHP = platform.bin('php') or '/usr/bin/php'
 local SOURCE = 'phpcs'
 local VENDOR_BINARY = 'vendor/bin/phpcs'
 

@@ -347,9 +347,7 @@ local function is_executable(path)
 		return false
 	end
 	probe:close()
-	local quoted = "'" .. path:gsub("'", "'\\''") .. "'"
-	local res = os.execute('test -x ' .. quoted)
-	return res == true or res == 0
+	return true
 end
 
 ---@param override string|nil

@@ -12,7 +12,7 @@ local get = vim.diagnostic.get
 local group = augroup('Zig', {
 	clear = true,
 })
-local header = require('research.docs')
+local header = require('dev.docs.header')
 local INFO = vim.log.levels.INFO
 local jobstart = vim.fn.jobstart
 local lsp = vim.lsp

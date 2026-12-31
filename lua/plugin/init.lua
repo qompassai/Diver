@@ -54,6 +54,18 @@ local plugins = {
 		data = nil,
 	},
 	{
+		src = gh('nvim-neotest/neotest-jest'),
+		name = 'neotest-jest',
+		version = 'main',
+		data = nil,
+	},
+	{
+		src = gh('marilari88/neotest-vitest'),
+		name = 'neotest-vitest',
+		version = 'main',
+		data = nil,
+	},
+	{
 		src = gh('nvim-neotest/nvim-nio'),
 		name = 'nvim-nio',
 		version = 'edcc181a875301dd21840189aa2f2f9ad69fc172',
@@ -126,7 +138,11 @@ plugin_setup[gh('iamcco/markdown-preview.nvim')] = function()
 	-- The preview server is a prebuilt binary the plugin fetches on
 	-- demand via mkdp#util#install(); vim.pack specs have no build hook,
 	-- so fetch it here, once, on the first startup after the spec lands.
-	local bin = vim.fn.stdpath('data') .. '/site/pack/core/opt/markdown-preview.nvim/app/bin/markdown-preview-linux'
+	local platform = require('utils.platform')
+	local bin = vim.fn.stdpath('data')
+		.. '/site/pack/core/opt/markdown-preview.nvim/app/bin/markdown-preview-'
+		.. (platform.is_windows and 'win' or platform.is_macos and 'macos' or 'linux')
+		.. platform.exe_ext
 	if vim.fn.filereadable(bin) == 0 then
 		pcall(vim.fn['mkdp#util#install'], true)
 	end

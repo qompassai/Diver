@@ -13,6 +13,8 @@
 --- their hashes re-computed in this environment (marked "verified").
 --- Everything else is recorded from the upstream index, not downloaded here.
 
+local platform = require('utils.platform')
+
 local M = {}
 
 ---@class AndroidToolArchive
@@ -225,18 +227,14 @@ end
 function M.find_sdkmanager(sdk_root)
 	assert(type(sdk_root) == 'string', 'sdk_root must be a string')
 
-	local candidates = {
-		sdk_root .. '/cmdline-tools/latest/bin/sdkmanager',
-		sdk_root .. '/tools/bin/sdkmanager',
-	}
-
-	for i = 1, #candidates do
-		if vim.fn.executable(candidates[i]) == 1 then
-			return candidates[i]
-		end
-	end
-
-	return nil
+	-- On Windows the SDK tools are sdkmanager.bat; find() returns
+	-- whichever candidate actually exists on this platform.
+	return platform.find({
+		platform.join(sdk_root, 'cmdline-tools', 'latest', 'bin', 'sdkmanager.bat'),
+		platform.join(sdk_root, 'cmdline-tools', 'latest', 'bin', 'sdkmanager'),
+		platform.join(sdk_root, 'tools', 'bin', 'sdkmanager.bat'),
+		platform.join(sdk_root, 'tools', 'bin', 'sdkmanager'),
+	})
 end
 
 ---List installed SDK packages from an sdkmanager binary, bounded output.

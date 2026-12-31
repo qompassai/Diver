@@ -202,17 +202,17 @@ function M.setup()
 			rhs = core.command('NativeFzfProjects'),
 		},
 		{
-			lhs = '<Leader>tt',
+			lhs = '<Leader>zt',
 			desc = 'Run test',
 			rhs = core.command('DiverTest'),
 		},
 		{
-			lhs = '<Leader>tT',
+			lhs = '<Leader>zT',
 			desc = 'Run all tests',
 			rhs = core.command('DiverTestAll'),
 		},
 		{
-			lhs = '<Leader>tn',
+			lhs = '<Leader>zn',
 			desc = 'Neotest',
 			rhs = core.command('Neotest'),
 		},

@@ -202,12 +202,23 @@ local function open_float(config, id)
 	if not config.file then
 		if not buf_ready then
 			local job_id = vim.fn.jobstart(cmd, { cwd = cwd, term = true })
-			if job_id == 0 then
-				vim.notify('config.ui.float: invalid arguments for terminal command', vim.log.levels.ERROR)
-				return nil, 'invalid terminal command arguments'
-			elseif job_id == -1 then
-				vim.notify('config.ui.float: terminal command not executable', vim.log.levels.ERROR)
-				return nil, 'terminal command not executable'
+			if job_id == 0 or job_id == -1 then
+				-- Launch failure: the window above was created before
+				-- jobstart ran, so close it and delete the fresh buffer
+				-- (dev.apps' delete-on-launch-failure rule) -- no empty
+				-- terminal float survives a failed launch (F-6).
+				local failure = job_id == 0 and 'invalid terminal command arguments'
+					or 'terminal command not executable'
+				if valid_win(term.win) then
+					vim.api.nvim_win_close(term.win, true)
+					term.win = nil
+				end
+				if valid_buf(term.buf) then
+					vim.api.nvim_buf_delete(term.buf, { force = true })
+					term.buf = nil
+				end
+				vim.notify('config.ui.float: ' .. failure, vim.log.levels.ERROR)
+				return nil, failure
 			end
 		end
 		if not eval_opts(config.focus) and valid_win(prev_win) then

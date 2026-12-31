@@ -69,7 +69,7 @@ if real_vim ~= nil then
 	setmetatable(_G.vim, { __index = real_vim })
 end
 
-local docs = require('research.docs')
+local docs = require('dev.docs.header')
 assert(type(docs.make_header) == 'function', 'research.docs.make_header must exist')
 
 local passed = 0

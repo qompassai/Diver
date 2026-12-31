@@ -30,7 +30,9 @@ end
 ---@param query string
 ---@return table? result, string? err
 function M.query(lang, version, query)
-	local args = { cli_path(), lang }
+	-- script_argv: the bundled CLI is an extension-less shebang
+	-- script; on Windows it needs the cmd.exe /c wrap to run at all.
+	local args = require('utils.platform').script_argv(cli_path(), { lang }) or { cli_path(), lang }
 	if version ~= nil and version ~= '' then
 		args[#args + 1] = version
 	end

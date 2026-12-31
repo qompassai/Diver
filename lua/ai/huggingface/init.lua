@@ -35,6 +35,7 @@ local M = {}
 local api = vim.api
 
 local hfapi = require('ai.huggingface.api')
+local platform = require('utils.platform')
 local rce = require('security.rce')
 
 local setup_done = false
@@ -610,7 +611,7 @@ function M.checks()
 			or 'not set (informational only; public search works without it)',
 	}
 	local probe, probe_err = rce.safe_exec(
-		{ 'curl', '-sS', '-o', '/dev/null', '--max-time', '8', M.config.api_base .. '/api/models?limit=1' },
+		{ 'curl', '-sS', '-o', platform.null_device, '--max-time', '8', M.config.api_base .. '/api/models?limit=1' },
 		{ timeout_ms = 15000 }
 	)
 	local reachable = probe_err == nil and probe ~= nil and probe.code == 0

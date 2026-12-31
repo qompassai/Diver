@@ -7,6 +7,7 @@
 
 local diagnostic = vim.diagnostic
 local fs = vim.fs
+local platform = require('utils.platform')
 
 local MAX_DIAGNOSTICS = 256
 local MAX_MESSAGE_BYTES = 2048
@@ -146,7 +147,7 @@ local function args(context)
 	local result = {
 		'-c',
 		'-o',
-		'/dev/null',
+		platform.null_device,
 	}
 
 	local filename = string_value(context.filename)

@@ -12,6 +12,7 @@
 -- #################################################################
 ---@source https://www.gnu.org/software/gawk/manual/html_node/Options.html
 
+local platform = require('utils.platform')
 local SOURCE = 'gawk'
 local severity = vim.diagnostic.severity
 local MAX_DIAGNOSTICS = 256
@@ -25,14 +26,16 @@ local function arguments(_context)
 	return {
 		'-i',
 		'LC_ALL=C',
-		'PATH=/usr/bin:/bin',
+		-- Termux has no /usr/bin: keep its own PATH there instead of
+		-- erasing $PREFIX/bin from the tool's environment.
+		platform.is_termux and ('PATH=' .. (vim.env.PATH or '')) or 'PATH=/usr/bin:/bin',
 		'AWKPATH=.',
 		'AWKLIBPATH=/nonexistent',
-		'/usr/bin/gawk',
+		platform.bin('gawk') or '/usr/bin/gawk',
 		'--lint', -- All compile-time lint warnings, including GNU extensions.
 		'--sandbox', -- Prohibit dynamic extensions if a loading path is reached.
 		'--no-optimize', -- Preserve checks that optimization could eliminate.
-		'--pretty-print=/dev/null', -- Compile only; discard formatted output.
+		'--pretty-print=' .. platform.null_device, -- Compile only; discard formatted output.
 		'--file=-', -- Program text is the unsaved current buffer, not input data.
 		'--', -- No runtime data files or variable assignments.
 	}
@@ -154,7 +157,7 @@ return {
 	append_fname = false,
 	args = arguments,
 	automatic = true,
-	cmd = '/usr/bin/env',
+	cmd = platform.bin('env') or '/usr/bin/env',
 	cwd = cwd,
 	ignore_exitcode = true,
 	parser = parse,

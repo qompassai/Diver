@@ -22,8 +22,6 @@
 ---@field frame_count                                      integer
 ---@field write_frame                                      fun(self: media.Encoder, rgb_data: any): boolean
 ---@field close                                            fun(self: media.Encoder)
----@class                    media.EncoderModule
----@field create fun(width: integer, height: integer, fps: integer, output: string ): media.Encoder|nil
 ---@class media.encoder.Raw                                :                 media.Encoder
 ---@field file                                             integer?
 ---@class media.FontModule
@@ -80,7 +78,6 @@
 ---@field writer                                           userdata
 ---@type media.Options
 ---@return string?                                         output
----@class media.encoder.FFmpeg                             :              media.Encoder
 ---@class uv
 ---@field spawn fun(
 ---  path: string,

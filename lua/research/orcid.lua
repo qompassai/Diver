@@ -546,12 +546,12 @@ end
 ---@return string|nil secret Trimmed secret, or nil if unavailable.
 local function get_research_secret(field)
 	assert(type(field) == 'string', 'field must be a string')
-	if vim.fn.executable(vim.fn.expand('~/.local/bin/research-secret')) ~= 1 then
+	if vim.fn.executable(require('utils.platform').home_join('.local', 'bin', 'research-secret')) ~= 1 then
 		return nil
 	end
 	local ok, result = pcall(
 		vim.system,
-		{ vim.fn.expand('~/.local/bin/research-secret'), field },
+		{ require('utils.platform').home_join('.local', 'bin', 'research-secret'), field },
 		{ text = true, timeout = 5000 }
 	)
 	if not ok then

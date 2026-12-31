@@ -9,7 +9,7 @@
 -- --------------------------------------------------
 local mpack = vim.mpack
 local uv = vim.uv
-local ProcStream = {} ---@class media.rpc.ProcStream : media.rpc.Stream
+local ProcStream = {}
 ProcStream.__index = ProcStream
 function ProcStream:close(signal, noblock)
 	if self._closed then
@@ -115,7 +115,7 @@ function ProcStream:write(data)
 	self._child_stdin:write(data)
 end
 
-local Response = {} ---@class media.rpc.Response
+local Response = {}
 Response.__index = Response
 function Response.new(rpc_stream, request_id)
 	return setmetatable({
@@ -135,7 +135,7 @@ function Response:send(value, is_error)
 	self._rpc_stream._stream:write(data)
 end
 
-local RpcStream = {} ---@class media.rpc.RpcStream
+local RpcStream = {}
 RpcStream.__index = RpcStream
 function RpcStream:close(signal, noblock)
 	self._stream:close(signal, noblock)
@@ -206,7 +206,7 @@ function RpcStream:write(method, args, response_cb)
 	self._stream:write(data)
 end
 
-local Session = {} ---@class media.rpc.Session
+local Session = {}
 Session.__index = Session
 
 if package.loaded['jit'] then
@@ -410,7 +410,7 @@ function Session.stop(_)
 	uv.stop()
 end
 
-local SocketStream = {} ---@class media.rpc.SocketStream : media.rpc.Stream
+local SocketStream = {}
 SocketStream.__index = SocketStream
 function SocketStream:close()
 	uv.close(self._socket)
@@ -470,7 +470,7 @@ function SocketStream:write(data)
 	end)
 end
 
-local StdioStream = {} ---@class media.rpc.StdioStream : media.rpc.Stream
+local StdioStream = {}
 StdioStream.__index = StdioStream
 function StdioStream:close()
 	self._in:close()
@@ -503,7 +503,7 @@ function StdioStream:write(data)
 	self._out:write(data)
 end
 
-local Client = {} ---@class media.rpc.Client
+local Client = {}
 Client.__index = Client
 local function create_callindex(call_func)
 	return setmetatable({}, {

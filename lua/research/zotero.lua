@@ -1551,7 +1551,7 @@ function M.init()
 		elseif is_directory(expand_tilde('~/Library/Caches')) then
 			config.tmpdir = expand_tilde('~/Library/Caches/zotcite')
 		else
-			config.tmpdir = '/tmp/.zotcite'
+			config.tmpdir = require('utils.platform').tmp_path('.zotcite')
 		end
 	end
 

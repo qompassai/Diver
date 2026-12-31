@@ -177,7 +177,7 @@ function M.list_avds()
 		end
 	end
 
-	local avdmanager = sdk .. '/cmdline-tools/latest/bin/avdmanager'
+	local avdmanager = sdk .. '/cmdline-tools/latest/bin/avdmanager' .. (util.is_windows() and '.bat' or '')
 	if vim.fn.executable(avdmanager) == 1 then
 		local ok, obj = pcall(vim.system, { avdmanager, 'list', 'avd' }, { text = true })
 		if ok then

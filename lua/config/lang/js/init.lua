@@ -155,6 +155,49 @@ buf_command('JsPublish', function(args)
 	publish_package(args.bang)
 end, { bang = true, desc = 'npm publish --dry-run; :JsPublish! publishes to the npm registry' })
 
+---Scan the current project's npm dependencies for known
+---vulnerabilities with OSV-Scanner (the local/free route of record:
+---the OSV database via the installed `osv-scanner` binary, no hosted
+---service, no account). Silent absence, per the config's standing
+---discipline: no osv-scanner on PATH, or no package-lock.json at or
+---above the buffer, and the command does nothing at all. Findings
+---are reported as a count plus the scanner's own table output; the
+---scanner exits 1 when vulnerabilities are found, which is a
+---finding, not a failure of the command.
+local function osv_scan()
+	if vim.fn.executable('osv-scanner') == 0 then
+		return
+	end
+	local bufdir = vim.fn.expand('%:p:h')
+	local found = vim.fs.find('package-lock.json', { path = bufdir, upward = true })[1]
+	if not found then
+		return
+	end
+	local cmd = { 'osv-scanner', 'scan', 'source', '--lockfile', found }
+	vim.notify('osv-scan: ' .. table.concat(cmd, ' '), vim.log.levels.INFO)
+	vim.fn.jobstart(cmd, {
+		cwd = vim.fs.dirname(found),
+		stdout_buffered = true,
+		on_stdout = function(_, data, _)
+			if data then
+				vim.schedule(function()
+					vim.notify(table.concat(data, '\n'), vim.log.levels.INFO)
+				end)
+			end
+		end,
+		on_exit = function(_, code, _)
+			vim.schedule(function()
+				vim.notify(
+					('osv-scan exited with code %d (1 = vulnerabilities found)'):format(code),
+					code == 0 and vim.log.levels.INFO or vim.log.levels.WARN
+				)
+			end)
+		end,
+	})
+end
+
+buf_command('NpmOsvScan', osv_scan, { desc = 'OSV-Scanner scan of the project package-lock.json' })
+
 buf_command('VitestFile', function()
 	local file = vim.fn.expand('%:p')
 	vim.fn.jobstart({
@@ -235,6 +278,33 @@ end
 ---Modernize deprecated js syntax in the current buffer.
 function M.modernize()
 	modernize.buffer('js', REPLACEMENTS, 'js')
+end
+
+---Neotest adapters for this family: Jest and Vitest, the runners
+---this config already drives from the terminal (the Jest/Vitest DAP
+---shapes above and :VitestFile). An adapter whose plugin is not
+---installed is skipped silently — the returned list holds only the
+---adapters that loaded, and the result is nil when none did, which
+---is what setup_javascript/setup_typescript already expect.
+---Playwright has no adapter here: the tree carries no Playwright
+---adapter idiom (the name appears only as a UI icon), so it is not
+---wired — see the Batch R record.
+---@param _opts table|nil unused option overrides
+---@return table|nil adapters loaded neotest adapter objects, or nil
+function M.js_neotest(_opts)
+	local adapters = {}
+	local jest_ok, jest = pcall(require, 'neotest-jest')
+	if jest_ok then
+		adapters[#adapters + 1] = jest({})
+	end
+	local vitest_ok, vitest = pcall(require, 'neotest-vitest')
+	if vitest_ok then
+		adapters[#adapters + 1] = vitest({})
+	end
+	if #adapters == 0 then
+		return nil
+	end
+	return adapters
 end
 
 ---@param opts table|nil

@@ -239,7 +239,6 @@ M.load_errors = {} ---@type table<string, string>
 ---@type table<string, string>
 M.unregistered_adapters = {
 	['linters.code_analyzer'] = 'factory module (M.new), not a Linter definition; nothing instantiates it',
-	['linters.latex'] = 'disabled SCIP indexer definition, not a Linter',
 }
 ---@param name string
 ---@param module_name string

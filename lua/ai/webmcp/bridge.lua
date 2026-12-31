@@ -165,7 +165,7 @@ endpoints['recon.skill'] = {
 			respond(false, 'params.target must be a non-empty string')
 			return
 		end
-		local ok, skills = pcall(require, 'ai.mcp.skills')
+		local ok, skills = pcall(require, 'ai.recon.skills')
 		if not ok then
 			respond(false, 'skills loader unavailable')
 			return
@@ -215,7 +215,7 @@ endpoints['recon.skill.describe'] = {
 			respond(false, 'params.name must be a non-empty string')
 			return
 		end
-		local ok, skills = pcall(require, 'ai.mcp.skills')
+		local ok, skills = pcall(require, 'ai.recon.skills')
 		if not ok then
 			respond(false, 'skills loader unavailable')
 			return
@@ -249,7 +249,7 @@ endpoints['recon.skill.describe'] = {
 endpoints['recon.skills'] = {
 	desc = 'List loaded recon skills with safety annotations.',
 	handler = function(_, respond)
-		local ok, skills = pcall(require, 'ai.mcp.skills')
+		local ok, skills = pcall(require, 'ai.recon.skills')
 		if not ok then
 			respond(false, 'skills loader unavailable')
 			return

@@ -24,18 +24,36 @@ local function create_scratch(title, lines, ft)
 	vim.wo[win].relativenumber = false
 	vim.cmd('file ' .. title)
 end
-local function run_cmd(cmd)
-	local handle = io.popen(cmd .. ' 2>/dev/null')
-	if not handle then
-		return nil, 'failed to spawn: ' .. cmd
+---Run an argv and return its stdout lines. Replaces the old
+---io.popen shell-string form (pipes, grep/head, 2>/dev/null -- none
+---of which survive PowerShell): filtering and truncation now
+---happen here, in Lua.
+---@param argv string[]
+---@param opts { contains: string?, limit: integer? }?
+---@return string[]? lines, string? err
+local function run_cmd(argv, opts)
+	opts = opts or {}
+	local ok, obj = pcall(vim.system, argv, { text = true })
+	if not ok then
+		return nil, 'failed to spawn: ' .. table.concat(argv, ' ')
 	end
-	local out = handle:read('*a') or ''
-	handle:close()
+	local done = obj:wait()
+	local out = done.stdout or ''
 	local lines = {}
 	for line in out:gmatch('[^\n]+') do
-		table.insert(lines, line)
+		if opts.contains == nil or line:lower():find(opts.contains:lower(), 1, true) ~= nil then
+			table.insert(lines, line)
+			if opts.limit ~= nil and #lines >= opts.limit then
+				break
+			end
+		end
 	end
 	return lines, nil
+end
+
+---@return string[]? lines, string? err
+local function layer_lines()
+	return run_cmd({ 'vulkaninfo' }, { contains = 'VK_LAYER_' })
 end
 local function parse_layers(lines)
 	local layers = {}
@@ -52,7 +70,7 @@ local function parse_layers(lines)
 	return list
 end
 function M.show_layers()
-	local lines, err = run_cmd([[vulkaninfo 2>/dev/null | grep -i 'VK_LAYER_']])
+	local lines, err = layer_lines()
 	if err then
 		vim.notify('[vulkan-layers] ' .. err .. ' (is vulkaninfo installed?)', ERROR)
 		return
@@ -80,7 +98,7 @@ function M.show_layers()
 end
 
 function M.status()
-	local lines, err = run_cmd([[vulkaninfo 2>/dev/null | grep -i 'VK_LAYER_']])
+	local lines, err = layer_lines()
 	if err then
 		vim.notify('[vulkan-layers] ' .. err, ERROR)
 		return
@@ -142,7 +160,7 @@ local function parse_layers_from_vulkaninfo(lines) ---@param lines table|nil
 	return list
 end
 function M.vulkan_layers_list()
-	local lines, err = run_cmd("vulkaninfo 2>/dev/null | grep -i 'VK_LAYER_'")
+	local lines, err = layer_lines()
 	if err then
 		vim.notify('[vk-gpu] ' .. err .. ' (is vulkaninfo installed?)', ERROR)
 		return
@@ -162,7 +180,7 @@ function M.vulkan_layers_list()
 end
 
 function M.vulkan_validation_status()
-	local lines, err = run_cmd("vulkaninfo 2>/dev/null | grep -i 'VK_LAYER_'")
+	local lines, err = layer_lines()
 	if err or not lines then -- Add nil check for lines
 		vim.notify('[vk-gpu] ' .. (err or 'no output'), vim.log.levels.ERROR)
 		return
@@ -194,8 +212,7 @@ end
 
 local function nvidia_smi_query(fields)
 	local field_str = table.concat(fields, ',')
-	local cmd = string.format('nvidia-smi --query-gpu=%s --format=csv,noheader,nounits', field_str)
-	local lines, err = run_cmd(cmd)
+	local lines, err = run_cmd({ 'nvidia-smi', '--query-gpu=' .. field_str, '--format=csv,noheader,nounits' })
 	return lines, err
 end
 function M.nvidia_summary()
@@ -263,7 +280,7 @@ function M.nvidia_watch(interval)
 end
 
 function M.dashboard()
-	local vk_lines, vk_err = run_cmd('vulkaninfo --summary 2>/dev/null | head -n 20')
+	local vk_lines, vk_err = run_cmd({ 'vulkaninfo', '--summary' }, { limit = 20 })
 	local smi_lines, smi_err = nvidia_smi_query({ 'index', 'name', 'driver_version' })
 	local out = {}
 	insert(out, '# Vulkan + NVIDIA status')

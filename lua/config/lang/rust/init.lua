@@ -17,7 +17,7 @@ local get = vim.diagnostic.get
 local group = api.nvim_create_augroup('Rust', {
 	clear = true,
 })
-local header = require('research.docs')
+local header = require('dev.docs.header')
 local INFO = vim.log.levels.INFO
 local jobstart = vim.fn.jobstart
 local modernize = require('config.lang.modernize')

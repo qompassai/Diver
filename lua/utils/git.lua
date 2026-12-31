@@ -1,6 +1,8 @@
 -- /qompassai/Diver/lua/utils/git.lua
 -- Qompass AI Diver Hardened Git Queries
 ---@module 'utils.git'
+local platform = require('utils.platform')
+
 local M = {}
 
 -- Repo-config hardening (CVE-2026-129128 shape): command-line -c values
@@ -16,7 +18,7 @@ local CONFIG_OVERRIDES = {
     '-c',
     'diff.external=',
     '-c',
-    'core.hooksPath=/dev/null',
+    'core.hooksPath=' .. platform.null_device,
 }
 
 local DIFF_FAMILY = {

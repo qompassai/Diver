@@ -9,11 +9,12 @@ local formatters = require('formatters')
 local group = api.nvim_create_augroup('PHP', {
 	clear = true,
 })
-local header = require('research.docs')
+local header = require('dev.docs.header')
 local INFO = vim.log.levels.INFO
 local jobstart = vim.fn.jobstart
 local modernize = require('config.lang.modernize')
 local notify = vim.notify
+local platform = require('utils.platform')
 
 ---Publish the current package with Composer. Packagist has no upload
 ---endpoint: packages are read from VCS tags. The check step runs
@@ -342,8 +343,11 @@ local function pint_executable()
 	local start = filename ~= '' and vim.fs.dirname(filename) or fn.getcwd()
 	local root = vim.fs.root(start, { 'pint.json', 'composer.json', '.git' }) or start
 	local vendor = vim.fs.joinpath(root, 'vendor', 'bin', 'pint')
-	if fn.executable(vendor) == 1 then
-		return vendor, root, false
+	-- On Windows the composer shim is pint.bat; the bare path never
+	-- matches there. find() returns whichever form exists.
+	local vendor_found = platform.find({ vendor .. '.bat', vendor })
+	if vendor_found ~= nil then
+		return vendor_found, root, false
 	end
 	if fn.executable('pint') == 1 then
 		local candidate = fn.exepath('pint')
@@ -377,10 +381,7 @@ local function run_pint(test)
 		end
 		return
 	end
-	local cmd = { executable }
-	if test then
-		cmd[#cmd + 1] = '--test'
-	end
+	local cmd = platform.script_argv(executable, test and { '--test' } or {})
 	notify('pint: ' .. table.concat(cmd, ' '), INFO)
 	jobstart(cmd, {
 		cwd = root,

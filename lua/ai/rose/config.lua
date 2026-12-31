@@ -9,6 +9,8 @@
 
 local M = {}
 
+local platform = require('utils.platform')
+
 ---@class AiRoseBackendConfig
 ---@field base_url string
 ---@field model string
@@ -30,7 +32,7 @@ local M = {}
 ---@field draft_model string draft model path, required when enabled
 ---@field n_draft integer draft tokens per step, 1..16
 ---@field allow_remote boolean opt in to non-loopback hosts; enforced by ai.inference.speculative
----@field kv table declared KV precision contract for the server; checked by ai.inference.kv_policy when enabled
+---@field kv table declared KV precision contract for the server; checked by ai.rose.kv_policy when enabled
 
 ---@class AiRoseAgentConfig
 ---@field max_iterations integer
@@ -155,13 +157,13 @@ end
 ---@param workspace string
 ---@return table<string, table>
 local function mcp_defaults(workspace)
-	local config_home = vim.env.XDG_CONFIG_HOME or vim.fs.joinpath(vim.env.HOME, '.config')
-	local home = vim.env.HOME
+	local config_home = vim.env.XDG_CONFIG_HOME or platform.home_join('.config')
+	local home = platform.home_join()
 	return {
 		-- Bloch 0.4.1: fleet memory/tracker server; binds to the client
 		-- workspace (servers.lua spawns with cwd = workspace).
 		bloch = {
-			cmd = { '/opt/bloch/bin/bloch', 'serve' },
+			cmd = { platform.find({ '/opt/bloch/bin/bloch', 'bloch' }) or '/opt/bloch/bin/bloch', 'serve' },
 			trusted = true,
 			readonly = true,
 			timeout = 60000,
@@ -276,7 +278,7 @@ local function mcp_defaults(workspace)
 		-- Neemu 1.0.0: media-ingest RE server. Its read tools require a
 		-- registered work id; extraction/ingest tools stay ungated.
 		neemu = {
-			cmd = { '/opt/neemu/bin/neemu', '--profile', 'image' },
+			cmd = { platform.find({ '/opt/neemu/bin/neemu', 'neemu' }) or '/opt/neemu/bin/neemu', '--profile', 'image' },
 			trusted = true,
 			readonly = true,
 			timeout = 60000,
@@ -289,7 +291,7 @@ local function mcp_defaults(workspace)
 		-- files and run_lint executes linters, so both stay ungated, as do
 		-- the attention mutators.
 		periscope = {
-			cmd = { '/opt/periscope/bin/periscope' },
+			cmd = { platform.find({ '/opt/periscope/bin/periscope', 'periscope' }) or '/opt/periscope/bin/periscope' },
 			trusted = true,
 			readonly = true,
 			timeout = 60000,
@@ -324,7 +326,7 @@ local function mcp_defaults(workspace)
 		-- surface stays ungated.
 		seahawk = {
 			cmd = {
-				'/opt/seahawk/bin/seahawk',
+				platform.find({ '/opt/seahawk/bin/seahawk', 'seahawk' }) or '/opt/seahawk/bin/seahawk',
 				vim.fs.joinpath(config_home, 'seahawk', 'seahawk.toml'),
 			},
 			trusted = true,
@@ -535,7 +537,7 @@ function M.resolve(opts)
 		)
 		integer(config.speculative.n_draft, 1, 16, 'speculative.n_draft')
 		assert(type(config.speculative.kv) == 'table', 'speculative.kv must be a table')
-		local kv_policy = require('ai.inference.kv_policy')
+		local kv_policy = require('ai.rose.kv_policy')
 		local violations, verr = kv_policy.validate(config.speculative.kv)
 		assert(verr == nil, 'speculative.kv: ' .. tostring(verr))
 		assert(#violations == 0, 'speculative.kv violates KV precision policy: ' .. table.concat(violations, '; '))

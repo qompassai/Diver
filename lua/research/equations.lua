@@ -610,8 +610,8 @@ function M.start()
 		return
 	end
 	for _, executable in ipairs({ 'bwrap', 'lualatex', 'pdftoppm', 'prlimit' }) do
-		if vim.fn.executable('/usr/bin/' .. executable) ~= 1 then
-			vim.notify('Missing Arch dependency: /usr/bin/' .. executable, vim.log.levels.ERROR)
+		if vim.fn.executable(executable) ~= 1 then
+			vim.notify('Missing dependency: ' .. executable, vim.log.levels.ERROR)
 			return
 		end
 	end

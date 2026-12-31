@@ -18,7 +18,7 @@ local fn = vim.fn
 local group = api.nvim_create_augroup('Shader', {
 	clear = true,
 })
-local header = require('research.docs')
+local header = require('dev.docs.header')
 local modernize = require('config.lang.modernize')
 
 local function buf_is_empty()

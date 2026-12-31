@@ -8,8 +8,9 @@
 ---@module 'utils.encoder'
 -- ----------------------------------------
 local ffi = require('ffi')
-local fn = vim.fn
 local uv = vim.uv
+
+local platform = require('utils.platform')
 local function define_cdefs()
 	ffi.cdef([[
     typedef unsigned char uint8_t;
@@ -78,6 +79,7 @@ end
 ---@class media.encoder.FFmpeg : media.Encoder
 ---@field handle? uv.uv_process_t
 ---@field stdin? uv.uv_pipe_t
+---@field stderr_fd? integer
 local FFmpeg = {}
 FFmpeg.__index = FFmpeg
 ---@param width integer
@@ -89,6 +91,10 @@ FFmpeg.__index = FFmpeg
 function FFmpeg:close()
 	if self.stdin and not self.stdin:is_closing() then
 		self.stdin:close()
+	end
+	if self.stderr_fd then
+		uv.fs_close(self.stderr_fd)
+		self.stderr_fd = nil
 	end
 	self.stdin = nil
 	self.handle = nil
@@ -102,25 +108,34 @@ function FFmpeg.create(width, height, fps, output)
 	self.output = output
 	self.frame_count = 0
 	self.stdin = assert(uv.new_pipe(false))
-	local cmd = string.format(
-		'ffmpeg -y -f rawvideo -pix_fmt rgb24 -s %dx%d -r %d -i pipe:0 -c:v libx264 -preset ultrafast '
-			.. '-pix_fmt yuv420p %s 2>/dev/null',
-		width,
-		height,
-		fps,
-		fn.shellescape(output)
-	)
+	self.stderr_fd = assert(uv.fs_open(platform.null_device, 'w', 438))
 	self.handle = uv.spawn(
-		'sh',
+		'ffmpeg',
 		{
 			args = {
-				'-c',
-				cmd,
+				'-y',
+				'-f',
+				'rawvideo',
+				'-pix_fmt',
+				'rgb24',
+				'-s',
+				('%dx%d'):format(width, height),
+				'-r',
+				tostring(fps),
+				'-i',
+				'pipe:0',
+				'-c:v',
+				'libx264',
+				'-preset',
+				'ultrafast',
+				'-pix_fmt',
+				'yuv420p',
+				output,
 			},
 			stdio = {
 				self.stdin,
 				nil,
-				nil,
+				self.stderr_fd,
 			},
 			env = nil,
 			cwd = nil,

@@ -51,7 +51,10 @@ local DENIED = {
 	['node-legacy-v8'] = true,
 }
 local LOOPBACK = '127.0.0.1'
-local MASON_BIN = '~/.local/share/nvim/mason/bin/'
+local platform = require('utils.platform')
+-- Mason's bin dir under stdpath('data') -- the pre-cure literal kept
+-- an unexpanded '~' segment and an XDG assumption in one line.
+local MASON_BIN = platform.join(vim.fn.stdpath('data'), 'mason', 'bin') .. platform.sep
 local PROBE_TCP_TIMEOUT_MS = 3000
 
 ---@alias ProbeStage 'neovim'|'adapter'|'debugger'|'target' chain stage reached or failed at
@@ -890,7 +893,9 @@ end
 ---@param binary string
 ---@return string[]
 local function mason_bin(binary)
-	return { MASON_BIN .. binary }
+	-- Windows Mason shims are .cmd files; find() returns the shim
+	-- that actually exists, the plain path when none does.
+	return { platform.find({ MASON_BIN .. binary .. '.cmd', MASON_BIN .. binary }) or (MASON_BIN .. binary) }
 end
 
 --

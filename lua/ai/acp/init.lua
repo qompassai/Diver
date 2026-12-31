@@ -4,7 +4,7 @@
 -- Wires the Agent Client Protocol modules (registry, rpc, protocol,
 -- session, permissions, store, ui, commands, health) into one setup()
 -- entrypoint. The unrelated Agent Context Protocol module now lives at
--- ai/context.lua and is wired by ai/init.lua, not here. Nothing in this
+-- ai/acp/context.lua and is wired by ai/init.lua, not here. Nothing in this
 -- file does I/O at require-time; commands.lua registers the actual user
 -- commands, and every session is spawned lazily on demand.
 

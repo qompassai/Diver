@@ -8,6 +8,7 @@ local api = vim.api
 local diagnostic = vim.diagnostic
 local fn = vim.fn
 local fs = vim.fs
+local platform = require('utils.platform')
 local uv = vim.uv
 
 local TOOLING = {
@@ -625,9 +626,14 @@ end
 ---@param project_root string
 ---@return string?
 local function resolve_executable(project_root)
-	local local_executable = fs.joinpath(project_root, 'node_modules', '.bin', TOOLING.executable)
+	-- Windows .bin shims are <name>.cmd; find() returns the form
+	-- that exists on this platform.
+	local local_executable = platform.find({
+		fs.joinpath(project_root, 'node_modules', '.bin', TOOLING.executable .. '.cmd'),
+		fs.joinpath(project_root, 'node_modules', '.bin', TOOLING.executable),
+	})
 
-	if fn.executable(local_executable) == 1 then
+	if local_executable ~= nil then
 		return local_executable
 	end
 
@@ -771,9 +777,9 @@ end
 ---@param temporary_path string
 ---@return string[]
 local function transform_command(executable, mode, project_root, temporary_path)
-	local command = {
-		executable,
-	}
+	-- script_argv wraps a Windows .cmd shim in cmd.exe /c; elsewhere
+	-- this is exactly { executable }.
+	local command = platform.script_argv(executable) or { executable }
 
 	if mode == 'format' then
 		command[#command + 1] = '--format'

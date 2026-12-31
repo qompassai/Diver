@@ -47,7 +47,7 @@ local PASS_ORCID_PATH = 'orcid/id'
 local PASS_TOKEN_PATH = 'api/zenodo'
 local PLACEHOLDER_SECRET = 'REPLACE_ME'
 local REQUEST_TIMEOUT_SEC = 30
-local RESEARCH_SECRET_BIN = fn.expand('~/.local/bin/research-secret')
+local RESEARCH_SECRET_BIN = require('utils.platform').home_join('.local', 'bin', 'research-secret')
 local SECRET_FIELD_TOKEN = 'zenodo_token'
 local SECRET_TIMEOUT_MS = 5000
 

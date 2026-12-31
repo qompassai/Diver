@@ -188,7 +188,9 @@ end
 ---@return string? log_dir
 ---@return string? err
 local function getpath(fname)
-	local path_sep = vim.uv.os_uname().sysname == 'Windows' and '\\' or '/'
+	-- Was sysname == 'Windows', which is never true (the value is
+	-- 'Windows_NT'): the Windows separator branch could never fire.
+	local path_sep = require('utils.platform').sep
 	-- Manual flatten: vim.tbl_flatten is deprecated.
 	local joinpath = (vim.fs or {}).joinpath
 		or function(...)

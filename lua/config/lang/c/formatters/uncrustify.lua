@@ -12,7 +12,8 @@
 local api = vim.api
 local fs = vim.fs
 
-local COMMAND = '/usr/bin/uncrustify'
+local platform = require('utils.platform')
+local COMMAND = platform.bin('uncrustify') or '/usr/bin/uncrustify'
 local INPUT_BYTES_MAX = 2 * 1024 * 1024
 ---@type table<string, string>
 local LANGUAGES = {

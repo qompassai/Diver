@@ -187,18 +187,20 @@ function M._old_capture_unused()
 		end
 	end
 
-	-- Build shell-escaped restart command.
-	-- Use nohup + & to ensure the new nvim survives this instance quitting.
-	local parts = { 'nohup', 'nvim', '--startuptime', vim.fn.shellescape(DEFAULT_LOG_PATH) }
+	-- Restart as a detached argv job: detach is what the old
+	-- `nohup ... >/dev/null 2>&1 &` shell string was reaching for,
+	-- without the POSIX-only shell it needed to parse it.
+	local argv = { 'nvim', '--startuptime', DEFAULT_LOG_PATH }
 	for _, f in ipairs(files) do
-		if #parts < 20 then
-			parts[#parts + 1] = vim.fn.shellescape(f)
+		if #argv < 20 then
+			argv[#argv + 1] = f
 		end
 	end
-	parts[#parts + 1] = '>/dev/null 2>&1 &'
-	local shell_cmd = table.concat(parts, ' ')
 
-	local ok = pcall(vim.fn.system, shell_cmd)
+	local ok, job = pcall(vim.fn.jobstart, argv, { detach = true })
+	if ok and (job == nil or job <= 0) then
+		ok = false
+	end
 	if not ok then
 		vim.notify('StartupProfile: failed to restart nvim', vim.log.levels.ERROR)
 		pcall(vim.fn.delete, PENDING_MARKER)

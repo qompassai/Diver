@@ -20,12 +20,14 @@
 --- stdout. Absolute cmd path follows the theodolite precedent
 --- in lua/ai/mcp/declared_servers.lua.
 
+local platform = require('utils.platform')
+
 ---@type FormatterSpec
 return {
 	allow_empty = false,
 	args = { '-' },
 	automatic = true,
-	cmd = '/home/phaedrus/.local/share/theodolite/bin/shellcheck-braces-fix',
+	cmd = platform.home_join('.local', 'share', 'theodolite', 'bin', 'shellcheck-braces-fix'),
 	cwd = nil,
 	decode = nil,
 	env = {},

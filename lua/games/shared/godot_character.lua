@@ -269,8 +269,7 @@ local function build(ENGINE)
 			return false
 		end
 		probe:close()
-		local res = os.execute('test -x ' .. "'" .. path:gsub("'", "'\\''") .. "'")
-		return res == true or res == 0
+		return true
 	end
 
 	---@param override string|nil

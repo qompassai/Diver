@@ -206,7 +206,7 @@ local config = {
 	secret_field_grants = 'grants_gov_api_key',
 	secret_field_kaggle_key = 'kaggle_key',
 	secret_field_kaggle_username = 'kaggle_username',
-	secret_tier_program = fn.expand('~/.local/bin/research-secret'),
+	secret_tier_program = require('utils.platform').home_join('.local', 'bin', 'research-secret'),
 	state_path = fn.expand('~/.local/share/diver/research-watchlist.json'),
 	transport = nil,
 }

@@ -32,6 +32,7 @@ local M = {}
 
 local api = vim.api
 local fn = vim.fn
+local platform = require('utils.platform')
 
 local setup_done = false
 
@@ -49,8 +50,9 @@ M.default_config = {
 	float_height = 24,
 	-- Cols of the status / board floats.
 	float_width = 100,
-	-- Phlow binary; absolute because phlow is not on PATH on this box.
-	phlow_bin = '/opt/phlow/bin/phlow',
+	-- Phlow binary; the estate /opt path first (phlow is not on PATH
+	-- on this box), bare PATH name as fallback elsewhere.
+	phlow_bin = platform.find({ '/opt/phlow/bin/phlow', 'phlow' }) or '/opt/phlow/bin/phlow',
 	-- Wall-clock cap per phlow subprocess (status/board/check only;
 	-- run and tui are interactive terminal launches, uncapped here).
 	timeout_ms = 30000,

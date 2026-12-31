@@ -29,7 +29,7 @@
 --               plus a dashboard page that registers them via
 --               document.modelContext.registerTool().
 --   ai/recon/   Authorized-engagement pentest tooling: SKILL.md skill
---               library loader (ai.mcp.skills), bounded CLI tool
+--               library loader (ai.recon.skills), bounded CLI tool
 --               wrappers, output parsers, execution gate (auto-
 --               authorized, always audit-logged), and :Recon* commands.
 --   ai/security/
@@ -41,7 +41,7 @@
 --               confirmation at every stage, writes only after approval.
 --   ai/media/   Audio (TTS) / image / video generation: local-first
 --               backend registry with honest availability reporting.
---   ai/context.lua
+--   ai/acp/context.lua
 --               Agent Context Protocol: the markdown knowledge convention
 --               (agent/commands, agent/patterns, ...) an agent reads.
 --               No wire protocol, no RPC, no process.

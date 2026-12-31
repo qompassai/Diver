@@ -45,7 +45,8 @@
 
 local fs = vim.fs
 local uv = vim.uv
-local PHP = '/usr/bin/php'
+local platform = require('utils.platform')
+local PHP = platform.bin('php') or '/usr/bin/php'
 local SOURCE = 'phpinsights'
 local VENDOR_BINARY = 'vendor/bin/phpinsights'
 

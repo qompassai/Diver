@@ -16,4 +16,13 @@ function M.ts_cfg(_opts)
 	return {}
 end
 
+---The MCP TypeScript SDK facet (packages, snippets, DAP shapes) for
+---TypeScript projects. The facet itself lives in
+---config.lang.ts.mcp_sdk; this is only its entry point from the
+---suite init, loaded on demand, never at require time.
+---@return table facet the config.lang.ts.mcp_sdk module
+function M.mcp_sdk()
+	return require('config.lang.ts.mcp_sdk')
+end
+
 return M

@@ -17,34 +17,47 @@
 -- enabled. Entries added via :McpAdd live in the persisted registry and win
 -- over a same-named declaration.
 
+local platform = require('utils.platform')
+
+---Estate /opt path first, bare PATH name as fallback, the estate
+---path kept when neither resolves (the registry's executable gate
+---then drops the entry with a note, as before). Config-file args go
+---through home_join: no user's home is hardcoded in this file.
+---@param path string
+---@param name string
+---@return string
+local function cmd(path, name)
+    return platform.find({ path, name }) or path
+end
+
 return {
     {
         name = 'bloch',
-        command = '/opt/bloch/bin/bloch',
+        command = cmd('/opt/bloch/bin/bloch', 'bloch'),
         args = { 'serve' },
         enabled = true,
     },
     {
         name = 'broadside',
-        command = '/opt/broadside/bin/broadside-mcp',
+        command = cmd('/opt/broadside/bin/broadside-mcp', 'broadside-mcp'),
         args = {},
         enabled = true,
     },
     {
         name = 'eigenstyle',
-        command = '/opt/eigenstyle/bin/eigenstyle',
+        command = cmd('/opt/eigenstyle/bin/eigenstyle', 'eigenstyle'),
         args = {},
         enabled = true,
     },
     {
         name = 'git',
-        command = '/usr/bin/uvx',
+        command = cmd('/usr/bin/uvx', 'uvx'),
         args = { 'mcp-server-git@2026.10.10' },
         enabled = true,
     },
     {
         name = 'fetch',
-        command = '/usr/bin/uvx',
+        command = cmd('/usr/bin/uvx', 'uvx'),
         args = { 'mcp-server-fetch@2026.10.10' },
         enabled = true,
     },
@@ -61,7 +74,7 @@ return {
         -- tools). The full catalog is 192 tools at the D-1355
         -- census. No credentials required.
         name = 'fathom',
-        command = '/opt/fathom/bin/fathom',
+        command = cmd('/opt/fathom/bin/fathom', 'fathom'),
         args = { 'serve', '--profile', 'full' },
         enabled = true,
     },
@@ -71,7 +84,7 @@ return {
         -- at spawn time and never stored here. Full default toolsets: no
         -- --read-only flag and no toolset restriction args.
         name = 'github',
-        command = '/usr/bin/github-mcp-server',
+        command = cmd('/usr/bin/github-mcp-server', 'github-mcp-server'),
         args = { 'stdio' },
         secrets = {
             GITHUB_PERSONAL_ACCESS_TOKEN = { provider = 'pass', path = 'gh/pat' },
@@ -80,19 +93,19 @@ return {
     },
     {
         name = 'gunsmith',
-        command = '/opt/gunsmith/bin/gunsmith',
+        command = cmd('/opt/gunsmith/bin/gunsmith', 'gunsmith'),
         args = { 'serve' },
         enabled = true,
     },
     {
         name = 'lumen',
-        command = '/opt/lumen/bin/lumen',
+        command = cmd('/opt/lumen/bin/lumen', 'lumen'),
         args = {},
         enabled = true,
     },
     {
         name = 'lupin',
-        command = '/opt/lupin/bin/lupin',
+        command = cmd('/opt/lupin/bin/lupin', 'lupin'),
         args = {},
         enabled = true,
     },
@@ -109,7 +122,7 @@ return {
         -- the browser; later starts reuse the stored tokens. No
         -- credentials are stored here.
         name = 'nvidia-cuda-docs',
-        command = '/usr/bin/npx',
+        command = cmd('/usr/bin/npx', 'npx'),
         args = {
             '-y',
             'mcp-remote@0.14.3',
@@ -119,7 +132,7 @@ return {
     },
     {
         name = 'phaedrus',
-        command = '/opt/phaedrus/bin/phaedrus',
+        command = cmd('/opt/phaedrus/bin/phaedrus', 'phaedrus'),
         args = {},
         enabled = true,
     },
@@ -131,7 +144,7 @@ return {
         -- gate itself is configured in ~/.config/phlow/config.toml,
         -- not here. No credentials required.
         name = 'phlow',
-        command = '/opt/phlow/bin/phlow',
+        command = cmd('/opt/phlow/bin/phlow', 'phlow'),
         args = { 'serve' },
         enabled = true,
     },
@@ -143,7 +156,7 @@ return {
         -- directory. Format and lint act on buffers only; nothing is
         -- written to disk. No credentials required.
         name = 'periscope',
-        command = '/opt/periscope/bin/periscope',
+        command = cmd('/opt/periscope/bin/periscope', 'periscope'),
         args = {},
         enabled = true,
     },
@@ -155,31 +168,31 @@ return {
         -- config file, which also carries the acquisition lane's
         -- enablement and caps. No credentials required here.
         name = 'seahawk',
-        command = '/opt/seahawk/bin/seahawk',
+        command = cmd('/opt/seahawk/bin/seahawk', 'seahawk'),
         -- D-954 (2026-11-04): --profile full is pinned deliberately.
         -- This harness is the whole-surface agent route (Unreal GUI
         -- ladder = vision/gui, brokered downstream = broker,
         -- code.feedback = feedback, doujin acquisition = acquire);
         -- per-call harness policy + seahawk decide() still gate every
         -- call. A selector-less launch now serves core only.
-        args = { '/home/phaedrus/.config/seahawk/seahawk.toml', '--profile', 'full' },
+        args = { platform.home_join('.config', 'seahawk', 'seahawk.toml'), '--profile', 'full' },
         enabled = true,
     },
     {
         name = 'slipway',
-        command = '/opt/slipway/bin/slipway',
-        args = { '--config', '/home/phaedrus/.config/slipway/config.toml' },
+        command = cmd('/opt/slipway/bin/slipway', 'slipway'),
+        args = { '--config', platform.home_join('.config', 'slipway', 'config.toml') },
         enabled = true,
     },
     {
         name = 'theodolite',
-        command = '/opt/theodolite/bin/theodolite',
-        args = { '--config', '/home/phaedrus/.work/toolchains/theodolite/bridge.toml' },
+        command = cmd('/opt/theodolite/bin/theodolite', 'theodolite'),
+        args = { '--config', platform.home_join('.work', 'toolchains', 'theodolite', 'bridge.toml') },
         enabled = true,
     },
     {
         name = 'vongola',
-        command = '/opt/vongola/bin/vongola-mcp',
+        command = cmd('/opt/vongola/bin/vongola-mcp', 'vongola-mcp'),
         args = {},
         enabled = true,
     },

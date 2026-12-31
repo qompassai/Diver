@@ -143,7 +143,7 @@ local function cmd_skill(opts)
 	for i = 3, #opts.fargs do
 		extra[#extra + 1] = opts.fargs[i]
 	end
-	local ok, skills = pcall(require, 'ai.mcp.skills')
+	local ok, skills = pcall(require, 'ai.recon.skills')
 	if not ok then
 		notify('skills loader unavailable', vim.log.levels.ERROR)
 		return
@@ -187,7 +187,7 @@ local function cmd_skill(opts)
 end
 
 local function cmd_skills()
-	local ok, skills = pcall(require, 'ai.mcp.skills')
+	local ok, skills = pcall(require, 'ai.recon.skills')
 	if not ok then
 		notify('skills loader unavailable', vim.log.levels.ERROR)
 		return
@@ -282,7 +282,7 @@ end
 
 ---@return string[]
 local function complete_skill_names()
-	local ok, skills = pcall(require, 'ai.mcp.skills')
+	local ok, skills = pcall(require, 'ai.recon.skills')
 	if not ok then
 		return {}
 	end

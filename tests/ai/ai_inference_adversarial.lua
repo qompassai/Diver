@@ -20,7 +20,7 @@ local function check_err(err, fragment, message)
 end
 
 local spec = require('ai.inference.speculative')
-local kv = require('ai.inference.kv_policy')
+local kv = require('ai.rose.kv_policy')
 
 -- IPv6 URLs (was: 'http://::1:8080', malformed) --------------------------------
 local cfg6, cfg6_err = assert(spec.draft_config({ draft_model_path = '/models/d.gguf', host = '::1' }))

@@ -66,7 +66,7 @@ local SEARCH_RESULTS_MAX = 200 -- hard cap on notmuch search float lines.
 
 M.default_config = {
 	-- Directory holding neomuttrc + account files; overridable for tests.
-	account_dir = vim.fn.expand('~/.config/neomutt'),
+	account_dir = require('utils.platform').home_join('.config', 'neomutt'),
 	-- His five accounts (verified 2026-09-27 in dotfiles).
 	account_files = {
 		'account.aflabs',
@@ -89,11 +89,11 @@ M.default_config = {
 	-- msmtp binary probed by :NeomuttValidate.
 	msmtp_bin = 'msmtp',
 	-- His msmtp config (verified in dotfiles).
-	msmtp_config = vim.fn.expand('~/.config/msmtp/config'),
+	msmtp_config = require('utils.platform').home_join('.config', 'msmtp', 'config'),
 	-- Binary probed on PATH; overridable for tests.
 	neomutt_bin = 'neomutt',
 	-- His main rc file; passed to neomutt via -F.
-	neomuttrc = vim.fn.expand('~/.config/neomutt/neomuttrc'),
+	neomuttrc = require('utils.platform').home_join('.config', 'neomutt', 'neomuttrc'),
 	-- notmuch binary probed on PATH; overridable for tests.
 	notmuch_bin = 'notmuch',
 	-- --limit passed to `notmuch search`.

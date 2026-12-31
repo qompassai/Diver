@@ -8,6 +8,7 @@
 -- See dash-gawk-setup.md for the full option policy and runner contract.
 -- /usr/bin/env supplies a clean, deterministic environment without a shell.
 -- Timeout, streaming, changed-buffer cancellation belong to the native runner.
+local platform = require('utils.platform')
 local SOURCE = 'dash'
 local severity = vim.diagnostic.severity
 local MAX_DIAGNOSTICS = 256
@@ -21,8 +22,9 @@ local function arguments(_context)
 	return {
 		'-i',
 		'LC_ALL=C',
-		'PATH=/usr/bin:/bin',
-		'/usr/bin/dash',
+		-- Termux has no /usr/bin: keep its own PATH there instead.
+		platform.is_termux and ('PATH=' .. (vim.env.PATH or '')) or 'PATH=/usr/bin:/bin',
+		platform.bin('dash') or '/usr/bin/dash',
 		'-n', -- Parse commands without executing them.
 		'-s', -- Read the entire current buffer from standard input.
 		'--', -- No script pathname, arguments, login mode, or interactive mode.
@@ -106,7 +108,7 @@ return {
 	append_fname = false,
 	args = arguments,
 	automatic = true,
-	cmd = '/usr/bin/env',
+	cmd = platform.bin('env') or '/usr/bin/env',
 	cwd = cwd,
 	ignore_exitcode = true,
 	parser = parse,

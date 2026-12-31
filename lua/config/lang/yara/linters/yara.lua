@@ -7,12 +7,13 @@
 local api = vim.api
 local diagnostic = vim.diagnostic
 local fs = vim.fs
+local platform = require('utils.platform')
 local uv = vim.uv
 
 local TOOLING = {
 	executable = 'yarac',
 	max_strings_per_rule = 10000,
-	output_path = '/dev/null',
+	output_path = platform.null_device,
 	timeout_ms = 30000,
 }
 local ROOT_MARKERS = {
@@ -72,7 +73,7 @@ local function validate_configuration()
 	assert(TOOLING.executable == 'yarac')
 	assert(TOOLING.max_strings_per_rule >= 1)
 	assert(TOOLING.max_strings_per_rule <= 1000000)
-	assert(TOOLING.output_path == '/dev/null')
+	assert(TOOLING.output_path == platform.null_device)
 	assert(TOOLING.timeout_ms >= 1000)
 	assert(TOOLING.timeout_ms <= 300000)
 	assert(LIMITS.diagnostics >= 2)

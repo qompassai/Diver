@@ -93,9 +93,15 @@ end
 ---@param context LintContext
 ---@param options NativeLintSandboxOptions
 ---@param environment table<string, string>
----@return string[]
+---@return string[]? argv, string? refusal
 function M.wrap(command, cwd, context, options, environment)
-	assert(uv.os_uname().sysname == 'Linux', 'Bubblewrap mode requires Linux')
+	-- Caller guard, not an assert: bwrap mode is Linux-only by
+	-- design, and on Termux sysname IS 'Linux', so the old assert
+	-- passed there and the wrap died later on the missing bwrap
+	-- binary. Refuse cleanly (nil + reason) before any assert runs.
+	if uv.os_uname().sysname ~= 'Linux' or require('utils.platform').is_termux then
+		return nil, 'Bubblewrap mode requires Linux (unavailable on this platform)'
+	end
 	local executable = vim.fn.exepath(options.executable)
 	assert(executable ~= '', 'Bubblewrap is unavailable; install bubblewrap or select direct mode')
 	local root = realpath(context.root)

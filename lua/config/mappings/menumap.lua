@@ -31,6 +31,10 @@
 local api = vim.api
 local fn = vim.fn
 local core = require('config.mappings._core')
+local platform = require('utils.platform')
+
+-- Estate /opt path first, bare PATH name as fallback.
+local phlow_bin = platform.find({ '/opt/phlow/bin/phlow', 'phlow' }) or '/opt/phlow/bin/phlow'
 
 local M = {}
 local OWNER = 'menumap'
@@ -61,7 +65,7 @@ M.registry = {
 	{ name = 'Htop', cmd = { 'htop' }, dir = 'none' },
 	{ name = 'Lazygit', cmd = { 'lazygit' }, dir = 'root' },
 	{ name = 'Ncdu', cmd = { 'ncdu' }, dir = 'cwd' },
-	{ name = 'Phlow TUI', cmd = { '/opt/phlow/bin/phlow', 'tui' }, dir = 'cwd' },
+	{ name = 'Phlow TUI', cmd = { phlow_bin, 'tui' }, dir = 'cwd' },
 	{ name = 'Ranger', cmd = { 'ranger' }, dir = 'cwd' },
 	{ name = 'Tig', cmd = { 'tig' }, dir = 'root' },
 	{ name = 'Yazi', cmd = { 'yazi' }, dir = 'cwd' },

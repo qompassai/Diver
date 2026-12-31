@@ -51,9 +51,9 @@ M.default_config = {
 	-- aerc binary probed on PATH; overridable for tests.
 	aerc_bin = 'aerc',
 	-- Destination directory for :AercGenerate; overridable for tests.
-	aerc_dir = vim.fn.expand('~/.config/aerc'),
+	aerc_dir = require('utils.platform').home_join('.config', 'aerc'),
 	-- Directory holding his neomutt account files; overridable for tests.
-	account_dir = vim.fn.expand('~/.config/neomutt'),
+	account_dir = require('utils.platform').home_join('.config', 'neomutt'),
 	-- His five accounts (verified 2026-09-27 in dotfiles).
 	account_files = {
 		'account.aflabs',
@@ -74,7 +74,7 @@ M.default_config = {
 	-- reference aerc 0.18.2, 2026-09-27).
 	known_upstream_version = '0.18.2',
 	-- His msmtp config; used to map sendmail accounts to msmtp accounts.
-	msmtp_config = vim.fn.expand('~/.config/msmtp/config'),
+	msmtp_config = require('utils.platform').home_join('.config', 'msmtp', 'config'),
 	-- neomutt binary probed on PATH; overridable for tests.
 	neomutt_bin = 'neomutt',
 	-- notmuch binary probed on PATH; overridable for tests.

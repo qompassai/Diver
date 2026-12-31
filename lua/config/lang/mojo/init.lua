@@ -15,7 +15,7 @@ local get = vim.diagnostic.get
 local group = augroup('Mojo', {
 	clear = true,
 })
-local header = require('research.docs')
+local header = require('dev.docs.header')
 local INFO = vim.log.levels.INFO
 local jobstart = vim.fn.jobstart
 local lsp = vim.lsp
@@ -57,11 +57,11 @@ local function usercmd(name, fn, opts)
 	})
 end
 
-local CONDA_PREFIX = safe_expand('~/.local/share/mojo/.pixi/envs/default')
+local CONDA_PREFIX = require('utils.platform').home_join('.local', 'share', 'mojo', '.pixi', 'envs', 'default')
 
-local MOJO_BIN = safe_expand('~/.local/share/mojo/.pixi/envs/default/bin/mojo')
+local MOJO_BIN = require('utils.platform').home_join('.local', 'share', 'mojo', '.pixi', 'envs', 'default', 'bin', 'mojo')
 
-local MOJO_LLDB_DAP = safe_expand('~/.local/share/mojo/.pixi/envs/default/bin/mojo-lldb-dap')
+local MOJO_LLDB_DAP = require('utils.platform').home_join('.local', 'share', 'mojo', '.pixi', 'envs', 'default', 'bin', 'mojo-lldb-dap')
 
 ---@return boolean
 local function check_mojo_installed()

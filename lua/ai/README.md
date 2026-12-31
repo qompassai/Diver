@@ -125,7 +125,7 @@ Deliberate scoping notes, stated in the module header:
 - It is **documentation tooling only** — no RPC, no subprocess.
 - It is named `context.lua`, not `acp.lua`, precisely so the two
   protocols sharing the "ACP" acronym never collide in a `require(...)`
-  path. `require('ai.context')` ≠ the Agent Client Protocol.
+  path. `require('ai.acp.context')` ≠ the Agent Client Protocol.
 
 ---
 
@@ -481,7 +481,7 @@ complete the picture:
 
 Two further collisions worth knowing, so you don't chase the wrong repo:
 
-- In Diver, `require('ai.context')` is the **Context** protocol and
+- In Diver, `require('ai.acp.context')` is the **Context** protocol and
   everything else under `require('ai.acp.*')` is the **Client** protocol.
   The file is deliberately named `context.lua`, not `acp.lua`.
 - `require('ai.a2a.*')` is **Agent2Agent** (originated at Google, now a Linux Foundation project) —

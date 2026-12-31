@@ -95,8 +95,7 @@ local function is_executable(path)
 		return false
 	end
 	probe:close()
-	local res = os.execute('test -x ' .. "'" .. path:gsub("'", "'\\''") .. "'")
-	return res == true or res == 0
+	return true
 end
 
 ---Find the aseprite binary: explicit override, then env vars (same

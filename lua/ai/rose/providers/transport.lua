@@ -7,7 +7,12 @@
 -- temporary request files, curlrc, proxy, redirects, or inherited secrets.
 
 local M = { active = {} }
+local platform = require('utils.platform')
 local uv = vim.uv or vim.uv
+
+-- PATH fallback for the cleared child env: a POSIX list is wrong on
+-- Windows, where System32 is the only sane default.
+local PATH_FALLBACK = platform.is_windows and ((vim.env.SystemRoot or 'C:\\Windows') .. '\\System32') or '/usr/bin:/bin'
 
 -- Escape one curl config value so quotes, backslashes and line breaks cannot end the entry.
 ---@param value string
@@ -539,7 +544,7 @@ local function request_spawn(config, on_stdout, on_exit)
 		stdin = config,
 		text = false,
 		clear_env = true,
-		env = { PATH = vim.env.PATH or '/usr/bin:/bin', LANG = 'C' },
+		env = { PATH = vim.env.PATH or PATH_FALLBACK, LANG = 'C' },
 		stdout = on_stdout,
 		stderr = function() end,
 	}, on_exit)

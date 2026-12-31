@@ -11,7 +11,8 @@
 -- Runner owns cancellation, stale-job suppression, stderr and process failures.
 local fs = vim.fs
 local uv = vim.uv
-local PHP = '/usr/bin/php'
+local platform = require('utils.platform')
+local PHP = platform.bin('php') or '/usr/bin/php'
 local SOURCE = 'phpstan'
 local VENDOR_BINARY = 'vendor/bin/phpstan'
 local CACHE = fs.joinpath(vim.fn.stdpath('cache'), 'phpstan')

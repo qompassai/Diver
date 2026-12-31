@@ -3,7 +3,7 @@
 ---@module 'ai.acp.commands'
 
 local api = vim.api
-local context = require('ai.context')
+local context = require('ai.acp.context')
 local permissions = require('ai.acp.permissions')
 local registry = require('ai.acp.registry')
 local session = require('ai.acp.session')

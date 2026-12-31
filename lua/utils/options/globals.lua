@@ -11,7 +11,8 @@
 local env = vim.env
 local fn = vim.fn
 local g = vim.g
-local is_windows = fn.has('win32') == 1 or fn.has('win64') == 1
+local platform = require('utils.platform')
+local is_windows = platform.is_windows
 
 local M = {}
 
@@ -27,8 +28,8 @@ function M.setup()
 		uid = user
 	else
 		local passwd = vim.uv.os_get_passwd()
-		uid = (passwd and tostring(passwd.uid)) or fn.system('id -u'):gsub('\n', '')
-		user = env.USER or (passwd and passwd.username) or fn.system('whoami'):gsub('\n', '')
+		uid = (passwd and tostring(passwd.uid)) or (fn.systemlist({ 'id', '-u' })[1] or '')
+		user = env.USER or (passwd and passwd.username) or (fn.systemlist({ 'whoami' })[1] or '')
 	end
 
 	if env.SSH_TTY then
@@ -63,9 +64,12 @@ function M.setup()
 	if not is_windows then
 		g.node_host_prog = 'node'
 		g.perl_host_prog = 'perl'
-		g.python3_host_prog = '/usr/bin/python3'
+		g.python3_host_prog = platform.bin('python3') or '/usr/bin/python3'
 		g.ruby_host_prog = 'neovim-ruby-host'
-		g.sqlite_clib_path = '/usr/lib/libsqlite3.so'
+		-- Termux has no /usr: its sqlite library lives under $PREFIX.
+		g.sqlite_clib_path = platform.is_termux
+				and platform.join(env.PREFIX or '', 'lib', 'libsqlite3.so')
+			or '/usr/lib/libsqlite3.so'
 	else
 		g.python3_host_prog = 'python'
 	end

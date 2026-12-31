@@ -17,7 +17,7 @@ local formatters = require('formatters')
 local group = create_augroup('DiverLuaConfig', {
 	clear = true,
 })
-local header = require('research.docs')
+local header = require('dev.docs.header')
 local levels = vim.log.levels
 local notify = vim.notify
 local set_keymap = vim.keymap.set

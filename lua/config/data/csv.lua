@@ -712,7 +712,13 @@ local function EnsureJavaScriptInitialization()
 	if js_env_initialized then
 		return true
 	end
-	if os.execute('node --version') ~= 0 then
+	-- Portable probe: vim.fn.executable inside Neovim; the shell
+	-- form only as the non-Neovim fallback.
+	if vim ~= nil and vim.fn ~= nil and vim.fn.executable ~= nil then
+		if vim.fn.executable('node') ~= 1 then
+			return false
+		end
+	elseif os.execute('node --version') ~= 0 then
 		return false
 	end
 	js_env_initialized = true

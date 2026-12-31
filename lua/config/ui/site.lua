@@ -21,6 +21,7 @@ local notify = vim.notify
 local ucmd = api.nvim_create_user_command
 
 local float = require('config.ui.float')
+local platform = require('utils.platform')
 
 local setup_done = false
 local group -- augroup id for the BufWipeout state cleanup, set in setup().
@@ -46,7 +47,7 @@ M.default_config = {
     preview_port = 3000,
     prod_port = 3002,
     reload_port = 3001,
-    root = '/home/phaedrus/.GH/Qompass/qompass.ai',
+    root = platform.home_join('.GH', 'Qompass', 'qompass.ai'),
 }
 
 ---@type config.ui.site.Config

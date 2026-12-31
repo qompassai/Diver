@@ -37,69 +37,6 @@ local function ensure(modname, setup)
 	end
 end
 
--- ---- games ------------------------------------------------------------
--- :GamesDoctor and <Space>gd only run the read-only health probes, so they
--- need no setup. :Games needs the full suite: the stub deletes itself so the
--- real setup() can register the genuine :Games command, then opens the menu.
-local load_games = ensure('games', function(g)
-	g.setup()
-end)
-
-api.nvim_create_user_command('Games', function()
-	vim.cmd('delcommand Games')
-	load_games().show_menu()
-end, {
-	desc = 'Open a combined Aseprite/Godot/Redot/Unity/Unreal action menu',
-})
-
-api.nvim_create_user_command('GamesDoctor', function()
-	vim.cmd('checkhealth games')
-end, {
-	desc = "Report every engine's resolved binary/root (Aseprite/Godot/Redot/Unity/Unreal)",
-})
-
-vim.keymap.set('n', '<Space>gd', function()
-	vim.cmd('checkhealth games')
-end, {
-	desc = "Games: report every engine's resolved binary/root",
-})
-
--- ---- tic80 ------------------------------------------------------------
--- The TIC-80 kit documentation has Matt run :Tic80Run directly, but the
--- genuine commands only exist after the games suite setup. These stubs
--- mirror the :Games pattern: each deletes itself, loads the suite (setup
--- runs once via load_games), then re-dispatches so the genuine command
--- executes with the original arguments.
-api.nvim_create_user_command('Tic80Run', function(cmd_opts)
-	vim.cmd('delcommand Tic80Run')
-	load_games()
-	if cmd_opts.args ~= '' then
-		vim.cmd('Tic80Run ' .. cmd_opts.args)
-	else
-		vim.cmd('Tic80Run')
-	end
-end, {
-	nargs = '?',
-	complete = 'file',
-	desc = 'TIC-80: run a cart (.tic) or script (.lua); defaults to the current file',
-})
-
-api.nvim_create_user_command('Tic80Stop', function()
-	vim.cmd('delcommand Tic80Stop')
-	load_games()
-	vim.cmd('Tic80Stop')
-end, {
-	desc = 'TIC-80: stop the running cart',
-})
-
-api.nvim_create_user_command('Tic80Watch', function()
-	vim.cmd('delcommand Tic80Watch')
-	load_games()
-	vim.cmd('Tic80Watch')
-end, {
-	desc = 'TIC-80: toggle auto-restart on save',
-})
-
 -- ---- android ----------------------------------------------------------
 -- Suite setup registers :Android, :AndroidAction and the per-action
 -- commands. The stub below loads it on first use; opening an Android
@@ -167,7 +104,7 @@ api.nvim_create_autocmd({ 'BufNewFile', 'BufReadPost' }, {
 })
 
 -- ---- cargo ------------------------------------------------------------
--- dev/cargo/init.lua registers its commands inside setup(). The stubs below
+-- dev/cargo.lua registers its commands inside setup(). The stubs below
 -- load it on first use; any buffer inside a Cargo.toml tree does the same,
 -- so the :Cargo family exists without invoking :Cargo first.
 local load_cargo = ensure('dev.cargo', function(c)

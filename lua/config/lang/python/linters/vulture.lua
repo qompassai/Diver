@@ -6,10 +6,11 @@
 local api = vim.api
 local diagnostic = vim.diagnostic
 local fs = vim.fs
+local platform = require('utils.platform')
 local uv = vim.uv
 
 local TOOLING = {
-	config_path = '/dev/null',
+	config_path = platform.null_device,
 	executable = 'vulture',
 	min_confidence = 0,
 	timeout_ms = 30000,
@@ -74,7 +75,7 @@ local M = {
 }
 
 local function validate_configuration()
-	assert(TOOLING.config_path == '/dev/null')
+	assert(TOOLING.config_path == platform.null_device)
 	assert(TOOLING.executable == 'vulture')
 	assert(TOOLING.min_confidence >= 0)
 	assert(TOOLING.min_confidence <= 100)

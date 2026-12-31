@@ -15,7 +15,7 @@ local function check_err(err, fragment, message)
     check(type(err) == 'string' and err:find(fragment, 1, true) ~= nil, message .. ' (got: ' .. tostring(err) .. ')')
 end
 
-local kv = require('ai.inference.kv_policy')
+local kv = require('ai.rose.kv_policy')
 
 -- policy() ------------------------------------------------------------------
 local policy = kv.policy()

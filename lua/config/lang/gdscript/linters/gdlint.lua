@@ -259,7 +259,7 @@ local function default_linter_root()
 		return DEFAULT_INSTALL_ROOT
 	end
 
-	local local_share = normalize(fn.expand('~/.local/share/godot-gdscript-linter'))
+	local local_share = normalize(require('utils.platform').home_join('.local', 'share', 'godot-gdscript-linter'))
 
 	if is_file(fs.joinpath(local_share, CLI_RELATIVE_PATH)) then
 		return local_share

@@ -258,13 +258,6 @@ M.exceptions = {
 	},
 	{
 		registry = 'formatters',
-		name = 'd2',
-		direction = 'file-not-registered',
-		reason = 'formatter spec module on disk; not registered in module_sources, formatters_by_ft, or the catalog -- TODO validate or retire',
-		since = '2026-12-04',
-	},
-	{
-		registry = 'formatters',
 		name = 'gersemi',
 		direction = 'file-not-registered',
 		reason = 'formatter spec module on disk; not registered in module_sources, formatters_by_ft, or the catalog -- TODO validate or retire',

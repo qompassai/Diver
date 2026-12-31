@@ -48,7 +48,7 @@ check('needs_confirmation true for consequential', ann.needs_confirmation({ cons
 check('needs_confirmation false for read-only', not ann.needs_confirmation({ readOnlyHint = true }))
 
 -- 2. Skills loader (against the real library if present) --------
-local skills = require('ai.mcp.skills')
+local skills = require('ai.recon.skills')
 local skills_dir = vim.fn.stdpath('data') .. '/recon-skills'
 if vim.fn.isdirectory(skills_dir) == 1 then
 	local loaded, errors = skills.scan(skills_dir)

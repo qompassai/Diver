@@ -4,7 +4,7 @@
 local M = {}
 local api = vim.api
 local fn = vim.fn
-local header = require('research.docs')
+local header = require('dev.docs.header')
 local group = api.nvim_create_augroup('Docker', {
 	clear = true,
 })

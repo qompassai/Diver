@@ -8,7 +8,7 @@ local formatters = require('formatters')
 local group = api.nvim_create_augroup('Bash', {
 	clear = true,
 })
-local header = require('research.docs')
+local header = require('dev.docs.header')
 local modernize = require('config.lang.modernize')
 
 vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufReadPost' }, {

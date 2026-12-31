@@ -38,7 +38,7 @@ local TASK_SCAN_MAX_LINES = 2000
 
 ---@type string[]
 local WELL_KNOWN_PATHS = {
-	fn.expand('~/.local/bin/ansibug'),
+	require('utils.platform').home_join('.local', 'bin', 'ansibug'),
 	'/usr/local/bin/ansibug',
 	'/usr/bin/ansibug',
 }

@@ -23,16 +23,17 @@ limitations under the License.
 
 local env = vim.env
 local fn = vim.fn
-local is_windows = fn.has('win32') == 1 or fn.has('win64') == 1
+local platform = require('utils.platform')
+local is_windows = platform.is_windows
 local l = vim.loader
 vim.keymap.set('n', '<Space>', '<Nop>', {
 	silent = true,
 })
 require('utils.options').setup_early()
 if not is_windows then
-	env.MOJO_STDLIB_PATH = fn.expand('~/.local/share/mojo/.pixi/envs/default/lib/mojo')
+	env.MOJO_STDLIB_PATH = platform.home_join('.local', 'share', 'mojo', '.pixi', 'envs', 'default', 'lib', 'mojo')
 else
-	env.MOJO_STDLIB_PATH = fn.expand('~/AppData/Local/mojo/.pixi/envs/default/lib/mojo')
+	env.MOJO_STDLIB_PATH = platform.home_join('AppData', 'Local', 'mojo', '.pixi', 'envs', 'default', 'lib', 'mojo')
 end
 l.enable()
 
@@ -59,6 +60,75 @@ require('utils').setup() -- also wires nav, calendar, sync, snippets, tmux, noti
 require('config.core.dap').setup()
 require('formatters').setup()
 require('config.mappings')
+
+-- ---- deferred suite stubs + launcher --------------------------------
+-- :Games, :GamesDoctor, :Tic80* and <Space>gd are config wiring, not
+-- library code: they lived in utils/init.lua until the consolidation
+-- finishing pass moved them beside this composition, so utils stays a
+-- clean rock entry. Each stub deletes itself, loads the games suite
+-- once, and re-dispatches so the genuine command executes with the
+-- original arguments. :GamesDoctor and <Space>gd only run the
+-- read-only health probes, so they need no setup.
+local games_loaded = false
+local function load_games()
+	local games = require('games')
+	if not games_loaded then
+		games_loaded = true
+		games.setup()
+	end
+	return games
+end
+
+vim.api.nvim_create_user_command('Games', function()
+	vim.cmd('delcommand Games')
+	load_games().show_menu()
+end, {
+	desc = 'Open a combined Aseprite/Godot/Redot/Unity/Unreal action menu',
+})
+
+vim.api.nvim_create_user_command('GamesDoctor', function()
+	vim.cmd('checkhealth games')
+end, {
+	desc = "Report every engine's resolved binary/root (Aseprite/Godot/Redot/Unity/Unreal)",
+})
+
+vim.keymap.set('n', '<Space>gd', function()
+	vim.cmd('checkhealth games')
+end, {
+	desc = "Games: report every engine's resolved binary/root",
+})
+
+vim.api.nvim_create_user_command('Tic80Run', function(cmd_opts)
+	vim.cmd('delcommand Tic80Run')
+	load_games()
+	if cmd_opts.args ~= '' then
+		vim.cmd('Tic80Run ' .. cmd_opts.args)
+	else
+		vim.cmd('Tic80Run')
+	end
+end, {
+	nargs = '?',
+	complete = 'file',
+	desc = 'TIC-80: run a cart (.tic) or script (.lua); defaults to the current file',
+})
+
+vim.api.nvim_create_user_command('Tic80Stop', function()
+	vim.cmd('delcommand Tic80Stop')
+	load_games()
+	vim.cmd('Tic80Stop')
+end, {
+	desc = 'TIC-80: stop the running cart',
+})
+
+vim.api.nvim_create_user_command('Tic80Watch', function()
+	vim.cmd('delcommand Tic80Watch')
+	load_games()
+	vim.cmd('Tic80Watch')
+end, {
+	desc = 'TIC-80: toggle auto-restart on save',
+})
+
+require('launcher').setup()
 require('plugin') -- self-wires via setup_plugins() at require time
 require('perf').setup() -- event-loop lag sampler, autocmd cost tracker (:PerfLag, :PerfAutocmd)
 require('comms').setup() -- mail, clients
