@@ -9,7 +9,7 @@ for _, name in ipairs({
 	'comms',
 	'config.core.dap',
 	'dev',
-	'formatters',
+	'config.core.formatters',
 	'perf',
 	'security',
 	'tools',
@@ -25,7 +25,7 @@ end
 for _, name in ipairs({
 	'bsp',
 	'config.mappings',
-	'linters',
+	'config.core.linters',
 	'mappings',
 	'plugin',
 	'research',

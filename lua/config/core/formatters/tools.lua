@@ -1,13 +1,13 @@
--- /qompassai/Diver/lua/formatters/tools.lua
+-- /qompassai/Diver/lua/config/core/formatters/tools.lua
 -- Qompass AI Diver Formatters Tools
--- ~/.config/nvim/lua/formatters/tools.lua
+-- ~/.config/nvim/lua/config/core/formatters/tools.lua
 -- Native formatter status, release checks and installation menus
----@module 'formatters.tools'
+---@module 'config.core.formatters.tools'
 ---@source https://github.com/qompassai/diver
 local api = vim.api
 local uv = vim.uv
-local catalog = require('formatters.catalog')
-local process = require('formatters.process')
+local catalog = require('config.core.formatters.catalog')
+local process = require('config.core.formatters.process')
 
 local M = {
 	results = {},
@@ -293,7 +293,7 @@ local function finish(name, item, callback)
 end
 
 local function names_for(bufnr, all)
-	local runner = require('formatters')
+	local runner = require('config.core.formatters')
 	local found = {}
 
 	if all then
@@ -334,7 +334,7 @@ end
 ---@param online boolean
 ---@param callback fun(result: table)
 function M.check(name, online, callback)
-	local runner = require('formatters')
+	local runner = require('config.core.formatters')
 	local ok, definition = pcall(runner.get_definition, name)
 	local item = { name = name, status = 'unmanaged' }
 

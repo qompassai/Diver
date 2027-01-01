@@ -26,7 +26,7 @@
 -- Target is Neovim 0.13+; a 0.13 executable was unavailable for testing.
 -- Invalid PHP can be skipped with exit zero; this adapter does not translate
 -- JSON report errors into diagnostics. Keep a separate PHP syntax linter.
--- After setup: require('formatters').formatters_by_ft.php = { 'phpcsfixer' }
+-- After setup: require('config.core.formatters').formatters_by_ft.php = { 'phpcsfixer' }
 -- Explicit invocation: :Format phpcsfixer
 --
 -- Project configs are executable PHP: use only trusted projects/configs.

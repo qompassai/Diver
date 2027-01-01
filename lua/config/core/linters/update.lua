@@ -1,6 +1,6 @@
--- /qompassai/Diver/lua/linters/update.lua
+-- /qompassai/Diver/lua/config/core/linters/update.lua
 -- Qompass AI Diver Linter Update Manager
----@module 'linters.update'
+---@module 'config.core.linters.update'
 
 local api = vim.api
 local fn = vim.fn

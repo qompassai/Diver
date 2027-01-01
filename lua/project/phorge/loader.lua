@@ -191,7 +191,7 @@ function M.keymap_set(config_dir, language, framework)
 		end
 	end
 	local tooling = {}
-	for _, area in ipairs({ 'formatters', 'config/core/dap', 'linters' }) do
+	for _, area in ipairs({ 'config/core/formatters', 'config/core/dap', 'config/core/linters' }) do
 		local candidate = config_dir .. '/lua/' .. area .. '/' .. framework .. '.lua'
 		if fn.filereadable(candidate) == 1 then
 			tooling[#tooling + 1] = area .. '/' .. framework .. '.lua'

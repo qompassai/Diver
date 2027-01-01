@@ -47,7 +47,7 @@ vim.notify = function(msg, level, _)
 		level = level,
 	}
 end
-local formatters = require('formatters')
+local formatters = require('config.core.formatters')
 local tmp = vim.fn.tempname() .. '_t1adv'
 vim.fn.mkdir(tmp, 'p')
 local function make_buf(name, filetype, lines)

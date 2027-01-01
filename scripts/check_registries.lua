@@ -126,7 +126,7 @@ local function definition_files(surface)
 			end
 		end
 	end
-	scan(root .. '/lua/' .. surface, 'lua/' .. surface .. '/', surface .. '.')
+	scan(root .. '/lua/config/core/' .. surface, 'lua/config/core/' .. surface .. '/', 'config.core.' .. surface .. '.')
 	local lang_root = root .. '/lua/config/lang'
 	for lang, lang_type in vim.fs.dir(lang_root) do
 		if lang_type == 'directory' then
@@ -315,7 +315,7 @@ end
 
 -- ---------------------------------------------------------------------
 -- R2: Formatters (module_sources + by_ft + catalog vs the definition
--- files: lua/formatters/ infrastructure plus lua/config/lang/<lang>/formatters/)
+-- files: lua/config/core/formatters/ infrastructure plus lua/config/lang/<lang>/formatters/)
 -- ---------------------------------------------------------------------
 
 ---@param value any
@@ -334,8 +334,8 @@ local function flatten_names(value, out, filetype)
 end
 
 local function check_formatters()
-	local fmt = require('formatters')
-	local catalog = require('formatters.catalog')
+	local fmt = require('config.core.formatters')
+	local catalog = require('config.core.formatters.catalog')
 	local files, file_rel = definition_files('formatters')
 	local structural = { catalog = true, init = true, process = true, tools = true }
 	local mapped_bases = {}
@@ -427,12 +427,12 @@ end
 
 -- ---------------------------------------------------------------------
 -- R3: Linters (module_sources + by_ft vs the definition files:
--- lua/linters/ infrastructure plus lua/config/lang/<lang>/linters/, plus
+-- lua/config/core/linters/ infrastructure plus lua/config/lang/<lang>/linters/, plus
 -- the module's own M.validate() and its M.unregistered_adapters surface)
 -- ---------------------------------------------------------------------
 
 local function check_linters()
-	local lint = require('linters')
+	local lint = require('config.core.linters')
 	local files, file_rel, file_module = definition_files('linters')
 	local structural = { _sandbox = true, init = true, update = true }
 	local mapped = {}

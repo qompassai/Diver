@@ -1,4 +1,4 @@
-<!-- /qompassai/Diver/lua/formatters/README.md -->
+<!-- /qompassai/Diver/lua/config/core/formatters/README.md -->
 
 <!-- Qompass AI Diver Formatters Docs -->
 

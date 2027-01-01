@@ -35,7 +35,7 @@ local SOURCE = 'cspell'
 -- Bundled fallback config: project vocabulary so a fresh checkout lints
 -- clean without anyone writing cspell.json. Only used when the project
 -- provides no cspell configuration of its own.
-local DEFAULT_CONFIG = fs.joinpath(vim.fn.stdpath('config'), 'lua', 'linters', 'cspell-default.json')
+local DEFAULT_CONFIG = fs.joinpath(vim.fn.stdpath('config'), 'lua', 'config', 'core', 'linters', 'cspell-default.json')
 
 -- Markers that mean "the project owns cspell configuration". package.json
 -- counts because cspell reads its own "cspell" key from it.

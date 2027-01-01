@@ -287,7 +287,7 @@ M.exceptions = {
 	-- linters
 	{
 		registry = 'linters',
-		name = 'linters.latex',
+		name = 'config.core.linters.latex',
 		direction = 'file-not-registered',
 		reason = 'disabled SCIP indexer definition, not a Linter',
 		since = '2026-12-04',
@@ -1161,7 +1161,13 @@ M.exceptions = {
 		reason = 'config file present; not enabled in either pre-dedup list; no reason recorded -- TODO validate or retire',
 		since = '2026-12-04',
 	},
-	{ registry = 'lsp', name = 'vts_ls', direction = 'file-not-registered', reason = 'NOT ADOPTED (WS1 census gate, 2026-12-28): ts_ls is the single estate TypeScript route; vtsls is not installed, this config is a nonstandard make_config factory, and upstream is single-maintainer with one release in 12 months and author-disclaimed robustness -- config stays on disk, disabled', since = '2026-12-04' },
+	{
+		registry = 'lsp',
+		name = 'vts_ls',
+		direction = 'file-not-registered',
+		reason = 'NOT ADOPTED (WS1 census gate, 2026-12-28): ts_ls is the single estate TypeScript route; vtsls is not installed, this config is a nonstandard make_config factory, and upstream is single-maintainer with one release in 12 months and author-disclaimed robustness -- config stays on disk, disabled',
+		since = '2026-12-04',
+	},
 	{
 		registry = 'lsp',
 		name = 'tsgo_ls',
@@ -1414,6 +1420,13 @@ M.exceptions = {
 		direction = 'file-not-shipped',
 		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
 		since = '2026-12-18',
+	},
+	{
+		registry = 'rocks',
+		name = 'lua/config/lang/blood/indent.lua',
+		direction = 'file-not-shipped',
+		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
+		since = '2026-12-31',
 	},
 	{
 		registry = 'rocks',

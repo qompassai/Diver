@@ -5,7 +5,7 @@ local M = {}
 local api = vim.api
 local ERROR = vim.log.levels.ERROR
 local fn = vim.fn
-local formatters = require('formatters')
+local formatters = require('config.core.formatters')
 local group = api.nvim_create_augroup('PHP', {
 	clear = true,
 })

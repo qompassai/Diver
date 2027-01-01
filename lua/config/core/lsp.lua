@@ -584,7 +584,7 @@ local function ensure_lsp_format_stage()
 
 	state.lsp_format_stage_registered = true
 
-	require('formatters').register_stage({
+	require('config.core.formatters').register_stage({
 		name = 'core_lsp_format',
 		priority = 900,
 		desc = 'Format with the preferred attached LSP client',

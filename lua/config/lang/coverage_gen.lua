@@ -265,9 +265,9 @@ end
 ---@return LangCoverageRaw raw
 ---@return LangCoverageStats stats
 function M.collect()
-	local formatters_mod = require('formatters')
+	local formatters_mod = require('config.core.formatters')
 	assert(type(formatters_mod.formatters_by_ft) == 'table', 'formatters_by_ft missing')
-	local linters_mod = require('linters')
+	local linters_mod = require('config.core.linters')
 	assert(type(linters_mod.linters_by_ft) == 'table', 'linters_by_ft missing')
 
 	---@type LangCoverageRaw
@@ -369,8 +369,8 @@ function M.emit(manifest, stats)
 		'-- regenerating with unchanged inputs yields a byte-identical file.',
 		'--',
 		'-- Derivation (loader-based, measured inside headless nightly + full config):',
-		"--   formatters: require('formatters').formatters_by_ft",
-		"--   linters:    require('linters').linters_by_ft",
+		"--   formatters: require('config.core.formatters').formatters_by_ft",
+		"--   linters:    require('config.core.linters').linters_by_ft",
 		'--   lsp:        loadable lsp/*_ls.lua files with a filetypes table',
 		'--               ('
 			.. stats.lsp_files

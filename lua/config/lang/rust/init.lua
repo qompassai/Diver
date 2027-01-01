@@ -168,7 +168,7 @@ function M.rust_autocmds()
 			vim.cmd('normal! G')
 		end,
 	})
-	local formatters = require('formatters')
+	local formatters = require('config.core.formatters')
 	-- Idempotent: registering twice is an error, so skip if already done.
 	if formatters.get_stage('rust_lsp_format') == nil then
 		formatters.register_stage({

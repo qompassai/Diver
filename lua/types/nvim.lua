@@ -30,14 +30,26 @@
 ---@param ... any
 ---@return boolean success
 ---@return any ...
-function copcall(f, ...) end
+function copcall(f, ...)
+	-- Runtime note (2026-12-31): this file IS loaded at startup (init.lua
+	-- requires `types`), so this definition executes. It must delegate --
+	-- a no-op body silently breaks any library that prefers a global
+	-- `copcall` over `pcall`: nvim-treesitter's vendored async library
+	-- hung :TSInstall on exactly that (its Task:_resume saw a nil status
+	-- and left every task suspended forever). Under LuaJIT, copcall is
+	-- pcall -- the same equivalence Neovim's own vim.pack uses.
+	return pcall(f, ...)
+end
 
 ---@param f function
 ---@param err function
 ---@param ... any
 ---@return boolean success
 ---@return any ...
-function coxpcall(f, err, ...) end
+function coxpcall(f, err, ...)
+	-- Delegate, like copcall above: the no-op stub was the same defect.
+	return xpcall(f, err, ...)
+end
 
 --- Options for the `_G.gh` plugin installer helper.
 ---@class gh.Opts

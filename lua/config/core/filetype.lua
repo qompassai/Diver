@@ -17,6 +17,7 @@ local definitions = {
 		awk = 'awk',
 		axaml = 'xml',
 		blade = 'blade',
+		blood = 'blood',
 		bri = 'brioche',
 		brioche = 'brioche',
 		c = 'c',

@@ -1,9 +1,9 @@
--- /qompassai/Diver/lua/linters/init.lua
+-- /qompassai/Diver/lua/config/core/linters/init.lua
 -- Qompass AI Diver Native Linter Runner
 --- Native linter runner — the foreman that runs all your linters.
 ---
 --- produce results.
----@module 'linters'
+---@module 'config.core.linters'
 -- SPDX-License-Identifier: Apache-2.0
 ------------------------------------------------
 ---@source https://github.com/mfussenegger/nvim-lint/tree/master/lua/lint/linters
@@ -163,7 +163,7 @@ M.module_sources = { ---@type table<string, string>
 	phpinsights = 'config.lang.php.linters.phpinsights',
 	phpmd = 'config.lang.php.linters.phpmd',
 	phpstan = 'config.lang.php.linters.phpstan',
-	pmd = 'linters.pmd',
+	pmd = 'config.core.linters.pmd',
 	pony_lint = 'config.lang.pony.linters.pony-lint',
 	prisma_lint = 'config.lang.prisma.linters.prisma-lint',
 	proselint = 'config.lang.mail.linters.proselint',
@@ -238,7 +238,7 @@ M.load_errors = {} ---@type table<string, string>
 ---can never silently lose the ability to load a file.
 ---@type table<string, string>
 M.unregistered_adapters = {
-	['linters.code_analyzer'] = 'factory module (M.new), not a Linter definition; nothing instantiates it',
+	['config.core.linters.code_analyzer'] = 'factory module (M.new), not a Linter definition; nothing instantiates it',
 }
 ---@param name string
 ---@param module_name string
@@ -397,7 +397,7 @@ for _, lang_dir in ipairs({
 	end
 end
 if not module_options.no_updates then
-	require('linters.update').setup(M.linters_by_ft)
+	require('config.core.linters.update').setup(M.linters_by_ft)
 end
 ---@type table<string, boolean>
 M.manual_linters = {
@@ -1389,8 +1389,8 @@ function M.validate()
 				end
 			end
 		end
-		scan_adapters(dir, 'linters.')
-		local lang_root = vim.fn.fnamemodify(dir, ':h') .. '/config/lang'
+		scan_adapters(dir, 'config.core.linters.')
+		local lang_root = vim.fn.fnamemodify(dir, ':h:h:h') .. '/config/lang'
 		for lang, lang_type in vim.fs.dir(lang_root) do
 			if lang_type == 'directory' then
 				local def_dir = lang_root .. '/' .. lang .. '/linters'

@@ -4,7 +4,7 @@
 local autocmd = vim.api.nvim_create_autocmd
 local code_action = vim.lsp.buf.code_action
 local fmt = vim.lsp.buf.format
-local formatters = require('formatters')
+local formatters = require('config.core.formatters')
 local modernize = require('config.lang.modernize')
 
 local latex = {}

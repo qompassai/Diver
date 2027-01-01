@@ -19,6 +19,7 @@ local parsers = {
 	'bicep',
 	'bitbake',
 	'blade',
+	'blood',
 	'bp',
 	'c',
 	'c_sharp',
@@ -209,6 +210,17 @@ api.nvim_create_autocmd('User', {
 				-- Pinned void2610 grammar commit.
 				revision = '58aeff5620fbb8f1a2f7b9bd8534d8f29db210c6',
 				url = 'https://github.com/void2610/tree-sitter-tyranoscript',
+			},
+		}
+
+		-- 2026-12-31 -- the generated parser for Blood (anomalyco/blood)
+		-- lives in its own repository; the commit is pinned the same way
+		-- so the installed parser matches the shipped queries (upstream
+		-- editors/nvim) until the pin is raised on purpose.
+		require('nvim-treesitter.parsers').blood = {
+			install_info = {
+				revision = '53868306130cb4039580b2d12bf9d57684f93ab8',
+				url = 'https://github.com/anomalyco/tree-sitter-blood',
 			},
 		}
 	end,

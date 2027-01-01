@@ -20,7 +20,7 @@
 
 ---@return string[]
 local function build_args()
-	local runner = require('formatters')
+	local runner = require('config.core.formatters')
 	local url = runner.options.blackd_url
 	local port_text = type(url) == 'string' and url:match('^http://127%.0%.0%.1:(%d+)/?$')
 	local port = tonumber(port_text)

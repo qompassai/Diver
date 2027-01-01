@@ -58,7 +58,7 @@ require('security').setup() -- also wires security.pass, security.sshfs
 require('dev').setup() -- also wires dev.git, dev.jj, dev.bootdev, dev.bsp, dev.scip
 require('utils').setup() -- also wires nav, calendar, sync, snippets, tmux, notify
 require('config.core.dap').setup()
-require('formatters').setup()
+require('config.core.formatters').setup()
 require('config.mappings')
 
 -- ---- deferred suite stubs + launcher --------------------------------

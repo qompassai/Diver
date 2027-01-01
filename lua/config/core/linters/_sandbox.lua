@@ -1,6 +1,6 @@
--- /qompassai/Diver/lua/linters/_sandbox.lua
+-- /qompassai/Diver/lua/config/core/linters/_sandbox.lua
 -- Qompass AI Diver Linters Sandbox
----@module 'linters._sandbox'
+---@module 'config.core.linters._sandbox'
 -- Linux Bubblewrap policy for native linters. No shell and no direct fallback.
 -- SPDX-License-Identifier: Apache-2.0
 local fs = vim.fs

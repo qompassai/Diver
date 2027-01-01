@@ -124,7 +124,7 @@ local generations = {}
 local linter_specs = {}
 
 ---@type CoreLinterRegistry
-local linters_root = require('linters')
+local linters_root = require('config.core.linters')
 
 ---@type table<string, string[]>
 local linters_by_ft = linters_root.linters_by_ft or {}
@@ -299,7 +299,7 @@ local function get_linter_spec(name)
 		return registered
 	end
 
-	local ok, loaded = pcall(require, 'linters.' .. name)
+	local ok, loaded = pcall(require, 'config.core.linters.' .. name)
 	if not ok then
 		linter_specs[name] = false
 		vim.notify(('lint: failed to load linter %q: %s'):format(name, tostring(loaded)), vim.log.levels.ERROR)

@@ -7,7 +7,7 @@ vim.bo.expandtab = false
 -- the only save autocmd. This ftplugin file is sourced once per Verilog
 -- buffer, so the stage registration is guarded by querying the registry
 -- itself (no separate flag that could get out of sync if registration fails).
-local formatters = require('formatters')
+local formatters = require('config.core.formatters')
 if formatters.get_stage('verilog_lsp_format') == nil then
 	formatters.register_stage({
 		name = 'verilog_lsp_format',

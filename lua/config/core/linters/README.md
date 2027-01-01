@@ -1,4 +1,4 @@
-<!-- /qompassai/Diver/lua/linters/README.md -->
+<!-- /qompassai/Diver/lua/config/core/linters/README.md -->
 
 <!-- Qompass AI Diver Linters Docs -->
 

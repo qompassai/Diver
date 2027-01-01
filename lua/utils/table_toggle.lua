@@ -571,7 +571,7 @@ local function setup(opts)
 		-- pipeline: a direct BufWritePre trips its ownership guard.
 		-- Priority 100 runs ahead of the format stages (900/1000),
 		-- so they normalize the expanded shape in the same save.
-		require('formatters').register_stage({
+		require('config.core.formatters').register_stage({
 			desc = 'Expand eligible single-line tables before formatting',
 			filetypes = { 'lua' },
 			name = 'table_toggle_expand',

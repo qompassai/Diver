@@ -7,7 +7,7 @@ local M = {}
 local api = vim.api
 local cmd = vim.cmd
 local fn = vim.fn
-local formatters = require('formatters')
+local formatters = require('config.core.formatters')
 local modernize = require('config.lang.modernize')
 
 -- Rattle's own lang module registers :RattleFix/:RattleExplain for

@@ -3,7 +3,7 @@
 -- Native Perl::Critic Linter — Neovim 0.13+ / LuaJIT
 ---@module 'config.lang.perl.linters.perlcritic'
 ---@source https://github.com/Perl-Critic/Perl-Critic
---   local lint = require('linters')
+--   local lint = require('config.core.linters')
 --   lint.register('perlcritic', require('config.lang.perl.linters.perlcritic'))
 --   lint.linters_by_ft.perl = lint.linters_by_ft.perl or {}
 --   if not vim.tbl_contains(lint.linters_by_ft.perl, 'perlcritic') then

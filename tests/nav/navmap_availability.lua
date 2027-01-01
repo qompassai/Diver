@@ -81,8 +81,8 @@ vim.cmd('lexpr []')
 check(not buf_has(plain, ' ln'), 'Emptied location list revokes location maps')
 -- Producer legs read the live registries, so isolation is checked
 -- against them: a leg counts alone only when the others are empty.
-local linters = require('linters')
-local formatters = require('formatters')
+local linters = require('config.core.linters')
+local formatters = require('config.core.formatters')
 local dap = require('config.core.dap')
 local function other_legs_empty(filetype, except)
 	local formatted = formatters.formatters_by_ft[filetype]

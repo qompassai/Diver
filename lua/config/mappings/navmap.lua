@@ -113,8 +113,8 @@ end
 ---@return boolean
 local function producer(bufnr)
 	return lsp_attached(bufnr)
-		or registry_configured('linters', 'linters_by_ft', bufnr)
-		or registry_configured('formatters', 'formatters_by_ft', bufnr)
+		or registry_configured('config.core.linters', 'linters_by_ft', bufnr)
+		or registry_configured('config.core.formatters', 'formatters_by_ft', bufnr)
 		or scip_indexed(bufnr)
 		or dap_configured(bufnr)
 end

@@ -4,7 +4,7 @@
 local M = {}
 local api = vim.api
 local fn = vim.fn
-local formatters = require('formatters')
+local formatters = require('config.core.formatters')
 local group = api.nvim_create_augroup('Bash', {
 	clear = true,
 })

@@ -38,7 +38,7 @@ local SEVERITIES = {
 }
 -- Bundled fallback ruleset, used only when the project provides none and
 -- NVIM_SPECTRAL_RULESET is unset. A discovered project ruleset always wins.
-local DEFAULT_RULESET = fs.joinpath(vim.fn.stdpath('config'), 'lua', 'linters', 'spectral-default-ruleset.yaml')
+local DEFAULT_RULESET = fs.joinpath(vim.fn.stdpath('config'), 'lua', 'config', 'core', 'linters', 'spectral-default-ruleset.yaml')
 
 local function nonempty(value)
 	return type(value) == 'string' and value ~= '' and value or nil

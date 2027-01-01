@@ -1,7 +1,7 @@
--- /qompassai/Diver/lua/linters/pmd.lua
+-- /qompassai/Diver/lua/config/core/linters/pmd.lua
 -- Qompass AI Diver PMD Linter
--- ~/.config/nvim/lua/linters/pmd.lua
----@module 'linters.pmd'
+-- ~/.config/nvim/lua/config/core/linters/pmd.lua
+---@module 'config.core.linters.pmd'
 
 ---@source https://github.com/pmd/pmd
 ---@source https://docs.pmd-code.org/latest/pmd_userdocs_installation.html

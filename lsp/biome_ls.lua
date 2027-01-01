@@ -22,7 +22,7 @@ local biome_filetypes = {
 	'typescript.tsx',
 	'vue',
 }
-local formatters = require('formatters')
+local formatters = require('config.core.formatters')
 ---@param bufnr integer
 ---@return vim.lsp.Client?
 local function biome_client(bufnr)

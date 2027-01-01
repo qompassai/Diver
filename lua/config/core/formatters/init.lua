@@ -1,8 +1,8 @@
--- /qompassai/Diver/lua/formatters/init.lua
+-- /qompassai/Diver/lua/config/core/formatters/init.lua
 -- Qompass AI Diver Formatters
----@module 'formatters'
+---@module 'config.core.formatters'
 -- #################################################################
--- ~/.config/nvim/lua/formatters/init.lua
+-- ~/.config/nvim/lua/config/core/formatters/init.lua
 -- Native Formatter Runner — Neovim 0.13+ / LuaJIT
 -- SPDX-License-Identifier: Apache-2.0
 -- #################################################################
@@ -442,7 +442,7 @@ function M.get_definition(name)
 		-- formatters/ definition dir, for a module file on disk. This is
 		-- what lets a definition file exist (and load by name) before it
 		-- is registered in M.module_sources.
-		source = 'formatters.' .. name
+		source = 'config.core.formatters.' .. name
 		local candidates = { source }
 		local lang_root = vim.fn.stdpath('config') .. '/lua/config/lang'
 		for lang, lang_type in vim.fs.dir(lang_root) do
@@ -2027,7 +2027,7 @@ end
 function M.ownership_repo_root()
 	local source = debug.getinfo(M.check_save_ownership, 'S').source
 	assert(source:sub(1, 1) == '@', 'ownership guard: unexpected module source')
-	local root = source:sub(2):match('^(.*)/lua/formatters/init%.lua$')
+	local root = source:sub(2):match('^(.*)/lua/config/core/formatters/init%.lua$')
 	assert(root ~= nil, 'ownership guard: cannot derive repo root')
 	return root
 end

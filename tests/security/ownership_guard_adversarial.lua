@@ -8,7 +8,7 @@
 -- $OWNERSHIP_GUARD_REPORT (default /tmp/ownership_guard_report.txt);
 -- print() is unreliable under this invocation, so the file is the record.
 --
--- The guard under test lives in lua/formatters/init.lua:
+-- The guard under test lives in lua/config/core/formatters/init.lua:
 --   * formatters.check_save_ownership(opts) — static scan of
 --     lua/config/lang/*.lua + after/ftplugin/*.lua, returning violations.
 --   * formatters.assert_save_ownership(opts) — same scan, raising loudly.
@@ -49,7 +49,7 @@ vim.notify = function(msg, level, _)
         level = level,
     }
 end
-local formatters = require('formatters')
+local formatters = require('config.core.formatters')
 
 -- Fixture scaffolding: each case gets its own directory so scans stay
 -- isolated. Fixtures are never executed, only scanned as text.
@@ -386,7 +386,7 @@ end
 do
     local root = formatters.ownership_repo_root()
     val_check(
-        vim.uv.fs_stat(root .. '/lua/formatters/init.lua') ~= nil,
+        vim.uv.fs_stat(root .. '/lua/config/core/formatters/init.lua') ~= nil,
         'V14 ownership_repo_root resolves to the diver checkout'
     )
 end

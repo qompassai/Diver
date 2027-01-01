@@ -10,15 +10,15 @@
 -- regenerating with unchanged inputs yields a byte-identical file.
 --
 -- Derivation (loader-based, measured inside headless nightly + full config):
---   formatters: require('formatters').formatters_by_ft
---   linters:    require('linters').linters_by_ft
+--   formatters: require('config.core.formatters').formatters_by_ft
+--   linters:    require('config.core.linters').linters_by_ft
 --   lsp:        loadable lsp/*_ls.lua files with a filetypes table
---               (360 files, 354 loaded, 6 skipped)
+--               (361 files, 355 loaded, 6 skipped)
 --   dap:        filetype catalog (MODULES) in lua/config/core/dap/init.lua
 --               (23 entries)
 --   bsp:        require('dev.bsp.servers').filetypes()
 --   browser:    lua/dev/browser (bidi+cdp) asserted JS/TS set
--- Union filetypes: 445
+-- Union filetypes: 446
 
 ---@module 'config.lang.coverage'
 --- Language tooling coverage: what Diver can do for each filetype.
@@ -357,6 +357,14 @@ local M = {
 		formatters = {},
 		linters = {},
 		lsp = { 'htmx_ls', 'laravel_ls', 'phpactor_ls', 'psalm_ls', 'stimulus_ls', 'tailwindcss_ls', 'turbo_ls' },
+		dap = {},
+		bsp = false,
+		browser = false,
+	},
+	['blood'] = {
+		formatters = {},
+		linters = {},
+		lsp = { 'blood_ls' },
 		dap = {},
 		bsp = false,
 		browser = false,

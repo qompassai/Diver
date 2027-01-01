@@ -35,6 +35,7 @@ local servers = {
 	'bicep_ls',
 	'biome_ls',
 	'bitbake_ls',
+	'blood_ls',
 	'blueprint_ls',
 	'bq_ls',
 	'brioche_ls',

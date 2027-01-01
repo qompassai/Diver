@@ -124,33 +124,33 @@ local function plant_all(dir)
 		'\n}\n\nreturn M',
 		"\n    { registry = 'lsp', name = 'lua_ls', direction = 'file-not-registered', reason = 'planted stale exception', since = '2026-12-04' },"
 			.. "\n    { registry = 'lsp', name = 'zzplant_ls', direction = 'file-not-registered', reason = '', since = '2026-12-04' },"
-			.. "\n    { registry = 'linters', name = 'linters.zzghost', direction = 'file-not-registered', reason = 'planted mirror drift', since = '2026-12-04' },"
+			.. "\n    { registry = 'linters', name = 'config.core.linters.zzghost', direction = 'file-not-registered', reason = 'planted mirror drift', since = '2026-12-04' },"
 			.. '\n}\n\nreturn M'
 	)
 	-- formatters: unlisted file, dangling by-ft name, dangling map
 	-- entry, dangling catalog entry, a module that errors on load.
-	write_file(dir .. '/lua/formatters/zzplant.lua', 'return {}\n')
-	write_file(dir .. '/lua/formatters/zzbroken.lua', 'this is not lua (\n')
+	write_file(dir .. '/lua/config/core/formatters/zzplant.lua', 'return {}\n')
+	write_file(dir .. '/lua/config/core/formatters/zzbroken.lua', 'this is not lua (\n')
 	edit_file(
 		dir .. '/lua/config/lang/zig/format.lua',
 		"\t['zig'] = { 'zig_fmt' },",
 		"\t['zig'] = { 'zig_fmt', 'zzplant_fmt' },"
 	)
 	edit_file(
-		dir .. '/lua/formatters/init.lua',
+		dir .. '/lua/config/core/formatters/init.lua',
 		"\t['zprint'] = 'config.lang.clojure.formatters.zprint',",
-		"\t['zprint'] = 'config.lang.clojure.formatters.zprint',\n\t['zzplant2'] = 'formatters.zzplant2',\n\t['zzbroken'] = 'formatters.zzbroken',"
+		"\t['zprint'] = 'config.lang.clojure.formatters.zprint',\n\t['zzplant2'] = 'config.core.formatters.zzplant2',\n\t['zzbroken'] = 'config.core.formatters.zzbroken',"
 	)
-	edit_file(dir .. '/lua/formatters/catalog.lua', '\nreturn M', "\nM.register('zzplant3', {})\n\nreturn M")
+	edit_file(dir .. '/lua/config/core/formatters/catalog.lua', '\nreturn M', "\nM.register('zzplant3', {})\n\nreturn M")
 	-- linters: unlisted file, dangling by-ft name, dangling map entry,
 	-- a definition the module's own validate() must reject.
-	write_file(dir .. '/lua/linters/zzplant.lua', 'return {}\n')
-	write_file(dir .. '/lua/linters/zzbad.lua', "return { cmd = 'zzbad' }\n")
+	write_file(dir .. '/lua/config/core/linters/zzplant.lua', 'return {}\n')
+	write_file(dir .. '/lua/config/core/linters/zzbad.lua', "return { cmd = 'zzbad' }\n")
 	edit_file(dir .. '/lua/config/lang/asm/lint.lua', "\tasm = { 'llvm_mc' },", "\tasm = { 'llvm_mc', 'zzplant' },")
 	edit_file(
-		dir .. '/lua/linters/init.lua',
+		dir .. '/lua/config/core/linters/init.lua',
 		"\tactionlint = 'config.lang.yaml.linters.actionlint',",
-		"\tactionlint = 'config.lang.yaml.linters.actionlint',\n\tzzbad = 'linters.zzbad',\n\tzzplantmap = 'linters.zzplantmap',"
+		"\tactionlint = 'config.lang.yaml.linters.actionlint',\n\tzzbad = 'config.core.linters.zzbad',\n\tzzplantmap = 'config.core.linters.zzplantmap',"
 	)
 	-- dap: an unrequired module file, a deleted backend (dangling
 	-- MODULES entry), a descriptor whose id disagrees with its file.
@@ -213,11 +213,11 @@ local function expect_all(report, removed_lock_name)
 	expect(report, 'FAIL formatters map-dangling zzplant2', 'formatters map-dangling')
 	expect(report, 'FAIL formatters catalog-dangling zzplant3', 'formatters catalog-dangling')
 	expect(report, 'FAIL formatters load-error zzbroken', 'formatters load-error')
-	expect(report, 'FAIL linters file-not-registered linters.zzplant', 'linters file-not-registered')
+	expect(report, 'FAIL linters file-not-registered config.core.linters.zzplant', 'linters file-not-registered')
 	expect(report, 'FAIL linters byft-dangling zzplant', 'linters byft-dangling')
 	expect(report, 'FAIL linters map-dangling zzplantmap', 'linters map-dangling')
 	expect(report, 'FAIL linters validate', 'linters validate forwarding')
-	expect(report, 'FAIL linters exception-mirror-drift linters.zzghost', 'linters exception-mirror-drift')
+	expect(report, 'FAIL linters exception-mirror-drift config.core.linters.zzghost', 'linters exception-mirror-drift')
 	expect(report, 'FAIL dap module-not-required zzplant', 'dap module-not-required')
 	expect(report, 'FAIL dap module-dangling zig', 'dap module-dangling')
 	expect(report, 'FAIL dap adapter-not-registered zzplant', 'dap adapter-not-registered')

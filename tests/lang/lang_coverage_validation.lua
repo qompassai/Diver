@@ -118,8 +118,8 @@ local function scan_dap()
 	return by_ft
 end
 
-local fmt_by_ft = require('formatters').formatters_by_ft
-local lint_by_ft = require('linters').linters_by_ft
+local fmt_by_ft = require('config.core.formatters').formatters_by_ft
+local lint_by_ft = require('config.core.linters').linters_by_ft
 local lsp_by_ft = scan_lsp()
 local dap_by_ft = scan_dap()
 local bsp_set, browser_set = {}, {}
@@ -237,7 +237,7 @@ do
 			ok_tcore and '' or tostring(err_tcore):sub(1, 60)
 		)
 	)
-	local problems = require('linters').validate()
+	local problems = require('config.core.linters').validate()
 	val_check(#problems == 0, 'linters.validate() clean (' .. #problems .. ' problems)')
 end
 

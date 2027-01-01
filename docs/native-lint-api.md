@@ -1,9 +1,9 @@
 # Native lint completion API
 
-The native runner in [`lua/linters/init.lua`](../lua/linters/init.lua) exposes
+The native runner in [`lua/config/core/linters/init.lua`](../lua/config/core/linters/init.lua) exposes
 `completion_api_version = 1` for callers that need structured completion instead
 of fire-and-forget linting. These additions do not require a plugin or change
-existing `require('linters')`, registration, or `setup()` defaults.
+existing `require('config.core.linters')`, registration, or `setup()` defaults.
 
 ## Optional embedding mode
 
@@ -11,7 +11,7 @@ existing `require('linters')`, registration, or `setup()` defaults.
 local diver = '/absolute/path/to/diver'
 <!-- Makes selected definition dependencies available; does not source Diver init.-->
 vim.opt.runtimepath:append(diver)
-local runner = assert(loadfile(diver .. '/lua/linters/init.lua'))({
+local runner = assert(loadfile(diver .. '/lua/config/core/linters/init.lua'))({
   lazy = true,       -- defer definition modules until requested
   no_updates = true, -- do not initialize the linter updater
 })
@@ -19,9 +19,9 @@ assert(runner.completion_api_version == 1)
 local definition = runner.get_definition('luacheck')
 ```
 
-The explicit chunk options are optional. Ordinary `require('linters')` retains
+The explicit chunk options are optional. Ordinary `require('config.core.linters')` retains
 its existing loading behavior. Embedding does not call `runner.setup()` or replace
-`package.loaded.linters`; hosts should reuse an already loaded user registry where
+`package.loaded['config.core.linters']`; hosts should reuse an already loaded user registry where
 appropriate. `get_definition(name)` returns the registered definition or lazily
 loads that named module; load failures remain available in `runner.load_errors`.
 
