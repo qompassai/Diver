@@ -6,17 +6,21 @@ Do not source the user's entire configuration just to validate a small change.
 
 ## Repo skills (`.agents/skills/`)
 
-Repo-scoped Agent Skills live in `.agents/skills/<name>/SKILL.md` — the cross-tool
-discovery path. The directory name matches the skill's frontmatter `name`. This
-playbook is not a skill; the root `skills/` tree holds the broader per-language set.
-Every skill in that tree is also linked by name into both `.agents/skills/` and
-`.claude/skills/`, so every tool discovers them; edit the root copies, never the
-links. One name is taken: the repo's own `tiger-style-lua` in `.agents/skills/`
-shadows the root tree's language skill of the same name.
+Repo-scoped Agent Skills live in `.agents/skills/<name>/SKILL.md` — the canonical,
+cross-tool discovery path. The directory name matches the skill's frontmatter
+`name`. This playbook is not a skill. The former root `skills/` tree was retired
+on 2027-01-01 (Owner ruling): every live entry was migrated into `.agents/skills/`
+— the per-language sets as `.agents/skills/<lang>/` directories holding their
+`tiger-style-<lang>` payloads — and the old slot symlinks were materialised into
+real copies, so no skill content lives outside `.agents/skills/`. One name is
+taken: the repo's own `tiger-style-lua` in `.agents/skills/` is Diver's
+config-specific skill; the general Lua language skill of the same name lives at
+`.agents/skills/lua/tiger-style-lua/`.
 
-Claude Code does not read `.agents/`. The same skills are linked from
-`.claude/skills/` — symlinks into `.agents/skills/`; edit the `.agents/`
-copies, never the links.
+Claude Code does not read `.agents/`. The same skills are served from
+`.claude/skills/`, a generated copy of `.agents/skills/` produced by gunsmith's
+`slotsync`: edit the `.agents/skills/` copies, then run `slotsync sync` and
+`slotsync check`; never edit the `.claude/` copies by hand.
 
 - **Layering:** for each language, the `tiger-style-<lang>` base guide applies first.
   A specific skill nests under it and opens with a prerequisite line pointing at the

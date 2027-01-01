@@ -112,7 +112,7 @@ tests/
 <details>
 <summary>Frameworks</summary>
 
-- `busted/` — busted specs (`busted --run=unit`). See `skills/diver-busted-spec/`.
+- `busted/` — busted specs (`busted --run=unit`). See `.agents/skills/diver-busted-spec/`.
 - `testmore/` — TAP scripts run via `prove`. Never share assertion globals with busted.
 - Everything else — headless Neovim scripts: `nvim --headless -u NONE -i NONE -l <file>`.
   (Some need the full config: `-u init.lua -c "luafile <file>"` — the file header says which.)
