@@ -115,8 +115,7 @@ function M.expand(path)
 	return fn.expand(path)
 end
 
----Resolve a row's working directory from plain state (menumap's
----pure.resolve_dir, carried over verbatim in behaviour).
+---Resolve a row's working directory from plain state.
 ---@param dir 'root'|'cwd'|'none'
 ---@param root string? project root of the current buffer
 ---@param cwd string current directory
@@ -133,9 +132,8 @@ function M.pure.resolve_dir(dir, root, cwd, home)
 end
 
 ---Validate decoded app rows; returns true, or nil plus the first
----defect. An empty list is valid (the first-run skeleton). Adapted
----from menumap's pure.validate_registry, extended with the config
----field, the shell flag, and the named bounds.
+---defect. An empty list is valid (the first-run skeleton), extended
+---with the config field, the shell flag, and the named bounds.
 ---@param apps any
 ---@return boolean|nil ok, string? err
 function M.pure.validate_registry(apps)

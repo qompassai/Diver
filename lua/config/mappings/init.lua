@@ -20,7 +20,6 @@ local MODULES = {
 	'langmap',
 	'lintmap',
 	'lspmap',
-	'menumap',
 	'navmap',
 }
 local loaded = {}

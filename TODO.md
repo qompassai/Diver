@@ -1,6 +1,6 @@
 # TODO
 
-## 2026-12-18 - Blank-buffer departure keys (f r a w p), <leader>m TUI menu, zoxide finding surface (Owner rulings)
+## 2026-12-18 - Blank-buffer departure keys (f r a w p), zoxide finding surface (Owner rulings)
 
 Three Owner rulings landed in one lane (research proposal adopted
 in part at 17:26, finding standard at 17:27, TUI key corrected to
@@ -18,25 +18,7 @@ in part at 17:26, finding standard at 17:27, TUI key corrected to
   SubmissionChecklist), p = the Phlow front-end
   (project.phorge.open_phlow, the <leader>nd act). b/g/e/t/q were
   researched and not ruled; s stays reserved for a session-restore
-  act that does not exist; u was superseded by <leader>m below.
-- TUI menu: new `lua/config/mappings/menumap.lua` holds the TUI
-  registry (one row per TUI: name, argv, dir behaviour root/cwd/
-  none; adding a TUI is a one-row change). <leader>m (global) and
-  :TuiMenu open the selector (core.select, same idiom as w); the
-  launch runs the argv in a near-fullscreen config.ui.float
-  terminal and closes back to the origin buffer on exit. Seed
-  rows: Bacon, Btop, Dust, Htop, Lazygit, Ncdu, Phlow TUI, Ranger,
-  Tig, Yazi — all verified installed. The Phlow row points at
-  /opt/phlow/bin/phlow tui: crates/phlow-tuios is a library with
-  no binary or built artefact; the installed binary's tui
-  subcommand (the :PhorgeTui route) is the route that runs.
-  <leader>m census: no exact <leader>m map existed; the family
-  occupant <leader>md (config.lang.lua's global "Modernize
-  deprecated Neovim APIs") is untouched — <leader>m is installed
-  with the installer's recorded override, so once the Lua module
-  has loaded, bare <leader>m resolves after 'timeoutlen' while
-  <leader>md still fires on its full sequence. core.report()
-  carries the record.
+  act that does not exist; u was superseded by <leader>m (the TUI menu; retired 2026-12-31).
 - Finding standard (fzf + ripgrep + zoxide): fzf was already the
   picker and every grep act was already ripgrep-backed (fzf
   live_grep shells rg --json; nav.ripgrep shells rg); zoxide

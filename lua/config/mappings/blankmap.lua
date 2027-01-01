@@ -13,7 +13,8 @@
 --   p  Phlow front-end      (phorgemap <leader>nd, open_phlow)
 -- Deliberately absent: b/g/e/t/q were researched and not ruled;
 -- s stays reserved for a session-restore act that does not exist
--- yet; u was superseded by the global <leader>m TUI menu (menumap).
+-- yet; u was superseded by the global <leader>m TUI menu, retired
+-- 2026-12-31 in favour of the launcher.
 -- The maps are installed through the _core watch/install idiom and
 -- are cleared the moment the buffer gains a name, a buftype, or
 -- content, so they can never shadow editing keys on real text.

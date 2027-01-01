@@ -4,8 +4,8 @@
 -- The TUI-app launcher (Owner spec 2026-12-29): <leader>t opens a
 -- floating, live-filtering menu over the user-owned registry at
 -- <config_home>/launcher/apps.json (launcher.registry); Enter runs
--- the app in a floating terminal (config.ui.float, reused as
--- menumap uses it); app exit or menu close returns to normal mode
+-- the app in a floating terminal (config.ui.float); app exit or
+-- menu close returns to normal mode
 -- in the origin buffer with nothing left hanging.
 -- <leader>t census (F-2, Owner ruling 2026-12-29 06:28 PT):
 -- "<leader>t is the launcher -- re-home genmap's tt/tT/tn". Genmap's
@@ -15,8 +15,8 @@
 -- config.mappings._core) so the module stays self-contained for its
 -- rock; the mapping is global because launching an app is a
 -- session-level act, meaningful from any buffer incl. a blank one.
--- Menumap (<leader>m) is NOT retired by this module (programme gate
--- exception 1): it stands until the Owner says otherwise.
+-- The older <leader>m TUI menu was retired by Owner ruling
+-- 2026-12-31; this launcher is the single menu route.
 -- First run: setup()/open() create NO file. The menu opens in its
 -- empty state; E writes the {version:1, apps:[]} skeleton and opens
 -- it; saving it fires the BufWritePost reload below.
@@ -39,7 +39,7 @@ local FLOAT_ID = 'launcher-app'
 local OWNER = 'launcher'
 
 -- Project markers for the 'root' directory behaviour; the same set
--- menumap and config.nav.fzf root their sessions by (carried copy --
+-- config.nav.fzf roots its sessions by (carried copy --
 -- Leg F §4 names the triplication; no fourth home is invented).
 local ROOT_MARKERS = {
 	'.git',
@@ -78,8 +78,7 @@ local function notify(message, level)
 end
 
 ---Restore the origin window and assert normal mode there. The
----explicit stopinsert is the lifecycle contract (Leg F §2.4.4):
----menumap restores the window but never asserts the mode.
+---explicit stopinsert is the lifecycle contract (Leg F §2.4.4).
 ---@param state table session snapshot
 local function restore_origin(state)
 	if api.nvim_win_is_valid(state.origin_win) then
@@ -261,7 +260,7 @@ function M.pure.session_state()
 end
 
 ---Wire the mapping, the command, and the reload autocmd.
----Idempotent: calls its own teardown() first (menumap pattern).
+---Idempotent: calls its own teardown() first.
 ---@param opts? table { registry_path?: string, keymap?: string|false,
 ---  helper?: table }
 function M.setup(opts)
