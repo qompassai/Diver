@@ -2286,7 +2286,7 @@ local M = {
 		browser = false,
 	},
 	['odin'] = {
-		formatters = {},
+		formatters = { 'odinfmt' },
 		linters = {},
 		lsp = { 'o_ls' },
 		dap = {},

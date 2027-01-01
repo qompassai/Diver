@@ -2473,6 +2473,20 @@ M.exceptions = {
 	},
 	{
 		registry = 'rocks',
+		name = 'lua/config/lang/odin/format.lua',
+		direction = 'file-not-shipped',
+		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
+		since = '2027-01-01',
+	},
+	{
+		registry = 'rocks',
+		name = 'lua/config/lang/odin/formatters/odinfmt.lua',
+		direction = 'file-not-shipped',
+		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
+		since = '2027-01-01',
+	},
+	{
+		registry = 'rocks',
 		name = 'lua/config/lang/openapi/lint.lua',
 		direction = 'file-not-shipped',
 		reason = 'operator configuration layer: the config tree consumes the distributed libraries; it is not itself a rock payload',
