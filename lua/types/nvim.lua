@@ -64,11 +64,21 @@ end
 ---@field opts? table
 ---@field update? boolean
 ---@field version? string|vim.Version|vim.VersionRange
+-- Runtime note (2027-01-01): this file IS loaded at startup (init.lua
+-- requires `types`), so this definition executes. The declaration is
+-- checker-only -- the real installer helper is a local in
+-- `lua/plugin/init.lua`. As a bare definition it installed a no-op
+-- global that any `gh or fallback` probe would capture (the defect
+-- class that hung :TSInstall via the `copcall` stub). The `if false`
+-- guard keeps the declaration visible to the type checker while the
+-- runtime never executes it.
+if false then
 ---@param repo string
 ---@param opts? gh.Opts
 ---@return string|vim.pack.Spec
 -- selene: allow(global_usage)
 function _G.gh(repo, opts) end
+end
 
 --- Global plugin variables. Native `vim.g` is cast with no declared fields;
 --- this extension documents the plugin variables this config actually uses.

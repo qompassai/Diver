@@ -12,6 +12,16 @@
 ---@field nvidia_watch                                     fun(interval?: number): nil
 ---@field dashboard                                        fun(): nil
 local M = {}
+
+-- Runtime note (2027-01-01): this file IS loaded at startup (init.lua
+-- requires `types`), so top-level definitions here execute. The four
+-- helper declarations below are checker-only -- the real implementations
+-- are locals in `lua/dev/vulkan.lua`. As bare definitions they installed
+-- no-op globals that any `name or fallback` probe would capture (the
+-- defect class that hung :TSInstall via the `copcall` stub). The
+-- `if false` guard keeps the declarations visible to the type checker
+-- while the runtime never executes them.
+if false then
 ---@param title                                            string
 ---@param lines                                            string[]
 ---@param ft?                                              string
@@ -30,5 +40,6 @@ function parse_layers_from_vulkaninfo(lines) end
 ---@return string[]?                                       lines
 ---@return string?                                         error
 function run_cmd(cmd) end
+end
 
 return M

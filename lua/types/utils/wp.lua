@@ -36,9 +36,22 @@ PW_AUDIO_NAMESPACE = PW_AUDIO_NAMESPACE
 ---@class                    WPAsyncEventHook              :WPObject
 ---@field register?                                        fun(self: WPAsyncEventHook)
 ---@field remove?                                          fun(self: WPAsyncEventHook)
+-- Runtime note (2027-01-01): this file IS loaded at startup (init.lua
+-- requires `types`), so its top-level definitions execute. The
+-- WirePlumber constructor declarations in this file are checker-only
+-- -- their real implementations live in WirePlumber's own Lua
+-- sandbox, not in Neovim. As bare definitions they installed no-op
+-- globals that any `name or fallback` probe would capture (the
+-- defect class that hung :TSInstall via the `copcall` stub). Each
+-- installing definition is therefore wrapped in an `if false` guard:
+-- the declaration stays visible to the type checker while the
+-- runtime never executes it. Pure self-assignments (`X = X`) are
+-- unguarded: they install nothing.
+if false then
 ---@param opts? WPAsyncEventHookOpts
 ---@return                   WPAsyncEventHook
 function AsyncEventHook(opts) end
+end
 
 ---@class                    WPAsyncTransition
 ---@field advance?                                         fun(self: WPAsyncTransition)
@@ -65,8 +78,10 @@ function AsyncEventHook(opts) end
 ---@return                   WPConstraint
 local function Constraint_ctor(c) end
 ---@alias WPConstraintArgs { [1]: string, [2]: string, [3]: any, type?: string }
+if false then
 ---@type fun(c: WPConstraintArgs): WPConstraint
 Constraint = Constraint or Constraint_ctor
+end
 ---@class                    WPCore
 ---@field get_vm_type?                                     fun(): string|nil
 ---@field get_properties?                                  fun(): WPProperties
@@ -97,8 +112,10 @@ EventDispatcher = EventDispatcher
 ---@param spec?                                            WPConstraint[]
 ---@return                   WPEventInterest
 local function EventInterest_ctor(spec) end
+if false then
 ---@type                     fun(spec:WPConstraint[]):     WPEventInterest
 EventInterest = EventInterest or EventInterest_ctor
+end
 ---@class                    WPFeatureNs
 ---@field Proxy?                                           WPProxyFeatures
 ---@field SpaDevice?                                       WPSpaDeviceFeatures
@@ -131,8 +148,10 @@ I18n = I18n
 ---@param spec?                                            WPInterestSpec
 ---@return                   WPInterest
 local function Interest_ctor(spec) end
+if false then
 ---@type                     fun(spec:WPInterestSpec):     WPInterest
 Interest = Interest or Interest_ctor
+end
 ---@class                     WPItemMap                    :table<integer, WPSessionItem>
 ---@type                      WPItemMap
 items = items
@@ -165,8 +184,10 @@ JsonUtils = JsonUtils
 ---@param opts?                                            table
 ---@return                   WPLocalModule
 local function LocalModule_ctor(name, args, opts) end
+if false then
 ---@type                                                   fun(name: string, args: table, opts: table): WPLocalModule
 LocalModule = LocalModule or LocalModule_ctor
+end
 ---@class                    WPLog
 ---@field debug?                                           fun(self: WPLog, subject: any|nil, msg: string)
 ---@field error?                                           fun(...: any)
@@ -195,17 +216,21 @@ Metadata = Metadata
 ---@field set_param?                                       fun(self: WPNode, id: string, pod: any)
 ---@field set_params?                                      fun(self: WPNode, id: string, pod: any)
 ---@field state?                                           string
+if false then
 ---@param factory?                                         string
 ---@param props?                                           WPProperties
 ---@return                   WPNode
 function Node(factory, props) end
+end
 
 ---@type                     WPNode[]|nil
 servers = servers
+if false then
 ---@param factory?                                         string
 ---@param props?                                           WPProperties
 ---@return                   WPNode
 function LocalNode(factory, props) end
+end
 
 ---@class                    WPNodeDirectionMap            : table<integer, 'input'|'output'>
 ---@type                     WPNodeDirectionMap
@@ -236,8 +261,10 @@ node_directions = node_directions
 ---@param spec?                                            WPInterest[]
 ---@return                    WPObjectManager
 local function ObjectManager_ctor(spec) end
+if false then
 ---@type                      fun(spec:                    WPInterest[]): WPObjectManager
 ObjectManager = ObjectManager or ObjectManager_ctor
+end
 ---@class                     WPProcInfo
 ---@field get_arg?                                         fun(self: WPProcInfo, index: integer): string|nil
 ---@field get_n_args?                                      fun(self: WPProcInfo): integer
@@ -264,9 +291,11 @@ ProcUtils = ProcUtils
 ---@field register?                                        fun(self: WPSessionItem)
 ---@field remove?                                          fun(self: WPSessionItem)
 ---@field set_ports_format? fun(self: WPSessionItem, f: any, m: any, cb: fun(item: WPSessionItem, e: any))
+if false then
 ---@param type_name                                        string
 ---@return                   WPSessionItem
 function SessionItem(type_name) end
+end
 
 ---@class                    WPSessionItemEvent            :WPEvent
 ---@field get_subject?                                     fun(self: WPSessionItemEvent): WPSessionItem
@@ -295,9 +324,11 @@ function SessionItem(type_name) end
 ---@field register?                                        fun(self: WPSimpleEventHook)
 ---@field remove?                                          fun(self: WPSimpleEventHook)
 
+if false then
 ---@param opts? WPSimpleEventHookOpts
 ---@return                   WPSimpleEventHook
 function SimpleEventHook(opts) end
+end
 
 ---@type fun(opts: WPSimpleEventHookOpts): WPSimpleEventHook
 SimpleEventHook = SimpleEventHook
@@ -310,10 +341,12 @@ SimpleEventHook = SimpleEventHook
 ---@field get_managed_object? fun(self: WPSpaDevice, id: number|nil): WPObject|WPLocalModule|nil
 ---@field set_managed_pending?                             fun(self: WPSpaDevice, id: number): nil
 ---@field store_managed_object? fun(self: WPSpaDevice, id: number, obj: WPObject|WPLocalModule|nil): nil
+if false then
 ---@param factory?                                         string
 ---@param props?                                           WPProperties
 ---@return                                                 WPSpaDevice|nil
 function SpaDevice(factory, props) end
+end
 
 ---@type                     WPSpaDevice|nil
 monitor = monitor
